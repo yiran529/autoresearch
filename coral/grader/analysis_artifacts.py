@@ -6,6 +6,7 @@ so an interrupted publication can complete without another model invocation.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -15,6 +16,41 @@ from pathlib import Path
 _NAME = re.compile(r'(research|engineering)_analysis_v([1-9][0-9]*)\.md')
 
 
+def _serialized(document: dict) -> str:
+    return json.dumps(document, sort_keys=True, ensure_ascii=False, indent=2) + '\n'
+
+
+def _reading_record(document: dict, filename: str) -> dict:
+    keys = ('node_id', 'mode', 'research_sha', 'assessment', 'findings', 'open_questions')
+    if any(key not in document for key in keys):
+        raise ValueError('Analysis reading record is missing authored fields')
+    return {**{key: document[key] for key in keys},
+            'evidence_ref': {'path': Path(filename).with_suffix('.evidence.json').name,
+                             'sha256': hashlib.sha256(_serialized(document).encode()).hexdigest()}}
+
+
+def _render_concise(document: dict, filename: str, title: str) -> str:
+    assessment = document['assessment']
+    lines = [title, '', f'Research SHA: `{document.get("research_sha", "")}`', '',
+             f'Reading record: [{Path(filename).with_suffix(".json").name}]'
+             f'({Path(filename).with_suffix(".json").name})', '',
+             '## Assessment', '']
+    lines.extend('- ' + item.replace('\n', '\n  ') for item in assessment['answer'])
+    lines.extend([f'- Mechanism: {assessment["mechanism_verdict"]}',
+                  f'- Practical outcome: {assessment["practical_verdict"]}', '', '## Findings', ''])
+    for item in document['findings']:
+        lines.append('- ' + item['text'].replace('\n', '\n  '))
+        if item['evidence_refs']:
+            lines.append('  Evidence: ' + ', '.join(f'`{ref}`' for ref in item['evidence_refs']))
+    lines.extend(['', '## Open questions', ''])
+    for index, item in enumerate(document['open_questions'], 1):
+        lines.extend([f'- Q{index}: ' + item['question'].replace('\n', '\n  '),
+                      '  Test: ' + item['test'].replace('\n', '\n  ')])
+    if not document['open_questions']:
+        lines.append('None recorded.')
+    return '\n'.join(lines) + '\n'
+
+
 def render_analysis(document: dict, filename: str, *, legacy_navigation: bool = False) -> str:
     match = _NAME.fullmatch(filename)
     if not isinstance(document, dict) or match is None or document.get('mode') != match[1]:
@@ -22,6 +58,11 @@ def render_analysis(document: dict, filename: str, *, legacy_navigation: bool = 
     node = document.get('node_id')
     if not isinstance(node, str) or not re.fullmatch(r'N[0-9]{3}', node):
         raise ValueError('invalid Analysis identity')
+    if 'assessment' in document:
+        if match[1] != 'research':
+            raise ValueError('assessment belongs to Research Analysis')
+        return _render_concise(document, filename,
+                               f'# {node} Research Analysis · v{match[2]}')
     summary = document.get('summary')
     if not isinstance(summary, str) or not summary.strip():
         raise ValueError('Analysis summary must be nonempty')
@@ -77,25 +118,64 @@ def _safe(path: Path) -> None:
         raise ValueError('Analysis path traverses a symlink')
 
 
+def _load_record(path: Path) -> dict:
+    _safe(path)
+    document = json.loads(path.read_text(encoding='utf-8'))
+    if not isinstance(document, dict):
+        raise ValueError('Artifact must be a JSON object')
+    if 'evidence_ref' not in document:
+        return document
+    filename = path.with_suffix('.md').name
+    reference = document['evidence_ref']
+    expected = path.with_suffix('.evidence.json').name
+    if (not _NAME.fullmatch(filename) or not isinstance(reference, dict)
+            or set(reference) != {'path', 'sha256'} or reference['path'] != expected
+            or not isinstance(reference['sha256'], str)
+            or not re.fullmatch('[a-f0-9]{64}', reference['sha256'])):
+        raise ValueError('invalid Analysis evidence reference')
+    evidence_path = path.parent / expected
+    _safe(evidence_path)
+    data = evidence_path.read_bytes()
+    if hashlib.sha256(data).hexdigest() != reference['sha256']:
+        raise ValueError('Analysis evidence digest does not match')
+    full = json.loads(data)
+    if (not isinstance(full, dict) or 'assessment' not in full
+            or document != _reading_record(full, filename)):
+        raise ValueError('Analysis reading record does not match sealed evidence')
+    return full
+
+
+def analysis_sidecars(path: Path) -> tuple[Path, ...]:
+    """Return validated fixed siblings that must travel with a reading view."""
+    path = Path(path)
+    document = load_analysis(path)
+    record = path.with_suffix('.json')
+    siblings = [record] if record.exists() else []
+    if 'assessment' in document:
+        evidence = path.with_suffix('.evidence.json')
+        _safe(evidence)
+        if not evidence.is_file():
+            raise ValueError('Analysis sealed evidence is missing')
+        siblings.append(evidence)
+    return tuple(siblings)
+
+
 def load_analysis(path: Path) -> dict:
-    """Read legacy JSON-in-md or validate a new view against its fixed sibling."""
+    """Read legacy reports or verify reading content against its sealed record."""
     path = Path(path)
     _safe(path)
     text = path.read_text(encoding='utf-8')
     try:
-        document = json.loads(text)
+        json.loads(text)
     except json.JSONDecodeError:
         if not _NAME.fullmatch(path.name):
             raise ValueError('invalid Analysis document') from None
-        record = path.with_suffix('.json')
-        _safe(record)
-        document = json.loads(record.read_text(encoding='utf-8'))
+        document = _load_record(path.with_suffix('.json'))
         if text not in {render_analysis(document, path.name),
                         render_analysis(document, path.name, legacy_navigation=True)}:
             raise ValueError('Analysis view does not match its JSON record')
-    if not isinstance(document, dict):
-        raise ValueError('Artifact must be a JSON object')
-    return document
+        return document
+    return _load_record(path)
 
 
 def _atomic_text(path: Path, text: str, *, mode: int = 0o600) -> None:
@@ -119,18 +199,26 @@ def _atomic_text(path: Path, text: str, *, mode: int = 0o600) -> None:
 
 
 def publish_analysis(path: Path, document: dict) -> Path:
-    """Publish only the fixed JSON sibling and view; never rewrite an old version."""
+    """Publish evidence first, then reading JSON and Markdown, without rewriting."""
     path = Path(path)
     text = render_analysis(document, path.name)
     if path.parent.name != document['node_id']:
         raise ValueError('Analysis target identity does not match Node')
     record = path.with_suffix('.json')
-    for target in (path, record):
+    evidence = path.with_suffix('.evidence.json') if 'assessment' in document else None
+    targets = (path, record, evidence) if evidence else (path, record)
+    for target in targets:
         _safe(target)
         if target.exists() and load_analysis(target) != document:
             raise ValueError('immutable Analysis already exists')
+    if evidence is not None:
+        if evidence.exists() and evidence.read_bytes() != _serialized(document).encode():
+            raise ValueError('immutable Analysis evidence has different bytes')
+        if not evidence.exists():
+            _atomic_text(evidence, _serialized(document), mode=0o644)
     if not record.exists():
-        _atomic_text(record, json.dumps(document, sort_keys=True, ensure_ascii=False, indent=2) + '\n', mode=0o644)
+        reading = _reading_record(document, path.name) if evidence else document
+        _atomic_text(record, _serialized(reading), mode=0o644)
     if not path.exists():
         _atomic_text(path, text, mode=0o644)
     return path

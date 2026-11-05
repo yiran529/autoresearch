@@ -466,3 +466,61 @@ def test_prior_summary_refs_remain_readable_before_their_node_finishes(tmp_path)
     assert not memory_due(context.notes_root).due
     _complete(context.notes_root, 'N001')
     assert memory_due(context.notes_root).pending_nodes == ('N001',)
+
+
+def test_memory_stages_concise_reading_record_with_verified_evidence(tmp_path):
+    from autoresearch.memory import _stage_public_inputs
+
+    from coral.grader.analysis_artifacts import load_analysis, publish_analysis
+
+    context = MemoryContext(tmp_path / '.coral')
+    path = context.notes_root / 'nodes/N001/research_analysis_v1.md'
+    document = {'assessment': {'answer': ['Measured result.'], 'mechanism_verdict': 'inconclusive',
+                               'practical_verdict': 'inconclusive'},
+                'findings': [{'text': 'One batch.', 'evidence_refs': []}], 'open_questions': [],
+                'node_id': 'N001', 'mode': 'research', 'research_sha': 'a' * 40,
+                'evaluation_snapshot': 'frozen evaluation'}
+    publish_analysis(path, document)
+    staged, *_ = _stage_public_inputs(context, tmp_path / 'staged')
+    assert load_analysis(staged / path.relative_to(context.notes_root)) == document
+
+
+@pytest.mark.parametrize('tamper', [False, True])
+def test_memory_stages_only_sealed_research_detail_references(tmp_path, tamper):
+    from autoresearch.memory import _stage_public_inputs
+    from autoresearch.record_view import verify_detail
+
+    from coral.grader.analysis_artifacts import publish_analysis
+
+    context = MemoryContext(tmp_path / '.coral')
+    node = context.notes_root / 'nodes/N001'
+    node.mkdir(parents=True)
+    raw = b'{"diagnostic_checkpoint":{"config":{"layers":[1,2]},"files":{"rank0.pt":{}}}}\n'
+    digest = hashlib.sha256(raw).hexdigest()
+    detail_ref = f'notes/nodes/N001/research_details/{digest}.json'
+    source = context.island_root / detail_ref
+    source.parent.mkdir()
+    source.write_bytes(raw)
+    (source.parent / ('b' * 64 + '.json')).write_text('never supply unrelated detail')
+    reading_ref = 'notes/nodes/N001/research.json'
+    reading = context.island_root / reading_ref
+    reading.write_text(json.dumps({'observations': [{'detail_ref': detail_ref}]}))
+    records = [{'path': ref, 'status': 'present', 'sha256': hashlib.sha256(path.read_bytes()).hexdigest()}
+               for ref, path in ((reading_ref, reading), (detail_ref, source))]
+    report = {'assessment': {'answer': ['One measurement.'], 'mechanism_verdict': 'inconclusive',
+                             'practical_verdict': 'inconclusive'},
+              'findings': [{'text': 'Bounded observation.', 'evidence_refs': [reading_ref]}],
+              'open_questions': [], 'node_id': 'N001', 'mode': 'research', 'research_sha': 'a' * 40,
+              'evidence_manifest': {'evidence_records': records}}
+    publish_analysis(node / 'research_analysis_v1.md', report)
+    if tamper:
+        source.write_text('{}')
+    stage = tmp_path / 'stage'
+    _stage_public_inputs(context, stage)
+    frozen = stage / 'public'
+    assert json.loads((frozen / reading_ref).read_text())['observations'][0]['detail_ref'] == detail_ref
+    if tamper:
+        assert not (frozen / detail_ref).exists()
+    else:
+        assert verify_detail(frozen, detail_ref) == raw
+    assert not (frozen / 'notes/nodes/N001/research_details' / ('b' * 64 + '.json')).exists()

@@ -69,3 +69,10 @@ git show 64aa372:docs/greedylore-autoresearch-e2e-audit-20261026.md
 只读实际 N001／N002 artifacts 回放位于 `/home/wyr/coral-prompt-audit-20261103/record-compaction/`。N001 的 4 份 checkpoint 明细可完整往返还原，研究记录由 276,424 降至 70,431 字符（74.5%）；N002 无对应重复明细，维持 42,597 字符。模拟 decision／design 回执分别 198／154 字符。原 Run 文件未改动；这些是序列化字符量，不代表整场 token 减幅。GPT-6.1 Sol（high）审查发现 JSON 类型比较边界，修复后复核无剩余阻塞。当前实现未同步到活跃 Run，历史研究记录不迁移。
 
 另以 GPT-6 Luna（high）执行一次离线角色任务模拟：仅提供精简后 N001 记录、短回执、命令文档与引用入口，不提供原记录或标准答案；模型实际读取后，主 agent 用原记录核对。候选版本、开发／Final 指标、4 份 manifest 哈希、恢复限制、参数布局及回执边界均正确取得；初答未完整概述两个 Final checkpoint 配置，在不给标准答案的追问后从原入口补齐，关键字段与原记录一致；不能将其报告为首次回答无遗漏。未发现精简导致证据不可获取；单次明确任务清单模拟不代表自然研究过程必然主动读取必要证据。报告及验收保存在上述目录的 `luna-simulation.md`、`luna-simulation-verdict.md`。
+
+
+2026-11-05，精简研究记录与合并 Research Analysis：注册／记录视图／CLI／staged 执行定向检查 **103 passed**；Analysis 发布、来源封存、崩溃恢复、Parent／公开上下文／Memory 传递、输入与 toolkit 检查 **160 passed, 1 skipped**。跳过项为实际 bubblewrap 隔离不可用，不能记作隔离验证成功。源码 Ruff、测试 Ruff（忽略既有断言规则 S101）和 diff 检查通过。独立审查发现并修复带空格 approach 的注册重试冲突、Memory 未携带 research detail 文件两项问题，均增加回归测试。文字审查核对三部分 Analysis、精简注册、引用入口、研究偏好及 1800 秒等待要求；prompt／角色／示例修改按用户要求保留未提交。
+
+更广的 workflow-state 回归在原始分支与新 worktree 均为 **23 failed, 9 passed, 40 errors**，失败 ID 和原因一致，主要受仓库既有 `workflow_rules_legacy.md` 缺失影响。新 worktree 的 7 个 staged 全流程模拟均在 bootstrap 因 manifest 所列 `.DS_Store` 未随 Git worktree 提供而停止；本次不据此声称全流程通过，也没有补写历史资产或修改现有 Run。
+
+只读实际记录回放使用 `/home/wyr/coral-experiments/arctopk-root-20261102/.coral/public/notes/nodes/N001..N012/research.json` 的读取快照，在 `/tmp/coral-concise-replay-grkugfu6/report.json` 保存源文件哈希、体积和校验结果，细节另存同一临时目录。12 份记录的每个移出条目均可沿真实 `detail_ref` 精确还原；相同 JSON 序列化下体积下降 11.3%–77.8%，其中 N001 从 276,424 降至 61,254 字节。该回放直接作用于当时公开记录，未模拟更早的 manifest 去重写入，因此不是相对于上轮精简的净增收益；字节减少也不代表完整 Agent 会话 token 或研究质量改善。原 Run 未写入、未部署新实现；没有新增模型或 GPU 科学实验。

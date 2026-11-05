@@ -301,3 +301,144 @@ def test_analyze_accepts_missing_evidence_description_and_rejects_list_citation(
                      runner=runner('Evidence: prompt.txt was not archived.'),
                      publisher=_publisher(context.notes_root))
     assert load_document(result.analysis_path)['limitations'] == ['Evidence: prompt.txt was not archived.']
+
+
+def concise_payload(refs):
+    return {'assessment': {'answer': ['The mechanism is supported within this test.'],
+                           'mechanism_verdict': 'partially_solved',
+                           'practical_verdict': 'inconclusive'},
+            'findings': [{'text': 'One controlled observation.', 'evidence_refs': refs}],
+            'open_questions': [{'question': 'Does it generalize?', 'test': 'Repeat held-out evaluation.'}]}
+
+
+def concise_runner(body):
+    def run(_prompt, _roots, _schema, scratch):
+        out = scratch / 'output.json'
+        out.write_text(json.dumps(body))
+        return out
+    return run
+
+
+def test_concise_analysis_seals_each_finding_and_derives_compatible_questions(context):
+    sha = context.attempts[0].commit_hash
+    ref = f'code/{sha}/model.py'
+    result = analyze('N001', 'research', context=context,
+                     runner=concise_runner(concise_payload([ref, 'evidence/evaluation.md'])),
+                     publisher=_publisher(context.notes_root))
+    doc = load_document(result.analysis_path)
+    assert doc['findings'][0]['evidence_refs'] == [ref, 'evaluation.md']
+    assert doc['handover']['evidence_refs'] == [ref, 'evaluation.md']
+    assert doc['handover']['new_information'] == ['One controlled observation.']
+    question = doc['handover']['follow_up_questions'][0]
+    assert question['id'] == 'Q1' and question['discriminator'] == 'Repeat held-out evaluation.'
+    assert doc['handover']['mechanism_verdict'] == 'partially_solved'
+    assert any(item['path'] == ref for item in doc['evidence_manifest']['evidence_records'])
+    validate_analysis(doc, _artifact_evidence(doc, resolve_evidence('N001', 'research', context=context), context))
+    recovered = analyze('N001', 'research', context=context,
+                        runner=lambda *_: pytest.fail('recover without model'),
+                        publisher=_publisher(context.notes_root))
+    assert load_document(recovered.analysis_path) == doc
+
+
+@pytest.mark.parametrize('mutation', ['answer_string', 'empty_answer', 'extra_question',
+                                    'unsupported_ref', 'authored_handover', 'dead_citation',
+                                    'findings_null', 'questions_null', 'refs_null'])
+def test_concise_analysis_rejects_invalid_shape_and_unsealed_findings(context, mutation):
+    body = concise_payload(['evaluation.md'])
+    if mutation == 'answer_string':
+        body['assessment']['answer'] = 'not a list'
+    elif mutation == 'empty_answer':
+        body['assessment']['answer'] = []
+    elif mutation == 'extra_question':
+        body['open_questions'] *= 3
+    elif mutation == 'unsupported_ref':
+        body['findings'][0]['evidence_refs'] = ['invented/results.json']
+    elif mutation == 'authored_handover':
+        body['handover'] = payload(['evaluation.md'])['handover']
+    elif mutation == 'dead_citation':
+        body['assessment']['answer'] = ['Evidence: prompt.txt.']
+    elif mutation == 'findings_null':
+        body['findings'] = None
+    elif mutation == 'questions_null':
+        body['open_questions'] = None
+    elif mutation == 'refs_null':
+        body['findings'][0]['evidence_refs'] = None
+    with pytest.raises(ValueError):
+        analyze('N001', 'research', context=context, runner=concise_runner(body),
+                publisher=_publisher(context.notes_root))
+    assert not (context.notes_root / 'nodes/N001/research_analysis_v1.md').exists()
+
+
+def test_concise_evidence_only_publication_recovers_without_another_model(context):
+    from coral.grader.analysis_artifacts import publish_analysis
+
+    result = analyze('N001', 'research', context=context,
+                     runner=concise_runner(concise_payload(['evaluation.md'])),
+                     publisher=_publisher(context.notes_root))
+    doc = load_document(result.analysis_path)
+    # This is the first durable write of a new-format publication.
+    publish_analysis(result.analysis_path, doc)
+    result.analysis_path.unlink()
+    result.analysis_path.with_suffix('.json').unlink()
+    recovered = analyze('N001', 'research', context=context,
+                        runner=lambda *_: pytest.fail('evidence-only recovery must not call model'),
+                        publisher=_publisher(context.notes_root))
+    assert load_document(recovered.analysis_path) == doc
+
+
+def test_parent_concise_analysis_transports_sealed_sidecar_in_fixed_inputs(context):
+    import yaml
+
+    from coral.grader.analysis_artifacts import publish_analysis
+
+    parent = context.notes_root / 'nodes/N000/research_analysis_v1.md'
+    document = {**concise_payload(['evaluation.md']), 'node_id': 'N000',
+                'mode': 'research', 'research_sha': 'a' * 40, 'evaluation_snapshot': 'parent snapshot'}
+    publish_analysis(parent, document)
+    spec_path = context.notes_root / 'nodes/N001/spec.md'
+    spec = yaml.safe_load(spec_path.read_text())
+    spec['analysis_refs']['parent_research'] = parent.relative_to(context.notes_root).as_posix()
+    spec_path.write_text(yaml.safe_dump(spec))
+
+    def runner(_prompt, roots, _schema, scratch):
+        fixed = scratch / 'evidence/notes/nodes/N000/research_analysis_v1.md'
+        assert load_document(fixed) == document
+        foreign = scratch / 'evidence/diagnostics/analysis-context-N001-research-v1/notes/nodes/N000/research_analysis_v1.md'
+        assert load_document(foreign) == document
+        return concise_runner(concise_payload(['evaluation.md']))(_prompt, roots, _schema, scratch)
+
+    result = analyze('N001', 'research', context=context, runner=runner, publisher=_publisher(context.notes_root))
+    doc = load_document(result.analysis_path)
+    assert any(item['path'] == 'notes/nodes/N000/research_analysis_v1.evidence.json'
+               for item in doc['evidence_manifest']['evidence_records'])
+
+
+def test_current_projected_research_record_and_exact_details_are_fixed_evidence(context):
+    from autoresearch.analysis import _prepare_evidence_snapshot
+    from test_research_record import initialize, record
+
+    r = record(context.coral_dir.parent)
+    initialize(r)
+    sha = context.attempts[0].commit_hash
+    r.begin(1, sha, 'train')
+    r.observe(1, {'status': 'completed', 'eligible': True, 'final_eval_loss': 3.8,
+                  'diagnostic_checkpoint': {'config': {'layers': [1, 2]},
+                                            'files': {'rank0.pt': {'sha256': 'unavailable'}}}}, 'observe')
+    r.freeze(1, 'best observed candidate', 'freeze')
+    spec = (context.notes_root / 'nodes/N001/spec.md').read_bytes()
+    notes = r.store.notes_root
+    (notes / 'nodes/N001/spec.md').write_bytes(spec)
+    (notes / 'nodes/N001/evaluation.md').write_bytes(
+        (context.notes_root / 'nodes/N001/evaluation.md').read_bytes())
+    current = replace(context, notes_root=notes)
+    reading = json.loads(r.public.read_text())
+    ref = reading['iterations'][0]['observations'][0]['detail_ref']
+    evidence = resolve_evidence('N001', 'research', context=current)
+    assert ref in {item.path for item in evidence.evidence_records}
+    assert 'notes/nodes/N001/research.json' in {item.path for item in evidence.evidence_records}
+    snapshot = _prepare_evidence_snapshot(evidence, current, context.coral_dir.parent / 'fixed')
+    assert json.loads((snapshot / ref).read_text()) == r.read()['iterations'][0]['observations'][0]
+    assert json.loads((snapshot / 'notes/nodes/N001/research.json').read_text()) == reading
+    (current.coral_dir / 'public' / ref).write_text('{}')
+    with pytest.raises(ValueError, match='frozen host record'):
+        resolve_evidence('N001', 'research', context=current)

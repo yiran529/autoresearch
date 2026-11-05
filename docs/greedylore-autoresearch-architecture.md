@@ -74,7 +74,7 @@ Researcher 持有的四卡 reservation 从 GPU 开发阶段延续至最终评估
 
 ## 5. 分析、记忆与可观测性
 
-Research Analysis 区分机制解释、竞争解释、实际收益及未知，形成有证据范围的认识和后续研究问题。Engineer 的最终 Analysis 覆盖本 assignment 的全部正式候选、语义检查、性能归因和停止原因；不再启动独立 Engineering Analyzer。宿主封存证据，发布完整 JSON 和便于阅读的 Markdown 视图，并生成 handover。
+Research Analysis 区分机制解释、竞争解释、实际收益及未知，形成有证据范围的认识和后续研究问题。Engineer 的最终 Analysis 覆盖本 assignment 的全部正式候选、语义检查、性能归因和停止原因；不再启动独立 Engineering Analyzer。Research Analyzer 只写 `assessment / findings / open_questions` 三部分：结论用列表表达，发现携带来源，后续问题不超过两个。宿主从这份输出派生兼容 handover 与 Q1/Q2，避免模型重复填写。新 Research Analysis 的阅读 JSON 与完整证据文件分开，Markdown 由宿主生成；Engineering 输出格式保持不变。
 
 Node 完成后异步触发 Memory，串行更新 `research_summary.md`、`engineering_summary.md` 和 `wisdom.md`。Summary 提供结果导航，Wisdom 保存可复用认识、反例、适用边界及版本化来源。它们的覆盖记录不等于每次重新检查全部历史，Memory 发布不阻塞 Node 完成。
 

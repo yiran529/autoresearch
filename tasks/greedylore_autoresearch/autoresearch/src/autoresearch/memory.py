@@ -237,7 +237,12 @@ def _stage_public_inputs(context: MemoryContext, scratch: Path, *, node_ids=None
         if _REF.fullmatch(ref) is None:
             raise ValueError("invalid Memory Analysis reference")
         copy_file(context.notes_root / ref, staged_notes / ref)
-        copy_file((context.notes_root / ref).with_suffix('.json'), (staged_notes / ref).with_suffix('.json'))
+        record = (context.notes_root / ref).with_suffix('.json')
+        if record.is_file():
+            from coral.grader.analysis_artifacts import analysis_sidecars
+
+            for sidecar in analysis_sidecars(context.notes_root / ref):
+                copy_file(sidecar, (staged_notes / ref).parent / sidecar.name)
 
     # History reports are cheap to make available; only the newly required
     # reports supply raw evidence. Never sweep all runtime logs into a session.
@@ -277,7 +282,7 @@ def _stage_public_inputs(context: MemoryContext, scratch: Path, *, node_ids=None
         if (relative.is_absolute() or '..' in relative.parts or not relative.parts
                 or relative.parts[0] not in {'eval_logs', 'research_diagnostics', 'diagnostics', 'notes'}
                 or relative.parts[0] == 'notes' and not re.fullmatch(
-                    r'notes/nodes/N[0-9]{3}/research\.json', reference)):
+                    r'notes/nodes/N[0-9]{3}/(?:research\.json|research_details/[a-f0-9]{64}\.json)', reference)):
             continue
         source = context.island_root / relative
         try:
@@ -297,7 +302,10 @@ def _stage_public_inputs(context: MemoryContext, scratch: Path, *, node_ids=None
         # not a later filesystem version. Missing legacy hashes stay omitted.
         with source.open('rb') as stream:
             data = stream.read(1_000_001)
-        if len(data) > 1_000_000 or hashlib.sha256(data).hexdigest() != record.get('sha256'):
+        digest = hashlib.sha256(data).hexdigest()
+        if len(data) > 1_000_000 or digest != record.get('sha256'):
+            continue
+        if relative.parent.name == 'research_details' and relative.stem != digest:
             continue
         if len(data) > budget['bytes']:
             continue

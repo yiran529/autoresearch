@@ -27,8 +27,9 @@ MAX_ENTRIES = 4096
 MAX_METADATA_BYTES = 1024 * 1024
 _GLOBALS = ('tree.md', 'research_summary.md', 'engineering_summary.md', 'wisdom.md')
 _NODE_FILES = ('README.md', 'spec.md', 'evaluation.md', 'research.json')
-_REPORT = re.compile(r'(research|engineering)_analysis_v[1-9][0-9]*\.(md|json)')
+_REPORT = re.compile(r'(research|engineering)_analysis_v[1-9][0-9]*\.(md|json|evidence\.json)')
 _NODE = re.compile(r'N[0-9]{3}')
+_DETAIL = re.compile(r'nodes/(N[0-9]{3})/research_details/([a-f0-9]{64})\.json')
 
 
 def _open_directory(path: Path) -> int:
@@ -85,7 +86,8 @@ def _names(path: Path) -> list[str]:
 
 def _allowed(source: str, node_id: str) -> bool:
     parts = source.split('/')
-    return (source in _GLOBALS or (
+    detail = _DETAIL.fullmatch(source)
+    return (bool(detail and detail[1] != node_id) or source in _GLOBALS or (
         len(parts) == 3 and parts[0] == 'nodes' and _NODE.fullmatch(parts[1])
         and parts[1] != node_id
         and (parts[2] in _NODE_FILES or _REPORT.fullmatch(parts[2]))
@@ -96,7 +98,7 @@ def _collect(notes: Path, node_id: str, target: Path) -> list[dict]:
     inventory: list[dict] = []
     copied = total = 0
 
-    def capture(source: str) -> None:
+    def capture(source: str) -> bytes | None:
         nonlocal copied, total
         entry = {'source': source, 'status': 'missing'}
         try:
@@ -104,6 +106,9 @@ def _collect(notes: Path, node_id: str, target: Path) -> list[dict]:
                 entry['status'] = 'file_limit'
             else:
                 data = _read(notes / source, MAX_FILE_BYTES)
+                detail = _DETAIL.fullmatch(source)
+                if detail and hashlib.sha256(data).hexdigest() != detail[2]:
+                    raise ValueError('research detail content does not match reference')
                 if total + len(data) > MAX_TOTAL_BYTES:
                     entry['status'] = 'total_byte_limit'
                 else:
@@ -121,6 +126,7 @@ def _collect(notes: Path, node_id: str, target: Path) -> list[dict]:
         except (OSError, ValueError, UnicodeError):
             entry['status'] = 'unsafe_or_unreadable'
         inventory.append(entry)
+        return data if entry['status'] == 'present' else None
 
     for source in _GLOBALS:
         capture(source)
@@ -144,7 +150,24 @@ def _collect(notes: Path, node_id: str, target: Path) -> list[dict]:
             if len(inventory) >= MAX_ENTRIES - 1:
                 inventory.append({'source': f'nodes/{node}', 'status': 'inventory_limit'})
                 return inventory
-            capture(f'nodes/{node}/{name}')
+            data = capture(f'nodes/{node}/{name}')
+            if name == 'research.json' and data is not None:
+                from .record_view import detail_references
+
+                try:
+                    references = detail_references(json.loads(data))
+                except ValueError:
+                    # Existing runs may have non-JSON navigation placeholders.
+                    continue
+                for ref in sorted(references):
+                    source = ref.removeprefix('notes/')
+                    match = _DETAIL.fullmatch(source)
+                    if match is None or match[1] != node:
+                        raise ValueError('research detail belongs to another Node')
+                    if len(inventory) >= MAX_ENTRIES - 1:
+                        inventory.append({'source': f'nodes/{node}', 'status': 'inventory_limit'})
+                        return inventory
+                    capture(source)
     return inventory
 
 

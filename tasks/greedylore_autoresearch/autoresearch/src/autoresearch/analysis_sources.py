@@ -124,15 +124,30 @@ def seal_sources(authored, evidence, context, version, *, diagnostic_evidence=No
         allowed.add(reference)
 
     # Explicit citations have priority over optional narrative evidence retention.
-    if 'handover' in document:
+    concise = 'assessment' in document
+    if concise:
+        from .handover import derive_body, validate_concise
+
+        if set(document) != {'assessment', 'findings', 'open_questions'}:
+            raise ArtifactValidationError('authored Analysis has an invalid schema')
+        try:
+            validate_concise(document)
+        except ValueError as exc:
+            raise ArtifactValidationError(str(exc)) from exc
+        citation_groups = [item['evidence_refs'] for item in document['findings']]
+    elif 'handover' in document:
         from .handover import validate_body
 
         try:
             validate_body(document['handover'])
         except ValueError as exc:
             raise ArtifactValidationError(str(exc)) from exc
+        citation_groups = [document['handover']['evidence_refs']]
+    else:
+        citation_groups = []
+    for refs in citation_groups:
         canonical = []
-        for original in document['handover']['evidence_refs']:
+        for original in refs:
             _relative(original)
             reference = original.removeprefix('evidence/')
             if reference.startswith('records/'):
@@ -152,7 +167,12 @@ def seal_sources(authored, evidence, context, version, *, diagnostic_evidence=No
                 else:
                     raise ArtifactValidationError(f'handover evidence_ref is not in the frozen evidence: {original}')
             canonical.append(reference)
-        document['handover']['evidence_refs'] = list(dict.fromkeys(canonical))
+        refs[:] = list(dict.fromkeys(canonical))
+    if concise:
+        try:
+            document['handover'] = derive_body(document)
+        except ValueError as exc:
+            raise ArtifactValidationError(str(exc)) from exc
     from .diagnostics import DiagnosticTask
 
     task = DiagnosticTask(context.coral_dir, task_id)

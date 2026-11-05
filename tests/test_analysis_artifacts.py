@@ -145,3 +145,114 @@ def test_socket_publication_uses_only_fixed_sibling_and_rejects_direct_json(tmp_
         service.handle_authenticated('publish_artifact', payload, binding)
 
 
+
+
+@pytest.fixture
+def concise_document(document):
+    body = {key: value for key, value in document.items() if key not in {'summary', 'findings', 'limitations'}}
+    body.update(assessment={'answer': ['The measured gap narrowed.'],
+                            'mechanism_verdict': 'partially_solved',
+                            'practical_verdict': 'inconclusive'},
+                findings=[{'text': 'One bounded observation.', 'evidence_refs': ['evaluation.md']}],
+                open_questions=[{'question': 'Does the gain persist?', 'test': 'Repeat on held-out data.'}])
+    return body
+
+
+def test_concise_publication_separates_reading_record_from_exact_sealed_evidence(tmp_path, concise_document):
+    import hashlib
+
+    path = tmp_path / 'N001/research_analysis_v1.md'
+    publish_analysis(path, concise_document)
+    reading = json.loads(path.with_suffix('.json').read_text())
+    assert set(reading) == {'node_id', 'mode', 'research_sha', 'assessment', 'findings',
+                            'open_questions', 'evidence_ref'}
+    ref = reading['evidence_ref']
+    assert ref['path'] == 'research_analysis_v1.evidence.json'
+    full = path.parent / ref['path']
+    assert hashlib.sha256(full.read_bytes()).hexdigest() == ref['sha256']
+    assert json.loads(full.read_text()) == concise_document
+    assert load_analysis(path) == load_analysis(path.with_suffix('.json')) == concise_document
+    text = path.read_text()
+    assert [line for line in text.splitlines() if line.startswith('## ')] == [
+        '## Assessment', '## Findings', '## Open questions']
+    assert 'Repeat on held-out data.' in text and 'evaluation.md' in text
+    assert 'VERBOSE SNAPSHOT' not in text
+    assert '## Research handover' not in text
+    assert all((path.parent / link).exists() for link in re.findall(r'\]\(([^)]+)\)', text))
+
+
+def test_concise_sidecar_verifies_digest_projection_and_fixed_target(tmp_path, concise_document):
+
+    path = tmp_path / 'N001/research_analysis_v1.md'
+    publish_analysis(path, concise_document)
+    record = path.with_suffix('.json')
+    original = record.read_text()
+    reading = json.loads(original)
+    full = path.parent / reading['evidence_ref']['path']
+    saved = full.read_bytes()
+    full.write_text('{}')
+    with pytest.raises(ValueError, match='evidence'):
+        load_analysis(path)
+    full.write_bytes(saved)
+    reading['assessment']['answer'] = ['Tampered reading answer']
+    record.write_text(json.dumps(reading))
+    with pytest.raises(ValueError, match='reading'):
+        load_analysis(record)
+    reading = json.loads(original)
+    reading['evidence_ref']['path'] = '../external.json'
+    record.write_text(json.dumps(reading))
+    with pytest.raises(ValueError, match='reference'):
+        load_analysis(record)
+    record.write_text(original)
+    full.unlink()
+    external = tmp_path / 'external.json'
+    external.write_bytes(saved)
+    full.symlink_to(external)
+    with pytest.raises(ValueError, match='symlink'):
+        load_analysis(record)
+
+
+def test_concise_retry_recovers_after_evidence_or_record_only_write(tmp_path, concise_document):
+    path = tmp_path / 'N001/research_analysis_v1.md'
+    publish_analysis(path, concise_document)
+    evidence = path.with_suffix('.evidence.json')
+    original = evidence.read_bytes()
+    path.unlink()
+    path.with_suffix('.json').unlink()
+    publish_analysis(path, concise_document)
+    assert evidence.read_bytes() == original
+    assert load_analysis(path) == concise_document
+    path.unlink()
+    publish_analysis(path, concise_document)
+    assert load_analysis(path) == concise_document
+    with pytest.raises(ValueError, match='immutable'):
+        publish_analysis(path, {**concise_document, 'evaluation_snapshot': 'Changed sealed envelope'})
+
+
+def test_concise_reader_rejects_incomplete_envelope_as_validation_error(tmp_path, concise_document):
+    import hashlib
+
+    path = tmp_path / 'N001/research_analysis_v1.md'
+    publish_analysis(path, concise_document)
+    record = path.with_suffix('.json')
+    reading = json.loads(record.read_text())
+    full = path.with_suffix('.evidence.json')
+    incomplete = {key: value for key, value in concise_document.items() if key != 'findings'}
+    data = json.dumps(incomplete, sort_keys=True, ensure_ascii=False, indent=2) + '\n'
+    full.write_text(data)
+    reading['evidence_ref']['sha256'] = hashlib.sha256(data.encode()).hexdigest()
+    record.write_text(json.dumps(reading))
+    with pytest.raises(ValueError, match='reading'):
+        load_analysis(record)
+
+
+def test_concise_retry_rejects_noncanonical_evidence_before_writing_reading_record(tmp_path, concise_document):
+    path = tmp_path / 'N001/research_analysis_v1.md'
+    path.parent.mkdir()
+    evidence = path.with_suffix('.evidence.json')
+    original = json.dumps(concise_document, indent=4)
+    evidence.write_text(original)
+    with pytest.raises(ValueError, match='immutable'):
+        publish_analysis(path, concise_document)
+    assert evidence.read_text() == original
+    assert not path.with_suffix('.json').exists()

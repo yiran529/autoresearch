@@ -326,8 +326,9 @@ def resolve_evidence(
             ):
                 raise ArtifactValidationError("invalid historical Analysis reference")
             raw_references.add(f"notes/{reference}")
-            sidecar = (ctx.notes_root / reference).with_suffix('.json')
-            if sidecar.exists():
+            from coral.grader.analysis_artifacts import analysis_sidecars
+
+            for sidecar in analysis_sidecars(ctx.notes_root / reference):
                 raw_references.add(f"notes/{sidecar.relative_to(ctx.notes_root).as_posix()}")
     for item in engineering_evidence:
         raw_references.update(item.eval_refs)
@@ -444,7 +445,7 @@ def _schema(name: str) -> Path:
 
 
 def _versions(node_root: Path, mode: str, kind: str) -> set[int]:
-    pattern = re.compile(rf"^{mode}_{kind}_v([1-9][0-9]*)\.md$")
+    pattern = re.compile(rf"^{mode}_{kind}_v([1-9][0-9]*)(?:\.evidence)?\.md$")
     return {
         int(match.group(1))
         for path in node_root.glob(f"{mode}_{kind}_v*.*")
@@ -728,9 +729,10 @@ def analyze(
     analysis_versions = _versions(node_root, mode, "analysis")
     version = max(analysis_versions, default=0) + 1 if revise else max(analysis_versions, default=1)
     analysis_path = node_root / f"{mode}_analysis_v{version}.md"
-    if (analysis_path.exists() or analysis_path.with_suffix('.json').exists()) and not revise:
-        analysis_document = load_document(
-            analysis_path if analysis_path.exists() else analysis_path.with_suffix('.json'))
+    durable = next((path for path in (analysis_path, analysis_path.with_suffix('.json'),
+                                     analysis_path.with_suffix('.evidence.json')) if path.exists()), None)
+    if durable is not None and not revise:
+        analysis_document = load_document(durable)
         evidence = _artifact_evidence(analysis_document, evidence, ctx)
         analysis_document = validate_analysis(analysis_document, evidence)
         if not analysis_path.exists():

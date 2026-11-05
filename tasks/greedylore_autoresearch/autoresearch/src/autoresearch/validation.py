@@ -22,8 +22,15 @@ def validate_authored_references(document: dict[str, Any], *, engineering: bool 
         return (ref in {'prompt.txt', 'output.json', 'execution.log'}
                 or bool(re.match(r'^(?:results|experiments)/', ref)))
 
-    for field in ('summary', 'findings', 'limitations'):
-        values = document.get(field, [])
+    fields = [document.get(field, []) for field in ('summary', 'findings', 'limitations')]
+    if isinstance(document.get('assessment'), dict):
+        fields.append(document['assessment'].get('answer', []))
+    for field, keys in (('findings', ('text',)), ('open_questions', ('question', 'test'))):
+        items = document.get(field)
+        if isinstance(items, list):
+            fields.extend([item.get(key, '') for key in keys]
+                          for item in items if isinstance(item, dict))
+    for values in fields:
         for value in ([values] if isinstance(values, str) else values if isinstance(values, list) else []):
             if not isinstance(value, str):
                 continue
@@ -103,6 +110,10 @@ def evidence_envelope(evidence: Any) -> dict[str, Any]:
 def seal_document(document: dict[str, Any], evidence: Any) -> dict[str, Any]:
     sealed = dict(document)
     sealed.update(evidence_envelope(evidence))
+    if 'assessment' in sealed:
+        from .handover import derive_body
+
+        sealed['handover'] = derive_body(sealed)
     return sealed
 
 
@@ -113,13 +124,27 @@ def _common(document: dict[str, Any], evidence: Any) -> None:
 
 
 def validate_analysis(document: dict[str, Any], evidence: Any) -> dict[str, Any]:
-    if set(document) not in (_ANALYSIS_FIELDS, _ANALYSIS_FIELDS | {"handover"}):
+    concise = "assessment" in document
+    concise_fields = _COMMON_FIELDS | {"assessment", "findings", "open_questions", "handover"}
+    if set(document) not in (_ANALYSIS_FIELDS, _ANALYSIS_FIELDS | {"handover"}, concise_fields):
         raise ArtifactValidationError("Analysis has an invalid schema")
     _common(document, evidence)
-    if not isinstance(document["summary"], str) or not document["summary"].strip():
-        raise ArtifactValidationError("summary must be non-empty text")
-    _string_list(document["findings"], "findings")
-    _string_list(document["limitations"], "limitations")
+    if concise:
+        from .handover import derive_body
+
+        if document['mode'] != 'research':
+            raise ArtifactValidationError('assessment belongs to Research Analysis')
+        try:
+            expected = derive_body(document)
+        except ValueError as exc:
+            raise ArtifactValidationError(str(exc)) from exc
+        if document['handover'] != expected:
+            raise ArtifactValidationError('handover does not match authored Analysis sections')
+    else:
+        if not isinstance(document["summary"], str) or not document["summary"].strip():
+            raise ArtifactValidationError("summary must be non-empty text")
+        _string_list(document["findings"], "findings")
+        _string_list(document["limitations"], "limitations")
     if "handover" in document:
         from .handover import validate_body
 

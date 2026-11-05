@@ -60,6 +60,51 @@ def validate_body(body):
     return body
 
 
+def validate_concise(document):
+    """Validate the three authored sections; evidence sealing stays on the host."""
+    assessment = document.get('assessment')
+    if not isinstance(assessment, dict) or set(assessment) != {'answer', 'mechanism_verdict', 'practical_verdict'}:
+        raise ValueError('Analysis assessment has an invalid schema')
+    answer = assessment['answer']
+    if not isinstance(answer, list) or not answer:
+        raise ValueError('Analysis assessment.answer must be nonempty text items')
+    for item in answer:
+        _text(item, 'assessment.answer')
+    for key in ('mechanism_verdict', 'practical_verdict'):
+        if not isinstance(assessment[key], str) or assessment[key] not in VERDICTS:
+            raise ValueError(f'Analysis assessment.{key} is invalid')
+    findings = document.get('findings')
+    if not isinstance(findings, list) or not findings:
+        raise ValueError('Analysis findings must be nonempty')
+    for item in findings:
+        if not isinstance(item, dict) or set(item) != {'text', 'evidence_refs'}:
+            raise ValueError('Analysis finding has an invalid schema')
+        _text(item['text'], 'finding.text')
+        _texts(item['evidence_refs'], 'finding.evidence_refs')
+    questions = document.get('open_questions')
+    if not isinstance(questions, list) or len(questions) > 2:
+        raise ValueError('Analysis open_questions must contain at most two questions')
+    for item in questions:
+        if not isinstance(item, dict) or set(item) != {'question', 'test'}:
+            raise ValueError('Analysis open_question has an invalid schema')
+        for key in ('question', 'test'):
+            _text(item[key], 'open_question.' + key)
+    return document
+
+
+def derive_body(document):
+    """Derive saved-client handover fields and stable Q1/Q2 slots once."""
+    validate_concise(document)
+    body = {key: document['assessment'][key] for key in ('mechanism_verdict', 'practical_verdict')}
+    body.update(evidence_refs=list(dict.fromkeys(ref for item in document['findings']
+                                                for ref in item['evidence_refs'])),
+                new_information=[item['text'] for item in document['findings']],
+                follow_up_questions=[{'id': f'Q{index}', 'question': item['question'],
+                                      'importance': item['question'], 'discriminator': item['test']}
+                                     for index, item in enumerate(document['open_questions'], 1)])
+    return validate_body(body)
+
+
 def validate_intent(value, parent, mode, *, allow_property_start=False):
     if not isinstance(value, dict) or set(value) != _INTENT_FIELDS:
         raise ValueError("research_intent has an invalid schema")

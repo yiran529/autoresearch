@@ -48,7 +48,8 @@
             │   ├── research.json        # 宿主发布的精简阅读视图
             │   ├── research_details/<SHA256>.json # 被移出视图的精确内容
             │   ├── evaluation.md
-            │   ├── research_analysis_v1.{json,md}
+            │   ├── research_analysis_v1.{json,md} # 阅读视图
+            │   ├── research_analysis_v1.evidence.json # 新格式的完整封存记录
             │   ├── engineering_analysis_v1.{json,md}
             │   └── handover.json
             ├── toolkit/                 # 角色操作参考及资源目录
@@ -87,7 +88,11 @@ job 指一次训练、测时或诊断任务；journal 是宿主保存其请求�
 
 ## 4. Analysis、Handover 与全局记忆
 
-新 Research/Engineering Analysis 各有不可变完整 `.json` 和确定性生成的 `.md` 阅读视图，位于节点的 `notes/nodes/<Node>/` 目录。JSON 保存证据 manifest（文件清单及哈希）、Evaluation 快照及哈希；Markdown 提供结论和导航。宿主先写 JSON，再完成或修复 Markdown，验证二者一致后才算发布成功；模型 `output.json` 存在不表示发布完成。旧版把 JSON 内容保存在 `.md` 文件中（JSON-in-MD），仍可读取，不自动转换历史报告。
+新 Research Analysis 作者提交 `assessment`（`answer` 列表、机制及实际收益 verdict）、`findings`（`text / evidence_refs` 列表）和 `open_questions`（零至两项 `question / test`）。结论的关键限制直接写在对应条目中，不另写重复 handover。宿主派生兼容 handover 和 Q1/Q2，既有来源校验、质量门槛与 Engineering schema 不变。
+
+新格式发布三份不可变文件：`.md` 与 `.json` 是精简阅读视图，`.evidence.json` 保存作者内容、派生 handover、Evaluation 快照、证据清单和哈希。阅读 JSON 的 `evidence_ref` 只允许精确匹配的同目录文件名和字节 SHA256；宿主读取时校验后还原完整文档。发布先保存证据，再写阅读 JSON／Markdown，证据已落盘但视图缺失时可恢复，无需重新调用模型。所有传递 Parent Analysis、公开研究上下文或 Memory 输入的路径会携带所需 sidecar，并沿用既有范围和容量限制；当前研究的 detail 文件也进入冻结清单。超出公开上下文／Memory 容量的原始证据仍可能不被复制，不能把未提供的细节当作已检查。
+
+Engineering 和旧 Research Analysis 保留原完整 `.json` 与 `.md` 结构；更早的 JSON-in-MD 仍可读取。不自动重写历史报告；修订使用新版本。模型 `output.json` 存在不表示正式发布完成。
 
 Analyzer 开场保留候选简表、选定 SHA、Contract、证据数量与缺失数量。完整输入 manifest 外置为会话只读 `evidence/evidence_manifest.json`，逐文件状态与路径在 `evidence/evidence_index.md`；二者由同一份固定证据生成，供导航与身份核对，不作为新增实验来源。先读索引，再检查 Spec、Evaluation、已提供的 research.json、全部候选及 Final 组件。历史资料按问题读取；引用仍指向原始固定证据路径。逐份 `evaluation_context.json` 保持完整并提供文件入口，比较或判断质量／成本前必须读取对应配置；宿主不自动推断可比性。Checkpoint 的共同恢复说明只输出一次，各项可用性、路径、步数与 world size 单独保留。
 

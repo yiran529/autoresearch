@@ -318,3 +318,32 @@ def test_memory_preserves_raw_results_before_history_across_required_reports(tmp
     })
     assert (stage / 'public' / raw_ref).read_bytes() == raw.read_bytes()
     assert len(list((stage / 'public' / PREFIX).rglob('*.md'))) == 255
+
+
+def test_foreign_research_record_keeps_content_addressed_details_in_frozen_snapshot(tmp_path):
+    context = _context(tmp_path)
+    node = context.notes_root / 'nodes/N002'
+    details = node / 'research_details'
+    details.mkdir(parents=True)
+    original = b'{"parent_handover":{"snapshot":{"question":"full parent evidence"}}}\n'
+    digest = hashlib.sha256(original).hexdigest()
+    ref = f'notes/nodes/N002/research_details/{digest}.json'
+    (details / f'{digest}.json').write_bytes(original)
+    (details / ('b' * 64 + '.json')).write_text('unreferenced')
+    (node / 'research.json').write_text(json.dumps({'origin': {'detail_ref': ref}}))
+
+    def runner(prompt, roots, schema, scratch):
+        frozen = scratch / 'evidence' / PREFIX
+        from autoresearch.record_view import verify_detail
+
+        reading = json.loads((frozen / 'notes/nodes/N002/research.json').read_text())
+        assert verify_detail(frozen, reading['origin']['detail_ref']) == original
+        assert not (frozen / 'notes/nodes/N002/research_details' / ('b' * 64 + '.json')).exists()
+        return response(scratch)
+
+    first = _analyze('N001', 'research', context=context, runner=runner,
+                     publisher=_publisher(context.notes_root))
+    assert any(record.path == PREFIX + '/' + ref for record in first.evidence.evidence_records)
+    (details / f'{digest}.json').write_text('live change must not change frozen copy')
+    _analyze('N001', 'research', context=context,
+             runner=lambda *_: pytest.fail('reuse frozen publication'), publisher=_publisher(context.notes_root))
