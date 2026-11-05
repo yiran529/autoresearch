@@ -76,3 +76,7 @@ git show 64aa372:docs/greedylore-autoresearch-e2e-audit-20261026.md
 更广的 workflow-state 回归在原始分支与新 worktree 均为 **23 failed, 9 passed, 40 errors**，失败 ID 和原因一致，主要受仓库既有 `workflow_rules_legacy.md` 缺失影响。新 worktree 的 7 个 staged 全流程模拟均在 bootstrap 因 manifest 所列 `.DS_Store` 未随 Git worktree 提供而停止；本次不据此声称全流程通过，也没有补写历史资产或修改现有 Run。
 
 只读实际记录回放使用 `/home/wyr/coral-experiments/arctopk-root-20261102/.coral/public/notes/nodes/N001..N012/research.json` 的读取快照，在 `/tmp/coral-concise-replay-grkugfu6/report.json` 保存源文件哈希、体积和校验结果，细节另存同一临时目录。12 份记录的每个移出条目均可沿真实 `detail_ref` 精确还原；相同 JSON 序列化下体积下降 11.3%–77.8%，其中 N001 从 276,424 降至 61,254 字节。该回放直接作用于当时公开记录，未模拟更早的 manifest 去重写入，因此不是相对于上轮精简的净增收益；字节减少也不代表完整 Agent 会话 token 或研究质量改善。原 Run 未写入、未部署新实现；没有新增模型或 GPU 科学实验。
+
+2026-11-05，进一步使用 **GPT-6 Luna（high）** 做一次独立会话的离线 N001 模拟，采用当前未提交 prompt、三部分 Analysis schema、精简 research.json 和固定证据／代码快照；先分析，再提出元数据追问，未提供标准答案。首轮输出通过 schema／handover 校验，13 个引用文件存在；选定候选、主要质量／timing 事实及机制与实际收益区分正确。追问中三个 checkpoint 的指定配置、步数、world size、layout 数量和 replay 限制与原记录一致；父 handover 内嵌快照可读，源文件未随历史回放提供，模型没有声称重新核验其文件哈希。
+
+该模拟也暴露上下文控制不足：research.json 从 276,425 降为 61,255 字节，但角色与共享 prompt 增加 1,515 字节；模型仍整块输出 manifest、checkpoint 及诊断 batches 并遭截断。两段分别记录 51／45 次成功读取、约 1.91 MB／116 KB 的截断前 stdout，不能视为 token 用量或生产最少调用数。单次 instrumented reader 仅支持一个 pointer，且模型误用 JSON `--length` 读取 Python 文件，影响独立代码核验；事后按行读取成功，不能归因为源文件缺失。没有旧 prompt 模型对照，不证明整场上下文或研究质量提升。完整输入、输出、读取记录和验收在 `/home/wyr/coral-prompt-audit-20261105/luna-concise-records/report.md`；本次没有进一步修改待审 prompt、部署 Run 或运行 GPU 任务。
