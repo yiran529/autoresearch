@@ -200,7 +200,7 @@ def _reference_path(reference: str, context: AnalysisContext) -> Path:
         return target
     if reference.startswith("notes/"):
         relative = reference.removeprefix("notes/")
-        if not re.fullmatch(r"nodes/N[0-9]{3}/(?:(?:research|engineering)_analysis_v[1-9][0-9]*\.(?:md|json)|research\.json)", relative):
+        if not re.fullmatch(r"nodes/N[0-9]{3}/(?:(?:research|engineering)_analysis_v[1-9][0-9]*\.(?:md|json|evidence\.json)|research\.json|research_details/[0-9a-f]{64}\.json)", relative):
             raise ArtifactValidationError("invalid historical Analysis reference")
         target = context.notes_root / relative
         if target.is_symlink() or not target.resolve().is_relative_to(context.notes_root.resolve()):
@@ -307,8 +307,15 @@ def resolve_evidence(
         state = json.loads((ctx.coral_dir / 'private/autoresearch_state.json').read_text())
         owner = state['nodes'][node_id]['research']['agent_id']
         private_record = ResearchRecord(WorkflowStore(ctx.coral_dir), owner, node_id).read()
-        if not private_record.get('frozen') or json.loads(record_path.read_text()) != private_record:
+        from .record_view import detail_references, validate_record_view
+        public_record = json.loads(record_path.read_text())
+        try:
+            validate_record_view(public_record, private_record, ctx.coral_dir / 'public')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise ArtifactValidationError('research record must match the frozen host record') from exc
+        if not private_record.get('frozen'):
             raise ArtifactValidationError('research record must match the frozen host record')
+        raw_references.update(detail_references(public_record))
         raw_references.add(f'notes/nodes/{node_id}/research.json')
         for path in (ctx.coral_dir / 'public/research_diagnostics' / node_id).glob('*'):
             raw_references.add(path.relative_to(ctx.coral_dir / 'public').as_posix())

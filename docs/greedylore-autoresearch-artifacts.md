@@ -45,7 +45,8 @@
             ├── nodes/<Node>/
             │   ├── README.md            # 节点产物导航
             │   ├── spec.md              # YAML，初始定义固定
-            │   ├── research.json        # 宿主发布的研究档案
+            │   ├── research.json        # 宿主发布的精简阅读视图
+            │   ├── research_details/<SHA256>.json # 被移出视图的精确内容
             │   ├── evaluation.md
             │   ├── research_analysis_v1.{json,md}
             │   ├── engineering_analysis_v1.{json,md}
@@ -62,11 +63,13 @@ v5 Contract 的 `seed` 声明包含 ID、Root 描述、上游仓库／commit 和
 
 ## 3. 研究档案与正式结果
 
-节点研究档案位于 `<run>/.coral/public/notes/nodes/<Node>/research.json`，新注册采用 version-3 格式（档案格式版本）。`origin` 保存研究起点及来源；`iterations[]` 保存各轮设计 `design`、固定代码版本 `code_sha`、执行、观察、测时和决策；`selected_iteration` 记录最终选中的轮次，`selection_rationale` 记录选择理由，`final_evaluation` 追加冻结后的各项最终评估证据。旧设计、负结果和修正理由不覆盖。Agent 经托管命令请求宿主更新档案，不能直接编辑公开文件。
+节点研究档案位于 `<run>/.coral/public/notes/nodes/<Node>/research.json`，新精简注册采用 version-4 格式（档案格式版本），旧 v2/v3 档案仍可读取。`origin` 保存研究起点及来源；`iterations[]` 保存各轮设计 `design`、固定代码版本 `code_sha`、执行、观察、测时和决策；`selected_iteration` 记录最终选中的轮次，`selection_rationale` 记录选择理由，`final_evaluation` 追加冻结后的各项最终评估证据。旧设计、负结果和修正理由不覆盖。Agent 经托管命令请求宿主更新档案，不能直接编辑公开文件。
 
 job 指一次训练、测时或诊断任务；journal 是宿主保存其请求、状态与结果的执行账本。它们与可计分的正式提交 Attempt 不一一对应，例如暂停训练或运行诊断都不等于完成正式评估。`research finish` 冻结候选后完成最终评估并发布相应正式结果，开发质量通过不等于最终评分成功。Root 的固定候选直接走正式评估。Engineering 只重新测效率，质量继承自固定 Research 代码版本，标为 `inherited (provisional)`，表示没有重新实测质量。
 
-新写入的 Development observation 和 Final observation 可将内嵌 `diagnostic_checkpoint` 的 `model_layout`、`config` 去重：仅当该次 `evidence_path/checkpoints/*/manifest.json` 中存在内容完全一致、安全可读且不超过 1 MiB 的完整 manifest 时，省去这两个字段，并保存公开相对路径 `manifest_ref` 和原始文件哈希 `manifest_sha256`。其余 checkpoint 字段、质量指标和研究判断保留；原始 manifest、执行结果及恢复 journal 不改。缺失、不匹配或不安全的引用保留完整内嵌内容。公开档案和宿主私有档案写入同一份精简记录；已写入的历史观察和已冻结档案不迁移，请求幂等性仍按原始载荷校验。
+公开阅读视图与私有研究档案分开：公开 `research.json` 省去 checkpoint 的 `config / model_layout / files` 及 `parent_handover.snapshot`，在受影响的 origin／observation／timing／Final 条目附上 `detail_ref`。宿主先将该条目的精确原内容保存为 `notes/nodes/<Node>/research_details/<SHA256>.json`，再发布视图；引用的文件确实存在，文件名按原始字节计算 SHA256。指标、失败原因、可比性、checkpoint 限制和研究判断保留。细节缺失或内容不匹配会阻止校验，不用空内容替代。Analyzer 冻结证据时携带这些文件，Engineer 仍读取同一路径，由宿主核对公开视图和完整记录。
+
+私有档案和执行 journal 保持原有恢复、计数和幂等性职责。既有 observation 写入时对完全匹配 checkpoint manifest 的 `config / model_layout` 去重机制不变；其 `manifest_ref / manifest_sha256` 仍指向原证据。没有运行中档案的批量迁移；历史全量公开档案仍可校验，新代码更新／重发档案时才生成上述视图。Checkpoint 元数据存在不代表 tensor 仍被保留。
 
 正式 Attempt 位于 `<run>/.coral/public/attempts/<SHA>.json`，保存状态、评分、反馈、候选归属及 `metadata.grader_runs` 等运行历史。普通 grader 的同 SHA 基础设施重试追加执行记录与日志目录，不抹去原失败。分阶段 job 的关联及恢复以请求 journal 和 `research.json` 为准；预算看宿主记录，不能按日志目录数量推算。
 

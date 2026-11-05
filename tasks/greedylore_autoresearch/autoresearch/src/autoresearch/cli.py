@@ -168,9 +168,10 @@ def _parser() -> argparse.ArgumentParser:
     research.add_argument('--node', required=True)
     research.add_argument('--file', type=Path, help='JSON action data; status/recover/wait need no file')
     research.add_argument('--request-id', default=None, help='reuse after timeout for idempotency')
-    research.add_argument('--full-output', action='store_true',
-                          help='print the full research record for design/decision instead of a receipt')
-    research.add_argument('--summary', action='store_true', help='show a bounded status summary')
+    output = research.add_mutually_exclusive_group()
+    output.add_argument('--full-output', action='store_true',
+                        help='print full status or the research record for design/decision')
+    output.add_argument('--summary', action='store_true', help='show a bounded status summary (default)')
     research.add_argument('--no-wait', action='store_true', help='submit only; defaults to waiting for execution results')
 
     evidence = commands.add_parser('evidence', help='archive small supporting scripts and logs')
@@ -264,8 +265,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             raise SystemExit(1)
         return
     if args.command == 'research':
-        if args.full_output and args.action not in {'design', 'decision'}:
-            parser.error('--full-output is only valid for design/decision')
+        if args.full_output and args.action not in {'status', 'design', 'decision'}:
+            parser.error('--full-output is only valid for status/design/decision')
         if args.summary and (args.action != 'status' or args.file):
             parser.error('--summary is only valid for status without --file')
         if args.action == 'wait' and (not args.request_id or args.file or args.no_wait):
@@ -274,7 +275,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             parser.error('--no-wait is only valid for train, timing, diagnostic and finish')
         if args.action == 'register':
             _require_clean_worktree()
-        data = json.loads(args.file.read_text()) if args.file else ({'summary': True} if args.summary else {})
+        data = json.loads(args.file.read_text()) if args.file else (
+            {'summary': True} if args.action == 'status' and not args.full_output else {})
         coral_dir = _coral_dir()
         request_id = args.request_id or uuid.uuid4().hex
         waiting = args.action == 'wait' or args.action in _RESEARCH_EXECUTIONS and not args.no_wait

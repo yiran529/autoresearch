@@ -404,6 +404,9 @@ class StagedResearch:
 
 def handle_action(store, owner, payload, context):
     result = _handle_action(store, owner, payload, context)
+    from .record_view import project_response
+    with trusted_writes_lock(store.coral_dir):
+        result = project_response(result, store.coral_dir / 'public', payload['node_id'])
     return RuntimeArtifacts(store.coral_dir).project_response(result)
 
 

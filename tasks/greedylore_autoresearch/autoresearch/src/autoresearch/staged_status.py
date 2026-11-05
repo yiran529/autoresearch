@@ -9,6 +9,21 @@ def _small(value):
     return value if value is None or isinstance(value, (bool, int, float)) else None
 
 
+def _result_summary(result):
+    fields = ('status', 'reason', 'error', 'failure_class', 'failure_phase',
+              'quality_pass', 'eligible', 'performance_eligible', 'comparability', 'comparable',
+              'evidence_path', 'final_eval_loss', 'final_eval_accuracy', 'accuracy_top1',
+              'accuracy', 'top1', 'top5', 'run_id', 'update_step', 'contract_hash')
+    bundle = result.get('bundle')
+    metadata = bundle.get('metadata', {}) if isinstance(bundle, dict) else {}
+    metadata = metadata if isinstance(metadata, dict) else {}
+    values = {**metadata, **result}
+    # Preserve scientific reasons and exact evidence paths; limit the shape,
+    # rather than silently cutting the contents of these scalar fields.
+    return {key: values[key] for key in fields if key in values
+            and (values[key] is None or isinstance(values[key], (str, bool, int, float)))}
+
+
 def progress(host, state, document):
     rows = document.get('iterations', [])
     selected = document.get('selected_iteration')
@@ -17,7 +32,8 @@ def progress(host, state, document):
     for item in rows[-64:]:
         observations = item.get('observations') or []
         latest = observations[-1] if observations else {}
-        development.append({'iteration': item.get('id'), 'sha': _small(item.get('code_sha')),
+        development.append({**_result_summary(latest),
+                            'iteration': item.get('id'), 'sha': _small(item.get('code_sha')),
                             'status': _small(item.get('status')),
                             'quality_pass': _small(latest.get('quality_pass', latest.get('eligible')))})
     final = state.get('final_evaluation') or {}
@@ -48,10 +64,11 @@ def progress(host, state, document):
                 result = {'status': 'completed'}
             else:
                 latest = {'status': 'unknown'}
-        stages[str(name)[:128]] = {'status': _small(latest.get('status', 'pending')),
+        stages[str(name)[:128]] = {**_result_summary(result),
+                        'status': _small(latest.get('status', 'pending')),
                         'result_status': _small(result.get('status')),
                         'quality_pass': _small(result.get('quality_pass')),
-                        'evidence_path': _small(result.get('evidence_path'))}
+                        'evidence_path': result.get('evidence_path') if isinstance(result.get('evidence_path'), str) else None}
     publication = 'completed' if state.get('publication_complete') else ('pending' if state.get('transfer_terminal') else 'not_started')
     eligibility = 'unknown' if state.get('publication_complete') else 'pending'
     sha = row.get('code_sha') if row else None
@@ -62,7 +79,7 @@ def progress(host, state, document):
             eligibility = ('eligible' if value else 'ineligible') if isinstance(value, bool) else 'unknown'
         else:
             eligibility = 'unknown'
-    return {'development': development, 'selected_iteration': selected,
+    return {'development': development, 'selected_iteration': selected, 'selected_sha': sha,
             'final': {'status': _small(final.get('status', 'pending')), 'components': stages},
             'publication': publication, 'formal_eligibility': eligibility}
 
@@ -73,9 +90,11 @@ def summary(state):
     projected = {}
     for request_id, job in list(jobs.items())[-256:]:
         item = {key: _small(job[key]) for key in keys if key in job}
+        item.update({key: job[key] for key in ('error', 'reason')
+                     if isinstance(job.get(key), str)})
         result = job.get('result') or {}
         if isinstance(result, dict):
-            item['result'] = {key: _small(result[key]) for key in ('status', 'evidence_path') if key in result}
+            item['result'] = _result_summary(result)
         projected[str(request_id)[:128]] = item
     return {'version': state.get('version'), 'node_id': state.get('node_id'),
             'agent_id': state.get('agent_id'), 'jobs': projected, 'job_count': len(jobs),

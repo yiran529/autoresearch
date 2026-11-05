@@ -656,11 +656,14 @@ class WorkflowStore:
             record = json.loads((self.coral_dir / 'private/research_records' / f'{node_id}.json').read_text())['document']
         except (OSError, ValueError, KeyError, TypeError) as exc:
             raise WorkflowError('frozen research record is required for Engineering') from exc
-        if not isinstance(record, dict) or public != record:
-            raise WorkflowError('research record must match the frozen host record')
+        from .record_view import validate_record_view
+        try:
+            validate_record_view(public, record, self.coral_dir / 'public')
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            raise WorkflowError('research record must match the frozen host record') from exc
         selected = record.get('selected_iteration')
         rows = record.get('iterations', [])
-        if (record.get('version') != 3 or record.get('frozen') is not True
+        if (record.get('version') not in {3, 4} or record.get('frozen') is not True
                 or type(selected) is not int or not 1 <= selected <= len(rows)
                 or rows[selected - 1].get('id') != selected
                 or rows[selected - 1].get('status') != 'completed'

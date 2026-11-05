@@ -23,7 +23,7 @@ def client(tmp_path, monkeypatch):
         if action == 'wait':
             return h.wait(payload['request_id'])
         if action == 'status':
-            return h.status()
+            return h.status(summary=payload['data'].get('summary', False))
         job = h.enqueue(action, payload['data'], payload['request_id'], {})
         thread = threading.Thread(target=h.drain)
         threads.append(thread)
@@ -239,3 +239,70 @@ def test_full_output_rejected_for_execution_actions_before_any_request(monkeypat
     with pytest.raises(SystemExit) as error:
         cli.main(['research', 'train', '--node', 'N001', '--full-output'])
     assert error.value.code == 2
+
+
+@pytest.mark.parametrize('flags,full', [([], False), (['--summary'], False), (['--full-output'], True)])
+def test_status_defaults_to_summary_and_full_output_is_explicit(client, capsys, flags, full):
+    cli, h, _, _, _ = client
+    h.enqueue('train', {'iteration': 1, 'sha': 'b' * 40}, 'train1', {})
+    cli.main(['research', 'status', '--node', 'N001', *flags])
+    result = json.loads(capsys.readouterr().out)
+    assert result['jobs']['train1']['status'] == 'queued'
+    assert ('job_count' in result) is not full
+    assert ('canonical' in result['jobs']['train1']) is full
+
+
+def test_status_rejects_conflicting_output_flags_before_any_request(monkeypatch):
+    from autoresearch import cli
+
+    monkeypatch.setattr(cli, 'request_trusted', lambda *a: pytest.fail('must not submit'))
+    with pytest.raises(SystemExit) as error:
+        cli.main(['research', 'status', '--node', 'N001', '--summary', '--full-output'])
+    assert error.value.code == 2
+
+
+def test_status_summary_retains_failure_quality_comparability_and_selected_sha(tmp_path):
+    h, record, _ = host(tmp_path)
+    reason = 'Matched quality failed after the complete budget. ' * 12
+    evidence = 'eval_logs/' + 'b' * 40 + '/' + 'diagnostic-step-' * 20
+    result = {'status': 'failed', 'reason': reason, 'quality_pass': False,
+              'performance_eligible': False, 'comparability': 'incomparable_hardware',
+              'failure_class': 'quality_failure', 'evidence_path': evidence,
+              'final_eval_loss': 4.2, 'trace': ['large'] * 10000}
+    record.begin(1, 'b' * 40, 'run1')
+    record.observe(1, {'status': 'completed', 'eligible': True}, 'observe1')
+    record.freeze(1, 'Choose the completed development candidate.', 'freeze1')
+    state = h._read()
+    state['jobs']['probe'] = {'request_id': 'probe', 'kind': 'diagnostic', 'status': 'failed',
+                              'error': reason, 'result': result}
+    state['final_evaluation'] = {'status': 'failed', 'components': {
+        'small': [{'status': 'failed', 'result': result}]}}
+    h._save(state)
+    before = h.path.read_bytes()
+    summary = h.status(summary=True)
+    job = summary['jobs']['probe']
+    assert job['error'] == reason
+    assert job['result'] == {key: value for key, value in result.items() if key != 'trace'}
+    progress = summary['progress']
+    assert progress['selected_sha'] == 'b' * 40
+    final = progress['final']['components']['small']
+    for key in ('reason', 'failure_class', 'quality_pass', 'performance_eligible',
+                'comparability', 'evidence_path', 'final_eval_loss'):
+        assert final[key] == result[key]
+    assert 'trace' not in final
+    assert h.path.read_bytes() == before
+
+
+def test_status_summary_retains_timing_bundle_comparability_without_the_bundle(tmp_path):
+    h, _, _ = host(tmp_path)
+    state = h._read()
+    state['jobs']['timing'] = {'request_id': 'timing', 'kind': 'timing', 'status': 'completed',
+        'result': {'status': 'completed', 'performance_eligible': False, 'bundle': {
+            'metadata': {'comparability': 'incomparable_hardware', 'failure_class': 'hardware'},
+            'scores': {'samples': list(range(10000))}}}}
+    h._save(state)
+    result = h.status(summary=True)['jobs']['timing']['result']
+    assert result['comparability'] == 'incomparable_hardware'
+    assert result['failure_class'] == 'hardware'
+    assert result['performance_eligible'] is False
+    assert 'bundle' not in result

@@ -28,9 +28,11 @@
 
 宿主分配 Node ID 和研究模式，初始 `p_explore=0.20`。`REFINE` 深化 Parent 方法或机制，`EXPLORE` 优先不同机制；模式跨恢复保留。两种模式均可从已有观察、期望性质或待检验机制出发，不必引用一个现成的父问题。
 
-Researcher 先通过 `autoresearch node planning acquire --wait` 获得选题锁，阅读登记方法、相关 Analysis、Wisdom 与工程经验，再注册 `{origin, design, planning_token, overlap_review}`。锁租约默认 1800 秒，可续期或释放；注册原子地释放锁，不持锁等 GPU。宿主保证排他选题，不用字符串相似度代替研究者对方法重叠的判断。
+Researcher 先通过 `autoresearch node planning acquire --wait` 获得选题锁，阅读登记方法、相关 Analysis、Wisdom 与工程经验，再提交精简注册字段及既有 `planning_token / overlap_review` 控制字段。锁租约默认 1800 秒，可续期或释放；注册原子地释放锁，不持锁等 GPU。宿主保证排他选题，不用字符串相似度代替研究者对方法重叠的判断。
 
-`origin` 固定问题、核心假设、Parent/base commit、证据、选点理由和工程经验的复用或推迟依据；首份 `design` 写明方法、机制及竞争解释、预测和检验。宿主生成初始 Spec 和 version-3 `research.json`，Researcher 不另写一份重复的最终报告。`design`／`decision` 的 CLI 默认输出简短写入回执；`--full-output` 可返回完整档案，回执不代表训练执行。一个 Node 使用一个代码 Parent；核心假设改变另建 Node，固定自适应策略的正常动作变化不算修改设计。
+注册字段为 `parent_node`、`problem_ref`、`question`、`rationale`、`approach` 和非空字符串列表 `checks`。理由、方法与检验分别承载选题依据、机制及风险、预测与判别条件，无需重复填写独立 intent。宿主固定研究起点，生成兼容 Spec 和 version-4 `research.json`；追加设计只写 `approach / checks`。旧 `origin + design`、四字段设计和已有 v2/v3 档案仍按原协议读取。Spec 的 origin 兼容标记仍为 3，不改变原有准入与验证门槛。
+
+`design`／`decision` 的 CLI 默认输出简短回执，`--full-output` 返回公开阅读视图；回执不代表训练执行。`status` 默认摘要，可用 `--full-output` 查看详细状态；完整私有执行上下文不发给 Agent。Engineer 仍使用原 `research.json` 入口和选定轮次，不增加交接层。一个 Node 使用一个代码 Parent；核心问题／假设改变另建 Node，固定自适应策略的正常动作变化不算修改设计。
 
 ## 3. Development experiments
 

@@ -17,9 +17,18 @@ from .runtime_artifacts import safe_path, settings
 
 
 def validate_design(design):
+    if isinstance(design, dict) and set(design) == {'approach', 'checks'}:
+        approach, checks = design['approach'], design['checks']
+        if not isinstance(approach, str) or not approach.strip() or len(approach) > 8000:
+            raise ValueError('design approach must be bounded nonempty text')
+        if (not isinstance(checks, list) or not checks
+                or any(not isinstance(check, str) or not check.strip() or len(check) > 8000
+                       for check in checks)):
+            raise ValueError('design checks must be a nonempty list of bounded nonempty text')
+        return copy.deepcopy(design)
     required = {'method', 'mechanism', 'predictions', 'tests'}
     if not isinstance(design, dict) or set(design) != required:
-        raise ValueError('design requires method, mechanism, predictions and tests')
+        raise ValueError('design requires approach and checks, or legacy method, mechanism, predictions and tests')
     if any(not isinstance(value, str) or not value.strip() or len(value) > 8000
            for value in design.values()):
         raise ValueError('design fields must be bounded nonempty text')
@@ -47,6 +56,12 @@ class ResearchRecord:
         self._owner()
         return copy.deepcopy(json.loads(self.private.read_text())['document'])
 
+    def public_view(self, document=None, *, publish_details=False):
+        from .record_view import project_record
+
+        return project_record(self.read() if document is None else document,
+                              self.store.coral_dir / 'public', publish=publish_details)
+
     def _change(self, request_id, operation, payload, update, *, initial=None, _already_locked=False, _allow_frozen=False):
         if not isinstance(request_id, str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,96}', request_id):
             raise ValueError('invalid research request ID')
@@ -59,7 +74,7 @@ class ResearchRecord:
             if request_id in state['requests']:
                 if state['requests'][request_id] != digest:
                     raise ValueError('research request ID conflicts with previous payload')
-                _atomic_json(self.public, document, mode=0o644)
+                _atomic_json(self.public, self.public_view(document, publish_details=True), mode=0o644)
                 return copy.deepcopy(document)
             if owner.get('status') != 'active':
                 raise PermissionError('research assignment is not active')
@@ -70,7 +85,7 @@ class ResearchRecord:
             update(document)
             state['requests'][request_id] = digest
             _atomic_json(self.private, state)
-            _atomic_json(self.public, document, mode=0o644)
+            _atomic_json(self.public, self.public_view(document, publish_details=True), mode=0o644)
             return copy.deepcopy(document)
 
     def initialize(self, spec, design, request_id, *, origin=None):
@@ -82,7 +97,8 @@ class ResearchRecord:
             origin.update({key: copy.deepcopy(spec[key]) for key in (
                 'node_id', 'parent_commit', 'base_commit', 'research_mode',
                 'analysis_refs', 'parent_handover') if key in spec})
-        document = {'version': 3 if unified else 2, 'node_id': self.node_id, 'agent_id': self.agent_id,
+        version = 4 if unified and 'rationale' in origin else 3 if unified else 2
+        document = {'version': version, 'node_id': self.node_id, 'agent_id': self.agent_id,
                     'question': origin['question'] if unified else (spec.get('research_intent') or {}).get('question', spec.get('hypothesis')),
                     'origin': origin, 'iterations': [], 'selected_iteration': None,
                     'selection_rationale': None, 'frozen': False}
@@ -116,7 +132,7 @@ class ResearchRecord:
         """Replay the public projection, including a privately committed freeze."""
         with trusted_writes_lock(self.store.coral_dir):
             document = self.read()
-            _atomic_json(self.public, document, mode=0o644)
+            _atomic_json(self.public, self.public_view(document, publish_details=True), mode=0o644)
             return document
 
     def bind_candidate(self, iteration, sha, request_id, *, _already_locked=False):

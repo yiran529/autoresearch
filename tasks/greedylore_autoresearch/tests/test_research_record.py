@@ -135,7 +135,11 @@ def test_observation_compacts_only_exact_archived_checkpoint_and_replay_is_stabl
     assert {k: v for k, v in saved.items() if k != 'diagnostic_checkpoint'} == {
         k: v for k, v in original.items() if k != 'diagnostic_checkpoint'}
     assert observation == original and path.read_bytes() == raw
-    assert json.loads(r.public.read_text()) == r.read()
+    public = json.loads(r.public.read_text())['iterations'][0]['observations'][0]
+    assert 'files' not in public['diagnostic_checkpoint']
+    assert public['diagnostic_checkpoint']['manifest_ref'] == relative
+    from autoresearch.record_view import verify_detail
+    assert json.loads(verify_detail(r.store.coral_dir / 'public', public['detail_ref'])) == saved
     # Idempotent replay must not depend on the manifest still being present.
     path.unlink()
     assert r.observe(1, original, 'observe1') == result

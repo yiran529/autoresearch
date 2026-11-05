@@ -15,7 +15,7 @@
 
 ## 2. 状态、回执与等待
 
-命令请求限制为 64 KiB，响应独立限制为 4 MiB；两类客户端共用有界传输与错误处理。`research status` 保留完整 journal 并提供 `progress`；`--summary` 返回有界投影，最多最近 256 个 job，长文本裁剪，完整结果通过 `research wait --request-id` 查询。
+命令请求限制为 64 KiB，响应独立限制为 4 MiB；两类客户端共用有界传输与错误处理。`research status` 默认返回有界摘要和 `progress`，最多最近 256 个 job；保留失败原因、质量／可比性及证据入口，`--full-output` 查看详细公开状态。`research wait --request-id` 返回单个任务及精简结果，需要时沿 `detail_ref` 读取原始条目。私有 journal 保持完整，请求鉴权上下文、canonical 校验载荷和内部 digest 不进入 Agent 回复。
 
 状态区分开发质量、最终各组件、发布状态和正式资格。单个组件 completed、开发质量通过或请求已接受，都不表示候选已取得最终正式分数。公开状态查询不改变冻结记录或消耗执行预算。
 

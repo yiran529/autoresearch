@@ -182,7 +182,7 @@ def test_staged_toolkit_delivers_origin_template_and_command_guide(staged):
     request = json.loads((toolkit / 'templates/research_origin.json').read_text())
     from autoresearch.research_origin import registration_from_origin
     registration, initial_design, authored_origin = registration_from_origin('N001', request)
-    assert authored_origin['question'] and initial_design['tests']
+    assert authored_origin['question'] and (initial_design.get('checks') or initial_design.get('tests'))
     assert registration['research_intent']['question'] == authored_origin['question']
     assert not (toolkit / 'templates/research_intent.json').exists()
     guide = (toolkit / 'references/research_commands.md').read_text()
@@ -206,3 +206,156 @@ def test_staged_old_initialization_endpoint_cannot_bypass_origin(staged):
             'coral_dir': str(staged.coral_dir), 'agent_id': 'research-N001',
         })
     assert not (staged.notes_root / 'nodes/N001/spec.md').exists()
+
+
+def concise_registration():
+    return {
+        'parent_node': 'N000', 'problem_ref': 'N000:Q1',
+        'question': 'Can useful history improve training at a fixed budget?',
+        'rationale': 'Root Analysis identifies a quality discrepancy.',
+        'approach': 'Retain useful history rather than dropping it.',
+        'checks': ['Compare update distortion at the same state.',
+                   'Compare loss and complete-cycle cost at the fixed budget.'],
+    }
+
+
+def test_concise_registration_derives_compatibility_and_preserves_authored_start(staged):
+    import hashlib
+
+    from autoresearch.research_record import ResearchRecord
+
+    payload = concise_registration()
+    register(staged, payload)
+    result = ResearchRecord(staged, 'research-N001', 'N001').read()
+    assert result['version'] == 4
+    assert result['question'] == payload['question']
+    assert {key: result['origin'][key] for key in payload} == payload
+    initial = {'approach': payload['approach'], 'checks': payload['checks']}
+    assert result['iterations'][0]['design'] == initial
+    digest = hashlib.sha256(json.dumps(initial, sort_keys=True).encode()).hexdigest()
+    assert result['origin']['initial_design_sha256'] == digest
+    spec = yaml.safe_load((staged.notes_root / 'nodes/N001/spec.md').read_text())
+    assert spec['hypothesis'] == payload['question']
+    assert spec['selection_rationale'] == payload['rationale']
+    assert spec['delta'] == payload['approach']
+    assert spec['research_intent']['question'] == payload['question']
+    assert spec['research_intent']['problem_ref'] == 'N000:Q1'
+    assert spec['parent_handover']['snapshot']['node_id'] == 'N000'
+    for key in ('mechanism_test', 'practical_test'):
+        assert digest in spec['research_intent'][key]
+        assert 'approach' in spec['research_intent'][key]
+        assert 'checks' in spec['research_intent'][key]
+
+
+def test_concise_design_revision_preserves_question_first_design_and_replay(staged):
+    from autoresearch.research_record import ResearchRecord
+
+    payload = concise_registration()
+    first = register(staged, payload)
+    assert register(_store(staged.coral_dir), payload) == first
+    record = ResearchRecord(staged, 'research-N001', 'N001')
+    original = record.read()
+    record.decide(1, 'stop', 'Revise the approach within the question.', 'stop-concise')
+    revised = {'approach': 'Refresh history more often.', 'checks': ['Repeat the matched comparison.']}
+    record.append_design(revised, 'design-concise')
+    register(_store(staged.coral_dir), payload)
+    saved = record.read()
+    assert saved['question'] == payload['question']
+    assert saved['origin'] == original['origin']
+    assert saved['iterations'][0]['design'] == original['iterations'][0]['design']
+    assert saved['iterations'][1]['design'] == revised
+    with pytest.raises(ValueError, match='conflict|immutable'):
+        register(staged, {**payload, 'question': 'Another question'})
+    with pytest.raises(ValueError, match='design'):
+        record.append_design({**revised, 'question': 'Another question'}, 'bad-question')
+
+
+@pytest.mark.parametrize('checks', [[], '', [''], ['   '], [1], [None], ['x' * 8001]])
+def test_concise_registration_rejects_invalid_checks_before_publication(staged, checks):
+    payload = {**concise_registration(), 'checks': checks}
+    with pytest.raises(ValueError, match='checks'):
+        register(staged, payload)
+    assert not (staged.notes_root / 'nodes/N001/spec.md').exists()
+    assert not (staged.notes_root / 'nodes/N001/research.json').exists()
+
+
+def test_concise_registration_recovery_keeps_the_initial_design_immutable(staged, monkeypatch):
+    from autoresearch.research_record import ResearchRecord
+
+    payload = concise_registration()
+    original = ResearchRecord.initialize
+    def fail_publication(*args, **kwargs):
+        raise OSError('record publication interrupted')
+    monkeypatch.setattr(ResearchRecord, 'initialize', fail_publication)
+    with pytest.raises(OSError, match='interrupted'):
+        register(staged, payload)
+    monkeypatch.setattr(ResearchRecord, 'initialize', original)
+    with pytest.raises(ValueError, match='conflict|immutable'):
+        register(staged, {**payload, 'checks': ['A different first test.']})
+    register(staged, payload)
+    assert ResearchRecord(staged, 'research-N001', 'N001').read()['iterations'][0]['design'] == {
+        'approach': payload['approach'], 'checks': payload['checks']}
+
+
+def test_concise_design_can_follow_a_legacy_design(staged):
+    from autoresearch.research_record import ResearchRecord
+
+    register(staged)
+    record = ResearchRecord(staged, 'research-N001', 'N001')
+    record.decide(1, 'stop', 'Revise the method.', 'stop-legacy')
+    concise = {'approach': 'Refresh retained history.', 'checks': ['Check matched-state error.']}
+    record.append_design(concise, 'append-concise')
+    assert record.read()['iterations'][0]['design'] == design()
+    assert record.read()['iterations'][1]['design'] == concise
+
+
+def test_legacy_origin_can_reference_a_concise_first_design(staged):
+    concise = {'approach': 'Refresh retained history.', 'checks': ['Check matched-state error.']}
+    register(staged, {'origin': origin(), 'design': concise})
+    spec = yaml.safe_load((staged.notes_root / 'nodes/N001/spec.md').read_text())
+    assert 'approach' in spec['research_intent']['mechanism_test']
+    assert 'checks' in spec['research_intent']['mechanism_test']
+
+
+def test_concise_controls_and_long_checks_remain_replay_safe(staged):
+    from autoresearch.research_record import ResearchRecord
+
+    payload = {**concise_registration(), 'checks': ['C' * 8000],
+               'planning_token': None, 'overlap_review': None}
+    first = register(staged, payload)
+    assert register(staged, payload) == first
+    saved = ResearchRecord(staged, 'research-N001', 'N001').read()
+    assert saved['iterations'][0]['design']['checks'] == ['C' * 8000]
+    assert 'planning_token' not in saved['origin']
+    assert 'overlap_review' not in saved['origin']
+    with pytest.raises(ValueError, match='conflict|immutable'):
+        register(staged, {**payload, 'overlap_review': 'A different review.'})
+
+
+def test_concise_authored_whitespace_normalization_is_replay_safe(staged):
+    from autoresearch.research_record import ResearchRecord
+
+    normalized = concise_registration()
+    payload = {key: '  ' + value + '  ' if key in {'question', 'rationale', 'approach'} else value
+               for key, value in normalized.items()}
+    payload['checks'] = ['  ' + check + '  ' for check in normalized['checks']]
+    first = register(staged, payload)
+    assert register(staged, payload) == first
+    assert register(staged, normalized) == first
+    saved = ResearchRecord(staged, 'research-N001', 'N001').read()
+    assert {key: saved['origin'][key] for key in normalized} == normalized
+    assert saved['iterations'][0]['design'] == {
+        'approach': normalized['approach'], 'checks': normalized['checks']}
+
+
+def test_legacy_initial_design_whitespace_and_hash_are_preserved(staged):
+    import hashlib
+
+    from autoresearch.research_record import ResearchRecord
+
+    initial = {key: '  ' + value + '  ' for key, value in design().items()}
+    register(staged, {'origin': origin(), 'design': initial})
+    saved = ResearchRecord(staged, 'research-N001', 'N001').read()
+    assert saved['iterations'][0]['design'] == initial
+    assert saved['origin']['initial_design_sha256'] == hashlib.sha256(
+        json.dumps(initial, sort_keys=True).encode()).hexdigest()
