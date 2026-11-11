@@ -1,0 +1,188 @@
+node_id: N028
+parent_node: N025
+parent_commit: 9c1c218ca5550ae0167d8dabca899ada9cfe4fb9
+base_commit: 9c1c218ca5550ae0167d8dabca899ada9cfe4fb9
+hypothesis: N025 spends one of its fifteen effective signed levels on zero although
+  top4of16 selection conditions coefficients away from zero. A zero-free half-offset
+  sixteen-level lattice is complementary to the existing integer lattice. Guarding
+  their actual decoded selected residuals at packet level, with the parent still available,
+  should reduce conditional coefficient error without extra bytes; composed EF may
+  preserve learning quality even if local-error ordering does not predict loss.
+selection_rationale: N025 selected Research9c1c218 has published Research and Engineering
+  and is eligible. Research Analysis v1 confirms37-56percent coefficient-error reduction
+  from half scales but only0.8-2.9percent composed error reduction and mixed immediate
+  losses. This leaves a precise equal-byte representation question after quota and
+  scale refinements. Parent choice minimizes implementation and validation cost and
+  preserves continuity; evidence is historical single-seed, not paired superiority.
+delta: Keep top4of16/combinadic supports, max/7 positive scale magnitude,32byte packet,
+  eight half-scale flags and one FP32 EF. Evaluate N025 integer lattice (code-7)*scale
+  and zero-free lattice (code-7.5)*scale, codes0..15 for latter. Each family independently
+  chooses base or FP32 half-scale per16 by actual ordered FP64 residual-square sum.
+  Choose zero-free only if its ordered sum across8groups is strictly smaller; ties
+  parent. Scale sign bit tags family; decode abs(scale), including signed-zero handling
+  by signbit. No new collective, predictor, basis, optimizer change or stochastic
+  rounding.
+risk: Omission dominates and may make coefficient gain practically negligible. A packet-level
+  guard is coarser than per-group family choice. Added quantization and FP64 guard
+  cost may outweigh bytes saved; local-to-global cancellation and nonlinear optimizer/BF16
+  rounding can reverse fidelity-to-learning effects. Tiny-scale and boundary roundoff,
+  zero padding, ties and tag decoding require explicit checks. No new quantization
+  primitive or convergence theorem is claimed.
+falsification_criteria: Reject wrong supports, tag/flags, EF, means, ordinary nonfinite
+  values or violation of computed local guard. Predict at least5percent same-input
+  selected-quantization-SSE reduction on locked representative language probes versus
+  forced N025 with unchanged support and scale magnitude; smaller effects weaken relevance.
+  Development fixed quality ratio must <=1.05 with stronger prediction loss<=3.51.
+  Predict full timing faster than dense in both precisions and <=10percent historical
+  N025 Research means; topology and same-input diagnostic cost limits apply separately.
+analysis_refs:
+  parent_research: nodes/N025/research_analysis_v1.md
+  parent_engineering: nodes/N025/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: 'Inspected Tree and all N000-N027 Spec deltas after acquiring planning.
+    N025 uses zero-containing integer lattice and group half scales; N024 pools quota;
+    N019 basic sparseQ4; N022 guards prediction; N023 guards coordinate/H4 atoms;
+    active N027 guards coordinate/H16 support basis with padding flags. This design
+    holds coordinates fixed and keeps N025 scale flags, uses scale sign for packet-level
+    integer/half-integer lattice choice. Different communication object and decoder
+    from basis selection; no copied established primitive claimed. Literature checks:
+    Qsparse-local-SGD1906.02367 composes sparsity/quantization/EF, Natural Compression1905.10988
+    uses randomized power-of-two rounding, and Optimal Quantization Using Scaled Codebook(NVIDIA2021)
+    optimizes scaling/assignments for fixed codebook. Our contribution is the sign-tagged
+    equal-byte guarded lattice union for selected coefficients under this contract,
+    not invention of midrise quantization.'
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+  - nodes/N012/spec.md
+  - nodes/N013/spec.md
+  - nodes/N014/spec.md
+  - nodes/N015/spec.md
+  - nodes/N016/spec.md
+  - nodes/N017/spec.md
+  - nodes/N018/spec.md
+  - nodes/N019/spec.md
+  - nodes/N020/spec.md
+  - nodes/N021/spec.md
+  - nodes/N022/spec.md
+  - nodes/N023/spec.md
+  - nodes/N024/spec.md
+  - nodes/N025/spec.md
+  - nodes/N026/spec.md
+  - nodes/N027/spec.md
+research_intent:
+  problem_ref: null
+  question: Can a packet-level, sign-tagged union of zero-containing and zero-free
+    coefficient lattices reduce selected-value error beyond subgroup scale adaptation
+    at unchanged sparse support, bytes and persistent state, while retaining useful
+    quality and cost?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N028/research.json:
+    iterations[0].design (sha256 a4322c8713fb982b701517e57cf76db7826f3fb692f202314f83c4fb0fc34584)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N028/research.json: iterations[0].design (sha256 a4322c8713fb982b701517e57cf76db7826f3fb692f202314f83c4fb0fc34584)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Property-based refinement of N025 precision allocation rather
+    than direct answer to its Q1 independently evolving scale histories, so problem_ref
+    is null. Preserve that question as unresolved; locked same-H forced-parent comparison
+    isolates lattice complementarity and practical training judges feasibility independently.
+  engineering_review: 'Read N025 Research/Engineering v1 and shared summaries. Parent
+    already carries global support table, split-four decode and exact power-of-two
+    mean. Reuse only N025 Engineering vector stores and reciprocal hoist from feb0fa
+    as separately identified semantics-preserving support if appropriate, defer rejected
+    four-warp encoder and speculative overlap. Required runtime compatibility patch
+    is already inherited: reverse application check passed at parent before experiments;
+    retain in candidate commit without algorithmic credit.'
+parent_handover:
+  path: nodes/N025/handover.json
+  sha256: 5383128254625e84e65fb00759ec42c7146f211db753ef8e22e52c70ae9b122d
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: c94d71880f44d4e9aa52f0c5030cf2591c564db5f982d4f21e3d9aa1a59ca822
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N025/research.json
+    - code/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/comm_hooks/sparse_q4_hook.py
+    - code/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/method_policy.py
+    - eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/n025-cuda-onset-v3
+    - eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/n025-geometry-endpoint
+    - eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/n025-complete1/quality-result.json
+    - eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/final-a437083a278a55642cc9f113843440ed/quality-result.json
+    - eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/final-5c069beff73c32f9aae94f0155716af4/quality-result.json
+    - eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/final-89da1088a3f0e246847a0d9ba453f6ae/timing-result.json
+    - eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/final-89da1088a3f0e246847a0d9ba453f6ae/timing/evaluation_context.json
+    - diagnostics/N025-research-N025/attachments/n025-synthetic-counterexample/scale-counterexample.json
+    - notes/nodes/N024/research_analysis_v1.json
+    - diagnostics/N025-research-v1/records/be827b5dcfa34ba28405befb7f53618b/record.json
+    - diagnostics/N025-research-v1/records/e35caaab2a064858a049b883e69314c3/record.json
+    - diagnostics/N025-research-v1/records/e35caaab2a064858a049b883e69314c3/results/n025-update-probe.json
+    follow_up_questions:
+    - discriminator: 'From the shared step-1000 checkpoint, compare a short prespecified
+        continuation of the existing guarded and forced-base operations on the exact
+        subsequent stream at the formal batch size. Restore matching model, optimizer,
+        scheduler, RNG, and bucket layout; allow independent EF and optimizer histories.
+        Use an identical-rule repeat control and locked separate probes at early and
+        later boundaries, measuring loss alongside reconstruction and residual divergence.
+        Sources: code/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/diagnostic_checkpoint.py;
+        evidence/eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/n025-prefix1/checkpoints/llama130m_muon/step-00001000/manifest.json.'
+      id: Q1
+      importance: 'Large coefficient-fidelity gains, small historical language differences,
+        and mixed controlled immediate-loss effects leave open whether the refinement
+        improves learning or mainly redistributes updates while preserving feasibility.
+        Resolving this could change its value as a design principle. Sources: evidence/notes/nodes/N025/research.json;
+        diagnostics/N025-research-v1/records/e35caaab2a064858a049b883e69314c3/results/n025-update-probe.json.'
+      question: Do guarded subgroup scales produce a sustained learning advantage
+        over base scales when their EF and optimizer histories evolve independently?
+    legacy: false
+    mechanism_verdict: solved
+    new_information:
+    - 'N025 establishes an additional equal-byte representation refinement after N024''s
+      support pooling: substantial coefficient-error reductions coexist with modest
+      total-error reductions because omission still dominates. The solved verdicts
+      concern this registered local mechanism and contract-level feasibility, not
+      parent superiority. Sources: evidence/spec.md; evidence/eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/n025-cuda-onset-v3;
+      evidence/eval_logs/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9/n025-geometry-endpoint.'
+    - "Independent full-training-batch interventions extend the evidence from geometry\
+      \ to actual increments and separate task-loss probes. Scale choices produce\
+      \ 9.90\u201326.45% increment differences, yet two of six immediate-loss comparisons\
+      \ reverse the reconstruction ordering with exact repeats and inactive clipping.\
+      \ This narrows the explanation to conditional update redistribution; it does\
+      \ not establish a sustained learning advantage or resolve inherited support-history\
+      \ questions. Sources: diagnostics/N025-research-v1/records/e35caaab2a064858a049b883e69314c3/results/n025-update-probe.json;\
+      \ evidence/notes/nodes/N024/research_analysis_v1.json."
+    node_id: N025
+    practical_verdict: solved
+    problem_ref: null
+    question: Can padding-funded, distortion-guarded subgroup scales reduce N024 quantization
+      error at equal support and bytes with practical quality and modest full-step
+      cost?
+    research_sha: 9c1c218ca5550ae0167d8dabca899ada9cfe4fb9
+    sources:
+      engineering_analysis:
+        document_sha256: abdd2889012ddafeeba0cca4d10cfafad248db17d2eb49b06e736b55e16f46bc
+        path: nodes/N025/engineering_analysis_v1.md
+        record_path: nodes/N025/engineering_analysis_v1.json
+        sha256: 5d7accd382b3f8677959a81dbf612f8b64943591636f2e063b0ff484f0e30e95
+      research_analysis:
+        document_sha256: daee45cfea77ba5b4edcc42d2d899f0c030c954d6666a0dc9b3efb8ec06bcc38
+        path: nodes/N025/research_analysis_v1.md
+        record_path: nodes/N025/research_analysis_v1.json
+        sha256: a06c05c81b38a9ece7e2f7781e00c70363fd751b1963d14b669cf51db66f8e69
+      spec:
+        path: nodes/N025/spec.md
+        sha256: 3bca6c7119d840baf63ad7f1865775cd9549d8375979851e4f7abfa505bf9810
+    version: 1

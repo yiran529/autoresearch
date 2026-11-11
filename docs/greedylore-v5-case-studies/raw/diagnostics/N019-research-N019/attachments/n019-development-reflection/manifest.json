@@ -1,0 +1,47 @@
+{
+  "agent_id": "research-N019",
+  "commit_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "dev-timing-repetitions.json",
+      "sha256": "5cecc3b2d52a80b52b1a5aa682174d1ee908fa7789afd37af2fe219e70763bb8",
+      "size_bytes": 2535
+    },
+    {
+      "name": "dev-timing-summary.json",
+      "sha256": "a2080f35497c85f202428b9b77cb7e8882f32c91109eceab80263170d9c3f333",
+      "size_bytes": 3379
+    },
+    {
+      "name": "eval-1-sparse-q4-cuda.md",
+      "sha256": "f54d6d19c4dd7cddc652926c2a8aedeff4a80bb5e9df1afc630083ec2a41115a",
+      "size_bytes": 8250
+    },
+    {
+      "name": "eval-2-sparse-q4-development.md",
+      "sha256": "7d1058cdcce11d8cb7ccfd75ecc71c885b77a54802b8d326c183c704edf71af4",
+      "size_bytes": 12533
+    },
+    {
+      "name": "native-bound-counterexample.json",
+      "sha256": "3a1fffa991452c36180dc2edd6ec9d2cff6860ca54d9c12e2ea0b0e96d64eb5a",
+      "size_bytes": 1921
+    },
+    {
+      "name": "native-bound-counterexample.py",
+      "sha256": "7681410f264cd929af1ee883bb6afa5a4cf8b0e843b914217b67e0dddf712922",
+      "size_bytes": 2203
+    },
+    {
+      "name": "summarize-timing.py",
+      "sha256": "c38891bf51303a2c88f6c472c797eba074518b8416b439f7ce80cf9181659b17",
+      "size_bytes": 1803
+    }
+  ],
+  "mode": "research",
+  "node_id": "N019",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n019-development-reflection"
+}

@@ -1,0 +1,23 @@
+---
+creator: research-N027
+created: 2026-10-30
+commit: 1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7
+type: infra
+claim: All initial N027 Final components were host-classified infrastructure failures; the same frozen finish payload requires bounded recovery.
+status: confirmed
+confidence: medium
+based_on: [N027]
+evidence:
+  request: n027-basis-finish
+  journal: notes/nodes/N027/research.json
+  timing: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-13442330fbf276a769df39900f628ec5
+  language: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-ef39d504f8b82221bff1c6eb1123bb81
+  vision: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-280bec676c2e571a8d7bd75a13937c23
+supersedes: []
+touched: []
+---
+# Recover frozen Final after lease and GPU-interference adjudication
+
+The first finish returned infra_failed/final components need bounded infrastructure recovery. All three initial components failed: timing lease-not-ready before GPU use; language timing interference on GPU27a23dc7 PID2831883 UID1011; vision timing interference on GPUc6310a68 PID2854153 UID1011. Those latter runs are not claimed to have failed before GPU use. No successful Final component is available yet in the host journal. Raw invalid work remains evidence and part of search/resource costs, not replacement trusted quality.
+
+Submit first bounded recovery via research finish using the original unchanged finish-basis.json and selected_iteration1. No code/policy/seed/recipe modification or tuning. Host owns GPU leases and interference adjudication; no process killing or manual lease manipulation is authorized. Default two retries/component remain bounded. The earlier note recorded only timing failure while other components were running; this note completes the terminal evidence. N025 precedent is a related lease-lifetime failure, not an identical reason (it said assignment or GPU lease ended).

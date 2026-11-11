@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "guard-plan.txt",
+      "sha256": "cfeb6b7a605aa355a510d89aba6ede13b9037e82c5db8a2f2cb50a03478dda8c",
+      "size_bytes": 1620
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-guard-plan"
+}

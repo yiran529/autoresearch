@@ -1,0 +1,58 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n027_orientation.py",
+    "--fresh",
+    "--ef-ablation",
+    "--output",
+    "results/n027-orientation-ef-ablation.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/workspace",
+  "diagnostic_id": "N027-research-v1/a37640b81d6d470e8ab7a507be1ee07d",
+  "evidence_hash": "ea8f7482259d27a110846c738840d8627c92597e16b7cf1f6aae5fd7aee7ebcc",
+  "finished_at": 1793363022.13792,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N027",
+  "queue_seconds": 19.372111529111862,
+  "reason": "timing interference: GPU-c6310a68-2302-2147-b92a-22049a5253d0 PID 3017473, UID 1011",
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/records/a37640b81d6d470e8ab7a507be1ee07d/record.json",
+  "record_ref": "diagnostics/N027-research-v1/records/a37640b81d6d470e8ab7a507be1ee07d/record.json",
+  "request_id": "a37640b81d6d470e8ab7a507be1ee07d",
+  "requested_at": 1793362995.2137802,
+  "research_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/records/a37640b81d6d470e8ab7a507be1ee07d/results",
+  "runtime_seconds": 7.1190194953233,
+  "started": true,
+  "started_at": 1793363015.0166848,
+  "status": "failed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/records/a37640b81d6d470e8ab7a507be1ee07d/stderr.log",
+  "stderr_tail": "IPv4 rendezvous: 127.0.0.1:33875. If the port is taken, retry with a new managed diagnostic request or a host-managed --port.\nWARNING:__main__:\n*****************************************\nSetting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n*****************************************\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/records/a37640b81d6d470e8ab7a507be1ee07d/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

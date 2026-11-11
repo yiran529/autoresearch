@@ -1,0 +1,25 @@
+# Evaluation N023
+
+Selected Research SHA: `ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | 809dab9ca2bbf5824747df3caf48baf1f58c0a8b | research:N023 | crashed | — | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | — | — | [attempts/809dab9ca2bbf5824747df3caf48baf1f58c0a8b.json](../../../attempts/809dab9ca2bbf5824747df3caf48baf1f58c0a8b.json) |
+| research | ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77 | research:N023 | regressed | 1.473557714263729 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | — | [attempts/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77.json](../../../attempts/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77.json) |
+| engineering | aee2853e94dfdcb7803185c2d689b34f2c4cb3ea | engineering:N023 | improved | 1.5038311820952215 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 4ba939ecdc1c49b99ba9b48184c7096e:improved | [attempts/aee2853e94dfdcb7803185c2d689b34f2c4cb3ea.json](../../../attempts/aee2853e94dfdcb7803185c2d689b34f2c4cb3ea.json); [eval_logs/aee2853e94dfdcb7803185c2d689b34f2c4cb3ea/4ba939ecdc1c49b99ba9b48184c7096e](../../../eval_logs/aee2853e94dfdcb7803185c2d689b34f2c4cb3ea/4ba939ecdc1c49b99ba9b48184c7096e) |
+| engineering | 04aeb36d45e42036f2b207d656f9bfae15ce0001 | engineering:N023 | improved | 1.5496450025211332 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | 398f26d165094ae1a34c4a648d3c75a5:improved | [attempts/04aeb36d45e42036f2b207d656f9bfae15ce0001.json](../../../attempts/04aeb36d45e42036f2b207d656f9bfae15ce0001.json); [eval_logs/04aeb36d45e42036f2b207d656f9bfae15ce0001/398f26d165094ae1a34c4a648d3c75a5](../../../eval_logs/04aeb36d45e42036f2b207d656f9bfae15ce0001/398f26d165094ae1a34c4a648d3c75a5) |
+
+Hardware comparison warnings (cross_topology / 跨拓扑比较):
+
+- `04aeb36d45e42036f2b207d656f9bfae15ce0001`: topology_fingerprint differs from the baseline.
+- `04aeb36d45e42036f2b207d656f9bfae15ce0001`: numa_nodes differ from the baseline.
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77 | — | — | — | — | measured | fixed_root_reference_unavailable |
+| aee2853e94dfdcb7803185c2d689b34f2c4cb3ea | 1.987395566214703 | 1.7937968463564629 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| 04aeb36d45e42036f2b207d656f9bfae15ce0001 | 2.0479410480944957 | 1.8484443942847106 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

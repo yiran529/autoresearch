@@ -1,0 +1,21 @@
+# Evaluation N012
+
+Selected Research SHA: `d7666099b837dd037d7b85fe0cba4a2f81655109`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | d7666099b837dd037d7b85fe0cba4a2f81655109 | research:N012 | regressed | 1.2743854881965604 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | — | [attempts/d7666099b837dd037d7b85fe0cba4a2f81655109.json](../../../attempts/d7666099b837dd037d7b85fe0cba4a2f81655109.json) |
+| engineering | 78bcc9947c3aad75a05e9996317805168a1a619d | engineering:N012 | improved | 1.3034090986162061 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | d59cc39fcab444378c133a15bbe86b0f:improved | [attempts/78bcc9947c3aad75a05e9996317805168a1a619d.json](../../../attempts/78bcc9947c3aad75a05e9996317805168a1a619d.json); [eval_logs/78bcc9947c3aad75a05e9996317805168a1a619d/d59cc39fcab444378c133a15bbe86b0f](../../../eval_logs/78bcc9947c3aad75a05e9996317805168a1a619d/d59cc39fcab444378c133a15bbe86b0f) |
+| engineering | d60f9fab5ebaba7c4e8bc5a28d2e45d4f332c150 | engineering:N012 | improved | 1.3611304294663162 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 6b9543b1d2454c069dc936b7efcd79e4:improved | [attempts/d60f9fab5ebaba7c4e8bc5a28d2e45d4f332c150.json](../../../attempts/d60f9fab5ebaba7c4e8bc5a28d2e45d4f332c150.json); [eval_logs/d60f9fab5ebaba7c4e8bc5a28d2e45d4f332c150/6b9543b1d2454c069dc936b7efcd79e4](../../../eval_logs/d60f9fab5ebaba7c4e8bc5a28d2e45d4f332c150/6b9543b1d2454c069dc936b7efcd79e4) |
+| engineering | cea4bba0cd00abb2887fb0d50c3b3e11273056af | engineering:N012 | regressed | 1.3365731273970771 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 0524f2cd50ff4353ad0d8ecc5f0c072b:regressed | [attempts/cea4bba0cd00abb2887fb0d50c3b3e11273056af.json](../../../attempts/cea4bba0cd00abb2887fb0d50c3b3e11273056af.json); [eval_logs/cea4bba0cd00abb2887fb0d50c3b3e11273056af/0524f2cd50ff4353ad0d8ecc5f0c072b](../../../eval_logs/cea4bba0cd00abb2887fb0d50c3b3e11273056af/0524f2cd50ff4353ad0d8ecc5f0c072b) |
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| d7666099b837dd037d7b85fe0cba4a2f81655109 | — | — | — | — | measured | fixed_root_reference_unavailable |
+| 78bcc9947c3aad75a05e9996317805168a1a619d | 1.5304125817381444 | 1.5547297851295834 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| d60f9fab5ebaba7c4e8bc5a28d2e45d4f332c150 | 1.5981867372672596 | 1.6235808253787736 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| cea4bba0cd00abb2887fb0d50c3b3e11273056af | 1.5693525024132844 | 1.5942884343635466 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

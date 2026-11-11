@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "basis_update_probe.py",
+      "sha256": "c225ae85461a17d3d4749ee8ee9d117de4a99db7af7312108049d60d9309a273",
+      "size_bytes": 9275
+    },
+    {
+      "name": "update-plan.md",
+      "sha256": "5575a48c679c8e56703e08d4f8df69f018dd57c3df4a2d2bd349af9e43e08ab7",
+      "size_bytes": 1484
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-update-plan"
+}

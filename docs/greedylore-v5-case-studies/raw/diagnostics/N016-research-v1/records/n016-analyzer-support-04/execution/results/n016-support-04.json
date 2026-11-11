@@ -1,0 +1,684 @@
+{
+  "source_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "scope": "Constructed validation updates, not original training stream. Saved model/optimizer/EF/bucket layout/LR/RNG restored; scheduler not advanced for one-step branches. Two fixed pairs per checkpoint; shared validation positions across models. No age history or long-run training inference. Dense raw uses FP32 mean then native cast; rotated-support controls apply common nonzero rotations of native positions inside every group to all workers, preserving per-group structural support union and overlaps; values use the new selected coordinates. Follow-up uses fresh fixed validation positions. This execution repeats support-03 inputs with rotated packets decoded using exactly the native CUDA rank-order aggregation, removing a reduction-order difference in support-03.",
+  "validation_start_per_rank": 200000,
+  "rank_stride": 1024,
+  "update_batch_per_rank": 128,
+  "probe_batch_per_rank": 16,
+  "rows": [
+    {
+      "checkpoint_step": 1001,
+      "optimizer": "muon",
+      "pair": 0,
+      "probe_loss_before": 4.23663330078125,
+      "totals": {
+        "h2": 0.909045273461681,
+        "global_h2": 0.35698950340025487,
+        "global_g2": 0.22668727729793886,
+        "ef2": 0.33762933723860555,
+        "global_ef2": 0.16745210972167285,
+        "union_fraction_n": 74416096.0,
+        "n": 134105856.0
+      },
+      "branches": {
+        "dense": {
+          "local_error2": 0.33762933723860555,
+          "global_h_error2": 0.16745179925285694,
+          "raw_error2": 6.420550266479222e-07,
+          "local_relative_error": 0.37141091549037974,
+          "global_h_relative_error": 0.4690664505760294,
+          "raw_relative_error": 2.8323381633988153e-06,
+          "preclip_norm": 0.4765625,
+          "increment_relative_error": 0.0,
+          "increment_cosine": 1.0,
+          "increment_norm_ratio": 1.0,
+          "probe_loss": 4.239434719085693
+        },
+        "native": {
+          "local_error2": 0.3241116061055864,
+          "global_h_error2": 0.1085209730097646,
+          "raw_error2": 0.15381879404035276,
+          "local_relative_error": 0.3565406647694855,
+          "global_h_relative_error": 0.3039892545190367,
+          "raw_relative_error": 0.6785506265452479,
+          "preclip_norm": 0.453125,
+          "increment_relative_error": 0.7994685854329701,
+          "increment_cosine": 0.6005721669786721,
+          "increment_norm_ratio": 1.0007665112445925,
+          "probe_loss": 4.240774631500244
+        },
+        "rotate1": {
+          "local_error2": 0.8012490530434604,
+          "global_h_error2": 0.3023935954405812,
+          "raw_error2": 0.21290541727597403,
+          "local_relative_error": 0.8814182048296361,
+          "global_h_relative_error": 0.8470657892188471,
+          "raw_relative_error": 0.9392032045810357,
+          "preclip_norm": 0.1796875,
+          "increment_relative_error": 0.6954001181030377,
+          "increment_cosine": 0.6480858771629533,
+          "increment_norm_ratio": 0.9878143309037514,
+          "probe_loss": 4.246223449707031
+        },
+        "rotate2": {
+          "local_error2": 0.8002651367313067,
+          "global_h_error2": 0.30190152743033893,
+          "raw_error2": 0.21254831132246074,
+          "local_relative_error": 0.880335842552555,
+          "global_h_relative_error": 0.8456874069259354,
+          "raw_relative_error": 0.937627880382122,
+          "preclip_norm": 0.1796875,
+          "increment_relative_error": 0.6942091667851008,
+          "increment_cosine": 0.648688884098329,
+          "increment_norm_ratio": 0.987814871214969,
+          "probe_loss": 4.246533393859863
+        },
+        "rotate3": {
+          "local_error2": 0.8015121009101932,
+          "global_h_error2": 0.3026498473288115,
+          "raw_error2": 0.21273621872941506,
+          "local_relative_error": 0.8817075720090407,
+          "global_h_relative_error": 0.8477836027281788,
+          "raw_relative_error": 0.9384568082743008,
+          "preclip_norm": 0.1787109375,
+          "increment_relative_error": 0.6954009083680797,
+          "increment_cosine": 0.6481489934484255,
+          "increment_norm_ratio": 0.9879989987099925,
+          "probe_loss": 4.246293067932129
+        },
+        "noef": {
+          "local_error2": 0.5229902997189626,
+          "global_h_error2": 0.21086182030241313,
+          "raw_error2": 0.06734145919492149,
+          "local_relative_error": 0.5753182102002407,
+          "global_h_relative_error": 0.5906667235142651,
+          "raw_relative_error": 0.2970676607775102,
+          "preclip_norm": 0.373046875,
+          "increment_relative_error": 0.5266552791367196,
+          "increment_cosine": 0.7354223235741888,
+          "increment_norm_ratio": 0.9952323948723909,
+          "probe_loss": 4.239583969116211
+        },
+        "dense_h": {
+          "local_error2": 0.0,
+          "global_h_error2": 9.910628039227191e-07,
+          "raw_error2": 0.16745239869343526,
+          "local_relative_error": 0.0,
+          "global_h_relative_error": 2.77616791105352e-06,
+          "raw_relative_error": 0.7386934136288107,
+          "preclip_norm": 0.59765625,
+          "increment_relative_error": 0.685406852763046,
+          "increment_cosine": 0.6601974561066257,
+          "increment_norm_ratio": 1.0084323392138574,
+          "probe_loss": 4.240406513214111
+        }
+      },
+      "learning_rates": [
+        0.005005,
+        0.0005005,
+        0.0005005
+      ]
+    },
+    {
+      "checkpoint_step": 1001,
+      "optimizer": "muon",
+      "pair": 1,
+      "probe_loss_before": 4.058093547821045,
+      "totals": {
+        "h2": 0.8917837920447433,
+        "global_h2": 0.38028779402123103,
+        "global_g2": 0.27655918370537624,
+        "ef2": 0.33762933723860555,
+        "global_ef2": 0.16745210972167285,
+        "union_fraction_n": 74184642.0,
+        "n": 134105856.0
+      },
+      "branches": {
+        "dense": {
+          "local_error2": 0.33762933723860555,
+          "global_h_error2": 0.167452055442406,
+          "raw_error2": 7.860475179251756e-07,
+          "local_relative_error": 0.3785999927902544,
+          "global_h_relative_error": 0.44032981882415434,
+          "raw_relative_error": 2.842239796175299e-06,
+          "preclip_norm": 0.52734375,
+          "increment_relative_error": 0.0,
+          "increment_cosine": 1.0,
+          "increment_norm_ratio": 1.0,
+          "probe_loss": 4.05975866317749
+        },
+        "native": {
+          "local_error2": 0.31297352808587836,
+          "global_h_error2": 0.10800454068080767,
+          "raw_error2": 0.16176477365743358,
+          "local_relative_error": 0.3509522497244215,
+          "global_h_relative_error": 0.28400738172200685,
+          "raw_relative_error": 0.5849191897737327,
+          "preclip_norm": 0.470703125,
+          "increment_relative_error": 0.7975031696792917,
+          "increment_cosine": 0.601975614577298,
+          "increment_norm_ratio": 1.001822848186603,
+          "probe_loss": 4.061336517333984
+        },
+        "rotate1": {
+          "local_error2": 0.7876179768623819,
+          "global_h_error2": 0.3232602104977278,
+          "raw_error2": 0.25747283155394585,
+          "local_relative_error": 0.8831938681644764,
+          "global_h_relative_error": 0.850040983644299,
+          "raw_relative_error": 0.9309863737095657,
+          "preclip_norm": 0.177734375,
+          "increment_relative_error": 0.6900107630730002,
+          "increment_cosine": 0.6514269793052089,
+          "increment_norm_ratio": 0.9896101729143909,
+          "probe_loss": 4.069225311279297
+        },
+        "rotate2": {
+          "local_error2": 0.7867127789768544,
+          "global_h_error2": 0.32256235735409033,
+          "raw_error2": 0.2569842588834085,
+          "local_relative_error": 0.8821788262971512,
+          "global_h_relative_error": 0.8482059177952003,
+          "raw_relative_error": 0.9292197620787697,
+          "preclip_norm": 0.1787109375,
+          "increment_relative_error": 0.6894944238386007,
+          "increment_cosine": 0.6516818367915661,
+          "increment_norm_ratio": 0.9895925354127102,
+          "probe_loss": 4.069033622741699
+        },
+        "rotate3": {
+          "local_error2": 0.7880490643597965,
+          "global_h_error2": 0.32366117550081414,
+          "raw_error2": 0.2575298512563442,
+          "local_relative_error": 0.8836772672812356,
+          "global_h_relative_error": 0.8510953561731842,
+          "raw_relative_error": 0.9311925491170658,
+          "preclip_norm": 0.177734375,
+          "increment_relative_error": 0.6900740648467429,
+          "increment_cosine": 0.6514006145491571,
+          "increment_norm_ratio": 0.9896266121923892,
+          "probe_loss": 4.068899154663086
+        },
+        "noef": {
+          "local_error2": 0.5039698078646473,
+          "global_h_error2": 0.2033133150554864,
+          "raw_error2": 0.07786854823946249,
+          "local_relative_error": 0.5651255521353562,
+          "global_h_relative_error": 0.5346301360493723,
+          "raw_relative_error": 0.2815619687481336,
+          "preclip_norm": 0.41015625,
+          "increment_relative_error": 0.5230265249533755,
+          "increment_cosine": 0.7374798503637913,
+          "increment_norm_ratio": 0.9961360983957592,
+          "probe_loss": 4.059826374053955
+        },
+        "dense_h": {
+          "local_error2": 0.0,
+          "global_h_error2": 1.0586908397233043e-06,
+          "raw_error2": 0.16745262791401952,
+          "local_relative_error": 0.0,
+          "global_h_relative_error": 2.783920116205988e-06,
+          "raw_relative_error": 0.6054856890683117,
+          "preclip_norm": 0.6171875,
+          "increment_relative_error": 0.6896371766256085,
+          "increment_cosine": 0.6582284449256527,
+          "increment_norm_ratio": 1.0088020639200923,
+          "probe_loss": 4.060643672943115
+        }
+      },
+      "learning_rates": [
+        0.005005,
+        0.0005005,
+        0.0005005
+      ]
+    },
+    {
+      "checkpoint_step": 4000,
+      "optimizer": "muon",
+      "pair": 0,
+      "probe_loss_before": 3.555213212966919,
+      "totals": {
+        "h2": 0.16982553083813606,
+        "global_h2": 0.05412811932500966,
+        "global_g2": 0.037877114887525334,
+        "ef2": 0.0548669308857061,
+        "global_ef2": 0.015904367924741127,
+        "union_fraction_n": 78588508.0,
+        "n": 134105856.0
+      },
+      "branches": {
+        "dense": {
+          "local_error2": 0.054866930885860685,
+          "global_h_error2": 0.01590439477274672,
+          "raw_error2": 1.0545772151833044e-07,
+          "local_relative_error": 0.3230782239577122,
+          "global_h_relative_error": 0.29382869700773373,
+          "raw_relative_error": 2.7842068180610684e-06,
+          "preclip_norm": 0.1943359375,
+          "increment_relative_error": 0.0,
+          "increment_cosine": 1.0,
+          "increment_norm_ratio": 1.0,
+          "probe_loss": 3.554563045501709
+        },
+        "native": {
+          "local_error2": 0.05274919854740755,
+          "global_h_error2": 0.014651946613301733,
+          "raw_error2": 0.01734578012441058,
+          "local_relative_error": 0.3106081770336629,
+          "global_h_relative_error": 0.2706901107227619,
+          "raw_relative_error": 0.4579488214959936,
+          "preclip_norm": 0.19140625,
+          "increment_relative_error": 0.8787918027748648,
+          "increment_cosine": 0.5614787705008712,
+          "increment_norm_ratio": 1.0019900785260285,
+          "probe_loss": 3.555957794189453
+        },
+        "rotate1": {
+          "local_error2": 0.15234523123490779,
+          "global_h_error2": 0.04806903921208969,
+          "raw_error2": 0.03619973633749707,
+          "local_relative_error": 0.8970690713171444,
+          "global_h_relative_error": 0.8880603983940673,
+          "raw_relative_error": 0.9557152503560744,
+          "preclip_norm": 0.06787109375,
+          "increment_relative_error": 0.7306683723623676,
+          "increment_cosine": 0.6313336706754513,
+          "increment_norm_ratio": 0.9908480321283711,
+          "probe_loss": 3.5609192848205566
+        },
+        "rotate2": {
+          "local_error2": 0.15208104590981802,
+          "global_h_error2": 0.04794663772351376,
+          "raw_error2": 0.03611734219494619,
+          "local_relative_error": 0.8955134434690468,
+          "global_h_relative_error": 0.8857990693454636,
+          "raw_relative_error": 0.9535399489162592,
+          "preclip_norm": 0.068359375,
+          "increment_relative_error": 0.7306929200478056,
+          "increment_cosine": 0.631282669772138,
+          "increment_norm_ratio": 0.9907416092943657,
+          "probe_loss": 3.5609726905822754
+        },
+        "rotate3": {
+          "local_error2": 0.15230149698584147,
+          "global_h_error2": 0.04806219512276794,
+          "raw_error2": 0.03621816202773416,
+          "local_relative_error": 0.8968115467338237,
+          "global_h_relative_error": 0.8879339559939414,
+          "raw_relative_error": 0.9562017100637846,
+          "preclip_norm": 0.06787109375,
+          "increment_relative_error": 0.7304637179481224,
+          "increment_cosine": 0.6314006742113568,
+          "increment_norm_ratio": 0.9907480400604417,
+          "probe_loss": 3.5609216690063477
+        },
+        "noef": {
+          "local_error2": 0.08472186832023834,
+          "global_h_error2": 0.0244604422737615,
+          "raw_error2": 0.00852320342101948,
+          "local_relative_error": 0.4988759222604071,
+          "global_h_relative_error": 0.45189898667806955,
+          "raw_relative_error": 0.22502250887716266,
+          "preclip_norm": 0.16796875,
+          "increment_relative_error": 0.510034675613059,
+          "increment_cosine": 0.7436623798684938,
+          "increment_norm_ratio": 0.9947966285179587,
+          "probe_loss": 3.5559592247009277
+        },
+        "dense_h": {
+          "local_error2": 0.0,
+          "global_h_error2": 1.468540762890689e-07,
+          "raw_error2": 0.015904260654841393,
+          "local_relative_error": 0.0,
+          "global_h_relative_error": 2.7130829247417732e-06,
+          "raw_relative_error": 0.41989102660190714,
+          "preclip_norm": 0.232421875,
+          "increment_relative_error": 0.8950566305159982,
+          "increment_cosine": 0.5570131611695859,
+          "increment_norm_ratio": 1.010135983627395,
+          "probe_loss": 3.5540101528167725
+        }
+      },
+      "learning_rates": [
+        0.009728616793536588,
+        0.0009728616793536587,
+        0.0009728616793536587
+      ]
+    },
+    {
+      "checkpoint_step": 4000,
+      "optimizer": "muon",
+      "pair": 1,
+      "probe_loss_before": 3.398066282272339,
+      "totals": {
+        "h2": 0.16947018649481657,
+        "global_h2": 0.05519750145185813,
+        "global_g2": 0.03799308076197429,
+        "ef2": 0.0548669308857061,
+        "global_ef2": 0.015904367924741127,
+        "union_fraction_n": 78578547.0,
+        "n": 134105856.0
+      },
+      "branches": {
+        "dense": {
+          "local_error2": 0.05486693088572847,
+          "global_h_error2": 0.01590457832517293,
+          "raw_error2": 1.0769706925828921e-07,
+          "local_relative_error": 0.3237556529590922,
+          "global_h_relative_error": 0.28813946115014827,
+          "raw_relative_error": 2.8346495492957966e-06,
+          "preclip_norm": 0.1953125,
+          "increment_relative_error": 0.0,
+          "increment_cosine": 1.0,
+          "increment_norm_ratio": 1.0,
+          "probe_loss": 3.397048234939575
+        },
+        "native": {
+          "local_error2": 0.0532115635009352,
+          "global_h_error2": 0.015069795854584216,
+          "raw_error2": 0.017273398057727575,
+          "local_relative_error": 0.31398775561365616,
+          "global_h_relative_error": 0.27301590576029444,
+          "raw_relative_error": 0.45464589107540365,
+          "preclip_norm": 0.19140625,
+          "increment_relative_error": 0.8797718797900399,
+          "increment_cosine": 0.5610450569463233,
+          "increment_norm_ratio": 1.002115840057092,
+          "probe_loss": 3.3978664875030518
+        },
+        "rotate1": {
+          "local_error2": 0.1518202334373972,
+          "global_h_error2": 0.04880393952073485,
+          "raw_error2": 0.03615109609962094,
+          "local_relative_error": 0.8958521647820384,
+          "global_h_relative_error": 0.8841693597906857,
+          "raw_relative_error": 0.9515178915367949,
+          "preclip_norm": 0.068359375,
+          "increment_relative_error": 0.7280598579773088,
+          "increment_cosine": 0.6328096254659189,
+          "increment_norm_ratio": 0.9912895831478377,
+          "probe_loss": 3.4024782180786133
+        },
+        "rotate2": {
+          "local_error2": 0.15159855482151102,
+          "global_h_error2": 0.04868014337578608,
+          "raw_error2": 0.0360456044076917,
+          "local_relative_error": 0.8945440962629012,
+          "global_h_relative_error": 0.8819265744889498,
+          "raw_relative_error": 0.948741288802467,
+          "preclip_norm": 0.06884765625,
+          "increment_relative_error": 0.7277024911713861,
+          "increment_cosine": 0.6329292670483915,
+          "increment_norm_ratio": 0.9911218803974096,
+          "probe_loss": 3.402402877807617
+        },
+        "rotate3": {
+          "local_error2": 0.15178058933108268,
+          "global_h_error2": 0.04875217732724182,
+          "raw_error2": 0.0361273062805187,
+          "local_relative_error": 0.8956182351031109,
+          "global_h_relative_error": 0.8832315964475718,
+          "raw_relative_error": 0.9508917296508642,
+          "preclip_norm": 0.068359375,
+          "increment_relative_error": 0.7280560756158563,
+          "increment_cosine": 0.6327873059779998,
+          "increment_norm_ratio": 0.9912225863603157,
+          "probe_loss": 3.4024930000305176
+        },
+        "noef": {
+          "local_error2": 0.08533092518536058,
+          "global_h_error2": 0.025071049787506183,
+          "raw_error2": 0.008589794713483308,
+          "local_relative_error": 0.5035158510784462,
+          "global_h_relative_error": 0.45420624354478295,
+          "raw_relative_error": 0.22608839665564792,
+          "preclip_norm": 0.1669921875,
+          "increment_relative_error": 0.5073295761044829,
+          "increment_cosine": 0.7450546059781354,
+          "increment_norm_ratio": 0.9949264571213108,
+          "probe_loss": 3.398831605911255
+        },
+        "dense_h": {
+          "local_error2": 0.0,
+          "global_h_error2": 1.5140382913840768e-07,
+          "raw_error2": 0.01590415326623765,
+          "local_relative_error": 0.0,
+          "global_h_relative_error": 2.742947147172201e-06,
+          "raw_relative_error": 0.41860657117744093,
+          "preclip_norm": 0.2353515625,
+          "increment_relative_error": 0.8971642878484266,
+          "increment_cosine": 0.5559299151211746,
+          "increment_norm_ratio": 1.0100470347886277,
+          "probe_loss": 3.395916700363159
+        }
+      },
+      "learning_rates": [
+        0.009728616793536588,
+        0.0009728616793536587,
+        0.0009728616793536587
+      ]
+    },
+    {
+      "checkpoint_step": 5000,
+      "optimizer": "adamw",
+      "pair": 0,
+      "probe_loss_before": 3.6650733947753906,
+      "totals": {
+        "h2": 0.08764880395898503,
+        "global_h2": 0.02588539518192864,
+        "global_g2": 0.015772168328931562,
+        "ef2": 0.030891206976235437,
+        "global_ef2": 0.008236127447953472,
+        "union_fraction_n": 37779394.0,
+        "n": 60682496.0
+      },
+      "branches": {
+        "dense": {
+          "local_error2": 0.030891206976286792,
+          "global_h_error2": 0.008236190929010626,
+          "raw_error2": 4.488413049681966e-08,
+          "local_relative_error": 0.35244299500928994,
+          "global_h_relative_error": 0.31817906858770134,
+          "raw_relative_error": 2.8457805902620746e-06,
+          "preclip_norm": 0.1259765625,
+          "increment_relative_error": 0.0,
+          "increment_cosine": 1.0,
+          "increment_norm_ratio": 1.0,
+          "probe_loss": 3.6645925045013428
+        },
+        "native": {
+          "local_error2": 0.03160093078356232,
+          "global_h_error2": 0.008471835422574396,
+          "raw_error2": 0.009824891040176052,
+          "local_relative_error": 0.36054035373203575,
+          "global_h_relative_error": 0.3272824449088896,
+          "raw_relative_error": 0.6229258295546996,
+          "preclip_norm": 0.1259765625,
+          "increment_relative_error": 0.3928713896937505,
+          "increment_cosine": 0.8039503489243098,
+          "increment_norm_ratio": 1.0019593215221998,
+          "probe_loss": 3.665165662765503
+        },
+        "rotate1": {
+          "local_error2": 0.07718546222995785,
+          "global_h_error2": 0.022516584700097535,
+          "raw_error2": 0.014674130214037556,
+          "local_relative_error": 0.8806219679401049,
+          "global_h_relative_error": 0.8698567103899973,
+          "raw_relative_error": 0.9303812835372909,
+          "preclip_norm": 0.052001953125,
+          "increment_relative_error": 0.42429054631834484,
+          "increment_cosine": 0.7711371217871178,
+          "increment_norm_ratio": 0.9087707183995203,
+          "probe_loss": 3.665604591369629
+        },
+        "rotate2": {
+          "local_error2": 0.07698385033667383,
+          "global_h_error2": 0.02235942381272433,
+          "raw_error2": 0.014564782964470776,
+          "local_relative_error": 0.878321743816358,
+          "global_h_relative_error": 0.8637852988365464,
+          "raw_relative_error": 0.9234483592058786,
+          "preclip_norm": 0.052734375,
+          "increment_relative_error": 0.42403723971841917,
+          "increment_cosine": 0.7712310791898555,
+          "increment_norm_ratio": 0.9084703491775987,
+          "probe_loss": 3.665501832962036
+        },
+        "rotate3": {
+          "local_error2": 0.07717639141303574,
+          "global_h_error2": 0.022493342860452216,
+          "raw_error2": 0.014673931302762736,
+          "local_relative_error": 0.8805184774586334,
+          "global_h_relative_error": 0.8689588357590725,
+          "raw_relative_error": 0.9303686720009016,
+          "preclip_norm": 0.0517578125,
+          "increment_relative_error": 0.424324257138168,
+          "increment_cosine": 0.7710835773128106,
+          "increment_norm_ratio": 0.908539535130903,
+          "probe_loss": 3.665729284286499
+        },
+        "noef": {
+          "local_error2": 0.050684911478924906,
+          "global_h_error2": 0.013991794208191875,
+          "raw_error2": 0.004991513418572082,
+          "local_relative_error": 0.5782727109732466,
+          "global_h_relative_error": 0.5405285146258829,
+          "raw_relative_error": 0.31647604276552993,
+          "preclip_norm": 0.10107421875,
+          "increment_relative_error": 0.25986469005613194,
+          "increment_cosine": 0.8649606849365725,
+          "increment_norm_ratio": 0.9545244976182462,
+          "probe_loss": 3.6649489402770996
+        },
+        "dense_h": {
+          "local_error2": 0.0,
+          "global_h_error2": 7.121824638342573e-08,
+          "raw_error2": 0.008236128489555822,
+          "local_relative_error": 0.0,
+          "global_h_relative_error": 2.7512906750268696e-06,
+          "raw_relative_error": 0.5221937984549619,
+          "preclip_norm": 0.1611328125,
+          "increment_relative_error": 0.36014044817552177,
+          "increment_cosine": 0.8350791377432581,
+          "increment_norm_ratio": 1.0748657396824546,
+          "probe_loss": 3.6647396087646484
+        }
+      },
+      "learning_rates": [
+        0.0012303109166682082
+      ]
+    },
+    {
+      "checkpoint_step": 5000,
+      "optimizer": "adamw",
+      "pair": 1,
+      "probe_loss_before": 3.4872689247131348,
+      "totals": {
+        "h2": 0.08312090556907506,
+        "global_h2": 0.024291430557262173,
+        "global_g2": 0.014238459620553954,
+        "ef2": 0.030891206976235437,
+        "global_ef2": 0.008236127447953472,
+        "union_fraction_n": 37795568.0,
+        "n": 60682496.0
+      },
+      "branches": {
+        "dense": {
+          "local_error2": 0.03089120697622289,
+          "global_h_error2": 0.008236297213259258,
+          "raw_error2": 4.071892321982808e-08,
+          "local_relative_error": 0.3716418482778885,
+          "global_h_relative_error": 0.3390618429756057,
+          "raw_relative_error": 2.8597842958411177e-06,
+          "preclip_norm": 0.119140625,
+          "increment_relative_error": 0.0,
+          "increment_cosine": 1.0,
+          "increment_norm_ratio": 1.0,
+          "probe_loss": 3.4870314598083496
+        },
+        "native": {
+          "local_error2": 0.030104298964237684,
+          "global_h_error2": 0.00806948449505201,
+          "raw_error2": 0.009465211581832358,
+          "local_relative_error": 0.3621748194167644,
+          "global_h_relative_error": 0.3321947003503898,
+          "raw_relative_error": 0.6647637338640786,
+          "preclip_norm": 0.12158203125,
+          "increment_relative_error": 0.391996484197385,
+          "increment_cosine": 0.8047837022345296,
+          "increment_norm_ratio": 1.0039652565504398,
+          "probe_loss": 3.487189292907715
+        },
+        "rotate1": {
+          "local_error2": 0.07315506961779508,
+          "global_h_error2": 0.02106454880840025,
+          "raw_error2": 0.013293674644566687,
+          "local_relative_error": 0.8801043385770361,
+          "global_h_relative_error": 0.8671596659877565,
+          "raw_relative_error": 0.9336455627107709,
+          "preclip_norm": 0.050537109375,
+          "increment_relative_error": 0.4180707715708699,
+          "increment_cosine": 0.775077978084536,
+          "increment_norm_ratio": 0.9122517499306299,
+          "probe_loss": 3.4882051944732666
+        },
+        "rotate2": {
+          "local_error2": 0.07295509764971228,
+          "global_h_error2": 0.020945709248083387,
+          "raw_error2": 0.013177949614166655,
+          "local_relative_error": 0.8776985422648602,
+          "global_h_relative_error": 0.8622674238434859,
+          "raw_relative_error": 0.9255179257694142,
+          "preclip_norm": 0.05126953125,
+          "increment_relative_error": 0.41799600797024206,
+          "increment_cosine": 0.7751317756887304,
+          "increment_norm_ratio": 0.9123370148474691,
+          "probe_loss": 3.4878458976745605
+        },
+        "rotate3": {
+          "local_error2": 0.0731484631990833,
+          "global_h_error2": 0.0210486787063562,
+          "raw_error2": 0.013268671624299181,
+          "local_relative_error": 0.8800248589483368,
+          "global_h_relative_error": 0.8665063449737208,
+          "raw_relative_error": 0.9318895426823536,
+          "preclip_norm": 0.050537109375,
+          "increment_relative_error": 0.4182370145308985,
+          "increment_cosine": 0.7749862713098303,
+          "increment_norm_ratio": 0.9122478291095775,
+          "probe_loss": 3.488117218017578
+        },
+        "noef": {
+          "local_error2": 0.04922785100530257,
+          "global_h_error2": 0.013569299374237852,
+          "raw_error2": 0.004580492103214492,
+          "local_relative_error": 0.5922439206872365,
+          "global_h_relative_error": 0.5586043745859657,
+          "raw_relative_error": 0.32169857030056215,
+          "preclip_norm": 0.095703125,
+          "increment_relative_error": 0.2564200360762876,
+          "increment_cosine": 0.8668861314498156,
+          "increment_norm_ratio": 0.9558333122725737,
+          "probe_loss": 3.487562894821167
+        },
+        "dense_h": {
+          "local_error2": 0.0,
+          "global_h_error2": 6.631070073534762e-08,
+          "raw_error2": 0.008236358341817894,
+          "local_relative_error": 0.0,
+          "global_h_relative_error": 2.729798089866854e-06,
+          "raw_relative_error": 0.5784585243988251,
+          "preclip_norm": 0.15625,
+          "increment_relative_error": 0.3621898841890996,
+          "increment_cosine": 0.834248519134958,
+          "increment_norm_ratio": 1.0754133504598695,
+          "probe_loss": 3.4866533279418945
+        }
+      },
+      "learning_rates": [
+        0.0012303109166682082
+      ]
+    }
+  ]
+}

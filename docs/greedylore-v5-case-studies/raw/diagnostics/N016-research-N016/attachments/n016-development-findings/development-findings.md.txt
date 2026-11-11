@@ -1,0 +1,34 @@
+---
+creator: research-N016
+created: 2026-10-29
+commit: 872743cf2dfb575b9f117daa6ab6268142113966
+type: experiment
+claim: BlockTop1-EF passes development near dense and lowers measured complete-step time versus recorded dense, with lower same-input omission error than fixed coordinate phases.
+status: confirmed
+confidence: medium
+based_on: [n016-train-recover1, n016-timing1, n016-real-geometry, n016-gpu-loopback]
+evidence:
+  attempt: 872743cf2dfb575b9f117daa6ab6268142113966
+  verified: true
+  score_delta: development timing dense1.0 to1.1804501102436709
+supersedes: []
+refutes: []
+touched: [comm_hooks/block_top1_hook.py, method_policy.py]
+tags: [sparsification, error-feedback, development]
+---
+
+# BlockTop1-EF: development loss3.509804, timing1.18045x dense
+
+Context: EXPLORE, Parent N000 Research5b9a4b0. Frozen design1 sends one native value per contiguous four coordinates of H=g+FP32EF with two-bit local support; packed worker AllGather, rank-order FP32 reconstruction/mean, native cast, continuous local FP32EF. Required runtime support is separate commit2028831. All fixed recipes/seeds/optimizers unchanged. This is established structured Top-k plus EF, not a primitive novelty claim.
+
+Result: n016-train-recover1 completes4000 Muon updates, final loss3.5098040078572263 on10048075 evaluation tokens, quality_pass true. Same-contract dense is3.496719898774143 and gate3.6715558937128505 (contract/reference in N000 records); ratio1.0037418236, difference+0.0130841091. Historical Root loss3.596602 and cyclic N014 loss3.605408 are navigation comparators, not matched controls. Best and final coincide at4000. Checkpoint complete, exact stream replay metadata/errors[]. Host development eligible:false is also present in prior passing N011/N014 records, not evidence of a failed loss gate; finish owns nomination checks.
+
+n016-timing1 completes400 measured updates per rank in each of two repetitions/precision, all400 declared events present. BF16/FP32 means137.3511335923/186.2270513712ms versus recorded dense153.403/232.346ms; geometric speed1.18045011024x dense. Relative spreads0.00617710/0.01461697. Cross-topology GPU placement/NUMA limits attribution; these are standardized350M AdamW measurements, not full development-training speedup. Modeled world4 ring hook traffic fractions0.5625/0.53125 follow packet bytes0.5625/1.0625 per coordinate and AllGather3x input versus dense AllReduce1.5x input; excludes prefixes and optimizer collectives. Real geometry records536423424 coordinates and301738176 packet bytes summed over four workers: expected BF16 ratio exactly0.5625 bytes/coordinate.
+
+Mechanism: n016-gpu-loopback worker exit0,110 synthetic cases/rank and20 hook updates/rank across BF16/FP32 match independent CPU bytes/EF/aggregate exactly. Outer publication failed, but immutable execution records preserve passing results. n016-real-geometry completes with normal publication,20.1635966571s, four GPUs,8 full-model buckets at each saved state. Exact CUDA/reference packet and local EF checks pass throughout. At1001/4000 constructed same-input local squared omission ratios are0.4097610407/0.3773835935 versus mean fixed-phase0.7500006448/0.7500005994. Global ratios are0.3531731082/0.3496034853 versus phase controls0.7474-0.7529/0.7122-0.7756. These support registered geometry predictions in real-state replay. They do not measure independent loss or optimizer increments: each backward uses the previous trained batch at post-update weights and outgoing EF. Controls are simple common phases with FP32 aggregation, not N014 hash masks/native AllReduce. No causal explanation of completed learning or transfer is established.
+
+What did not work: initial managed --standalone diagnostic failed localhost:0 resolution before kernels; explicit loopback retry passed. Its outer publication also failed against protected research_diagnostics mount; do not rerun passing work for publication. Later real-geometry publication succeeds under diagnostics/research_probes. Training continuation was infrastructure-interrupted at3184 when assignment/lease ended, recovered from complete3000 checkpoint at unchanged SHA. Original1001 + interrupted2183 + recovered1000 =4184 executed development optimizer updates for4000 unique schedule steps;184 updates were recomputed only under host-classified recovery. The first two CPU integration-script invocations used incorrect device= checkpoint API/--data-root flags; corrected script passes and both failures are archived. No candidate semantic correction/design revision or second trajectory occurred.
+
+Next: retain completed iteration1 and freeze through research finish, with fresh mandatory Final timing and fixed language/vision transfer. No tuning from Final feedback. Unresolved: whether content selection rather than other protocol differences improves learning over N014; worker-support/global cancellation and coordinate age effects; optimizer response; total training runtime. Do not infer a Pareto improvement over N011 from this dense-relative result. Further mechanism-changing research belongs to another Node after handoff.
+
+References (public-relative): notes/nodes/N016/research.json; notes/nodes/N000/research_analysis_v1.md; notes/nodes/N011/research_analysis_v1.md; notes/nodes/N014/research_analysis_v1.md; diagnostics/N016-research-N016/attachments/n016-cpu-checks; diagnostics/N016-research-N016/attachments/n016-diagnostic-infra. Execution evidence under eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/: n016-train-recover1/quality-result.json; n016-train-recover1/process.json (resume3000); n016-train-complete/process.json and training_metrics.jsonl; n016-timing1/timing-result.json; n016-gpu-loopback/diagnostic-result.json and records/n016-gpu-loopback/results/gpu-check-rank{0..3}.json; n016-real-geometry/records/n016-real-geometry/results/real-geometry-rank{0..3}.json. Source Spec/design provide original predictions; this note does not replace them. Shared notes/index are host-owned; publish via evidence archive only.

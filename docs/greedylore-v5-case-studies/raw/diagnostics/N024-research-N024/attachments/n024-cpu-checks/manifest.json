@@ -1,0 +1,37 @@
+{
+  "agent_id": "research-N024",
+  "commit_sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "cpu2.log",
+      "sha256": "57c2e9af92f6fa4ed1331223e7fb564e2aa8776f760e7551e55beebf0cd78d81",
+      "size_bytes": 538
+    },
+    {
+      "name": "cpu4.log",
+      "sha256": "5761f7aaaa59b8277d16894ee2a784fb8fd827cbbf78a588713eb70e4669ee02",
+      "size_bytes": 1076
+    },
+    {
+      "name": "runtime.log",
+      "sha256": "49f8c946ecbc232a375581c65a585737603a2a7cf1e544ab71ef2e8b99e0e3df",
+      "size_bytes": 235
+    },
+    {
+      "name": "runtime_check.py",
+      "sha256": "1c16160bbdd537882acbd86fc2ab10ce572cccafe5d5623eedaded22ce9f1f59",
+      "size_bytes": 2672
+    },
+    {
+      "name": "selfcheck.py",
+      "sha256": "c80adba4697b01b0e69253ace6c827e709c471a45d6a82335b6cf9fd498985a6",
+      "size_bytes": 7034
+    }
+  ],
+  "mode": "research",
+  "node_id": "N024",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n024-cpu-checks"
+}

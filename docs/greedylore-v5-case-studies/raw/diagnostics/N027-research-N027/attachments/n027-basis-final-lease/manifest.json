@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "final-lease-note.md",
+      "sha256": "8322274316b4551692fcdc372e14c0d2ccb1ed6db16088ecbf8fd89b88f6bb9a",
+      "size_bytes": 1644
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-final-lease"
+}

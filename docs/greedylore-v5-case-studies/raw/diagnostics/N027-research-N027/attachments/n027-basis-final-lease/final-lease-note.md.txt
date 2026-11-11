@@ -1,0 +1,20 @@
+---
+creator: research-N027
+created: 2026-10-30
+commit: 1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7
+type: infra
+claim: N027 first frozen Final timing failed before GPU use because the research lease was not ready; retain other Final components for same-candidate infrastructure recovery.
+status: confirmed
+confidence: medium
+based_on: [N025, N027]
+evidence:
+  timing: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-13442330fbf276a769df39900f628ec5/timing-result.json
+  host_request: n027-basis-finish
+  precedent: diagnostics/N025-research-N025/attachments/n025-final-timing-lease/final-timing-lease.md
+touched: []
+---
+# Final timing lease failure: preserve freeze and completed components
+
+First finish request n027-basis-finish freezes selected iteration1 unchanged. Published Final timing result is infra_failed with reason InfraFailure: research GPU lease is not ready. It failed before executing candidate timing. Language transfer was already running when status was inspected for freeze confirmation. Development timing passed on the same candidate; the present failure is host-classified infrastructure, not candidate performance or semantics.
+
+N025 archived a matching lease-not-ready failure. Apply workflow_research.md recovery rules: let pending/running mandatory components become terminal, then resubmit research finish with same frozen selection/payload under a fresh recovery request ID. Retain completed components, do not reopen Development or change SHA/policy. Never substitute development timing for fresh Final. This note records the failure and intended recovery before any outcome; recovery remains untested here.

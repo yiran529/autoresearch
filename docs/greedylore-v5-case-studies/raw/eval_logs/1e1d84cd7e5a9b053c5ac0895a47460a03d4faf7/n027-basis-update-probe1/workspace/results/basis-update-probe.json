@@ -1,0 +1,577 @@
+{
+  "source_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "world": 4,
+  "probe_offsets": [
+    300000,
+    310000
+  ],
+  "probe_rank_stride": 64,
+  "probe_batch_per_rank": 32,
+  "scope": "One-update constructed replay of saved last training batch at restored current state; not next-stream continuation. Original model/optimizer/scheduler/compressor/RNG and bucket layout restored each branch. Basis choice disabled only by forcing existing flag to zero in in-memory CUDA source; this reduces candidate to N024 coordinate codec with unchanged parent scale and packet. Dense branch ignores EF (not run in this bounded probe). FP32 cross-entropy on fresh validation documents; formal evaluation overlap unverified. Diagnostic synchronous hook waits change overlap, no timing measurements.",
+  "phases": [
+    {
+      "name": "onset",
+      "checkpoint": "/workspace/checkpoints/8600e3c0d62649160351ee9c",
+      "optimizer": "muon",
+      "branches": {
+        "base": {
+          "probe_before": [
+            4.147932303161825,
+            4.204231801916726
+          ],
+          "probe_after": [
+            4.147434880951208,
+            4.205696529104003
+          ],
+          "probe_delta": [
+            -0.0004974222106177706,
+            0.0014647271872769707
+          ],
+          "gradient_norm_before_clipping": 0.6484375,
+          "clip_factor": 1.0,
+          "bucket_metrics": [
+            {
+              "bucket": 0,
+              "n": 24576000,
+              "native_error_vs_mean_h2": 0.0025008191880626467,
+              "native_error_vs_mean_g2": 0.0025008191880626467,
+              "local_residual2": 0.009327970119528696
+            },
+            {
+              "bucket": 1,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.001589659534910924,
+              "native_error_vs_mean_g2": 0.001589659534910924,
+              "local_residual2": 0.005140592286747147
+            },
+            {
+              "bucket": 2,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0018697498129149918,
+              "native_error_vs_mean_g2": 0.0018697498129149918,
+              "local_residual2": 0.0060376848968533
+            },
+            {
+              "bucket": 3,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.002820056987130916,
+              "native_error_vs_mean_g2": 0.002820056987130916,
+              "local_residual2": 0.008560723394316468
+            },
+            {
+              "bucket": 4,
+              "n": 13568256,
+              "native_error_vs_mean_h2": 0.007850858350085282,
+              "native_error_vs_mean_g2": 0.007850858350085282,
+              "local_residual2": 0.016917810612326646
+            },
+            {
+              "bucket": 5,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.02072839976030115,
+              "native_error_vs_mean_g2": 0.02072839976030115,
+              "local_residual2": 0.033069522106616324
+            },
+            {
+              "bucket": 6,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.055572169181391684,
+              "native_error_vs_mean_g2": 0.055572169181391684,
+              "local_residual2": 0.08638798576875736
+            },
+            {
+              "bucket": 7,
+              "n": 26936832,
+              "native_error_vs_mean_h2": 0.033952571932703034,
+              "native_error_vs_mean_g2": 0.033952571932703034,
+              "local_residual2": 0.06897181940815733
+            }
+          ],
+          "update_step": 1000,
+          "lrs": [
+            0.005,
+            0.0005,
+            0.0005
+          ],
+          "summed_local_residual2": 1.0089071924703075
+        },
+        "guard": {
+          "probe_before": [
+            4.147932303161825,
+            4.204231801916726
+          ],
+          "probe_after": [
+            4.147086100382296,
+            4.205959416900414
+          ],
+          "probe_delta": [
+            -0.0008462027795292926,
+            0.0017276149836877863
+          ],
+          "gradient_norm_before_clipping": 0.6640625,
+          "clip_factor": 1.0,
+          "bucket_metrics": [
+            {
+              "bucket": 0,
+              "n": 24576000,
+              "native_error_vs_mean_h2": 0.0020986014877890325,
+              "native_error_vs_mean_g2": 0.0020986014877890325,
+              "local_residual2": 0.007979552423941598
+            },
+            {
+              "bucket": 1,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.001308544310654977,
+              "native_error_vs_mean_g2": 0.001308544310654977,
+              "local_residual2": 0.004447694078346725
+            },
+            {
+              "bucket": 2,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0015496730981098077,
+              "native_error_vs_mean_g2": 0.0015496730981098077,
+              "local_residual2": 0.005204048177104969
+            },
+            {
+              "bucket": 3,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.00232206456155701,
+              "native_error_vs_mean_g2": 0.00232206456155701,
+              "local_residual2": 0.007373741785299297
+            },
+            {
+              "bucket": 4,
+              "n": 13568256,
+              "native_error_vs_mean_h2": 0.0061578074329391615,
+              "native_error_vs_mean_g2": 0.0061578074329391615,
+              "local_residual2": 0.014379483345903587
+            },
+            {
+              "bucket": 5,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.01568370821950623,
+              "native_error_vs_mean_g2": 0.01568370821950623,
+              "local_residual2": 0.027531395566647954
+            },
+            {
+              "bucket": 6,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.043914969666629056,
+              "native_error_vs_mean_g2": 0.043914969666629056,
+              "local_residual2": 0.07448720896297696
+            },
+            {
+              "bucket": 7,
+              "n": 26936832,
+              "native_error_vs_mean_h2": 0.026182083424767275,
+              "native_error_vs_mean_g2": 0.026182083424767275,
+              "local_residual2": 0.05863576391957981
+            }
+          ],
+          "update_step": 1000,
+          "lrs": [
+            0.005,
+            0.0005,
+            0.0005
+          ],
+          "summed_local_residual2": 0.8578161382096362
+        },
+        "guard_repeat": {
+          "probe_before": [
+            4.147932303161825,
+            4.204231801916726
+          ],
+          "probe_after": [
+            4.147086100382296,
+            4.205959416900414
+          ],
+          "probe_delta": [
+            -0.0008462027795292926,
+            0.0017276149836877863
+          ],
+          "gradient_norm_before_clipping": 0.6640625,
+          "clip_factor": 1.0,
+          "bucket_metrics": [
+            {
+              "bucket": 0,
+              "n": 24576000,
+              "native_error_vs_mean_h2": 0.0020986014877890325,
+              "native_error_vs_mean_g2": 0.0020986014877890325,
+              "local_residual2": 0.007979552423941598
+            },
+            {
+              "bucket": 1,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.001308544310654977,
+              "native_error_vs_mean_g2": 0.001308544310654977,
+              "local_residual2": 0.004447694078346725
+            },
+            {
+              "bucket": 2,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0015496730981098077,
+              "native_error_vs_mean_g2": 0.0015496730981098077,
+              "local_residual2": 0.005204048177104969
+            },
+            {
+              "bucket": 3,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.00232206456155701,
+              "native_error_vs_mean_g2": 0.00232206456155701,
+              "local_residual2": 0.007373741785299297
+            },
+            {
+              "bucket": 4,
+              "n": 13568256,
+              "native_error_vs_mean_h2": 0.0061578074329391615,
+              "native_error_vs_mean_g2": 0.0061578074329391615,
+              "local_residual2": 0.014379483345903587
+            },
+            {
+              "bucket": 5,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.01568370821950623,
+              "native_error_vs_mean_g2": 0.01568370821950623,
+              "local_residual2": 0.027531395566647954
+            },
+            {
+              "bucket": 6,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.043914969666629056,
+              "native_error_vs_mean_g2": 0.043914969666629056,
+              "local_residual2": 0.07448720896297696
+            },
+            {
+              "bucket": 7,
+              "n": 26936832,
+              "native_error_vs_mean_h2": 0.026182083424767275,
+              "native_error_vs_mean_g2": 0.026182083424767275,
+              "local_residual2": 0.05863576391957981
+            }
+          ],
+          "update_step": 1000,
+          "lrs": [
+            0.005,
+            0.0005,
+            0.0005
+          ],
+          "summed_local_residual2": 0.8578161382096362
+        }
+      },
+      "update_guard_vs_base": {
+        "a_norm": 1.7397819600690174,
+        "b_norm": 1.7327160022616446,
+        "relative_difference": 0.6610779896006667,
+        "cosine": 0.7823836927484873,
+        "different_coordinates": 54651263
+      },
+      "gradient_guard_vs_base": {
+        "a_norm": 0.6620968913764967,
+        "b_norm": 0.6500031302860183,
+        "relative_difference": 0.410400179142137,
+        "cosine": 0.9174940138088303,
+        "different_coordinates": 97750984
+      },
+      "repeat_update": {
+        "a_norm": 1.7397819600690174,
+        "b_norm": 1.7397819600690174,
+        "relative_difference": 0.0,
+        "cosine": 0.9999999999999963,
+        "different_coordinates": 0
+      },
+      "repeat_gradient": {
+        "a_norm": 0.6620968913764967,
+        "b_norm": 0.6620968913764967,
+        "relative_difference": 0.0,
+        "cosine": 0.9999999999944433,
+        "different_coordinates": 0
+      },
+      "repeat_probe_diff": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "development",
+      "checkpoint": "/workspace/checkpoints/7693ee5da71aab7f18852372",
+      "optimizer": "muon",
+      "branches": {
+        "base": {
+          "probe_before": [
+            3.479848473278682,
+            3.496214198147927
+          ],
+          "probe_after": [
+            3.483440582139479,
+            3.498298184232514
+          ],
+          "probe_delta": [
+            0.003592108860797083,
+            0.0020839860845867086
+          ],
+          "gradient_norm_before_clipping": 0.1923828125,
+          "clip_factor": 1.0,
+          "bucket_metrics": [
+            {
+              "bucket": 0,
+              "n": 24576000,
+              "native_error_vs_mean_h2": 0.0031551975587599066,
+              "native_error_vs_mean_g2": 0.002890732750027357,
+              "local_residual2": 0.011943512488134089
+            },
+            {
+              "bucket": 1,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0014220783651141926,
+              "native_error_vs_mean_g2": 0.0012845967268789544,
+              "local_residual2": 0.005382634192289271
+            },
+            {
+              "bucket": 2,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0011804009738585293,
+              "native_error_vs_mean_g2": 0.0010382103209059285,
+              "local_residual2": 0.004453427834475228
+            },
+            {
+              "bucket": 3,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0012491052476953227,
+              "native_error_vs_mean_g2": 0.0011205741587319543,
+              "local_residual2": 0.004707639391572263
+            },
+            {
+              "bucket": 4,
+              "n": 13568256,
+              "native_error_vs_mean_h2": 0.0014207063571879785,
+              "native_error_vs_mean_g2": 0.0013423897860756838,
+              "local_residual2": 0.005007458999515724
+            },
+            {
+              "bucket": 5,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.0014357309422663765,
+              "native_error_vs_mean_g2": 0.0013815211350408343,
+              "local_residual2": 0.005237279046553759
+            },
+            {
+              "bucket": 6,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.002095393462275055,
+              "native_error_vs_mean_g2": 0.0021070148739650582,
+              "local_residual2": 0.00782424650371119
+            },
+            {
+              "bucket": 7,
+              "n": 26936832,
+              "native_error_vs_mean_h2": 0.0030169021791040937,
+              "native_error_vs_mean_g2": 0.0029936789848394136,
+              "local_residual2": 0.011907652584067363
+            }
+          ],
+          "update_step": 4000,
+          "lrs": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "summed_local_residual2": 0.22538980508376513
+        },
+        "guard": {
+          "probe_before": [
+            3.479848473278682,
+            3.496214198147927
+          ],
+          "probe_after": [
+            3.4837354021745557,
+            3.498401458805801
+          ],
+          "probe_delta": [
+            0.0038869288958736092,
+            0.0021872606578736686
+          ],
+          "gradient_norm_before_clipping": 0.2001953125,
+          "clip_factor": 1.0,
+          "bucket_metrics": [
+            {
+              "bucket": 0,
+              "n": 24576000,
+              "native_error_vs_mean_h2": 0.0027384718001367834,
+              "native_error_vs_mean_g2": 0.0028254099164727532,
+              "local_residual2": 0.010413394547881025
+            },
+            {
+              "bucket": 1,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0012309500986707723,
+              "native_error_vs_mean_g2": 0.00124972025843904,
+              "local_residual2": 0.004680912603277179
+            },
+            {
+              "bucket": 2,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0009849644974670112,
+              "native_error_vs_mean_g2": 0.0009650498153270664,
+              "local_residual2": 0.0037709664714732105
+            },
+            {
+              "bucket": 3,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.001013031061224461,
+              "native_error_vs_mean_g2": 0.001002003080250399,
+              "local_residual2": 0.003911176418301187
+            },
+            {
+              "bucket": 4,
+              "n": 13568256,
+              "native_error_vs_mean_h2": 0.0010300058770208547,
+              "native_error_vs_mean_g2": 0.001041383994577631,
+              "local_residual2": 0.0038754609956232347
+            },
+            {
+              "bucket": 5,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.0008988126444744854,
+              "native_error_vs_mean_g2": 0.0008978234521199582,
+              "local_residual2": 0.0035849231705939177
+            },
+            {
+              "bucket": 6,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.0016254269720314986,
+              "native_error_vs_mean_g2": 0.0017757302269357234,
+              "local_residual2": 0.0063557883180758445
+            },
+            {
+              "bucket": 7,
+              "n": 26936832,
+              "native_error_vs_mean_h2": 0.002657791102213837,
+              "native_error_vs_mean_g2": 0.002914207044882631,
+              "local_residual2": 0.010480468150155735
+            }
+          ],
+          "update_step": 4000,
+          "lrs": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "summed_local_residual2": 0.18791724519942726
+        },
+        "guard_repeat": {
+          "probe_before": [
+            3.479848473278682,
+            3.496214198147927
+          ],
+          "probe_after": [
+            3.4837354021745557,
+            3.498401458805801
+          ],
+          "probe_delta": [
+            0.0038869288958736092,
+            0.0021872606578736686
+          ],
+          "gradient_norm_before_clipping": 0.2001953125,
+          "clip_factor": 1.0,
+          "bucket_metrics": [
+            {
+              "bucket": 0,
+              "n": 24576000,
+              "native_error_vs_mean_h2": 0.0027384718001367834,
+              "native_error_vs_mean_g2": 0.0028254099164727532,
+              "local_residual2": 0.010413394547881025
+            },
+            {
+              "bucket": 1,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0012309500986707723,
+              "native_error_vs_mean_g2": 0.00124972025843904,
+              "local_residual2": 0.004680912603277179
+            },
+            {
+              "bucket": 2,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.0009849644974670112,
+              "native_error_vs_mean_g2": 0.0009650498153270664,
+              "local_residual2": 0.0037709664714732105
+            },
+            {
+              "bucket": 3,
+              "n": 13569024,
+              "native_error_vs_mean_h2": 0.001013031061224461,
+              "native_error_vs_mean_g2": 0.001002003080250399,
+              "local_residual2": 0.003911176418301187
+            },
+            {
+              "bucket": 4,
+              "n": 13568256,
+              "native_error_vs_mean_h2": 0.0010300058770208547,
+              "native_error_vs_mean_g2": 0.001041383994577631,
+              "local_residual2": 0.0038754609956232347
+            },
+            {
+              "bucket": 5,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.0008988126444744854,
+              "native_error_vs_mean_g2": 0.0008978234521199582,
+              "local_residual2": 0.0035849231705939177
+            },
+            {
+              "bucket": 6,
+              "n": 14158848,
+              "native_error_vs_mean_h2": 0.0016254269720314986,
+              "native_error_vs_mean_g2": 0.0017757302269357234,
+              "local_residual2": 0.0063557883180758445
+            },
+            {
+              "bucket": 7,
+              "n": 26936832,
+              "native_error_vs_mean_h2": 0.002657791102213837,
+              "native_error_vs_mean_g2": 0.002914207044882631,
+              "local_residual2": 0.010480468150155735
+            }
+          ],
+          "update_step": 4000,
+          "lrs": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "summed_local_residual2": 0.18791724519942726
+        }
+      },
+      "update_guard_vs_base": {
+        "a_norm": 3.3197979459910214,
+        "b_norm": 3.3108070739434474,
+        "relative_difference": 0.7746146530683593,
+        "cosine": 0.7008022622890762,
+        "different_coordinates": 52120390
+      },
+      "gradient_guard_vs_base": {
+        "a_norm": 0.1998123150626937,
+        "b_norm": 0.19278788868006094,
+        "relative_difference": 0.5135437535424364,
+        "cosine": 0.87341254400306,
+        "different_coordinates": 112831568
+      },
+      "repeat_update": {
+        "a_norm": 3.3197979459910214,
+        "b_norm": 3.3197979459910214,
+        "relative_difference": 0.0,
+        "cosine": 0.9999999999999964,
+        "different_coordinates": 0
+      },
+      "repeat_gradient": {
+        "a_norm": 0.1998123150626937,
+        "b_norm": 0.1998123150626937,
+        "relative_difference": 0.0,
+        "cosine": 0.9999999999970267,
+        "different_coordinates": 0
+      },
+      "repeat_probe_diff": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

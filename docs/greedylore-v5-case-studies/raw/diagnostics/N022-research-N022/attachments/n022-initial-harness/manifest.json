@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N022",
+  "commit_sha": "a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "cpu2-initial.log",
+      "sha256": "48e71bed4831b752e3921b318227bd2b2afd02b95e53ac843d382e55a8ea2c40",
+      "size_bytes": 3488
+    },
+    {
+      "name": "selfcheck-initial.py",
+      "sha256": "fe85653b99649beff89d970f59d3ee91a72f197cd0d86400a27669e3d7bae47f",
+      "size_bytes": 9562
+    }
+  ],
+  "mode": "research",
+  "node_id": "N022",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n022-initial-harness"
+}

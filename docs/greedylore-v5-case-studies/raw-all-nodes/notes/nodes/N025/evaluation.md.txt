@@ -1,0 +1,24 @@
+# Evaluation N025
+
+Selected Research SHA: `9c1c218ca5550ae0167d8dabca899ada9cfe4fb9`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | 9c1c218ca5550ae0167d8dabca899ada9cfe4fb9 | research:N025 | regressed | 1.590667558091935 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | — | [attempts/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9.json](../../../attempts/9c1c218ca5550ae0167d8dabca899ada9cfe4fb9.json) |
+| engineering | 4a6feade972d443f0054b462d27219f24c3a6362 | engineering:N025 | improved | 1.6020941737625918 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 6733f36f8ef04ca99ea461bb5561b5c2:improved | [attempts/4a6feade972d443f0054b462d27219f24c3a6362.json](../../../attempts/4a6feade972d443f0054b462d27219f24c3a6362.json); [eval_logs/4a6feade972d443f0054b462d27219f24c3a6362/6733f36f8ef04ca99ea461bb5561b5c2](../../../eval_logs/4a6feade972d443f0054b462d27219f24c3a6362/6733f36f8ef04ca99ea461bb5561b5c2) |
+| engineering | feb0fa088df5035e63347c5cba42cdfb1b79ca16 | engineering:N025 | improved | 1.6411110216962925 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | c72d4bca9a6d45a7a781beaaef85f520:improved | [attempts/feb0fa088df5035e63347c5cba42cdfb1b79ca16.json](../../../attempts/feb0fa088df5035e63347c5cba42cdfb1b79ca16.json); [eval_logs/feb0fa088df5035e63347c5cba42cdfb1b79ca16/c72d4bca9a6d45a7a781beaaef85f520](../../../eval_logs/feb0fa088df5035e63347c5cba42cdfb1b79ca16/c72d4bca9a6d45a7a781beaaef85f520) |
+
+Hardware comparison warnings (cross_topology / 跨拓扑比较):
+
+- `feb0fa088df5035e63347c5cba42cdfb1b79ca16`: topology_fingerprint differs from the baseline.
+- `feb0fa088df5035e63347c5cba42cdfb1b79ca16`: numa_nodes differ from the baseline.
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| 9c1c218ca5550ae0167d8dabca899ada9cfe4fb9 | — | — | — | — | measured | fixed_root_reference_unavailable |
+| 4a6feade972d443f0054b462d27219f24c3a6362 | 2.1145216423940463 | 1.9110067078522859 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| feb0fa088df5035e63347c5cba42cdfb1b79ca16 | 2.16601797183893 | 1.9575467049021742 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

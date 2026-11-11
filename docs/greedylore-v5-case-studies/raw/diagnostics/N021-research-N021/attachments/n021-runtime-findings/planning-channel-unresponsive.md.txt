@@ -1,0 +1,63 @@
+---
+creator: research-N021
+created: 2026-10-29T22:58:00Z
+commit: 5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e
+type: experiment
+claim: Host planning requests have returned no reply during N021 startup; repair or restore the trusted request service before registration or experiments.
+status: untested
+confidence: medium
+evidence:
+  attempt: null
+  verified: false
+based_on: []
+touched: [autoresearch node planning acquire, notes/toolkit/workflow_research.md]
+tags: [infra, trusted-channel, planning, N021]
+---
+
+# Planning channel: no reply before candidate registration
+
+## Context
+
+N021 is host-bound research in REFINE mode. AGENTS.md, role, workflow rules/research supplement and command/evaluation/semantic references were read. Saved `autoresearch research status --node N021` reports jobs={}, no development iterations, no selected candidate, publication not_started. Initial Worktree is clean at bootstrap5b9a4b0; no code changes, registration or experiments occurred.
+
+## Result
+
+`autoresearch node planning acquire --wait` was invoked at approximately22:50UTC2026-10-29. It returns no stdout/stderr and remains running after successive terminal waits through22:58UTC. The live terminal session is57878 (PID290 in this session's namespace). A first invocation's terminal handle was accidentally omitted from reporting; that processPID271 was stopped. Two additional acquire calls without --wait also produced no reply; they were stopped at approximately22:55UTC (PIDs450/476). No token or busy response was observed from any call. Duplicate attempts were unhelpful; do not repeat them to wait.
+
+The public trusted.sock exists and has mtime22:50UTC. Local `research status` works. A single diagnostic read of N020's public log at22:57UTC shows all Final components terminal but a continuing combined-publication wait. This is correlated context only, not proof of a shared lock or server failure. Public workflow_worker.err contains an older N008 diagnostic-authentication error; it does not explain this occurrence.
+
+## Mechanism and uncertainty
+
+The supported observation is absence of a reply, not an explicit host error. CLI source shows acquire without --wait would print a busy response if returned; both forms wait inside the trusted request path here. Root cause, request acceptance and any planning lease ownership remain unknown. Do not touch private host state, restart host workers, bypass planning, or launch independent GPU work. Required register-before-implementation constraint remains in force.
+
+## What did not work
+
+- Terminal waits on the original pending acquisition produced no output.
+- Extra acquisition requests without --wait also produced no output and were stopped. This does not establish that the server rejected or never accepted them.
+- Local/public reads helped prepare research but do not substitute for host registration.
+
+## Research preparation retained
+
+`/tmp/research-N021/registration-draft.json` contains a complete proposed origin/design/overlap review without planning_token. Proposed Parent N019 Research SHA46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c; this is a proposal pending acquisition/current-registry review, not a registered choice. The candidate pools neighboring quotas from one-of-four to two-of-eight at25% density and the same per128-coordinate scale; packet32bytes versus parent28. Predictions are saved before implementation/results. N000-N020 deltas, N019 Research/Engineering/handover, N016/N017 handovers and summaries were consulted. Literature precedents are cited in the draft; no primitive novelty is claimed.
+
+## Next
+
+1. Pre-registration: retrieve output from the existing planning terminal if still alive. After interruption, run `autoresearch research status --node N021`, reacquire planning if needed and reread current registry. Do not reset budgets, claim another Node or register duplicate research.
+2. Once planning returns: inspect current registry for any new overlap, checkout eligible Parent Research SHA in the same Worktree, verify clean state, fill returned planning_token in draft and register through the task command.
+3. Before managed training/timing: apply applicable runtime compatibility patch and commit, or verify the chosen Parent already contains both fixes using reverse-apply check. N019 reports fixes inherited from2028831; verify rather than claiming new runtime contribution.
+4. Upstream host action if the channel remains stalled: inspect trusted request worker/dispatch and publication locks for the public trusted.sock. Host-only repair is required if service is unresponsive; the Researcher has not modified those facilities. The old N008 error is not attributed as the cause.
+
+## References
+
+- notes/toolkit/workflow_rules.md
+- notes/toolkit/workflow_research.md
+- notes/toolkit/references/research_commands.md
+- notes/nodes/N019/research_analysis_v1.md
+- notes/nodes/N019/engineering_analysis_v1.md
+- /tmp/research-N021/registration-draft.json
+
+This scratch note is not a published shared record. Shared publication must use task commands; no shared notes or index were directly edited.
+
+## Update
+
+At approximately22:59UTC the existing planning terminal completed successfully with status acquired. The delay resolved without an agent-side host repair. Registration n021-register was submitted afterward; its reply remains pending. The earlier symptom is retained, but permanent channel failure is not established.

@@ -1,0 +1,63 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "6d0a26bc446f67f32552c9ca5b3f0a13ef882896ca1e5495f8f7f955305b790a",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N008/research.json",
+    "notes/nodes/N004/research_analysis_v1.json",
+    "code/2a267e633f1cd1be4c9d696e95b8edd9c2946a99/comm_hooks/power_track_hook.py",
+    "code/a6b554b319827f64b9d4792096f51cde724701f4/comm_hooks/power_track_hook.py",
+    "code/a6b554b319827f64b9d4792096f51cde724701f4/method_policy.py",
+    "code/a6b554b319827f64b9d4792096f51cde724701f4/optimizer/muon.py",
+    "eval_logs/2a267e633f1cd1be4c9d696e95b8edd9c2946a99/n008-complete1/quality-result.json",
+    "eval_logs/a6b554b319827f64b9d4792096f51cde724701f4/n008-train2/quality-result.json",
+    "eval_logs/2a267e633f1cd1be4c9d696e95b8edd9c2946a99/n008-channel-probe1/records/n008-channel-probe1/results/channel-probe.json",
+    "eval_logs/2a267e633f1cd1be4c9d696e95b8edd9c2946a99/n008-late-channel-probe1/records/n008-late-channel-probe1/results/channel-probe.json",
+    "eval_logs/a6b554b319827f64b9d4792096f51cde724701f4/final-6384dba6e42adaad158df1ae172f1999/timing-result.json",
+    "eval_logs/a6b554b319827f64b9d4792096f51cde724701f4/final-6384dba6e42adaad158df1ae172f1999/timing/evaluation_context.json",
+    "eval_logs/a6b554b319827f64b9d4792096f51cde724701f4/final-502a420baaec922d2fb6511ce8e14b4e/quality-result.json",
+    "eval_logs/a6b554b319827f64b9d4792096f51cde724701f4/final-8cd833e11e2c9e2445f08f2c7c612392/quality-result.json",
+    "diagnostics/N008-research-v1/records/n008-selected-state-channels-02/record.json",
+    "diagnostics/N008-research-v1/records/n008-selected-state-channels-02/results/selected-state-channels.json",
+    "diagnostics/N008-research-v1/records/n008-selected-state-channels-02/scripts/selected_state_channels.py"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From an early and a late saved state, restore complete model, optimizer, EF, Q, RNG and original-stream position. Compare the existing range weights 0, 0.25 and 1 with full coefficients through a bounded continuation at the original batch size, allowing each branch’s state to evolve independently. Measure prespecified separate training-probe loss, realized updates and residual delivery across multiple updates. Consistent delayed improvement would support useful deferred information; persistence of mixed or reversed ordering would favor state/probe dependence.",
+      "id": "Q1",
+      "importance": "The completed quality ordering and immediate probe ordering disagree, and coefficient-EF effects reverse across probe populations. Resolving delayed benefit versus state adaptation or probe variability determines whether the coverage compromise is an explanatory research target. Sources: evidence/notes/nodes/N008/research.json; diagnostics/N008-research-v1/records/n008-selected-state-channels-02/results/selected-state-channels.json.",
+      "question": "Does partial range EF improve subsequent learning through deferred information despite its inferior immediate probes at the selected final state?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N004 Q2 is narrowed: direct range EF and coefficient EF have separable effects. The selected method’s own state confirms the coverage compromise, while coefficient delivery helps saved-half probes and hurts separate training probes at fixed quarter-weight range. A uniformly beneficial EF channel is therefore unsupported. Sources: evidence/notes/nodes/N004/research_analysis_v1.json; diagnostics/N008-research-v1/records/n008-selected-state-channels-02/results/selected-state-channels.json.",
+    "Complete direct suppression misses the original parent-quality prediction; partial suppression produces a modest better-quality point while preserving all recorded numeric gates and the parent-cost bound. Better immediate raw coverage and smaller residual magnitude alone do not explain this revision’s benefit. Sources: evidence/notes/nodes/N008/research.json; evidence/eval_logs/2a267e633f1cd1be4c9d696e95b8edd9c2946a99/n008-complete1/quality-result.json; evidence/eval_logs/a6b554b319827f64b9d4792096f51cde724701f4/n008-train2/quality-result.json; diagnostics/N008-research-v1/records/n008-selected-state-channels-02/results/selected-state-channels.json."
+  ],
+  "node_id": "N008",
+  "practical_verdict": "solved",
+  "problem_ref": "N004:Q2",
+  "question": "Can suppressing incoming EF in current range construction, while retaining its full coefficient delivery and continuous residual recurrence, improve rank8 warm-started PowerSGD quality without added communication?",
+  "research_sha": "a6b554b319827f64b9d4792096f51cde724701f4",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "656a7b2c6ff92fa863cce1d05e0e3539d9ac752470b2910629af974a12802143",
+      "path": "nodes/N008/engineering_analysis_v1.md",
+      "record_path": "nodes/N008/engineering_analysis_v1.json",
+      "sha256": "824e9c51452066e88f90e52fa80bc12f506acf23bdb44163a3f0e06bbdbc6c33"
+    },
+    "research_analysis": {
+      "document_sha256": "ec5650213ce2b0635a63959309d432f3876df8aeb3467de6987dcbba49558c3c",
+      "path": "nodes/N008/research_analysis_v1.md",
+      "record_path": "nodes/N008/research_analysis_v1.json",
+      "sha256": "3ce2afe7f6d327666ddf95698e4d059c688f7f98d524c914b78b76268480f797"
+    },
+    "spec": {
+      "path": "nodes/N008/spec.md",
+      "sha256": "da9bbf5cd760f89ea9fa1cca30659ee5b33335f7ddffddd088bc3cd3a9956a1c"
+    }
+  },
+  "version": 1
+}

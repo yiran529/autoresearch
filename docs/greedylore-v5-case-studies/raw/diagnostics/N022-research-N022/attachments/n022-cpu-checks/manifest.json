@@ -1,0 +1,52 @@
+{
+  "agent_id": "research-N022",
+  "commit_sha": "a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "cpu2.log",
+      "sha256": "63ce2870109279f2b32984d72c3c09234b710ea43c15752cc8392c11d69c2a81",
+      "size_bytes": 460
+    },
+    {
+      "name": "cpu4.log",
+      "sha256": "07c042ab70d3f6eff7f8ceaeacb23d855d256fb5896654162a9bb95f9d13943f",
+      "size_bytes": 920
+    },
+    {
+      "name": "integration.log",
+      "sha256": "ef081cb174d3826dd428bb7e73d8c171e9025779638db7b838202fdb003232ea",
+      "size_bytes": 211
+    },
+    {
+      "name": "integration_check.py",
+      "sha256": "8a738332932253e0e53cf48fac5b4b8bca066dfa71ac7ba086eff291f1ee1afc",
+      "size_bytes": 4193
+    },
+    {
+      "name": "mechanism-plan.txt",
+      "sha256": "c1397d425890079afb81e7248afb6270be66a19e177598da16d50cd6920ad0cf",
+      "size_bytes": 3671
+    },
+    {
+      "name": "selfcheck.py",
+      "sha256": "cc085cf0b534e2db98acdc4ef79e1d4eb25a3f85475be8ea82fabb1cb404127d",
+      "size_bytes": 9299
+    },
+    {
+      "name": "unit.log",
+      "sha256": "57b10322d8a289bcffafa244683e7a0aa6bdee20f89f94162b53b8fd498f06b8",
+      "size_bytes": 186
+    },
+    {
+      "name": "verification-current.txt",
+      "sha256": "c70f599b0309c0ee3491664bcc52839fae525b9d2d9ce94189cfdfa47687d04f",
+      "size_bytes": 2086
+    }
+  ],
+  "mode": "research",
+  "node_id": "N022",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n022-cpu-checks"
+}

@@ -1,0 +1,3 @@
+# Runtime note bundle
+
+- [Preserve residuals when widening](subnormal-guard-cast.md): measured CUDA conversion defect and a scoped repair; published through the task evidence archive, with the host-owned Node index as the shared entry point.

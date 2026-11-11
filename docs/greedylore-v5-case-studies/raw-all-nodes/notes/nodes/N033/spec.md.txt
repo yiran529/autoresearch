@@ -1,0 +1,188 @@
+node_id: N033
+parent_node: N024
+parent_commit: a8c72f04ac1e59d1a450123a99a46afef7997eb5
+base_commit: a8c72f04ac1e59d1a450123a99a46afef7997eb5
+hypothesis: N024 omission dominates its value-rounding error. At exactly32bytes per128
+  coordinates, eight13-bit top5of16 support ranks plus forty3-bit values and one32-bit
+  scale fit256bits. Their lower precision may be worthwhile on moderately spread inputs;
+  actual decoded-error selection retains top4Q4 for outlier-dominated inputs. This
+  expands rate-distortion choices without extra transport or history.
+selection_rationale: Select eligible N024 Research a8c72f04ac1e59d1a450123a99a46afef7997eb5.
+  Its Research Analysis v1 establishes roughly9-10percent conditional error gain from
+  quota pooling, development3.505398, transfer3.603937 and vision75.66percent, but
+  mixed immediate-loss ordering. N025/28/29 coefficient refinements give much smaller
+  total-error gains. Testing increased selected count under a precision tradeoff addresses
+  a different limitation from further quota pooling.
+delta: Same32byte packet and FP32 EF. Compare parent top4of16 signedQ4 max/7 to top5of16
+  signedQ3 max/3 using exact native-FP32 residuals and ordered FP64 SSE. Alternative
+  packs8x13bit colex supports in bytes0:13 and40x3bit codes in bytes13:28. Negative
+  scale sign tags alternative; parent format positive. Guard strict, ties parent.
+  No new collective or predictor. JointSQ CVPR2024 and Qsparse-local-SGD NeurIPS2019
+  establish joint sparsification/quantization; claim limited to equal-wire dual-format
+  construction and evidence, not invention of joint allocation or EF.
+risk: Fifth coefficients may add little energy; max/3 quantization may be too coarse.
+  Guard adds scoring and codec costs. Worker cancellation can reverse local improvement,
+  and nonlinear Muon can reverse loss ordering. Mode decisions may be unstable; local
+  gains need not translate to final quality. Decode tables and divergent modes may
+  dominate timing.
+falsification_criteria: Any format, padding, residual, rank-mean or dtype failure
+  invalidates implementation. Predict at least2percent local composed SSE reduction
+  and1percent aggregate gain at compression onset and development endpoint; below0.5percent
+  local gain weakens relevance. Predict passing fixed1.05 dense-relative quality,
+  target development<=3.51. Predict standardized timing within20percent of historical
+  N024115.259/122.048ms BF16/FP32, with cross-topology limits. Quality and runtime
+  assessed separately.
+analysis_refs:
+  parent_research: nodes/N024/research_analysis_v1.md
+  parent_engineering: nodes/N024/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Inspected N000-N032 Spec deltas, N024 Research/Engineering and handover,
+    summaries and N030/31/32 active/completed designs. N021/24/31 keep25percent slots
+    and pool quotas; N025/28/29 refine precision/lattice/scale at32slots; N030 changes
+    partition; N032 adds constant channel; N022 predictor and N023/27 basis union
+    differ. No registered method adapts selected count versus bitwidth at equal packet
+    bytes. Primary search JointSQ CVPR2024 and Qsparse-local-SGD arxiv1906.02367 shows
+    established joint allocation; bounded construction/integration claim only.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+  - nodes/N012/spec.md
+  - nodes/N013/spec.md
+  - nodes/N014/spec.md
+  - nodes/N015/spec.md
+  - nodes/N016/spec.md
+  - nodes/N017/spec.md
+  - nodes/N018/spec.md
+  - nodes/N019/spec.md
+  - nodes/N020/spec.md
+  - nodes/N021/spec.md
+  - nodes/N022/spec.md
+  - nodes/N023/spec.md
+  - nodes/N024/spec.md
+  - nodes/N025/spec.md
+  - nodes/N026/spec.md
+  - nodes/N027/spec.md
+  - nodes/N028/spec.md
+  - nodes/N029/spec.md
+  - nodes/N030/spec.md
+  - nodes/N031/spec.md
+  - nodes/N032/spec.md
+research_intent:
+  problem_ref: null
+  question: Can a guarded equal-wire choice between top4of16 Q4 and top5of16 Q3 trade
+    precision for less omission, improving sparse gradient reconstruction while retaining
+    fixed-gate quality and practical runtime?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N033/research.json:
+    iterations[0].design (sha256 7340a664a816fec83ec8d2bb1460c0cac19e467b3303080b7f095364e2ccad74)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N033/research.json: iterations[0].design (sha256 7340a664a816fec83ec8d2bb1460c0cac19e467b3303080b7f095364e2ccad74)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Property-based refinement of N024 equal-wire representation,
+    not an answer to Q1 about independently evolving top2of8 versus top4of16 histories.
+    Conditional matched-H diagnostics will be labeled as such. This expands sparsity
+    density at the expense of precision while keeping parent option available.
+  engineering_review: 'Read N024 Engineering Analysis v1: global read-only support
+    table helped paired decoding, while split-two regressed BF16. Reuse global read-only
+    table placement for both finite support tables; retain four-coordinate decode
+    threads and IEEE arithmetic. Parent already includes both runtime compatibility
+    changes: reverse patch check passes. Preserve recipes, seeds, optimizer and prefixes;
+    no algorithmic credit for runtime fixes.'
+parent_handover:
+  path: nodes/N024/handover.json
+  sha256: 65ecc868aac351abb7081fc7a1674f7f66e5bbcb52d3b21e8473614130a0342c
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 4b3d7f214f7d75043f4082a75fbae2e79d5904bd3a4b78a0c7be586fae3e9ec1
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N024/research.json
+    - code/a8c72f04ac1e59d1a450123a99a46afef7997eb5/comm_hooks/sparse_q4_hook.py
+    - code/a8c72f04ac1e59d1a450123a99a46afef7997eb5/method_policy.py
+    - diagnostics/N024-research-N024/attachments/n024-locked-geometry/support-budget.txt
+    - eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset
+    - eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint
+    - eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/quality-result.json
+    - eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/quality-result.json
+    - eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/quality-result.json
+    - eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing-result.json
+    - eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/evaluation_context.json
+    - notes/nodes/N021/research_analysis_v1.md
+    - notes/nodes/N021/engineering_analysis_v1.md
+    - diagnostics/N024-research-v1/records/n024-analyzer-update-onset-01/record.json
+    - diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/record.json
+    - diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results/update-v2-onset.json
+    - diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results/update-v2-development.json
+    - diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results/update-v2-transfer.json
+    follow_up_questions:
+    - discriminator: 'Branch the existing two support rules from the shared step-1000
+        checkpoint for a short prespecified continuation on the exact subsequent training
+        stream and formal batch size. Restore matching model, optimizer, scheduler,
+        RNG and bucket layout; let each branch retain its own EF and optimizer history.
+        Compare early and later loss on locked separate probes, alongside reconstruction
+        error and residual divergence, with an identical-rule repeat control. Sources:
+        code/a8c72f04ac1e59d1a450123a99a46afef7997eb5/diagnostic_checkpoint.py; evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/checkpoints/llama130m_muon/step-00001000/manifest.json.'
+      id: Q1
+      importance: 'Consistent fidelity gains coexist with mixed immediate-loss effects
+        and very small favorable historical language differences. A sustained advantage
+        would strengthen quota relaxation as a learning-relevant design principle;
+        disappearance or reversal would favor conditional update redistribution as
+        the explanation. Sources: evidence/notes/nodes/N024/research.json; diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results/update-v2-onset.json;
+        diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results/update-v2-development.json.'
+      question: Does the equal-byte four-of-sixteen rule produce a sustained quality
+        advantage over two-of-eight when their residual and optimizer histories evolve
+        independently?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - "N024 extends the quota-pooling investigation beyond N021\u2019s packet-size\
+      \ premium: a larger support family achieves approximately 9\u201310% lower conditional\
+      \ reconstruction error at the same packet size, while meeting the registered\
+      \ quality and cost predictions. This establishes a feasible additional representation\
+      \ tradeoff, without establishing a new compression primitive or statistically\
+      \ superior parent frontier. Sources: evidence/diagnostics/N024-research-N024/attachments/n024-locked-geometry/support-budget.txt;\
+      \ evidence/notes/nodes/N024/research.json; evidence/notes/nodes/N021/research_analysis_v1.md."
+    - 'Independent interventions narrow the link between quota fidelity and learning:
+      six geometric improvements produce substantial actual-update changes, yet immediate
+      fresh-probe loss favors each rule three times. Exact repeat controls and endpoint
+      reversals without clipping preserve the representation result while rejecting
+      uniform immediate-loss ordering for the tested states. The inherited question
+      about independently evolving histories remains open. Sources: diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results/update-v2-onset.json;
+      diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results/update-v2-development.json;
+      diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results/update-v2-transfer.json;
+      evidence/notes/nodes/N021/research_analysis_v1.md.'
+    node_id: N024
+    practical_verdict: solved
+    problem_ref: null
+    question: Can combinatorial support coding make a larger local sparsity quota
+      improve the quality-cost tradeoff without increasing the parent packet size?
+    research_sha: a8c72f04ac1e59d1a450123a99a46afef7997eb5
+    sources:
+      engineering_analysis:
+        document_sha256: 01d5f7d5d012ac6b87e9b36acc14c71ad6add63cce1a8719a1664e516052e3f3
+        path: nodes/N024/engineering_analysis_v1.md
+        record_path: nodes/N024/engineering_analysis_v1.json
+        sha256: 53a4c606e9b038f6c5574402f68a988a002796b042651c59e876fca3705c432f
+      research_analysis:
+        document_sha256: da1dadc60d4a66a9619840fd94fb3b2bbe3e70055f7a54411c4aba87d238c73a
+        path: nodes/N024/research_analysis_v1.md
+        record_path: nodes/N024/research_analysis_v1.json
+        sha256: 1047ca273911b27bec1500e0c389f6cc3abac66ce490d85820ee566eda5ec397
+      spec:
+        path: nodes/N024/spec.md
+        sha256: 4857f7013cd22f75c0f67b8ce1eb7415d89e0d75a72777076d4cee6e471c2113
+    version: 1

@@ -1,0 +1,47 @@
+{
+  "commit_hash": "a14aeb5bce87326fe6f47419415640c964b916f8",
+  "agent_id": "research-N033",
+  "title": "Staged Research",
+  "score": null,
+  "status": "crashed",
+  "parent_hash": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "timestamp": "2026-10-31T03:41:44.974589+00:00",
+  "feedback": "Development/transfer incomplete; see research.json",
+  "metadata": {
+    "base_commit": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+    "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+    "max_infra_retries": 0,
+    "mode": "research",
+    "node_id": "N033",
+    "node_type": "research",
+    "quality_anchor": null,
+    "submission_hash": "5769847821a78f04882ca6fdbf079e11b910671394cd77c760f74c47eb44c23d",
+    "timing_declaration": {
+      "period_steps": 1
+    },
+    "staged_research": true,
+    "budget_class": "real",
+    "evidence_paths": [
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-9f18c4913bc80fc82bed1c9a3617a18a",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-9f954236bdc51647c23d0a0905102c95",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-fea1521e5ee13c66620012d1376f9477",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-complete3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-cuda-check3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-early3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-endpoint3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-onset3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-guard-endpoint3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-onset3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-timing3",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-conversion-cause2",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-conversion-sign-cause2",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-cuda-check2",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-early2",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-prefix-recovery1",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-prefix1"
+    ],
+    "performance_eligible": false,
+    "scores": {},
+    "failure_class": "candidate"
+  }
+}

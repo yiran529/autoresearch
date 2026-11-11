@@ -1,0 +1,58 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/split2.py"
+  ],
+  "candidate_sha": "c4bb520f21d88037ad023425c84930beb3ed659d",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/code/c4bb520f21d88037ad023425c84930beb3ed659d",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace",
+  "diagnostic_id": "N024-engineer-E0022/n024-e-split2-check-cost",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793345196.0634966,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N024",
+  "owner_agent_id": "engineer-E0022",
+  "queue_seconds": 203.16825376683846,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/record.json",
+  "record_ref": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/record.json",
+  "request_id": "n024-e-split2-check-cost",
+  "requested_at": 1793344982.6806626,
+  "research_sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results",
+  "runtime_seconds": 9.828921208158135,
+  "scripts_dir": "/tmp/coral-engineer/ce307b979ceeabf967c15af60ef90a5d/engineer-E0022/diagnostics",
+  "started": true,
+  "started_at": 1793345186.232141,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/stderr.log",
+  "stderr_tail": "f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:63: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  funcs=[(old,lambda:a.decode_cuda(recv,out,4)),(new,lambda:c.decode_cuda(recv,out,4))]\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:56: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  p=a.encode_cuda(g,e); recv=p.repeat(4); out=torch.empty_like(g)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:60: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  for _ in range(3): a.decode_cuda(recv,out,4); c.decode_cuda(recv,out,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:63: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  funcs=[(old,lambda:a.decode_cuda(recv,out,4)),(new,lambda:c.decode_cuda(recv,out,4))]\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:60: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  for _ in range(3): a.decode_cuda(recv,out,4); c.decode_cuda(recv,out,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:63: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  funcs=[(old,lambda:a.decode_cuda(recv,out,4)),(new,lambda:c.decode_cuda(recv,out,4))]\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:63: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  funcs=[(old,lambda:a.decode_cuda(recv,out,4)),(new,lambda:c.decode_cuda(recv,out,4))]\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:66: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  ga=torch.empty_like(g); a.decode_cuda(recv,ga,4); c.decode_cuda(recv,out,4); exact(ga,out)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:66: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  ga=torch.empty_like(g); a.decode_cuda(recv,ga,4); c.decode_cuda(recv,out,4); exact(ga,out)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:66: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  ga=torch.empty_like(g); a.decode_cuda(recv,ga,4); c.decode_cuda(recv,out,4); exact(ga,out)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/workspace/experiments/split2.py:66: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  ga=torch.empty_like(g); a.decode_cuda(recv,ga,4); c.decode_cuda(recv,out,4); exact(ga,out)\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

@@ -1,0 +1,5 @@
+{
+  "original_kernel_sha256": "fc293204612b2fc69b01be7560267717965c076edfa3add06b92fc47840b1da3",
+  "fixed_kernel_sha256": "c1451fa5c57bdc92bd99d5b59e6d19f38eca90eac362384b02b5e3760ee40cfd",
+  "intervention": "Only replace implicit FP32-to-FP64 conversion by explicit non-FTZ cvt.f64.f32 in decoded-residual SSE; candidate files/checkpoints untouched."
+}

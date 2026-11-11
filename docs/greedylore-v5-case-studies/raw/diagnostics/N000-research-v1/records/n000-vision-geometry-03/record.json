@@ -1,0 +1,51 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "experiments/vision_probe.py",
+    "--output",
+    "results/vision_probe_followup.json"
+  ],
+  "cwd": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/workspace",
+  "diagnostic_id": "N000-research-v1/n000-vision-geometry-03",
+  "evidence_hash": "b62ca0ba42096918834de4a36cee2ae89fc1e97e41d75eea297b42daf184429a",
+  "exit_code": 0,
+  "finished_at": 1793105698.357277,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N000",
+  "queue_seconds": 104.99236795911565,
+  "record_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-03/record.json",
+  "record_ref": "diagnostics/N000-research-v1/records/n000-vision-geometry-03/record.json",
+  "request_id": "n000-vision-geometry-03",
+  "requested_at": 1793105581.2120812,
+  "research_sha": "5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e",
+  "results_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-03/results",
+  "runtime_seconds": 12.10289020696655,
+  "started": true,
+  "started_at": 1793105686.2476802,
+  "status": "completed",
+  "stderr_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-03/stderr.log",
+  "stderr_tail": "WARNING:__main__:\n*****************************************\nSetting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n*****************************************\n",
+  "stdout_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-03/stdout.log",
+  "stdout_tail": "0.18071076507144485,\n      \"b_norm\": 0.1431324529857039,\n      \"cosine\": 0.5922223995398066,\n      \"norm_ratio_a_over_b\": 1.2625422208721195,\n      \"relative_difference_to_b\": 1.0481418300670207\n    },\n    \"exact_scores_vs_original\": {\n      \"a_norm\": 0.18071076507144485,\n      \"b_norm\": 0.15904108334043543,\n      \"cosine\": 0.6568089757915679,\n      \"norm_ratio_a_over_b\": 1.1362521008777609,\n      \"relative_difference_to_b\": 0.8935701805747482\n    }\n  },\n  \"update_comparisons\": {\n    \"original_vs_dense\": {\n      \"a_norm\": 0.001200208313998509,\n      \"b_norm\": 0.0012002760849888037,\n      \"cosine\": 0.9183647545325675,\n      \"norm_ratio_a_over_b\": 0.9999435371652052,\n      \"relative_difference_to_b\": 0.40405608419924255\n    },\n    \"exact_scores_vs_dense\": {\n      \"a_norm\": 0.0011991998121790592,\n      \"b_norm\": 0.0012002760849888037,\n      \"cosine\": 0.9138476646044841,\n      \"norm_ratio_a_over_b\": 0.9991033122935591,\n      \"relative_difference_to_b\": 0.4149108684241635\n    },\n    \"exact_scores_vs_original\": {\n      \"a_norm\": 0.0011991998121790592,\n      \"b_norm\": 0.001200208313998509,\n      \"cosine\": 0.9265732530349332,\n      \"norm_ratio_a_over_b\": 0.9991597276841968,\n      \"relative_difference_to_b\": 0.3830546197292612\n    }\n  },\n  \"ef_cancellation\": [\n    {\n      \"bucket\": 0,\n      \"mean_local_norm_squared\": 0.00788191519677639,\n      \"global_mean_norm_squared\": 0.0019731521606445312,\n      \"cancellation_ratio\": 0.25033918023109436\n    },\n    {\n      \"bucket\": 1,\n      \"mean_local_norm_squared\": 0.09688767790794373,\n      \"global_mean_norm_squared\": 0.02435518056154251,\n      \"cancellation_ratio\": 0.2513754069805145\n    },\n    {\n      \"bucket\": 2,\n      \"mean_local_norm_squared\": 0.016656138002872467,\n      \"global_mean_norm_squared\": 0.004153129644691944,\n      \"cancellation_ratio\": 0.24934528768062592\n    }\n  ],\n  \"layout_validation\": \"Stable DDP reducer; bucket lengths and every saved grouped basis shape checked; vision checkpoint has no saved parameter-order guard\",\n  \"limitations\": [\n    \"Saved final training batch reused; no fresh held-out task-loss probe\",\n    \"Only one checkpoint, ordinary phase 480 of gap 1200\",\n    \"Matched LR intervention uses final training epoch positive rates, because saved post-scheduler rates are zero\",\n    \"FP32 exact geometry is an offline comparator, not an implementable cheap policy\"\n  ],\n  \"implementation\": [\n    {\n      \"name\": \"module.layer4.1.conv2.weight\",\n      \"norm_squared\": 0.0032842508517205715,\n      \"error_squared\": 0.0024803336709737778\n    },\n    {\n      \"name\": \"module.layer4.1.conv1.weight\",\n      \"norm_squared\": 0.016701433807611465,\n      \"error_squared\": 0.012748255394399166\n    },\n    {\n      \"name\": \"module.layer4.0.shortcut.0.weight\",\n      \"norm_squared\": 6.27098634140566e-05,\n      \"error_squared\": 3.333922359161079e-05\n    },\n    {\n      \"name\": \"module.layer4.0.conv2.weight\",\n      \"norm_squared\": 0.015030289068818092,\n      \"error_squared\": 0.01155867986381054\n    },\n    {\n      \"name\": \"module.layer4.0.conv1.weight\",\n      \"norm_squared\": 0.007304762490093708,\n      \"error_squared\": 0.005704171489924192\n    },\n    {\n      \"name\": \"module.layer3.1.conv2.weight\",\n      \"norm_squared\": 0.005195619538426399,\n      \"error_squared\": 0.003286044578999281\n    },\n    {\n      \"name\": \"module.layer3.1.conv1.weight\",\n      \"norm_squared\": 0.0065595852211117744,\n      \"error_squared\": 0.004330811090767384\n    },\n    {\n      \"name\": \"module.layer3.0.conv2.weight\",\n      \"norm_squared\": 0.00584621075540781,\n      \"error_squared\": 0.00380084291100502\n    },\n    {\n      \"name\": \"module.layer3.0.conv1.weight\",\n      \"norm_squared\": 0.001678702188655734,\n      \"error_squared\": 0.0011037923395633698\n    }\n  ],\n  \"basis_cross_rank_max_absolute_differences\": [\n    0.0,\n    0.0,\n    0.0,\n    0.0,\n    0.0,\n    0.0,\n    0.0\n  ],\n  \"fresh_basis_intervention\": \"Hold H=mean(g+EF) fixed; reconstruct using exact top-r energies in a full SVD basis newly generated from mean(g), as the existing refresh operation constructs it; EF is deliberately held fixed to isolate basis replacement.\"\n}\n",
+  "timeout": 600.0
+}

@@ -1,0 +1,73 @@
+---
+creator: research-N022
+created: 2026-10-30T01:49:14+00:00
+commit: a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a
+type: experiment
+claim: "Explicit non-FTZ FP32-to-FP64 conversion repairs the tested native residual-SSE guard cases in the managed CUDA environment."
+status: confirmed
+confidence: high
+evidence:
+  attempt: a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a
+  verified: true
+  diagnostic: n022-subnormal-probe
+based_on:
+  - eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-guarded-cuda-check
+  - eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-subnormal-probe
+touched: [comm_hooks/guarded_predictor_hook.py]
+tags: [runtime, cuda, subnormal, sse, correctness]
+---
+
+# Preserve residuals when widening: 11 packet failures become zero in 48 cases
+
+## Context
+
+N022 explores a guarded common predictor plus SparseQ4-EF. Candidate a828a159 forms native FP32 remainders and compares their block SSE in FP64. CPU scalar, two/four-rank and checkpoint checks passed. Its first from-scratch trajectory paused after the fixed 1000-update dense prefix, before compressed training. A managed four-rank CUDA self-check then failed. This is a candidate implementation defect; it is not a host-classified infrastructure failure or an algorithmic contribution from the required checkpoint/Git-less compatibility patch.
+
+This private note is published through an evidence archive under the assignment's task-command publication rule. The host owns the shared Node index; no historical notes/index or observations are edited.
+
+## Result
+
+| Execution | Mode and scope | Outcome |
+| --- | --- | --- |
+| n022-guarded-cuda-check | Four-rank synthetic CUDA | `AssertionError: (torch.float32, 3, 'subnormal', 'CUDA packet')`; runtime 6.988857 seconds. |
+| n022-subnormal-probe | Single-GPU controlled kernel intervention, 48 BF16/FP32 cases | Original packet failures 11/48; explicit-conversion packet failures 0/48 and EF failures 0/48. Runtime 5.281027 seconds. |
+| Direct conversion within that probe | Stored FP32 input 7.174648137343064e-43 | Ordinary C cast produced FP64 zero; explicit PTX produced 7.174648137343064e-43. |
+
+All numbers are measured in the named managed records and `results/subnormal.json`. Cases use lengths 1,3,4,5,127,128,129,513, two dtypes and three input scales defined by the frozen probe script. The original broad check stops at its first failing case, so its unexecuted later checks are not passes. The broader n022-fixed-variant-check subsequently passed 266 checks/rank on four GPUs, covering packets, EF, predictor/state restoration and nine-step Conv2d+Linear AdamW in BF16/FP32; runtime 10.598120 seconds. Its exact effective corrected CUDA source SHA256 is c1451fa5c57bdc92bd99d5b59e6d19f38eca90eac362384b02b5e3760ee40cfd.
+
+## Mechanism
+
+- FP64 accumulation requires a preserving conversion of each FP32 residual first. In this managed NVRTC execution, the implicit cast discards the tested subnormal residual before squaring.
+- Both candidate errors can then appear zero, forcing the raw-mode tie branch despite a strictly better predicted reconstruction under the declared arithmetic.
+- The controlled intervention changes only `double e=(double)errors[b][j];` to explicit `cvt.f64.f32` inline PTX. Matching packets and EF after that change identifies a repair for these cases. No model, optimizer or checkpoint is updated by the probe.
+- The observed conversion behavior is consistent with flush-to-zero code generation; compiled PTX/default compiler flags were not independently dumped. The measured statement is scoped to this managed environment.
+
+## What did not work
+
+1. The implicit conversion in a828a159 violates the registered native-arithmetic guard on tested subnormal inputs, even though earlier explicit FP32 codec primitives preserve them.
+2. CPU-only checks passed and did not expose this CUDA conversion behavior. Their success cannot be used as evidence of native GPU equivalence.
+3. Globally changing compiler FTZ options was not tested. The minimum explicit-conversion intervention was chosen to keep all other arithmetic and compiler choices fixed.
+
+## Surprises and open questions
+
+The original prediction was that native guard decisions match the independent scalar oracle, including subnormals. The original CUDA implementation contradicts that prediction. The focused repair passes 48 cases and the subsequent four-rank fixed-variant check passes 266 checks/rank. New-candidate training quality/cost remain untested. The first trajectory has no compressed-training quality result, so no trained quality change is attributed to this bug.
+
+## Next
+
+1. Pre-evaluation step: retrieve the exact focused evidence with `autoresearch research wait --node N022 --request-id n022-subnormal-probe`, then run the prepared four-rank fixed-variant diagnostic through `autoresearch research diagnostic`. Do not run independent shell GPU work.
+2. Upstream candidate fix: after recording the broad check, append a corrective Research design and apply only the explicit conversion in `comm_hooks/guarded_predictor_hook.py`; preserve the original failed SHA, records, method, optimizer, seeds and recipes.
+3. Compare the exact effective CUDA source hash from the diagnostic-only intervention against the committed correction, then preflight/archive and start the corrected design from scratch. The old prefix remains consumed search work; do not reset trajectory budgets.
+4. Keep local reconstruction, completed quality and complete-step timing conclusions separate. No quality or efficiency gain is established by this arithmetic repair.
+
+## References
+
+- [Original CUDA failure](../../../../eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-guarded-cuda-check/records/n022-guarded-cuda-check/stderr.log).
+- [Focused conversion results](../../../../eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-subnormal-probe/records/n022-subnormal-probe/results/subnormal.json).
+- [Original CPU checks and preimplementation mechanism plan](../../../../diagnostics/N022-research-N022/attachments/n022-cpu-checks).
+- [N019 Research Analysis](../../../../notes/nodes/N019/research_analysis_v1.md) and [Engineering Analysis](../../../../notes/nodes/N019/engineering_analysis_v1.md) document the parent's explicit non-FTZ FP32 codec primitives and finite-check boundaries.
+
+- [Four-rank corrected-kernel results](../../../../eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-fixed-variant-check/records/n022-fixed-variant-check/results) capture the intervention source hash and finite optimizer checks.
+
+## Committed correction
+
+Corrective design2 was appended after ending iteration1. Committed candidate `efa276e33a9488a7215391dac5be600c2c3a2379` changes only the functional widening line plus explanatory comment/submission metadata. Its effective CUDA source matches the four-rank intervention hash above. Current CPU4 regression passes154checks/rank, exact disk-checkpoint next-update and dispatch checks pass, and host preflight passes the unchanged contract. Full4000-update corrected training remains unexecuted at this update; it must start from scratch as iteration2.

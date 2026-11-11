@@ -1,0 +1,57 @@
+{
+  "agent_id": "research-N016",
+  "commit_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "check_commands.txt",
+      "sha256": "4ad5ddbdab9e3dc9ea8e30976cf13ca4da98e580a826db328b17664ddb618656",
+      "size_bytes": 1467
+    },
+    {
+      "name": "integration-cli-failure.log",
+      "sha256": "8d1dd6985b319a9527205f44f96ce0844fd1e718755eaeec0bf548897fb29615",
+      "size_bytes": 2378
+    },
+    {
+      "name": "integration-initial-failure.log",
+      "sha256": "649a28a874fcbbb9cacf81b0c3fb48a68f29e689eea3b9d47f6b55fdd3aa3763",
+      "size_bytes": 311
+    },
+    {
+      "name": "integration.log",
+      "sha256": "71b3ad77e04eb3314791d754a58d97743838f85f51bb72b64dcd4f05d7fcf3b0",
+      "size_bytes": 195
+    },
+    {
+      "name": "integration_check.py",
+      "sha256": "b41f84cf2badcd924821632ef8a877f167e1fff1a6983e39bbc654eee54c0f13",
+      "size_bytes": 3376
+    },
+    {
+      "name": "regression.log",
+      "sha256": "290edd3abaffdec523befb71d6d8a1a78dde3e6c3820f9c8faf4c61043c3e19e",
+      "size_bytes": 186
+    },
+    {
+      "name": "selfcheck-world2.log",
+      "sha256": "053b053597de4e9e2048478722700359e8faaf903051af3fd05a247be0bcaed4",
+      "size_bytes": 370
+    },
+    {
+      "name": "selfcheck-world4.log",
+      "sha256": "9b26b414ce3fa8eb297a2f33e5f33d49a05788cf44969070f215a54d4c91f6b9",
+      "size_bytes": 740
+    },
+    {
+      "name": "selfcheck.py",
+      "sha256": "5912ed559d9e57f805422138d3a46f06e803fdede7dd1572dcc38e8b0b8eef3d",
+      "size_bytes": 6183
+    }
+  ],
+  "mode": "research",
+  "node_id": "N016",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n016-cpu-checks"
+}

@@ -1,0 +1,41 @@
+{
+  "commit_hash": "a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a",
+  "agent_id": "research-N022",
+  "title": "Staged Research",
+  "score": null,
+  "status": "crashed",
+  "parent_hash": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "timestamp": "2026-10-30T05:16:57.937913+00:00",
+  "feedback": "Development/transfer incomplete; see research.json",
+  "metadata": {
+    "base_commit": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+    "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+    "max_infra_retries": 0,
+    "mode": "research",
+    "node_id": "N022",
+    "node_type": "research",
+    "quality_anchor": null,
+    "submission_hash": "887d1734235b848b37e2a6a49fd5db4d0edf2c864a014be0c566c4413e57c17d",
+    "timing_declaration": {
+      "period_steps": 1
+    },
+    "staged_research": true,
+    "budget_class": "real",
+    "evidence_paths": [
+      "eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-fixed-variant-check",
+      "eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-guarded-cuda-check",
+      "eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-guarded-prefix1",
+      "eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-subnormal-probe",
+      "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-7b90dc7009e7cd1c7b93039c9c64ca39",
+      "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-a742a3f295ee2651e0dbd39601d8ba26",
+      "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-f94e480f9fe7f8d0613f8f5d099eb2f5",
+      "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-geometry-fullbatch",
+      "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-geometry2",
+      "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-timing2",
+      "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-train2"
+    ],
+    "performance_eligible": false,
+    "scores": {},
+    "failure_class": "candidate"
+  }
+}

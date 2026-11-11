@@ -1,0 +1,42 @@
+{
+  "agent_id": "research-N022",
+  "commit_sha": "efa276e33a9488a7215391dac5be600c2c3a2379",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "affine-degeneracy.txt",
+      "sha256": "4067769c7cc58fe704067512a42dd04f47d7aafee52cb6509658b8b523e9ae39",
+      "size_bytes": 1602
+    },
+    {
+      "name": "development-reflection.md",
+      "sha256": "b9ab5d7904e65dcdc91402d99adf9570aa5fe710f9e412c8b646936e983a72e3",
+      "size_bytes": 14314
+    },
+    {
+      "name": "development-timing-summary.json",
+      "sha256": "cb0301d3299befb6b91d4b5238e0a0b357d5a277c29e1a677c293e07b4ee016f",
+      "size_bytes": 2512
+    },
+    {
+      "name": "fullbatch-rationale.txt",
+      "sha256": "d458548bf89603c19a288b2e003fa5f4fd76ada641d1db6c49b15c975eecaf1f",
+      "size_bytes": 1496
+    },
+    {
+      "name": "geometry128-summary.json",
+      "sha256": "21f5628a052098a96733b24629a8c6a0bee2397499b68aa478aae6517c4b24c3",
+      "size_bytes": 1311
+    },
+    {
+      "name": "geometry16-summary.json",
+      "sha256": "0e2a6d3f108b245f6ce676a0179c0183f2b84cac3c9165e39790db2d0849178e",
+      "size_bytes": 1245
+    }
+  ],
+  "mode": "research",
+  "node_id": "N022",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n022-development-reflection"
+}

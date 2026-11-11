@@ -1,0 +1,67 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "3bb7539de4cb300247a03552d609377a1061aee44d095d4e512de75df6bced61",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N003/research.json",
+    "notes/nodes/N000/research_analysis_v1.md",
+    "notes/nodes/N000/engineering_analysis_v1.md",
+    "code/489a849bf34e076b969402ca9d8cd3d0cdec969d/method_policy.py",
+    "code/6783119d01865945d98786e002ed51594a83c46b/method_policy.py",
+    "code/6783119d01865945d98786e002ed51594a83c46b/comm_hooks/subspace_hook.py",
+    "code/6783119d01865945d98786e002ed51594a83c46b/optimizer/muon.py",
+    "eval_logs/489a849bf34e076b969402ca9d8cd3d0cdec969d/n003-continue1/quality-result.json",
+    "eval_logs/489a849bf34e076b969402ca9d8cd3d0cdec969d/n003-timing1/timing-result.json",
+    "eval_logs/6783119d01865945d98786e002ed51594a83c46b/n003-train2/quality-result.json",
+    "eval_logs/6783119d01865945d98786e002ed51594a83c46b/n003-timing2/timing-result.json",
+    "eval_logs/6783119d01865945d98786e002ed51594a83c46b/final-a75c6e2d3c1a3fae68f2f016a87c4126/timing-result.json",
+    "eval_logs/6783119d01865945d98786e002ed51594a83c46b/final-a75c6e2d3c1a3fae68f2f016a87c4126/timing/evaluation_context.json",
+    "eval_logs/6783119d01865945d98786e002ed51594a83c46b/final-e2a989307041ea53dcce358b73773e07/quality-result.json",
+    "eval_logs/6783119d01865945d98786e002ed51594a83c46b/final-ca180cbfbd9902fc1dc67bab02d73775/quality-result.json",
+    "diagnostics/N003-research-v1/records/n003-analyze-geometry01/record.json",
+    "diagnostics/N003-research-v1/records/n003-analyze-geometry02/record.json",
+    "diagnostics/N003-research-v1/records/n003-analyze-geometry03/record.json",
+    "diagnostics/N003-research-v1/records/n003-analyze-geometry03/results/n003_probe.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From the supplied pre-refresh step-4000 state, restore matching model, optimizer, compressor, RNG and a host-provided next batch. Compare native raw-gradient refresh with an idealized diagnostic branch that additionally releases only the outgoing averaged residual outside the stored dictionary, keeping raw-gradient basis construction and residual reset fixed. Measure actual parameter increments and loss on independent development data; repeat at another refresh before inferring training relevance. Treat this as a mechanism intervention without assuming deployment cost.",
+      "id": "Q1",
+      "importance": "This Node measures large global residual components that ordinary compression cannot transmit, narrowing the parent's residual-discard question. Their usefulness remains unknown despite passing 12r quality. Sources: diagnostics/N003-research-v1/records/n003-analyze-geometry03/results/n003_probe.json; evidence/notes/nodes/N000/research_analysis_v1.md.",
+      "question": "Does discarding the measured residual outside the dictionary harm task loss at refresh, or is that residual largely unhelpful after optimizer transformation?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "The tested representation/cost tradeoff has a consequential boundary: 4r fails development quality, whereas revised 12r passes all numeric gates and retains positive standardized timing speedup. Source: evidence/notes/nodes/N003/research.json.",
+    "The selected mapping is genuinely narrow on 130M but becomes full-dictionary exact SVD on both Final quality workloads, limiting the transfer claim. Sources: code/6783119d01865945d98786e002ed51594a83c46b/method_policy.py; the supplied Final checkpoint manifests.",
+    "Narrow dictionaries retain substantial globally averaged EF outside their span, including at the passing 12r endpoint. This gives the inherited residual-discard question a measured target, without resolving its task-loss consequence. Source: diagnostics/N003-research-v1/records/n003-analyze-geometry03/results/n003_probe.json.",
+    "Fresh randomized construction is reasonably accurate on the tested raw gradients, while even exact full raw-gradient dictionaries leave substantial EF-input mismatch. Factorization accuracy alone cannot explain or certify quality recovery. Source: diagnostics/N003-research-v1/records/n003-analyze-geometry03/results/n003_probe.json."
+  ],
+  "node_id": "N003",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can a bounded randomized SVD dictionary replace GreedyLoRE's full basis to reduce refresh and scoring cost while retaining the fixed quality gates?",
+  "research_sha": "6783119d01865945d98786e002ed51594a83c46b",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "53e73f7172b936d9dd41ad03c4a667dddff2dd19168bc1709cc30c42366706b4",
+      "path": "nodes/N003/engineering_analysis_v1.md",
+      "record_path": "nodes/N003/engineering_analysis_v1.json",
+      "sha256": "46534f6f4a3906947e21b08dd13097fd466fc8379c92fbee701bb457a44a15fd"
+    },
+    "research_analysis": {
+      "document_sha256": "bdf2da1301659956d48ca9031fc8c7b47a81e15673e939f45b3b071447accb02",
+      "path": "nodes/N003/research_analysis_v1.md",
+      "record_path": "nodes/N003/research_analysis_v1.json",
+      "sha256": "d57a454e8e131a17301e4ab965b7d63038a3df2aec70d1cd09c0fb23a3e04ade"
+    },
+    "spec": {
+      "path": "nodes/N003/spec.md",
+      "sha256": "eec54ac4f9dbbc7ee90ecf44fcc5459ea2e68d59fa81ca3512fa21dbb9518ef4"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,1807 @@
+{
+  "snapshot_date": "2026-11-05",
+  "scope": "N000–N033: node tree, proposals, research decisions, analyses and engineering summaries",
+  "public_root": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public",
+  "entries": {
+    "notes/nodes/N000/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N000/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N000/engineering_analysis_v1.md.txt",
+      "sha256": "d4e61220bd8d1f051cba9ecf2949e7482438ae82c1944a98f3da9a2142cb6b91",
+      "bytes": 9765
+    },
+    "notes/nodes/N000/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N000/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N000/research_analysis_v1.json",
+      "sha256": "58f38e7cf63e38a04aa402405f25e7631349a0599a8d721631dd6ffb019532eb",
+      "bytes": 41131
+    },
+    "notes/nodes/N000/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N000/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N000/evaluation.md.txt",
+      "sha256": "7c8104e7c3e4f0d703c0a64fc2f9473a5c1bd61c27e4cbde75b8cdae2a6a3e54",
+      "bytes": 3533
+    },
+    "notes/nodes/N000/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N000/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N000/research_analysis_v1.md.txt",
+      "sha256": "726c4430027633f93fa335be6d8622fbe25ad14bb0fd878620b749d3859db2dc",
+      "bytes": 14542
+    },
+    "notes/nodes/N000/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N000/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N000/spec.md.txt",
+      "sha256": "7e0978efe1ec1b90efdcefeea3d152fb3c91f54dbb463e08654a955529b30dfb",
+      "bytes": 515
+    },
+    "notes/nodes/N000/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N000/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N000/README.md.txt",
+      "sha256": "cf3711895d8093dd1e7e6008ee350bbc46fe65bc6f374a7347e68e7cf2ae2a75",
+      "bytes": 3830
+    },
+    "notes/nodes/N000/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N000/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N000/handover.json",
+      "sha256": "8a52b38b3f62940eddec24daf972cb285b92205588bd98a35710c48658c55475",
+      "bytes": 4819
+    },
+    "notes/nodes/N000/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N000/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N000/engineering_analysis_v1.json",
+      "sha256": "d7594060c3c5b94852714487a2e446d06afbb4bef05de42ce2dac93027705322",
+      "bytes": 411565
+    },
+    "notes/nodes/N001/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/engineering_analysis_v1.md.txt",
+      "sha256": "96ebc5b50b8e1fee3ac7a388c354a08e94ff7428f81328dc99062d6cf674825f",
+      "bytes": 12444
+    },
+    "notes/nodes/N001/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/research.json",
+      "sha256": "f9934c6bbb5aece18ff24e702a13cdc155ad96bed1a192908b72ee90507f2b32",
+      "bytes": 249957
+    },
+    "notes/nodes/N001/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/research_analysis_v1.json",
+      "sha256": "c63521f2146c491e950cb5b35886739908d3bd0c4827eaf30a5c3ebebf27ad99",
+      "bytes": 98719
+    },
+    "notes/nodes/N001/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/evaluation.md.txt",
+      "sha256": "2c5944e47cc6931f2207b551d615cb6eda052e428881e388e18f50715e5e4196",
+      "bytes": 4073
+    },
+    "notes/nodes/N001/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/research_analysis_v1.md.txt",
+      "sha256": "f3b071d5e9f4d250f4f2f6c0f82f5423b47b357c2dfa6acc80fbfd51e4e8e199",
+      "bytes": 13976
+    },
+    "notes/nodes/N001/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/spec.md.txt",
+      "sha256": "72b9a5934cb3bb899ac93aae7c3e545b151e774f01e74b1cb971dd8f87130c91",
+      "bytes": 8645
+    },
+    "notes/nodes/N001/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/README.md.txt",
+      "sha256": "dd9d88a34615f08c8cb4c5c27355622bfeb42453350db24606a1dd9357a65e53",
+      "bytes": 4290
+    },
+    "notes/nodes/N001/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/handover.json",
+      "sha256": "6a6ea67fc2edc326f8bcda463f36c5aaf6238b125704e03e0a6db988b25dfff7",
+      "bytes": 4893
+    },
+    "notes/nodes/N001/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N001/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N001/engineering_analysis_v1.json",
+      "sha256": "2eab1322914bf929f0a805dcf8735956a1f1e46f02627a2ea1862e84dac860ba",
+      "bytes": 443958
+    },
+    "notes/nodes/N002/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/engineering_analysis_v1.md.txt",
+      "sha256": "cce43fc5378c32cbda07c7633e485ba83adf3ecb4b494b51c38d991446678ea9",
+      "bytes": 12040
+    },
+    "notes/nodes/N002/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/research.json",
+      "sha256": "b57c0ea0bfcf96cd10f4a7313a9a1b3091b254b74b5cc38759283042cb54d33e",
+      "bytes": 220878
+    },
+    "notes/nodes/N002/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/research_analysis_v1.json",
+      "sha256": "9a5088fa234670289c8e784cc4d9a65ae541a05442ddb1c8aed5f8dc9cd432bd",
+      "bytes": 69815
+    },
+    "notes/nodes/N002/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/evaluation.md.txt",
+      "sha256": "1d0ea21b2e20e451634c0259c0ff9da1df7ff6880a1713ed7963de700d0aee9a",
+      "bytes": 3247
+    },
+    "notes/nodes/N002/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/research_analysis_v1.md.txt",
+      "sha256": "7a481b14b02661b35c5bc777c413a7fb9c76f2f64313ae1574fb8b38c2f114d1",
+      "bytes": 12482
+    },
+    "notes/nodes/N002/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/spec.md.txt",
+      "sha256": "31993c0fc9587546660dabd7e9b7cbbba7ff88e301a500023399d3659541ee5f",
+      "bytes": 8806
+    },
+    "notes/nodes/N002/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/README.md.txt",
+      "sha256": "3c49bc098b58fc96b483d01e088e3dc1ef31d0abb869babfef8a1919d5f2b8c6",
+      "bytes": 3469
+    },
+    "notes/nodes/N002/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/handover.json",
+      "sha256": "f71c49cbf4602e1594f8a7d370f0a79ee5976c7fded13ee21710667259f9a099",
+      "bytes": 4708
+    },
+    "notes/nodes/N002/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N002/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N002/engineering_analysis_v1.json",
+      "sha256": "c28183c51f580a3a5b86d2c7fdb9a7d6a86283f6babbb64fecaa2a6d220fd170",
+      "bytes": 389566
+    },
+    "notes/nodes/N003/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/engineering_analysis_v1.md.txt",
+      "sha256": "46534f6f4a3906947e21b08dd13097fd466fc8379c92fbee701bb457a44a15fd",
+      "bytes": 12271
+    },
+    "notes/nodes/N003/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/research.json",
+      "sha256": "d4c559c1a5d25855af15f32afdd63b7abfe46220dc234c991aa5cc78d912712b",
+      "bytes": 276636
+    },
+    "notes/nodes/N003/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/research_analysis_v1.json",
+      "sha256": "4757ce31034c3c98d0304fc4597488e20ce5944659cd9bbf35e69ca633fd3299",
+      "bytes": 93268
+    },
+    "notes/nodes/N003/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/evaluation.md.txt",
+      "sha256": "e468e1e2ae0671c1fb7b6ad2c639883dc7565141149f1a9a5b21b4ef42f26f66",
+      "bytes": 3440
+    },
+    "notes/nodes/N003/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/research_analysis_v1.md.txt",
+      "sha256": "d57a454e8e131a17301e4ab965b7d63038a3df2aec70d1cd09c0fb23a3e04ade",
+      "bytes": 13544
+    },
+    "notes/nodes/N003/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/spec.md.txt",
+      "sha256": "eec54ac4f9dbbc7ee90ecf44fcc5459ea2e68d59fa81ca3512fa21dbb9518ef4",
+      "bytes": 9644
+    },
+    "notes/nodes/N003/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/README.md.txt",
+      "sha256": "9263b2553ff03442520785fbfd9d714a463a6260fba2bdf4adb083db886624bd",
+      "bytes": 3665
+    },
+    "notes/nodes/N003/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/handover.json",
+      "sha256": "818b1ab4d0761ece920355340f063fcf5dd32f306c33f5a4dce8faf8f8f0e9b6",
+      "bytes": 5483
+    },
+    "notes/nodes/N003/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N003/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N003/engineering_analysis_v1.json",
+      "sha256": "f6ce425eb9f5dd42ca33137ce90864f811ef86bc4ec393eb8a3f5ce1df20d89c",
+      "bytes": 485022
+    },
+    "notes/nodes/N004/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/engineering_analysis_v1.md.txt",
+      "sha256": "e9557a044781e3a76ba49015af339e753df2ef8c40521b97c2d4c283c7569b88",
+      "bytes": 12659
+    },
+    "notes/nodes/N004/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/research.json",
+      "sha256": "13dfe2876ce11daa30e15d0796132812dedc5ac5275e07aad3b667961948e04e",
+      "bytes": 269484
+    },
+    "notes/nodes/N004/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/research_analysis_v1.json",
+      "sha256": "9870e87e0a91a43d88158b41c69d8858e7903b31251e979c0415dc70b8c8b0dd",
+      "bytes": 93935
+    },
+    "notes/nodes/N004/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/evaluation.md.txt",
+      "sha256": "73cab638b339dbd712ef324f4abf7250147fe2ea9396dd18a554546586535f6c",
+      "bytes": 4240
+    },
+    "notes/nodes/N004/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/research_analysis_v1.md.txt",
+      "sha256": "788da660c806d8895217278cfe368872616f6ea06df642105482a20d41d02d4d",
+      "bytes": 16240
+    },
+    "notes/nodes/N004/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/spec.md.txt",
+      "sha256": "bcb5e28c26beaf97c609e799db30abb014b6e59e1a7d6acac530ab1361504b87",
+      "bytes": 9270
+    },
+    "notes/nodes/N004/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/README.md.txt",
+      "sha256": "e20d0939b1945a5067ab61dd00cd990891d5a8ba1e48af02c6cad2be1806708d",
+      "bytes": 4468
+    },
+    "notes/nodes/N004/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/handover.json",
+      "sha256": "134862d202a1176e3a5b498c258a5dc0b818d5609dd019b3b8880fcbdf3b40d6",
+      "bytes": 6851
+    },
+    "notes/nodes/N004/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N004/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N004/engineering_analysis_v1.json",
+      "sha256": "1e770b3137ec518b5f2eabec3f35304532d694e596bcc8daaa2ff298ac96a6af",
+      "bytes": 454605
+    },
+    "notes/nodes/N005/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/engineering_analysis_v1.md.txt",
+      "sha256": "4c4bcaf7aeeab4920f66ebdad4442a7eab46b94986fca499c6abf0295fa73946",
+      "bytes": 13861
+    },
+    "notes/nodes/N005/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/research.json",
+      "sha256": "3919bc92758f033da6408b24986515e750853537fb53b6ad4371726c67433cbb",
+      "bytes": 262357
+    },
+    "notes/nodes/N005/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/research_analysis_v1.json",
+      "sha256": "61874b260233f66c51f4bf256f4e895a7b7134b607b3de632f8621bf3121e0c2",
+      "bytes": 85681
+    },
+    "notes/nodes/N005/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/evaluation.md.txt",
+      "sha256": "b2d7ee8fffa983540d0801d51761614f227547a6a897150cb81833e6e159be90",
+      "bytes": 5217
+    },
+    "notes/nodes/N005/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/research_analysis_v1.md.txt",
+      "sha256": "7c8f74f967f2e668d34d72fe4e24475aef6d8523ec4f9da7b660ecbb1c4af7fc",
+      "bytes": 15563
+    },
+    "notes/nodes/N005/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/spec.md.txt",
+      "sha256": "93af6668c1cf1c90f4c7b705a017734ea95cb908f256d0376d990e4efc507070",
+      "bytes": 9764
+    },
+    "notes/nodes/N005/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/README.md.txt",
+      "sha256": "2f1f1b338e02a76a39e39ffe5137027d2a46c69745ba4b9a75a30a6228ac40a6",
+      "bytes": 4224
+    },
+    "notes/nodes/N005/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/handover.json",
+      "sha256": "24e8d873485a94e11cabfd19fa17274d6180bb9fabb491649e4d8102f1c7ac98",
+      "bytes": 5507
+    },
+    "notes/nodes/N005/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N005/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N005/engineering_analysis_v1.json",
+      "sha256": "7cd0846ee5f0177c6095119961853418027c461b0ed72425b535cda1210bf085",
+      "bytes": 506231
+    },
+    "notes/nodes/N006/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/engineering_analysis_v1.md.txt",
+      "sha256": "406d3fac8103ebf978858345eea625e4c0f846f0374deff7c1f215732e8c35e1",
+      "bytes": 12756
+    },
+    "notes/nodes/N006/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/research.json",
+      "sha256": "e19dfee6dc8366d81f489d619ee5477f414805032083c9a197aca70bc6fe1b35",
+      "bytes": 234478
+    },
+    "notes/nodes/N006/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/research_analysis_v1.json",
+      "sha256": "a284ce4dbdcac77468ac4eabc453b0f7dbcc36861f35d38a63348bf4601759fc",
+      "bytes": 89451
+    },
+    "notes/nodes/N006/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/evaluation.md.txt",
+      "sha256": "316a326c5ef921436fbfc0012e26798569f99fbfb7e762280795f4f75ecc3b67",
+      "bytes": 4244
+    },
+    "notes/nodes/N006/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/research_analysis_v1.md.txt",
+      "sha256": "d29a772a504bcb7f3f4c8fbabe36d380dbd8ad51046d7d25bade052446b66235",
+      "bytes": 16054
+    },
+    "notes/nodes/N006/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/spec.md.txt",
+      "sha256": "78601955de054ba8bf7eed3170362bc95e479a8685eb75e103c8ee1eb3ab1ec6",
+      "bytes": 11352
+    },
+    "notes/nodes/N006/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/README.md.txt",
+      "sha256": "cfbf155278065647779067d720e02aac9cbfcdee009b2f8f23411fc586ef2207",
+      "bytes": 4085
+    },
+    "notes/nodes/N006/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/handover.json",
+      "sha256": "6948e07aff5d1b7b347248bf3f1887343450d95c3708941d73849b4364d772fc",
+      "bytes": 6226
+    },
+    "notes/nodes/N006/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N006/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N006/engineering_analysis_v1.json",
+      "sha256": "b7abd8d740eb6fe26e767d4bd37fd920ed2bba7d5a8305f167194282c4125deb",
+      "bytes": 380927
+    },
+    "notes/nodes/N007/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/engineering_analysis_v1.md.txt",
+      "sha256": "1ea05e9479a9e7b53756e15034015d7f56ea2694e5bd868382ef68ea2944ed66",
+      "bytes": 14179
+    },
+    "notes/nodes/N007/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/research.json",
+      "sha256": "b7a9e915f975d2735ed40f316b220a519ef22273143e3610727c89c1c0efcede",
+      "bytes": 226489
+    },
+    "notes/nodes/N007/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/research_analysis_v1.json",
+      "sha256": "407ae1ddc812c058e77d74b30739f2c9f3330480a48ffc2c6ff57ec977b7c3b9",
+      "bytes": 130476
+    },
+    "notes/nodes/N007/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/evaluation.md.txt",
+      "sha256": "1ec620fefa84dbb8ee83ac0d2f3a7fee204ad68787272c9f5050f47c39f02330",
+      "bytes": 4744
+    },
+    "notes/nodes/N007/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/research_analysis_v1.md.txt",
+      "sha256": "bf17242372e178376be0e9534700f489b3e3c601c639177e7dfd89c2fb8d8ab1",
+      "bytes": 18279
+    },
+    "notes/nodes/N007/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/spec.md.txt",
+      "sha256": "59bb8266b17765ede5bb15bc2eaa40e510f890ff467293326f49fa0611ecb6d4",
+      "bytes": 10282
+    },
+    "notes/nodes/N007/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/README.md.txt",
+      "sha256": "3e3a5e280bae971bff4d387eae067278b97426d9dfdbf673529096ce30e1c1d9",
+      "bytes": 4416
+    },
+    "notes/nodes/N007/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/handover.json",
+      "sha256": "65ec35a2e894ea820086cf52ae837f19600c58eb1199e3792e16fabe1049d6cd",
+      "bytes": 6076
+    },
+    "notes/nodes/N007/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N007/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N007/engineering_analysis_v1.json",
+      "sha256": "8c65803002ecb72b447f6a2eb8b39fde6c0eab67f788bed615b11fb8f2a975c5",
+      "bytes": 490754
+    },
+    "notes/nodes/N008/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/engineering_analysis_v1.md.txt",
+      "sha256": "824e9c51452066e88f90e52fa80bc12f506acf23bdb44163a3f0e06bbdbc6c33",
+      "bytes": 13604
+    },
+    "notes/nodes/N008/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/research.json",
+      "sha256": "6cae5dfb32dd09abbdd167af29d554d7eff64179846d364d60dd1281eb21ef2c",
+      "bytes": 275995
+    },
+    "notes/nodes/N008/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/research_analysis_v1.json",
+      "sha256": "fc204090604ef2aa5197ac45e702614a0431f8b63e6734916eb4c91f79b0d81d",
+      "bytes": 95124
+    },
+    "notes/nodes/N008/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/evaluation.md.txt",
+      "sha256": "bb8610628560c4c69320ecf58cb76e0ad473dc2cfcf2f20f23000b9d86eab2c8",
+      "bytes": 5037
+    },
+    "notes/nodes/N008/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/research_analysis_v1.md.txt",
+      "sha256": "3ce2afe7f6d327666ddf95698e4d059c688f7f98d524c914b78b76268480f797",
+      "bytes": 14580
+    },
+    "notes/nodes/N008/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/spec.md.txt",
+      "sha256": "da9bbf5cd760f89ea9fa1cca30659ee5b33335f7ddffddd088bc3cd3a9956a1c",
+      "bytes": 12327
+    },
+    "notes/nodes/N008/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/README.md.txt",
+      "sha256": "11f58765042f2abd89e10eb7dc7d56f06ee76eb074330acfc53833335f65f93b",
+      "bytes": 4455
+    },
+    "notes/nodes/N008/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/handover.json",
+      "sha256": "36602f311b48cdf3807a22ca1bedd237f0675dde24a1e5ab8704933f2935c1ac",
+      "bytes": 5633
+    },
+    "notes/nodes/N008/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N008/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N008/engineering_analysis_v1.json",
+      "sha256": "9bf8c227076710fd7fde3ba1a31bffadc8436f01856c72e52bf0a925fdca6947",
+      "bytes": 400729
+    },
+    "notes/nodes/N009/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/engineering_analysis_v1.md.txt",
+      "sha256": "77e228c4cc37e3bde761b448165b949cafd428f00aa3d62c9b351e5eb327da9e",
+      "bytes": 14529
+    },
+    "notes/nodes/N009/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/research.json",
+      "sha256": "af8175d2a9619b8cffa400ef6723c4acb933b0e1a8351675c297bdc6b80563eb",
+      "bytes": 279114
+    },
+    "notes/nodes/N009/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/research_analysis_v1.json",
+      "sha256": "e6fbab60bb401d90b2f80d491d2ed36e0d15dea220e415fc48441992247319ae",
+      "bytes": 127654
+    },
+    "notes/nodes/N009/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/evaluation.md.txt",
+      "sha256": "0b10b7b0998b3956d8acf85a15d1305aed38ec5f59aca7fbac9dc7d27a7c0be0",
+      "bytes": 4675
+    },
+    "notes/nodes/N009/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/research_analysis_v1.md.txt",
+      "sha256": "001befdb2854c93aca96d54d70cc9595d2a56d4d1de42d4066b182f778287dff",
+      "bytes": 19159
+    },
+    "notes/nodes/N009/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/spec.md.txt",
+      "sha256": "c524227e52595ff78a5785563e526d8adbf842a7b3bab6b4f5c2cf2d492dce6d",
+      "bytes": 11630
+    },
+    "notes/nodes/N009/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/README.md.txt",
+      "sha256": "bc487ae0a96324bd4886d2e0c7ae1ee61862e75c1a998c2f3ec20e245c919591",
+      "bytes": 4431
+    },
+    "notes/nodes/N009/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/handover.json",
+      "sha256": "465a0c0c4c3a54d8361acdd60f9a15b4e1c73171de9b0539f944daf12f4f2765",
+      "bytes": 6345
+    },
+    "notes/nodes/N009/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N009/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N009/engineering_analysis_v1.json",
+      "sha256": "6af8dae53e1fac1751578aeab7bd57ee7ce71dec9c6d1427fa9523fa5fd60e6b",
+      "bytes": 564242
+    },
+    "notes/nodes/N010/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N010/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N010/research.json",
+      "sha256": "e3bd6b5990fb3eee203c6bb4c373ee9984bb05411926be96dbdc9fc7981f8220",
+      "bytes": 120144
+    },
+    "notes/nodes/N010/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N010/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N010/research_analysis_v1.json",
+      "sha256": "177369c65bf16ce9479fba473ef01a5478d657901ca7179356d1363eb5b38908",
+      "bytes": 123654
+    },
+    "notes/nodes/N010/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N010/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N010/evaluation.md.txt",
+      "sha256": "3905d730076872b54dd4f7e93c23446c0616f255db3db6f88c9ae51ccc4af382",
+      "bytes": 1070
+    },
+    "notes/nodes/N010/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N010/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N010/research_analysis_v1.md.txt",
+      "sha256": "4fc7c3d8df580a7a915844f0e14de0599b2512dc8c36b4a0546a18344abbc7b1",
+      "bytes": 21280
+    },
+    "notes/nodes/N010/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N010/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N010/spec.md.txt",
+      "sha256": "f315f52265e1d336eac35d0f56f6984f502b5ea68c0167d5e04cfb51e16581a7",
+      "bytes": 11337
+    },
+    "notes/nodes/N010/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N010/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N010/README.md.txt",
+      "sha256": "28b19fe328394a6a5e924642b757a1060052cd80624c98c77de7078fea77db8e",
+      "bytes": 2823
+    },
+    "notes/nodes/N010/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N010/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N010/handover.json",
+      "sha256": "2a06fb183d6adf67c7d5f543a5a86153cedab153c8c5307fe1332c04ffe0ac33",
+      "bytes": 6388
+    },
+    "notes/nodes/N011/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/engineering_analysis_v1.md.txt",
+      "sha256": "8f923d2d978d5b1eb7394d1b1e9a04591b928e810840c7e6197f3044006cbbad",
+      "bytes": 18014
+    },
+    "notes/nodes/N011/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/research.json",
+      "sha256": "4c5d18c4c672c0d7273ffb570a42dc5ddfaef5b00faf2e9890687d2667678cfd",
+      "bytes": 243441
+    },
+    "notes/nodes/N011/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/research_analysis_v1.json",
+      "sha256": "95aa7e467cd106bee0c995c583e2d83a66b215a9a7ba54373a00dce9fbd78070",
+      "bytes": 145810
+    },
+    "notes/nodes/N011/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/evaluation.md.txt",
+      "sha256": "5cd4a34391a889a35ce078a59197e70c62b64befb5cedcbfe406ba2e51235f54",
+      "bytes": 3962
+    },
+    "notes/nodes/N011/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/research_analysis_v1.md.txt",
+      "sha256": "f9e7f7056d9da6a3373c3d318f15979153a3764ae827e8e98883a1c043d977f8",
+      "bytes": 19446
+    },
+    "notes/nodes/N011/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/spec.md.txt",
+      "sha256": "1e18152a2e0fa62578a931f9bc63ee3fc60466ed0aab609e0c30570805803453",
+      "bytes": 9779
+    },
+    "notes/nodes/N011/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/README.md.txt",
+      "sha256": "30a7dceb80dc499ef8d26e059ad4e019b321956ba157c1c708604114bff537c9",
+      "bytes": 5080
+    },
+    "notes/nodes/N011/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/handover.json",
+      "sha256": "a13f4ac8092df6d1b62c8d5ee5a6acdec44dcaa9bb055005101194ad8bf49278",
+      "bytes": 5722
+    },
+    "notes/nodes/N011/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N011/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N011/engineering_analysis_v1.json",
+      "sha256": "f89bf53fa6490721fa255398bef5fb1208ce6f80b82957b414aef6e6839c6990",
+      "bytes": 745143
+    },
+    "notes/nodes/N012/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/engineering_analysis_v1.md.txt",
+      "sha256": "11daaef06c07927b68af29ff42f64d6544bf0a73c2b78aa258d12dc50297bd6f",
+      "bytes": 13968
+    },
+    "notes/nodes/N012/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/research.json",
+      "sha256": "0b3d8ea6d1fe50794d96b6940d978cd313e4f660dd1e3894f014c838dca67745",
+      "bytes": 226171
+    },
+    "notes/nodes/N012/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/research_analysis_v1.json",
+      "sha256": "24be584bfeb83df0c1554e23b07cff63bc8155a57bd25159126e4d64a22f751a",
+      "bytes": 120994
+    },
+    "notes/nodes/N012/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/evaluation.md.txt",
+      "sha256": "6d8c022d0a2ca676ebcb72bdf6c01ddc4b4d87c7cedcb914e7ea1b697e0461b7",
+      "bytes": 3249
+    },
+    "notes/nodes/N012/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/research_analysis_v1.md.txt",
+      "sha256": "db6cefab38322175d007cd60d1e2bdd8e1e118a69afb9b40152a72bd9f1bde74",
+      "bytes": 17761
+    },
+    "notes/nodes/N012/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/spec.md.txt",
+      "sha256": "88678b8ef9cb5e5bc7a4b53ee5b225e30e524dfb30fbc254b5d16193aad36781",
+      "bytes": 11553
+    },
+    "notes/nodes/N012/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/README.md.txt",
+      "sha256": "6cd1f8c9e2da76741f1799e0386aad28c80e5789f1eb13c832cb96e838331e50",
+      "bytes": 3957
+    },
+    "notes/nodes/N012/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/handover.json",
+      "sha256": "18a75c9b243579698ac219da325ae789f14373f8e09c2c9edd13547ec12a78b0",
+      "bytes": 6352
+    },
+    "notes/nodes/N012/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N012/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N012/engineering_analysis_v1.json",
+      "sha256": "75d2cc44e1e446006d42134f9890e281e4a70838b25ca93f9f8010c26b57a5d4",
+      "bytes": 431830
+    },
+    "notes/nodes/N013/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/engineering_analysis_v1.md.txt",
+      "sha256": "c7440152a20d568c5a9d60a3b30796ded4046a5c1dd0b37954667b1df7ef3cb2",
+      "bytes": 12953
+    },
+    "notes/nodes/N013/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/research.json",
+      "sha256": "dd422932b38b08c80751fa3a58b5c7e4a4522d87850cd751e074075f9b3e3ee0",
+      "bytes": 281619
+    },
+    "notes/nodes/N013/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/research_analysis_v1.json",
+      "sha256": "ffb226a72a6e443d996f85849b108bea522fe7de1815e9687f8c41d0d40ed913",
+      "bytes": 164270
+    },
+    "notes/nodes/N013/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/evaluation.md.txt",
+      "sha256": "055b09eb86dc89deeb5d57782e25796a10f6cc55fac50dedf9b2089b6407e052",
+      "bytes": 3259
+    },
+    "notes/nodes/N013/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/research_analysis_v1.md.txt",
+      "sha256": "12680ab6941c4deb0ecb6e9a3969141f4fb325afb44e682e9ac9f001c9521c08",
+      "bytes": 20603
+    },
+    "notes/nodes/N013/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/spec.md.txt",
+      "sha256": "472454d5f6005ed123387c54565ad51d150fc37dc28c3ba6974385592cc9761d",
+      "bytes": 11968
+    },
+    "notes/nodes/N013/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/README.md.txt",
+      "sha256": "a8784a0b04631d1814ad35124d89a5559489e717641fb97fb927e14b7e21ede1",
+      "bytes": 5324
+    },
+    "notes/nodes/N013/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/handover.json",
+      "sha256": "d7db8fc783ccfc81e977849c3a2ad468387578e2ea7eeadee2aa8a330981c1fa",
+      "bytes": 8620
+    },
+    "notes/nodes/N013/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N013/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N013/engineering_analysis_v1.json",
+      "sha256": "b7310543ea97848c022c6c2fb49be9d88ff9709389fd9318f69b23dbba373ecf",
+      "bytes": 327175
+    },
+    "notes/nodes/N014/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N014/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N014/research.json",
+      "sha256": "9ccf277fb7d0ae52901b0bb9415972d7983e1bb2c7063a9e71518899885f42df",
+      "bytes": 273836
+    },
+    "notes/nodes/N014/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N014/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N014/research_analysis_v1.json",
+      "sha256": "24918aea32f8355db6e5c9d5b6a716509644d772ce5c862f15a6de1f4e3d7715",
+      "bytes": 133068
+    },
+    "notes/nodes/N014/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N014/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N014/evaluation.md.txt",
+      "sha256": "c012ed48827d066eee5f2cdf9d513a489be11426603392960325f2bf34eb5f11",
+      "bytes": 1650
+    },
+    "notes/nodes/N014/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N014/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N014/research_analysis_v1.md.txt",
+      "sha256": "6dee2b17578edd5b6af874676c605738eee0ad1d3c317c053566082d7f5f9b25",
+      "bytes": 18049
+    },
+    "notes/nodes/N014/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N014/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N014/spec.md.txt",
+      "sha256": "e2c1e8822891164b0f59e4f7f4d8debc5fa44b6c8f75e76640548c66baace43b",
+      "bytes": 10037
+    },
+    "notes/nodes/N014/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N014/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N014/README.md.txt",
+      "sha256": "334f7d487eb63fab11fa161ce67dee661911508aaffbffb3e080fa9dd0e27786",
+      "bytes": 2674
+    },
+    "notes/nodes/N014/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N014/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N014/handover.json",
+      "sha256": "12273c3c426433caddf1de58c70d0599a90985f6f6cc04864271340f807abd72",
+      "bytes": 5590
+    },
+    "notes/nodes/N015/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/engineering_analysis_v1.md.txt",
+      "sha256": "537ddb7cdf363112137e623aadc4aa508e3b3043ee490079bcc6805d477ea996",
+      "bytes": 11633
+    },
+    "notes/nodes/N015/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/research.json",
+      "sha256": "e36db95a7925b09be943823158b8da2a0bec5747fb9e8c5267204569ecd28e92",
+      "bytes": 230213
+    },
+    "notes/nodes/N015/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/research_analysis_v1.json",
+      "sha256": "d6f8e46069224a0a3b98fded467553b0af0594ad5976805bbf546ca4e5023a54",
+      "bytes": 130383
+    },
+    "notes/nodes/N015/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/evaluation.md.txt",
+      "sha256": "f7dbdf32af5a43a94a3590a1a808fcf55cb7ea69d6a53569d2153543f6b3f5df",
+      "bytes": 2081
+    },
+    "notes/nodes/N015/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/research_analysis_v1.md.txt",
+      "sha256": "a471b62455e95302a9df8c3e88414e9d57bab5d52c97a0b6c32387d144eee93a",
+      "bytes": 18833
+    },
+    "notes/nodes/N015/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/spec.md.txt",
+      "sha256": "712abc030b5ed37548b4d62686ebba165151a614afe5d4475cb51b506a35e4b1",
+      "bytes": 11759
+    },
+    "notes/nodes/N015/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/README.md.txt",
+      "sha256": "779fd9c363a740c424140e02b94ca45bf976603466788e0672f06894e0e87879",
+      "bytes": 3244
+    },
+    "notes/nodes/N015/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/handover.json",
+      "sha256": "aef275c8c0777149475cd6edd3d2490523a6fa672e58c48e4d7cdcff69124a5f",
+      "bytes": 6632
+    },
+    "notes/nodes/N015/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N015/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N015/engineering_analysis_v1.json",
+      "sha256": "caaddb7d5ddea113bcf89a6d9f1dd1c91b837aa44457b987ee66ffda606f76c7",
+      "bytes": 458646
+    },
+    "notes/nodes/N016/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/engineering_analysis_v1.md.txt",
+      "sha256": "9a3d7ac72bd7acce8be8f930fc08a4cbc68ad05b4504fa31aeecc45eb50ffda7",
+      "bytes": 13884
+    },
+    "notes/nodes/N016/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/research.json",
+      "sha256": "b8fc12f3359bccd52cd5532d7b4a4d16f7e051a1d82100f19d17db6ef547d640",
+      "bytes": 226729
+    },
+    "notes/nodes/N016/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/research_analysis_v1.json",
+      "sha256": "ccf15b4097d554553ece42d7ad319a30ce7c57029fceae8193faf63e8b3b3468",
+      "bytes": 138826
+    },
+    "notes/nodes/N016/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/evaluation.md.txt",
+      "sha256": "62d4dbc310dc04a1c4ed5ab09466acef57ca1ca5913ba02e06ef8d2e57cedc80",
+      "bytes": 2080
+    },
+    "notes/nodes/N016/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/research_analysis_v1.md.txt",
+      "sha256": "ef84a3bc0bf2defedd4933ea584feb60f19e64d6b4c55c0d7b38456592aadc2e",
+      "bytes": 18090
+    },
+    "notes/nodes/N016/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/spec.md.txt",
+      "sha256": "a4c1e3b6999888c9b77947ad295ceb7424531694881490358f7f5ae5ff80c032",
+      "bytes": 10377
+    },
+    "notes/nodes/N016/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/README.md.txt",
+      "sha256": "93723d532601525a56f65b54031bb95c15b4c0ea4d910f12c744c6d1d60f2035",
+      "bytes": 3587
+    },
+    "notes/nodes/N016/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/handover.json",
+      "sha256": "c959a4bc22ec322c3473830cfe5591fb6aace5a65e59e95e06214af9a9462834",
+      "bytes": 5512
+    },
+    "notes/nodes/N016/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N016/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N016/engineering_analysis_v1.json",
+      "sha256": "68048f0288903e67b572dbf203b425a997bbe39f1d22fdd5d2179614356e8666",
+      "bytes": 593983
+    },
+    "notes/nodes/N017/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/engineering_analysis_v1.md.txt",
+      "sha256": "91174d1f7f27cf7be767305f070fce4ac070a56d2d1352ba14ec3aeb6b908015",
+      "bytes": 16195
+    },
+    "notes/nodes/N017/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/research.json",
+      "sha256": "9db7366435f649628e5b2f6b730ea4ab9083c85a00b52c117c03d42d7cffac32",
+      "bytes": 231103
+    },
+    "notes/nodes/N017/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/research_analysis_v1.json",
+      "sha256": "e760cb5eab2b4167de154e90bbfc896abddc97bbf819dc1d9feb1bcb04526fd3",
+      "bytes": 137928
+    },
+    "notes/nodes/N017/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/evaluation.md.txt",
+      "sha256": "eb6b375b4b82f25826bfe0ec335a925157db98ff7047858ded2498b06334fe6b",
+      "bytes": 4242
+    },
+    "notes/nodes/N017/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/research_analysis_v1.md.txt",
+      "sha256": "3f44d94366cbeae2999272bf1b06b7cf8aa56d69859819163f79021720b53ff6",
+      "bytes": 19115
+    },
+    "notes/nodes/N017/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/spec.md.txt",
+      "sha256": "40f3c847f45e8c478d7e88cf2d862f1ea321320a429e06da45cd970e9aea4d7e",
+      "bytes": 12397
+    },
+    "notes/nodes/N017/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/README.md.txt",
+      "sha256": "ce731cb9436431dbdd973d272fe838156eae0aca9d4bde4f51bd88a18ca0fef4",
+      "bytes": 4856
+    },
+    "notes/nodes/N017/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/handover.json",
+      "sha256": "df746f4940f66b53d6602e1913e2c71ba57329a477b859e2b2024f4cb4e2fb43",
+      "bytes": 6964
+    },
+    "notes/nodes/N017/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N017/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N017/engineering_analysis_v1.json",
+      "sha256": "14c1878f06f377e1bff6ac4f52a58243efe87d6d099d0ae15900a23be570b950",
+      "bytes": 755936
+    },
+    "notes/nodes/N018/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N018/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N018/research.json",
+      "sha256": "6eab4ab8e61c2e3646079809bd7938645db5976b115ec1b6743d20469e838b2a",
+      "bytes": 226433
+    },
+    "notes/nodes/N018/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N018/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N018/research_analysis_v1.json",
+      "sha256": "746506dedc1abd878d0cde0f2347e06c77c64785463df3257589bbd8779eb035",
+      "bytes": 130709
+    },
+    "notes/nodes/N018/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N018/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N018/evaluation.md.txt",
+      "sha256": "4446b1800193956d722c0f292145a6413c70ac455ee4e7d167c0c4b9b21b76cb",
+      "bytes": 1359
+    },
+    "notes/nodes/N018/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N018/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N018/research_analysis_v1.md.txt",
+      "sha256": "598abce24982fea8d3d26ba902d4a1635ec15e41864b52e058d1b67c63a41b3c",
+      "bytes": 16479
+    },
+    "notes/nodes/N018/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N018/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N018/spec.md.txt",
+      "sha256": "330127c7af14b43169c76ccdce389a440cd59b414d2acc0e27555b7f82e6fde0",
+      "bytes": 10406
+    },
+    "notes/nodes/N018/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N018/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N018/README.md.txt",
+      "sha256": "8b6353bf5cbef830935880cd4c4b78068311332d3ef28f58a2f228f2888628fe",
+      "bytes": 1999
+    },
+    "notes/nodes/N018/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N018/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N018/handover.json",
+      "sha256": "25c70a13a99dbe0c10a52bbdaedd06b03c972521eab2a2c6c6160738f1e4a933",
+      "bytes": 5986
+    },
+    "notes/nodes/N019/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/engineering_analysis_v1.md.txt",
+      "sha256": "1a83c75d955dd260fd8232acd7ddc5a458899d56963f4a818579a8842c5d792c",
+      "bytes": 9158
+    },
+    "notes/nodes/N019/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/research.json",
+      "sha256": "f3614b8ed5779513f90b7d0db043c5eace3a1ba6f60a5b311e4212d9c90a8700",
+      "bytes": 223826
+    },
+    "notes/nodes/N019/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/research_analysis_v1.json",
+      "sha256": "526da55438095cd8bb6d6d180361220114de22e88bc76e3a81316994970be56e",
+      "bytes": 136352
+    },
+    "notes/nodes/N019/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/evaluation.md.txt",
+      "sha256": "3bb91acc8c7b16c083e88f61f624a0b2671464819bad06bdaa69aaea7947a4c7",
+      "bytes": 2538
+    },
+    "notes/nodes/N019/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/research_analysis_v1.md.txt",
+      "sha256": "6019b0973d92c68d0f18f673f90fdace6d513abdf5428a5bdecab9c121907c71",
+      "bytes": 18878
+    },
+    "notes/nodes/N019/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/spec.md.txt",
+      "sha256": "5f470955c09448c5e7bfe3f54f4e59b24273526340430ac981e18b90f6c99dde",
+      "bytes": 11519
+    },
+    "notes/nodes/N019/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/README.md.txt",
+      "sha256": "f58ca8818a6dba5ea8ccb73b48246559db785873963604dbda2478ee0a3abe67",
+      "bytes": 3682
+    },
+    "notes/nodes/N019/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/handover.json",
+      "sha256": "e3767abe5c3ed1531ce0a8f4ec70284036d1ca0f056518958dc7b5eec731c1ec",
+      "bytes": 6303
+    },
+    "notes/nodes/N019/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N019/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N019/engineering_analysis_v1.json",
+      "sha256": "27cc35ae6ce16068ac168ff5ec4f5fcb15916a5695d9a6687c5b6f9563ee32e2",
+      "bytes": 484884
+    },
+    "notes/nodes/N020/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/engineering_analysis_v1.md.txt",
+      "sha256": "0b1f182c30cb11f9316ebd1b754ffd755770620b2ee9207968fa88b5dd79c0c6",
+      "bytes": 16638
+    },
+    "notes/nodes/N020/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/research.json",
+      "sha256": "e4fc28781ff7249e24a6c282d63a75c511d7f50f023a3bd12a3dd14344714507",
+      "bytes": 232069
+    },
+    "notes/nodes/N020/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/research_analysis_v1.json",
+      "sha256": "d8c4cc6b9fb1d48e5dbb3fa22a429098588de05968a4c1b48adffde059ae46a4",
+      "bytes": 116888
+    },
+    "notes/nodes/N020/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/evaluation.md.txt",
+      "sha256": "da71e89a74fc98546f54bf1dfdea1342756b34133320110cfd2a72df71943ad2",
+      "bytes": 2786
+    },
+    "notes/nodes/N020/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/research_analysis_v1.md.txt",
+      "sha256": "66cbcfa9e83b044c2cec5609927a2e6d30268b8313b9128a4abc26c4590f2d5f",
+      "bytes": 15770
+    },
+    "notes/nodes/N020/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/spec.md.txt",
+      "sha256": "10bd9969bc8bfdc4a5e3fda41c4f7c32a8f7638b5f1cc6180ea7be4acfacd1fe",
+      "bytes": 13601
+    },
+    "notes/nodes/N020/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/README.md.txt",
+      "sha256": "c7cac5fb99ebb90333fada4c2e1198ff6fdd4ed3d4cec8ad958cdd36026da978",
+      "bytes": 3508
+    },
+    "notes/nodes/N020/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/handover.json",
+      "sha256": "19dabb5f1db90102c59d218a39915b3ead1df46a9de65e9fa32df50e15cbe22a",
+      "bytes": 5723
+    },
+    "notes/nodes/N020/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N020/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N020/engineering_analysis_v1.json",
+      "sha256": "557e9e7f427fc85a11091220e99770464880915c4cb341913a4d914b293bbda0",
+      "bytes": 739985
+    },
+    "notes/nodes/N021/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/engineering_analysis_v1.md.txt",
+      "sha256": "e6ea9c4e94c723efce13d0c984170d405c66f5e41f5c62e84cd039eefef7ce70",
+      "bytes": 10904
+    },
+    "notes/nodes/N021/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/research.json",
+      "sha256": "346022d1273fe37e50285c7c72b2e2cc522d7633f836e1901ec2b431411a3d0f",
+      "bytes": 226055
+    },
+    "notes/nodes/N021/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/research_analysis_v1.json",
+      "sha256": "3782d1e1cc032343f988e204475913c86bf217a6ee8fb2bd61344cb9e77a130a",
+      "bytes": 138495
+    },
+    "notes/nodes/N021/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/evaluation.md.txt",
+      "sha256": "9f945ec7cc1d32179b4b1c6f9c8993f2cf8acc0d81c6a6a468c537af3ae79669",
+      "bytes": 2536
+    },
+    "notes/nodes/N021/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/research_analysis_v1.md.txt",
+      "sha256": "2888774dea32ae360d1808c024d30d72c3ea90c493b2db36a5bc67e752c791fe",
+      "bytes": 17761
+    },
+    "notes/nodes/N021/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/spec.md.txt",
+      "sha256": "2e06736a93d7f868ca2b5cb90efe983369f906ab4ac38fcd7f00c676a6f24d1e",
+      "bytes": 12778
+    },
+    "notes/nodes/N021/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/README.md.txt",
+      "sha256": "b3d0a747ec02ff76af0df55ee932388d51aab990a68063691cfd4d5e03cb22d9",
+      "bytes": 3868
+    },
+    "notes/nodes/N021/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/handover.json",
+      "sha256": "8f72ca74f431ed9cdea754b6f6789b69527484cc5d2d0155b68d9349565831cf",
+      "bytes": 6561
+    },
+    "notes/nodes/N021/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N021/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N021/engineering_analysis_v1.json",
+      "sha256": "1db9957535451dd606d1ca680b1ee0f864f81071ffca3773433d79d7f088f424",
+      "bytes": 279233
+    },
+    "notes/nodes/N022/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/engineering_analysis_v1.md.txt",
+      "sha256": "8583c024042bebeeed048c8a14a2b2ea930443f3d372fa1ecb4b2e86315b21e3",
+      "bytes": 8369
+    },
+    "notes/nodes/N022/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/research.json",
+      "sha256": "c7d18441a28937d5d54e0b74958275f67a1e35ff55aac461453c119b84c1b062",
+      "bytes": 234909
+    },
+    "notes/nodes/N022/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/research_analysis_v1.json",
+      "sha256": "8440b8c55c12eeb3e31c072a59b7aa0b5a5f0ffe696cb2a05f15164dbbaa92e9",
+      "bytes": 165894
+    },
+    "notes/nodes/N022/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/evaluation.md.txt",
+      "sha256": "b1464c5676d5fba7fa2b4d34526a346d9961dd8950fc727b8bd623aa89ec88db",
+      "bytes": 2553
+    },
+    "notes/nodes/N022/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/research_analysis_v1.md.txt",
+      "sha256": "c91342ef0afbb29015a90c903fa54916b5c30a8323ff01dab1654ed89fb84a47",
+      "bytes": 20904
+    },
+    "notes/nodes/N022/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/spec.md.txt",
+      "sha256": "f0d1bda56551d9519295937b186f7dfc53e7001390600878eec70ae1f31afc95",
+      "bytes": 13818
+    },
+    "notes/nodes/N022/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/README.md.txt",
+      "sha256": "05b8fc874c756323323d5636c0fae22cc2d22ea277dfa386ad94a136ac0659bd",
+      "bytes": 3578
+    },
+    "notes/nodes/N022/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/handover.json",
+      "sha256": "eba58bc8239896adf7fb1a0452901efca3170ea60dd06587420305c17f66c6af",
+      "bytes": 7949
+    },
+    "notes/nodes/N022/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N022/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N022/engineering_analysis_v1.json",
+      "sha256": "9541e70822e297e6aed8bac2404ffc96c39aeb813238e7ca813dd7d43d2c4312",
+      "bytes": 232519
+    },
+    "notes/nodes/N023/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/engineering_analysis_v1.md.txt",
+      "sha256": "8d812dd8b9e683fc0ffaf6ca666acf493d3d4c4a5f9b6bbeede4949b3c6f4bec",
+      "bytes": 12457
+    },
+    "notes/nodes/N023/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/research.json",
+      "sha256": "af4d511cf63d301f92445547f9b84e14e8a3868ded0cf7419522257b69b77b88",
+      "bytes": 231497
+    },
+    "notes/nodes/N023/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/research_analysis_v1.json",
+      "sha256": "01225b1e1655666f300f8d97f60b7b4aec5b88ff7b6af718bb679492bd709634",
+      "bytes": 180252
+    },
+    "notes/nodes/N023/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/evaluation.md.txt",
+      "sha256": "2cf890476cedd317d733a21bc917a45998c8c9d37873a3667714245724bd07d4",
+      "bytes": 3077
+    },
+    "notes/nodes/N023/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/research_analysis_v1.md.txt",
+      "sha256": "78503717da0a71828ba689ca01784a5e778cacc23be2b855104ed35aa5049ceb",
+      "bytes": 19598
+    },
+    "notes/nodes/N023/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/spec.md.txt",
+      "sha256": "2336d3bf4b35926c1a7e9de84b407961b345a9f35dafea44eefe3dfd348c265d",
+      "bytes": 13703
+    },
+    "notes/nodes/N023/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/README.md.txt",
+      "sha256": "1578f031ae7d9430e28973a7ae7f3860dcfebb27251d11460b62b9f35df58dd1",
+      "bytes": 5120
+    },
+    "notes/nodes/N023/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/handover.json",
+      "sha256": "870c2049ce30cd9180a23a5d7ba1e43d69843218e445da3bba9017dfac8244d7",
+      "bytes": 6738
+    },
+    "notes/nodes/N023/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N023/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N023/engineering_analysis_v1.json",
+      "sha256": "7420a45dbf2eacf3b8394c47744de9b2aa88c3da7f85163fb222a523473e8ee7",
+      "bytes": 316240
+    },
+    "notes/nodes/N024/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/engineering_analysis_v1.md.txt",
+      "sha256": "53a4c606e9b038f6c5574402f68a988a002796b042651c59e876fca3705c432f",
+      "bytes": 8182
+    },
+    "notes/nodes/N024/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/research.json",
+      "sha256": "9328504035328a523ac4323bc7848c51dda71003b4e14f822f27bc8f7e504c0c",
+      "bytes": 228544
+    },
+    "notes/nodes/N024/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/research_analysis_v1.json",
+      "sha256": "7c55d3f1c997c901357ed3586cc4365845898876ee9ea901e59ee561aec99de2",
+      "bytes": 136280
+    },
+    "notes/nodes/N024/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/evaluation.md.txt",
+      "sha256": "3aaf0a200c6b949d1b1f44e7fa52f061101f7b63c78a2c5a4dda814302739d9c",
+      "bytes": 2079
+    },
+    "notes/nodes/N024/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/research_analysis_v1.md.txt",
+      "sha256": "1047ca273911b27bec1500e0c389f6cc3abac66ce490d85820ee566eda5ec397",
+      "bytes": 18738
+    },
+    "notes/nodes/N024/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/spec.md.txt",
+      "sha256": "4857f7013cd22f75c0f67b8ce1eb7415d89e0d75a72777076d4cee6e471c2113",
+      "bytes": 13141
+    },
+    "notes/nodes/N024/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/README.md.txt",
+      "sha256": "58fc1db32afe2ab14790d38607d87dd8399a66fa950d2299a2cb2369ee3b192b",
+      "bytes": 3046
+    },
+    "notes/nodes/N024/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/handover.json",
+      "sha256": "65ecc868aac351abb7081fc7a1674f7f66e5bbcb52d3b21e8473614130a0342c",
+      "bytes": 6031
+    },
+    "notes/nodes/N024/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N024/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N024/engineering_analysis_v1.json",
+      "sha256": "c24bc8de0282930a9af0bf3f9a6be501615c7db3fb8d3740df647884275fc001",
+      "bytes": 179617
+    },
+    "notes/nodes/N025/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/engineering_analysis_v1.md.txt",
+      "sha256": "5d7accd382b3f8677959a81dbf612f8b64943591636f2e063b0ff484f0e30e95",
+      "bytes": 10088
+    },
+    "notes/nodes/N025/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/research.json",
+      "sha256": "dad6669bdca27d4d3977e9090d003ec9d1bc3467d69051aa77046d4396a2e472",
+      "bytes": 223490
+    },
+    "notes/nodes/N025/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/research_analysis_v1.json",
+      "sha256": "3176559778ae681669874f5c39467661d3f50795099e90ceebcab5b53d1b0d99",
+      "bytes": 147661
+    },
+    "notes/nodes/N025/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/evaluation.md.txt",
+      "sha256": "d450afdff21543d7fe959461329ca730e85636bd13374f9678f37526b01644e3",
+      "bytes": 2785
+    },
+    "notes/nodes/N025/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/research_analysis_v1.md.txt",
+      "sha256": "a06c05c81b38a9ece7e2f7781e00c70363fd751b1963d14b669cf51db66f8e69",
+      "bytes": 16597
+    },
+    "notes/nodes/N025/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/spec.md.txt",
+      "sha256": "3bca6c7119d840baf63ad7f1865775cd9549d8375979851e4f7abfa505bf9810",
+      "bytes": 11664
+    },
+    "notes/nodes/N025/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/README.md.txt",
+      "sha256": "42a7e83d96945e6795f632b536ea1c1ab182500d439deefd7ba327ec5185e3d4",
+      "bytes": 3888
+    },
+    "notes/nodes/N025/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/handover.json",
+      "sha256": "5383128254625e84e65fb00759ec42c7146f211db753ef8e22e52c70ae9b122d",
+      "bytes": 5404
+    },
+    "notes/nodes/N025/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N025/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N025/engineering_analysis_v1.json",
+      "sha256": "07a56d442723efdb3cfdfd9b7e0bc0ae18f6da8e165453fbbe7db1d181a03172",
+      "bytes": 253980
+    },
+    "notes/nodes/N026/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N026/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N026/research.json",
+      "sha256": "b22683d7166a2cc3d021d74ebcd3de248b838d7163116d322543bc4ab3ec69c0",
+      "bytes": 229470
+    },
+    "notes/nodes/N026/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N026/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N026/research_analysis_v1.json",
+      "sha256": "3533d308c3cb85753c84165257be9f322d72d710500aa44278da2d495dc3cabd",
+      "bytes": 129770
+    },
+    "notes/nodes/N026/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N026/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N026/evaluation.md.txt",
+      "sha256": "34f3d8f422572ae29cb4888de309c4f28cc670a954b8cdce556ea79c61eb7e45",
+      "bytes": 1359
+    },
+    "notes/nodes/N026/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N026/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N026/research_analysis_v1.md.txt",
+      "sha256": "11c7d775f25be08eb6dddc0b94dcfde8133db2802caa1f858addf6642291d753",
+      "bytes": 16212
+    },
+    "notes/nodes/N026/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N026/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N026/spec.md.txt",
+      "sha256": "cca408e752a5c14bb9a666118851f2641ab7e4cbccf8ec804dc01254fb56bab6",
+      "bytes": 11205
+    },
+    "notes/nodes/N026/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N026/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N026/README.md.txt",
+      "sha256": "b050d562c087794a3b484c26447fd92a640b275e932206a34e6beebcfb8a7fcc",
+      "bytes": 2863
+    },
+    "notes/nodes/N026/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N026/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N026/handover.json",
+      "sha256": "c3b03a90f5d53acf942ab6f4a135c76e99f366a1c6bf31c1e4c223c2e1ba0348",
+      "bytes": 4553
+    },
+    "notes/nodes/N027/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/engineering_analysis_v1.md.txt",
+      "sha256": "82c55fc3bf3e5d08ae309bfd08ba2950bf527761f472d2fa803d3cb8cf6f9fbc",
+      "bytes": 13329
+    },
+    "notes/nodes/N027/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/research.json",
+      "sha256": "a575e342fdae13edde6782115f1b8e9b5409a6feead6cab5eab2e4ebc0dc61d6",
+      "bytes": 225196
+    },
+    "notes/nodes/N027/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/research_analysis_v1.json",
+      "sha256": "7326d7e5ef02636078059e010fc7e3c4f2ad33190837907198334b9a7aafaded",
+      "bytes": 164410
+    },
+    "notes/nodes/N027/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/evaluation.md.txt",
+      "sha256": "6b250f43979ae2713745c307d389e7b26db25b63b9229d5038d228bad71cec5d",
+      "bytes": 2994
+    },
+    "notes/nodes/N027/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/research_analysis_v1.md.txt",
+      "sha256": "b4a640111196722f4acc43f42196d62dc4e8db16c2e91e31fb8504ba8644ff6c",
+      "bytes": 18717
+    },
+    "notes/nodes/N027/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/spec.md.txt",
+      "sha256": "da91551deb68bd5b2b4b750246245ded3344baf231ce999a2109a291d334c063",
+      "bytes": 11733
+    },
+    "notes/nodes/N027/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/README.md.txt",
+      "sha256": "53c0800761a2f84e1a2e0db7223065e2aa376b1f5f4ee09727e248ee2df39c13",
+      "bytes": 4870
+    },
+    "notes/nodes/N027/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/handover.json",
+      "sha256": "e647a38271d4f420ff5b35386732fc64c7d5794cb5380deebc66c8186c64843e",
+      "bytes": 7378
+    },
+    "notes/nodes/N027/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N027/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N027/engineering_analysis_v1.json",
+      "sha256": "d7ca428682dd4dacb1d6e3fa09df2e4de9edbb9700efd30d4e69b4070f18568b",
+      "bytes": 315609
+    },
+    "notes/nodes/N028/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/engineering_analysis_v1.md.txt",
+      "sha256": "2e6022dcbf6285a2d2fbb22fb97c7b7df435a0523f99a4c7862076468b3c0c77",
+      "bytes": 13072
+    },
+    "notes/nodes/N028/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/research.json",
+      "sha256": "65a49cdc71c895b6c4576d417c2f608e734c01992d8fbfaccb213954f864ab86",
+      "bytes": 225902
+    },
+    "notes/nodes/N028/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/research_analysis_v1.json",
+      "sha256": "d563be9335c57b4b96f17471ca41f5d7323cfb5d00547c1ffd5b57444a6edbfc",
+      "bytes": 141741
+    },
+    "notes/nodes/N028/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/evaluation.md.txt",
+      "sha256": "af17b23c4da285cb8ec4988ead7c6653f57e0f486cf9255c1b3673bff6a03b83",
+      "bytes": 2259
+    },
+    "notes/nodes/N028/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/research_analysis_v1.md.txt",
+      "sha256": "861467dba68f61a3102d8a6dcab0a751f27cd180fa9ced0304e8c4bcd8e72627",
+      "bytes": 17764
+    },
+    "notes/nodes/N028/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/spec.md.txt",
+      "sha256": "f65fba5ad88ddbb0186411eb700578707f5ca60dd7b487f64117d695395e2d00",
+      "bytes": 12196
+    },
+    "notes/nodes/N028/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/README.md.txt",
+      "sha256": "02609f33975e86af4e8b3b22ddb3ee8f770e3ff18864269ea578495af9096d11",
+      "bytes": 3372
+    },
+    "notes/nodes/N028/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/handover.json",
+      "sha256": "c24accf920a8e9b3ed1c31262c192f7bec34da27f6713eaed112a07068c9a805",
+      "bytes": 6891
+    },
+    "notes/nodes/N028/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N028/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N028/engineering_analysis_v1.json",
+      "sha256": "f8b5f2303d1aad8512f56ef7cd6d27fbf104fa47136afbcf77ac27aa961bff7d",
+      "bytes": 363863
+    },
+    "notes/nodes/N029/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/engineering_analysis_v1.md.txt",
+      "sha256": "f27c9e7dd93305b84358769732b7f4b6874fa31bb8adc5fbf0c3070180951a44",
+      "bytes": 8884
+    },
+    "notes/nodes/N029/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/research.json",
+      "sha256": "1fcdca8dc7bcd5963b8c858c43b90e681a5e6e69af429115b6f4c5a57a52244f",
+      "bytes": 227824
+    },
+    "notes/nodes/N029/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/research_analysis_v1.json",
+      "sha256": "4bd0b828b11ffdff3983f2430a78f6deea7b8a5ed3e96187792c6fd44ded743e",
+      "bytes": 150107
+    },
+    "notes/nodes/N029/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/evaluation.md.txt",
+      "sha256": "8354dd82781488bf9a66d018443e55ff6d6c3950db7e43cf6989729ab80ca8db",
+      "bytes": 2360
+    },
+    "notes/nodes/N029/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/research_analysis_v1.md.txt",
+      "sha256": "bacc03c0d9c8397bbabad69db0ab5afc83aa61c154a7885d844d5f2b4870c784",
+      "bytes": 17370
+    },
+    "notes/nodes/N029/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/spec.md.txt",
+      "sha256": "6777d3873af61949a4599442a432a5525ac8764507fef34eef99e33a38886b7c",
+      "bytes": 13130
+    },
+    "notes/nodes/N029/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/README.md.txt",
+      "sha256": "7b2f5e07103be6be4e7ce5e4ae81dd31ac4c77de959084d0594007d8ea67cec4",
+      "bytes": 3987
+    },
+    "notes/nodes/N029/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/handover.json",
+      "sha256": "32e0eabfea804c81ac84e33b83f64e8101a2e68f61f9a5ec42b391d2e68c20fd",
+      "bytes": 7197
+    },
+    "notes/nodes/N029/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N029/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N029/engineering_analysis_v1.json",
+      "sha256": "c70623a090682323b22ba49ab494527fb35ae6754522667aedc0902d1b7ab2ce",
+      "bytes": 207072
+    },
+    "notes/nodes/N030/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/engineering_analysis_v1.md.txt",
+      "sha256": "de85f6417a2dd83c860ac0971414f4a66d4a0e79f574feaa85ac8b5c766ff1a4",
+      "bytes": 9125
+    },
+    "notes/nodes/N030/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/research.json",
+      "sha256": "3cfd8eabdb7ae2ab5e7a252e9b5ce6e0ec61ada7d84d46d54d189d79892b98b0",
+      "bytes": 226851
+    },
+    "notes/nodes/N030/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/research_analysis_v1.json",
+      "sha256": "cb3142f1468f72f47a7cae65ab0fd458420cf5447d1f9fcb6873f53f6ac13af3",
+      "bytes": 152395
+    },
+    "notes/nodes/N030/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/evaluation.md.txt",
+      "sha256": "a37858ec7f26c5935065730eca0bca9340c075035b98646d2d193e863c4bed63",
+      "bytes": 2080
+    },
+    "notes/nodes/N030/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/research_analysis_v1.md.txt",
+      "sha256": "8634baed6304d8bd2f02c51df67cc9e9354e600ef971e47f1656d77b2c626da5",
+      "bytes": 19983
+    },
+    "notes/nodes/N030/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/spec.md.txt",
+      "sha256": "1dff3c24eac2131c81e0f5b96a9293c08893f3d94cbaed8130414cfc44dcdf9d",
+      "bytes": 12134
+    },
+    "notes/nodes/N030/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/README.md.txt",
+      "sha256": "a44d9b16e76ef268088236b7c43104917265142df3f1545ffd7d316f3daa08e7",
+      "bytes": 3372
+    },
+    "notes/nodes/N030/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/handover.json",
+      "sha256": "44689f022053ec79ec2da6cb4cec5e5b495e239f2edff6c9191a5abf109970b6",
+      "bytes": 6798
+    },
+    "notes/nodes/N030/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N030/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N030/engineering_analysis_v1.json",
+      "sha256": "c61e8818539589e1c9fa73f3098034362f875e31e37979213b9d93e1f34c5ed6",
+      "bytes": 221212
+    },
+    "notes/nodes/N031/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/engineering_analysis_v1.md.txt",
+      "sha256": "d2cfff7238c79bf253abe0cc01908a4526856640713d6356c56304c4839389b2",
+      "bytes": 15497
+    },
+    "notes/nodes/N031/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/research.json",
+      "sha256": "a7a5a0f46eb2b437fcfe394c90537ce4fa081d9f9b866c27ecd8f52da70953e4",
+      "bytes": 230041
+    },
+    "notes/nodes/N031/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/research_analysis_v1.json",
+      "sha256": "c5a453e00cfe3442a541be17238c1da0b786b9627c17045d675b138f3d01f446",
+      "bytes": 79032
+    },
+    "notes/nodes/N031/research_analysis_v2.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/research_analysis_v2.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/research_analysis_v2.json",
+      "sha256": "b535ad814f60abe19d772b9691d444afeb5cbd0b564723cb35b8f0ba4d605565",
+      "bytes": 196802
+    },
+    "notes/nodes/N031/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/evaluation.md.txt",
+      "sha256": "3b7844f07783e0966ff485fcbce3c0b160a058e9158aee8e2eee6ce016a0e757",
+      "bytes": 2786
+    },
+    "notes/nodes/N031/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/research_analysis_v1.md.txt",
+      "sha256": "a088adc669cda7b6d302a6f4fff5ff6c9c3178931946a9b6d99e37febc9058b5",
+      "bytes": 14103
+    },
+    "notes/nodes/N031/research_analysis_v2.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/research_analysis_v2.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/research_analysis_v2.md.txt",
+      "sha256": "424cca0df614fe2bda98231d0f61b60952f59faf13c9b78b8f34435a9b1c41f5",
+      "bytes": 18199
+    },
+    "notes/nodes/N031/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/spec.md.txt",
+      "sha256": "26971c96ca5223c0a4731807eae63b2ff16be12a40b1f1e8f8e06d8d6b1c90f4",
+      "bytes": 12482
+    },
+    "notes/nodes/N031/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/README.md.txt",
+      "sha256": "0211f4364d4dfe8e84556701d4ce7ba3f56a46a3de0f83c4c5e3c7036c1bca13",
+      "bytes": 5236
+    },
+    "notes/nodes/N031/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/handover.json",
+      "sha256": "ff85cd7cfe1387ef6426e26ee6dfc48d9a95b737d8ff39eb4d4311144809c8c4",
+      "bytes": 6395
+    },
+    "notes/nodes/N031/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N031/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N031/engineering_analysis_v1.json",
+      "sha256": "b6f16fed2d7982c2dd063ea4268453840d77f8ee7d96ae24954a584ced77a9c4",
+      "bytes": 480661
+    },
+    "notes/nodes/N032/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/engineering_analysis_v1.md.txt",
+      "sha256": "175c3c08599c7fe9d784b3570ae0498dc533a9018900966d006983d2725d188d",
+      "bytes": 11125
+    },
+    "notes/nodes/N032/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/research.json",
+      "sha256": "a6f23e06a3765e694c4d20c736e46bd87051d024be7d85dad22d3ab379233b29",
+      "bytes": 232684
+    },
+    "notes/nodes/N032/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/research_analysis_v1.json",
+      "sha256": "58582fec177333f0d186f9fc3f180bd65e8df6ab3cd7f0d59c8fb387fcdfeb9c",
+      "bytes": 203201
+    },
+    "notes/nodes/N032/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/evaluation.md.txt",
+      "sha256": "e739562400616f565a3d268f3d16144470a810aca9893c4bc202f801f00137b4",
+      "bytes": 3079
+    },
+    "notes/nodes/N032/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/research_analysis_v1.md.txt",
+      "sha256": "30216a8a5c1fdd5904a1ac903be507cd4248d81b82023d0a42535c99be2520e3",
+      "bytes": 17691
+    },
+    "notes/nodes/N032/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/spec.md.txt",
+      "sha256": "0aa5755c040975800b43e5cb252729586d4ce1197f189f4a37bfa3ec2ce950a0",
+      "bytes": 12385
+    },
+    "notes/nodes/N032/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/README.md.txt",
+      "sha256": "11ba36c9a63c1d838dc926b402c84ce4ea43099bea8b9a400465900ceffb2103",
+      "bytes": 4529
+    },
+    "notes/nodes/N032/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/handover.json",
+      "sha256": "a582dc9ae9a7baa308d8367c7df35fa0d4099755e3e242e4fbca67ba75d326a6",
+      "bytes": 7271
+    },
+    "notes/nodes/N032/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N032/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N032/engineering_analysis_v1.json",
+      "sha256": "0ecdf943633a122fff197f19be7645cc26759500add1e1975223cec4221c8e6d",
+      "bytes": 414979
+    },
+    "notes/nodes/N033/engineering_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/engineering_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/engineering_analysis_v1.md.txt",
+      "sha256": "241b0dffd307baad20ebec429bf0c760d86fc8b492a60ef2f18f42d146ca3999",
+      "bytes": 9638
+    },
+    "notes/nodes/N033/research.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/research.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/research.json",
+      "sha256": "e98340c92abca249264e9a0ab4f52c072839f90d639df5cd49df06beb1523f60",
+      "bytes": 240239
+    },
+    "notes/nodes/N033/research_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/research_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/research_analysis_v1.json",
+      "sha256": "428bd735774b548bb4477113a7e6f22ebdfdb088dc78440347ae5e799733e1b1",
+      "bytes": 192989
+    },
+    "notes/nodes/N033/evaluation.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/evaluation.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/evaluation.md.txt",
+      "sha256": "249ce5b153e19777fe4b9ad2276381747e5d8e6df1c5100a96156fd05e4bc077",
+      "bytes": 2552
+    },
+    "notes/nodes/N033/research_analysis_v1.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/research_analysis_v1.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/research_analysis_v1.md.txt",
+      "sha256": "34e1b59eaad3636ff53213222eaf52c2ef82cd9acc4f721956e541b2df6434f1",
+      "bytes": 20327
+    },
+    "notes/nodes/N033/spec.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/spec.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/spec.md.txt",
+      "sha256": "aa9ce6f7cf926ac4ea2882078c69b10015a9265c7dea8810ac033913ae37f8b7",
+      "bytes": 12007
+    },
+    "notes/nodes/N033/README.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/README.md",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/README.md.txt",
+      "sha256": "cffbf69551296b4f53d96f115faa73cae100fbb631cd54e19b4f6efa9c295181",
+      "bytes": 4237
+    },
+    "notes/nodes/N033/handover.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/handover.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/handover.json",
+      "sha256": "5801c79a1f8ef5cc3149f8bb4d2947c4649df43c357eb729b3cd126f69fa123a",
+      "bytes": 6440
+    },
+    "notes/nodes/N033/engineering_analysis_v1.json": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/nodes/N033/engineering_analysis_v1.json",
+      "snapshot": "raw-all-nodes/notes/nodes/N033/engineering_analysis_v1.json",
+      "sha256": "6c3e655773d83f98f730772e6bbd35942c9b26b54ec797dfd43a9335c08f6f24",
+      "bytes": 272722
+    },
+    "notes/tree.md": {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/notes/tree.md",
+      "snapshot": "raw-all-nodes/notes/tree.md.txt",
+      "sha256": "07126b0b4f192ffb1686012f5358671f098fd14571512afbaa20ec1bab235622",
+      "bytes": 4777
+    }
+  }
+}

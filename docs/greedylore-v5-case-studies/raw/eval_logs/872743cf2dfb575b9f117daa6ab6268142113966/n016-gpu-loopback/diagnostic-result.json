@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "queue_seconds": 0.011004964355379343,
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/records/n016-gpu-loopback/results",
+  "runtime_seconds": 8.720169303007424,
+  "started": true,
+  "started_at": 1793255401.5031075,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/records/n016-gpu-loopback/stderr.log",
+  "stderr_tail": "WARNING:__main__:\n*****************************************\nSetting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n*****************************************\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/workspace/experiments/gpu_check.py:45: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  actual=encode_cuda(gpu_g,gpu_e)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/workspace/experiments/gpu_check.py:45: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  actual=encode_cuda(gpu_g,gpu_e)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/workspace/experiments/gpu_check.py:45: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  actual=encode_cuda(gpu_g,gpu_e)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/workspace/experiments/gpu_check.py:45: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  actual=encode_cuda(gpu_g,gpu_e)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/workspace/experiments/gpu_check.py:50: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  result=torch.empty_like(gpu_g);decode_cuda(gathered,result,dist.get_world_size())\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/workspace/experiments/gpu_check.py:50: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  result=torch.empty_like(gpu_g);decode_cuda(gathered,result,dist.get_world_size())\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/workspace/experiments/gpu_check.py:50: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  result=torch.empty_like(gpu_g);decode_cuda(gathered,result,dist.get_world_size())\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/workspace/experiments/gpu_check.py:50: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  result=torch.empty_like(gpu_g);decode_cuda(gathered,result,dist.get_world_size())\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/runs/n016-gpu-loopback/records/n016-gpu-loopback/stdout.log",
+  "stdout_tail": "{\"rank\": 1, \"cases\": 110, \"strict_magnitude_improvements\": 50, \"hook_updates\": 20, \"status\": \"pass\", \"scope\": \"constructed finite synthetic inputs; BF16/FP32; exact CPU packet/EF and rank-order mean; NCCL10-step hooks; no real-data training effect or full optimizer attribution\"}{\"rank\": 2, \"cases\": 110, \"strict_magnitude_improvements\": 50, \"hook_updates\": 20, \"status\": \"pass\", \"scope\": \"constructed finite synthetic inputs; BF16/FP32; exact CPU packet/EF and rank-order mean; NCCL10-step hooks; no real-data training effect or full optimizer attribution\"}\n{\"rank\": 3, \"cases\": 110, \"strict_magnitude_improvements\": 50, \"hook_updates\": 20, \"status\": \"pass\", \"scope\": \"constructed finite synthetic inputs; BF16/FP32; exact CPU packet/EF and rank-order mean; NCCL10-step hooks; no real-data training effect or full optimizer attribution\"}\n\n{\"rank\": 0, \"cases\": 110, \"strict_magnitude_improvements\": 52, \"hook_updates\": 20, \"status\": \"pass\", \"scope\": \"constructed finite synthetic inputs; BF16/FP32; exact CPU packet/EF and rank-order mean; NCCL10-step hooks; no real-data training effect or full optimizer attribution\"}\n"
+}

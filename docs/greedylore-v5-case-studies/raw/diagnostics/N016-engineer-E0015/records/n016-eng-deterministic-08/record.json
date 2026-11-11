@@ -1,0 +1,59 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "env",
+    "CUBLAS_WORKSPACE_CONFIG=:4096:8",
+    "torchrun",
+    "--nnodes=1",
+    "--nproc-per-node=4",
+    "--master-addr=127.0.0.1",
+    "--master-port=29616",
+    "experiments/deterministic_check.py"
+  ],
+  "candidate_sha": "f4a3575868f8721a24ccdd2fc3aeffbac0169a07",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/code/f4a3575868f8721a24ccdd2fc3aeffbac0169a07",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace",
+  "diagnostic_id": "N016-engineer-E0015/n016-eng-deterministic-08",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793270035.7291875,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N016",
+  "owner_agent_id": "engineer-E0015",
+  "queue_seconds": 92.07195579307154,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-deterministic-08/record.json",
+  "record_ref": "diagnostics/N016-engineer-E0015/records/n016-eng-deterministic-08/record.json",
+  "request_id": "n016-eng-deterministic-08",
+  "requested_at": 1793269829.828871,
+  "research_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-deterministic-08/results",
+  "runtime_seconds": 113.7280271789059,
+  "scripts_dir": "/tmp/engineer-E0015/n016/diagnostics/experiments",
+  "started": true,
+  "started_at": 1793269921.9922612,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-deterministic-08/stderr.log",
+  "stderr_tail": "ned. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-deterministic-08/stdout.log",
+  "stdout_tail": "reference torch.bfloat16 mean last8 0.20899262093007565\nrepeat torch.bfloat16 mean last8 0.20459610596299171\ncandidate torch.bfloat16 mean last8 0.20452823676168919\nreference torch.float32 mean last8 0.2392509188503027\nrepeat torch.float32 mean last8 0.24365068599581718\ncandidate torch.float32 mean last8 0.23765579983592033\n",
+  "timeout": 600.0
+}

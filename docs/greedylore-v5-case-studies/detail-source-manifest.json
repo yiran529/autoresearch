@@ -1,0 +1,475 @@
+{
+  "scope": "Shared settings, prompts and fixed training source for N000–N033 digest",
+  "snapshot_date": "2026-11-05",
+  "entries": [
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/taskdata/eval_contract.yaml",
+      "snapshot": "raw-detail/current/taskdata/eval_contract.yaml",
+      "sha256": "5dbcad6e0d7a5735fa982128b0ff0ffc2d0b4c720cb860299cac93b92aaf4f09",
+      "bytes": 2808,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/references/evaluation_tasks.md",
+      "snapshot": "raw-detail/current/references/evaluation_tasks.md.txt",
+      "sha256": "bcd0f456d08d529f24f19aa204aaf18d5cc9c0fad8c26242a7eb9388e5b75191",
+      "bytes": 5820,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/roles/researcher.md",
+      "snapshot": "raw-detail/current/roles/researcher.md.txt",
+      "sha256": "4544f1b8c0c8b15daad4cf7e88d1fb04a5c7c4adb7ae1f2b5cefd800fe9f3600",
+      "bytes": 14630,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/roles/engineer.md",
+      "snapshot": "raw-detail/current/roles/engineer.md.txt",
+      "sha256": "d409f8f8c38578a11f6ece030647fe78976889eba7d409ee1dc37c19ce8b79af",
+      "bytes": 8614,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/roles/workflow_rules.md",
+      "snapshot": "raw-detail/current/roles/workflow_rules.md.txt",
+      "sha256": "f55d094025721530d8f2c53754c80cea7915580dc8be8066b9d7ff53cfc31e2a",
+      "bytes": 5689,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/roles/workflow_research.md",
+      "snapshot": "raw-detail/current/roles/workflow_research.md.txt",
+      "sha256": "4ec896504ce76213c6361a40fd3f44d01bdc3fc1c8e1ef8893a29eafbea36fd7",
+      "bytes": 3505,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/prompts/research_analysis.md",
+      "snapshot": "raw-detail/current/prompts/research_analysis.md.txt",
+      "sha256": "e541143e104187325cbff8f23627417989e3498b0ae8d83ab32f18db24c39234",
+      "bytes": 13076,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/prompts/shared_research_goal.md",
+      "snapshot": "raw-detail/current/prompts/shared_research_goal.md.txt",
+      "sha256": "4888e1c9620664bc42143e12c7730db13b150d07588ef233a01505b5d6d2cfe2",
+      "bytes": 965,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/prompts/global_memory_manager.md",
+      "snapshot": "raw-detail/current/prompts/global_memory_manager.md.txt",
+      "sha256": "74afecdb0babbb479d2c728c52497d49afbe31956eee18c19b4b0de115a272e3",
+      "bytes": 5802,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis.py",
+      "snapshot": "raw-detail/current/autoresearch/src/autoresearch/analysis.py",
+      "sha256": "c8abaf526a16dcd8cc1d53a11d30c13ecbf93ee4f1fb3b6aed546cfef62d827c",
+      "bytes": 33308,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/prompt-rewrite-sync-20261028T095747Z/coral-source/tasks/greedylore_autoresearch/roles/researcher.md",
+      "snapshot": "raw-detail/before-20261028/roles/researcher.md.txt",
+      "sha256": "f4153eda8a93b62743e33eebf9fa2def5d67d7816974238fdfb0e4419640e439",
+      "bytes": 12264,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/prompt-rewrite-sync-20261028T095747Z/coral-source/tasks/greedylore_autoresearch/roles/engineer.md",
+      "snapshot": "raw-detail/before-20261028/roles/engineer.md.txt",
+      "sha256": "366914f91c692640882afb1ce433fb3debda5b5b873ddde646599c2ed4e39c52",
+      "bytes": 7387,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/prompt-rewrite-sync-20261028T095747Z/coral-source/tasks/greedylore_autoresearch/prompts/research_analysis.md",
+      "snapshot": "raw-detail/before-20261028/prompts/research_analysis.md.txt",
+      "sha256": "4e2a1ad69a8e203b99ae9e2c39bcedf3dcc20f9344d520e9c8e6ade49f310a36",
+      "bytes": 11418,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/prompt-rewrite-sync-20261028T095747Z/coral-source/tasks/greedylore_autoresearch/prompts/global_memory_manager.md",
+      "snapshot": "raw-detail/before-20261028/prompts/global_memory_manager.md.txt",
+      "sha256": "3b7ccaaa6c634b5f37c3c552880bca231bd7f2342884fc5fcfdc4708b8d3ab1a",
+      "bytes": 4783,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/researcher-prompt-sync-20261029T025905Z/coral-source/tasks/greedylore_autoresearch/roles/researcher.md",
+      "snapshot": "raw-detail/before-20261029/roles/researcher.md.txt",
+      "sha256": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "bytes": 14475,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/prompt_rewrite_sync_20261028.json",
+      "snapshot": "raw-detail/history/prompt_rewrite_sync_20261028.json",
+      "sha256": "27115c6bcb907fd0770d03087eb8fe53d13aa0568a0572fc2593a83e64edfabb",
+      "bytes": 13240,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/researcher_prompt_sync_20261029.json",
+      "snapshot": "raw-detail/history/researcher_prompt_sync_20261029.json",
+      "sha256": "58539b0a012e55ccea538c908a7d3ede55ec99828314dd780e5f329587dd2221",
+      "bytes": 4364,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/prompt_interface_sync.json",
+      "snapshot": "raw-detail/history/prompt_interface_sync.json",
+      "sha256": "d15dea9c4b8d0739414c626d3f9ae776c122afa003230107e8c0722cd04a1479",
+      "bytes": 554,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run_contract.json",
+      "snapshot": "raw-detail/history/run_contract.json",
+      "sha256": "24c8ef6be36ad8ac5a7a69d44396ca900f9279db2f3d4360c2b2c2da58ed8a7c",
+      "bytes": 14248,
+      "kind": "snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:c4/configs/llama_130m.json",
+      "snapshot": "raw-detail/fixed-training-code/c4/configs/llama_130m.json",
+      "sha256": "21f33d6a29062d0ef28e12379f03eb9f0efc27fe9849e91bfca7d05334a561c6",
+      "bytes": 474,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:c4/configs/llama_60m_table_iv.json",
+      "snapshot": "raw-detail/fixed-training-code/c4/configs/llama_60m_table_iv.json",
+      "sha256": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305",
+      "bytes": 391,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:c4/configs/llama_350m.json",
+      "snapshot": "raw-detail/fixed-training-code/c4/configs/llama_350m.json",
+      "sha256": "c236d16168c108d29c051ca012d96ed1dee6f77d0fc47bb739a8650506687c6c",
+      "bytes": 475,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:c4/run_llama_pretraining.py",
+      "snapshot": "raw-detail/fixed-training-code/c4/run_llama_pretraining.py",
+      "sha256": "def6f2400f2d6c1101e1d0808482cf2cd9fb63010bd319deae1619a92333be5f",
+      "bytes": 37792,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:c4/table_v_timing.py",
+      "snapshot": "raw-detail/fixed-training-code/c4/table_v_timing.py",
+      "sha256": "8b94871050497654a7b573f8e4a8668288ebe0fc17688919c3c66e4f8123d0b6",
+      "bytes": 26083,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:c4/pept_utils/dataloader.py",
+      "snapshot": "raw-detail/fixed-training-code/c4/pept_utils/dataloader.py",
+      "sha256": "bd28a4e3bb9d466197926282ac411ea9cdd6750a51c8f61ab7f966a15ff0c99d",
+      "bytes": 1323,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:c4/pept_utils/training_utils.py",
+      "snapshot": "raw-detail/fixed-training-code/c4/pept_utils/training_utils.py",
+      "sha256": "6f7f3e946a4c3bcfbd0e86bd95c30a9dc5a7628d81e364d60da3860573a370a8",
+      "bytes": 7768,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:pytorch-cifar/train_ddp.py",
+      "snapshot": "raw-detail/fixed-training-code/pytorch-cifar/train_ddp.py",
+      "sha256": "2d53417a69a71cd3b8303955a3aa8e6ce6f0f9f7a03f7e5f5fe376288b45f0b9",
+      "bytes": 25017,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:pytorch-cifar/models/resnet.py",
+      "snapshot": "raw-detail/fixed-training-code/pytorch-cifar/models/resnet.py",
+      "sha256": "7bcbe6bba6544645a5da6037bf3e5ddf90e97d0b3ef4183be90e17a0443b4510",
+      "bytes": 4218,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:optimizer/muon_utils.py",
+      "snapshot": "raw-detail/fixed-training-code/optimizer/muon_utils.py",
+      "sha256": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+      "bytes": 4855,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:optimizer/muon.py",
+      "snapshot": "raw-detail/fixed-training-code/optimizer/muon.py",
+      "sha256": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+      "bytes": 13966,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N001.0.log:1",
+      "snapshot": "raw-detail/startup/N001.json",
+      "sha256": "ffaa3f4d567afcefe6f678b432407f3df44314890cb38898eb2bdef04d47ce6e",
+      "bytes": 4227,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N002.0.log:1",
+      "snapshot": "raw-detail/startup/N002.json",
+      "sha256": "043cf486d0ae55ed13f33f2a49c39df54576c62d967600137d112a40d19313f7",
+      "bytes": 4227,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N003.0.log:1",
+      "snapshot": "raw-detail/startup/N003.json",
+      "sha256": "6b5b55723ad446bb0b6d9d0890571fb4af7899c1d501bd4cf6e4658d44def015",
+      "bytes": 4228,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N004.0.log:1",
+      "snapshot": "raw-detail/startup/N004.json",
+      "sha256": "69a783626807d7a5fb523a15888f385f7ec2a79e9e82594b4165bc39723ab835",
+      "bytes": 4228,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N005.0.log:1",
+      "snapshot": "raw-detail/startup/N005.json",
+      "sha256": "2119969434dfdb48b6bcdb2d6a7698e1448207adbe93f81bc9ad7101f393cf51",
+      "bytes": 4228,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N006.0.log:1",
+      "snapshot": "raw-detail/startup/N006.json",
+      "sha256": "189c4a9b9610e806aea94dea0e317ebc51894fb22e82742663a35d17aeeb0c8c",
+      "bytes": 4228,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N007.0.log:1",
+      "snapshot": "raw-detail/startup/N007.json",
+      "sha256": "878fb6b3a2f286b01eeb2b7155d4ce7fd598ff55bc8769a32b05b31d26527bfb",
+      "bytes": 4228,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N008.0.log:1",
+      "snapshot": "raw-detail/startup/N008.json",
+      "sha256": "1ecdb4f1f27c6242284133ca82d9baf91df9557acb2fcd2476835684effd074e",
+      "bytes": 4228,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N009.0.log:1",
+      "snapshot": "raw-detail/startup/N009.json",
+      "sha256": "330d8bf45152011bffc7da098174d287a7e035635f8a40fba8b2d8244ede57f7",
+      "bytes": 4228,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N010.0.log:1",
+      "snapshot": "raw-detail/startup/N010.json",
+      "sha256": "45a23f7d1a1c2fd07c381d02257d31fa4c30658955496c4bb66d599df1c33b32",
+      "bytes": 4228,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N011.0.log:1",
+      "snapshot": "raw-detail/startup/N011.json",
+      "sha256": "33ba92b58fd6a5c5a0b948be118a4622b844a98d7ee5946dcda43d9969e83487",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N012.0.log:1",
+      "snapshot": "raw-detail/startup/N012.json",
+      "sha256": "c25db8f1731d84965242b22afb5092fcd041ad2e782505dc5a1f88195ac5bfdc",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N013.0.log:1",
+      "snapshot": "raw-detail/startup/N013.json",
+      "sha256": "eb25b1a750d6beb5224e05bcb41e9c5ddf18030f7bee150053a43e35aae2f8e1",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N014.0.log:1",
+      "snapshot": "raw-detail/startup/N014.json",
+      "sha256": "a58cfda9aa0f20947487941914f6ea76adf64b935b961c9fae74affa4e706c5e",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N015.0.log:1",
+      "snapshot": "raw-detail/startup/N015.json",
+      "sha256": "a3e393d5c31f5456df654d8789087bdfb3ec5acc77cf26dca7e91720df63d838",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N016.0.log:1",
+      "snapshot": "raw-detail/startup/N016.json",
+      "sha256": "c8052476207620ad556806d97eee8038ce2e26dccc32c4bbb1ad0c2b02e43250",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N017.0.log:1",
+      "snapshot": "raw-detail/startup/N017.json",
+      "sha256": "7f4a967f9a7ac0e9b089275d8c8c0e0e602d93d9cf7c339a1c269a19b79e2298",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N018.0.log:1",
+      "snapshot": "raw-detail/startup/N018.json",
+      "sha256": "a545e2ab18d2982116dbeecb91fe5faf9137fd0028f23efd539764f3d0bcb26f",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N019.0.log:1",
+      "snapshot": "raw-detail/startup/N019.json",
+      "sha256": "801fc0fc108c43931f3a901df8425d88dcd10a4619c7fe2061b415009d7c627b",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N020.0.log:1",
+      "snapshot": "raw-detail/startup/N020.json",
+      "sha256": "2e0c9bf6e9e82ac1133230242f9e58f110097deb1061faf60c01e6c6ee944fce",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N021.0.log:1",
+      "snapshot": "raw-detail/startup/N021.json",
+      "sha256": "b54f2ef3d296926ee08413bd5acd0b9a0c68aee59c132a0fe5976411c60c8026",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N022.0.log:1",
+      "snapshot": "raw-detail/startup/N022.json",
+      "sha256": "711cbc95b048bbb596ba322e0794ae22237aab84048a7f5fc1644bf1f0d80dc2",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N023.0.log:1",
+      "snapshot": "raw-detail/startup/N023.json",
+      "sha256": "b9b20e16ecf6856bd10fe61a359560e33c1a1e9cfacd8c3a8a4323cb11c83d4e",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N024.0.log:1",
+      "snapshot": "raw-detail/startup/N024.json",
+      "sha256": "5876ef4fb9d84727ebb06284b0ee64b4726409095154e84e5a6e570c3a7c060a",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N025.0.log:1",
+      "snapshot": "raw-detail/startup/N025.json",
+      "sha256": "d137f5830f0e12a78e7fc2790bff74fa722b0d98f7a7662934c70f784383d725",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N026.0.log:1",
+      "snapshot": "raw-detail/startup/N026.json",
+      "sha256": "53949bba48cdffc08216fe0b6bd2d7879d404ee9e9c63e4d2d3245ded773c806",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N027.0.log:1",
+      "snapshot": "raw-detail/startup/N027.json",
+      "sha256": "87d4de3bd4fc80abf4929fe9ea34724bc4034e740f916368669aefbe605b1776",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N028.0.log:1",
+      "snapshot": "raw-detail/startup/N028.json",
+      "sha256": "bc99f30c892d095666773ced34920ff89f485df5001962c07d1a4381b4d45174",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N029.0.log:1",
+      "snapshot": "raw-detail/startup/N029.json",
+      "sha256": "ee3f68401f5905c8ab0a52abd1d4b6283a665bcf7088d907218e39402e2ddad7",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N030.0.log:1",
+      "snapshot": "raw-detail/startup/N030.json",
+      "sha256": "506e0859ba97ee2d2e50c3522c30c30cd50903b90c986c5105a78f38f8720c3e",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N031.0.log:1",
+      "snapshot": "raw-detail/startup/N031.json",
+      "sha256": "af7eea9dced8a5eb6f45148b911f8627c4f297615c920935a744c654e7ee5111",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N032.0.log:1",
+      "snapshot": "raw-detail/startup/N032.json",
+      "sha256": "d25022f896046e8240e3432476c233b5becfda64e05833dba1c91df2befe505a",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/logs/research-N033.0.log:1",
+      "snapshot": "raw-detail/startup/N033.json",
+      "sha256": "3609e09d3a6f149a1bd898bf7a117deec595fb518acee3d7d4b46959c5609255",
+      "bytes": 1652,
+      "kind": "extracted_log_event"
+    },
+    {
+      "source": "raw-all-nodes/notes/nodes/N033/research.json: diagnostic_checkpoint.config (first occurrence per workload)",
+      "snapshot": "raw-detail/effective-training-configs.json",
+      "sha256": "de6894ea153a43c0b9a1ff7c78dd17e909caa5deedef3162af1d33f646ea04ea",
+      "bytes": 13344,
+      "kind": "extracted_config"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/repo @ 2410afc4f56b989b4040e0b9930011dfbf428102:c4/pept_utils/c4_data.py",
+      "snapshot": "raw-detail/fixed-training-code/c4/pept_utils/c4_data.py",
+      "sha256": "f8fb74127ef13a80a8f75b0e3f9278ed1117ee5d9ec35637ef0555c517cc0cc5",
+      "bytes": 1056,
+      "kind": "git_snapshot"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/config.yaml: agents block",
+      "snapshot": "raw-detail/current/agent-configuration.yaml",
+      "sha256": "3aaa868e5eab287b886dde1aa476b8b186e5117595b97ccbcea3fb768049d243",
+      "bytes": 2176,
+      "kind": "extracted_config"
+    },
+    {
+      "source": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source: git log prompts/shared_research_goal.md",
+      "snapshot": "raw-detail/history/shared-goal-history.txt",
+      "sha256": "81285216f871f604ab134fc2b516c919e88bbee3cb6bde285d3aca764fe8b9d7",
+      "bytes": 184,
+      "kind": "git_history"
+    }
+  ]
+}

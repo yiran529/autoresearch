@@ -1,0 +1,1 @@
+{"rank": 1, "checks": 108, "scope": "6-step packets, EF, four-rank aggregate and AdamW; zero/ties/subnormal/random/tails; BF16+FP32; exact equality"}

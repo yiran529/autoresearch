@@ -1,0 +1,9 @@
+{
+  "rank": 3,
+  "world": 4,
+  "cuda": true,
+  "checks": 266,
+  "predicted_blocks": 63,
+  "status": "pass",
+  "scope": "synthetic scalar codec, packet/EF/predictor, 12-step hook+state roundtrip, 9-step real DDP Conv2d+Linear AdamW, BF16/FP32"
+}

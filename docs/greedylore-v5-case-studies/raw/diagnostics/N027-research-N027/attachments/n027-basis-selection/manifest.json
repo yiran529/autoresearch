@@ -1,0 +1,27 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "endpoint-summary.json",
+      "sha256": "0c9728bb720441c4c5eb39d54bbd6f2a2c61ce1de70d760cbfbb7d42ef0709d3",
+      "size_bytes": 171
+    },
+    {
+      "name": "selection-reflection.md",
+      "sha256": "2aa9ccb431860faa7ee5a3685b83e6dcee0281e6965b463e76228a3a3d38944b",
+      "size_bytes": 5488
+    },
+    {
+      "name": "update-summary.json",
+      "sha256": "3f3a8a132f024891cd7f2e728db8032be69e7f911b663910b6ad1f75b2789eda",
+      "size_bytes": 992
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-selection"
+}

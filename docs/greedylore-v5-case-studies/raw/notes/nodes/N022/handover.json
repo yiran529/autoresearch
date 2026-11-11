@@ -1,0 +1,72 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "c87e9619fcd33f66ad84d67d2c02bd93df18518547b7e2c499978cfbfc6165f3",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N022/research.json",
+    "code/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/comm_hooks/guarded_predictor_hook.py",
+    "code/efa276e33a9488a7215391dac5be600c2c3a2379/comm_hooks/guarded_predictor_hook.py",
+    "code/efa276e33a9488a7215391dac5be600c2c3a2379/comm_hooks/sparse_q4_hook.py",
+    "code/efa276e33a9488a7215391dac5be600c2c3a2379/diagnostic_checkpoint.py",
+    "eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-subnormal-probe/records/n022-subnormal-probe/results/subnormal.json",
+    "eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-fixed-variant-check",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-geometry-fullbatch/records/n022-geometry-fullbatch/results/geometry-0.json",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-geometry-fullbatch/records/n022-geometry-fullbatch/results/geometry-1.json",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-geometry-fullbatch/records/n022-geometry-fullbatch/results/geometry-2.json",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-geometry-fullbatch/records/n022-geometry-fullbatch/results/geometry-3.json",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-train2/quality-result.json",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-7b90dc7009e7cd1c7b93039c9c64ca39/quality-result.json",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-a742a3f295ee2651e0dbd39601d8ba26/quality-result.json",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-f94e480f9fe7f8d0613f8f5d099eb2f5/timing-result.json",
+    "eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-f94e480f9fe7f8d0613f8f5d099eb2f5/timing/evaluation_context.json",
+    "notes/nodes/N019/research_analysis_v1.md",
+    "diagnostics/N022-research-v1/records/d57af97cb2ed46b9af43335c097d7227/results/n022_analyzer_probe.json",
+    "diagnostics/N022-research-v1/records/05e27cade71643beb10a3caa5174a537/results/n022_analyzer_vision.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From the shared update-1000 checkpoint before compression, restore model, optimizer, scheduler, RNG, bucket layout and deterministic training-stream position. Compare the existing raw and guarded operations over a short prespecified continuation, allowing branch states to evolve independently. Evaluate locked, separate fresh probes initially and later, alongside predictor alignment and residual divergence; retain an exact repeat control. Sources: code/efa276e33a9488a7215391dac5be600c2c3a2379/diagnostic_checkpoint.py; evidence/eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-guarded-prefix1/checkpoints/llama130m_muon/manifest.json.",
+      "id": "Q1",
+      "importance": "Endpoint interventions show small, conditional benefits on fresh inputs and much larger saved-example benefits. Persistent useful information and transient compatibility with candidate-trained histories remain competing explanations; distinguishing them changes the interpretation of this reconstruction extension. Source: diagnostics/N022-research-v1/records/d57af97cb2ed46b9af43335c097d7227/results/n022_analyzer_probe.json.",
+      "question": "Does guarded prediction retain a fresh-input task-loss benefit when raw and guarded branches develop their own residual, predictor and optimizer histories?"
+    },
+    {
+      "discriminator": "Capture a common vision state immediately before compression begins at update4000, then continue raw-versus-guarded branches through the same remaining frozen recipe with matched examples, augmentation RNG, BatchNorm buffers, optimizer and scheduler state. Compare final-epoch validation quality and intermediate locked probes while allowing each compressor history to evolve. The supplied final checkpoint cannot substitute for that onset state. Sources: code/efa276e33a9488a7215391dac5be600c2c3a2379/pytorch-cifar/train_ddp.py; evidence/spec.md.",
+      "id": "Q2",
+      "importance": "The 76.28% endpoint could justify a workload-specific quality–cost tradeoff, but its fresh validation reconstruction benefit is tiny and no causal training comparison isolates prediction from sparse EF. Resolving attribution would determine whether this Node adds vision value beyond its inherited transport. Sources: evidence/eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-a742a3f295ee2651e0dbd39601d8ba26/quality-result.json; diagnostics/N022-research-v1/records/05e27cade71643beb10a3caa5174a537/results/n022_analyzer_vision.json.",
+      "question": "Is the favorable vision endpoint attributable to guarded prediction, or would the existing raw sparse-EF operation retain it?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N022 narrows the omission-dominance motivation: expanding reconstruction with shared prediction produces reliable but small conditional gains, while fresh raw-gradient anti-alignment shows that EF alone does not explain weak prediction. Removing EF exposes no large latent benefit at either language endpoint. Sources: evidence/notes/nodes/N019/research_analysis_v1.md; diagnostics/N022-research-v1/records/d57af97cb2ed46b9af43335c097d7227/results/n022_analyzer_probe.json.",
+    "Actual-update tests show substantial parameter-increment changes despite small reconstruction gains. Saved-example loss benefits shrink or reverse on fresh examples, and local distortion ordering can disagree with task-loss ordering. This advances the fidelity-versus-learning question while leaving independently evolving histories, including N019's precision-history question, unresolved. Sources: diagnostics/N022-research-v1/records/d57af97cb2ed46b9af43335c097d7227/results/n022_analyzer_probe.json; evidence/notes/nodes/N019/research_analysis_v1.md.",
+    "The selected method adds a numerically passing operating point with a favorable observed vision endpoint and higher historical parent cost. Vision diagnostics establish weak validation reconstruction gains and a local-versus-aggregated error-order reversal, preserving the accuracy observation without attributing it to the predictor. Sources: evidence/eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-a742a3f295ee2651e0dbd39601d8ba26/quality-result.json; evidence/eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/final-f94e480f9fe7f8d0613f8f5d099eb2f5/timing-result.json; diagnostics/N022-research-v1/records/05e27cade71643beb10a3caa5174a537/results/n022_analyzer_vision.json."
+  ],
+  "node_id": "N022",
+  "practical_verdict": "partially_solved",
+  "problem_ref": null,
+  "question": "Can a distortion-guarded shared dense predictor turn worker-local sparse four-bit messages into higher-fidelity gradient delivery at unchanged correction density, preserving fixed quality with tolerable complete-step cost?",
+  "research_sha": "efa276e33a9488a7215391dac5be600c2c3a2379",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "2bc386cfca9cdcc06c844eaf6049d6ee346216d4d6f6c9b051946993fcc85425",
+      "path": "nodes/N022/engineering_analysis_v1.md",
+      "record_path": "nodes/N022/engineering_analysis_v1.json",
+      "sha256": "8583c024042bebeeed048c8a14a2b2ea930443f3d372fa1ecb4b2e86315b21e3"
+    },
+    "research_analysis": {
+      "document_sha256": "62e2dded90ab84c3d09e242a525c51109543ac84b25b929961c21c1790367991",
+      "path": "nodes/N022/research_analysis_v1.md",
+      "record_path": "nodes/N022/research_analysis_v1.json",
+      "sha256": "c91342ef0afbb29015a90c903fa54916b5c30a8323ff01dab1654ed89fb84a47"
+    },
+    "spec": {
+      "path": "nodes/N022/spec.md",
+      "sha256": "f0d1bda56551d9519295937b186f7dfc53e7001390600878eec70ae1f31afc95"
+    }
+  },
+  "version": 1
+}

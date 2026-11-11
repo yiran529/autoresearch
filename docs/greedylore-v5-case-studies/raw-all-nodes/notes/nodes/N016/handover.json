@@ -1,0 +1,59 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "77c6597c9636224f27539c0ed6b72609696ea9c20ddc9bc7edb5ed2b7c430a2b",
+  "evidence_refs": [
+    "spec.md",
+    "notes/nodes/N016/research.json",
+    "code/872743cf2dfb575b9f117daa6ab6268142113966/comm_hooks/block_top1_hook.py",
+    "code/872743cf2dfb575b9f117daa6ab6268142113966/method_policy.py",
+    "eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/n016-train-recover1/quality-result.json",
+    "eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/final-982103617c6c9788a1dde33116cbfcc4/quality-result.json",
+    "eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/final-27f3040dc3be96f41a02f880d06fb57c/quality-result.json",
+    "eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/final-8aa8cef2dc11e807754b72d10eb142f0/timing-result.json",
+    "eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/final-8aa8cef2dc11e807754b72d10eb142f0/timing/evaluation_context.json",
+    "diagnostics/N016-research-v1/records/n016-analyzer-update-01/record.json",
+    "diagnostics/N016-research-v1/records/n016-analyzer-update-02/results/n016-update-02.json",
+    "diagnostics/N016-research-v1/records/n016-analyzer-support-03/record.json",
+    "diagnostics/N016-research-v1/records/n016-analyzer-support-04/record.json",
+    "diagnostics/N016-research-v1/records/n016-analyzer-support-04/results/n016-support-04.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From the saved early and final language states, restore the original training stream, model, optimizer, scheduler, RNG and bucket layout. Run short paired continuations of native execution and a predefined support-only intervention at identical density and communication frequency, allowing EF and optimizer histories to evolve separately. Compare first-step and later separate-batch loss using the same probes, and distinguish transient perturbation from persistent effects. Sources: code/872743cf2dfb575b9f117daa6ab6268142113966/diagnostic_checkpoint.py; diagnostics/N016-research-v1/records/n016-analyzer-support-04/scripts/n016_support_packet_probe.py.",
+      "id": "Q1",
+      "importance": "The packet-matched probes support a local benefit beyond support coverage, but all branches inherit native EF and optimizer history. Persistence would strengthen selection as an explanation of completed quality; disappearance would narrow it to a favorable one-step intervention. Source: diagnostics/N016-research-v1/records/n016-analyzer-support-04/results/n016-support-04.json.",
+      "question": "Does the measured magnitude-selection advantage persist when competing support interventions develop their own residual and optimizer histories, or is it conditional on starting from native-trained state?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N016 establishes a passing quarter-coordinate local sparsification point with continuous FP32 EF and a comparable-topology standardized speed benefit. Existing vision elapsed time prevents interpreting this as universally faster training. Sources: evidence/notes/nodes/N016/research.json; evidence/eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/final-8aa8cef2dc11e807754b72d10eb142f0/timing-result.json; evidence/eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/final-27f3040dc3be96f41a02f880d06fb57c/quality-result.json.",
+    "The Analyzer extends local omission-error evidence to actual optimizer steps and separate-batch loss. Native magnitude information remains useful against rotated supports preserving structural coverage and worker overlap, narrowing a coverage-only explanation. Source: diagnostics/N016-research-v1/records/n016-analyzer-support-04/results/n016-support-04.json.",
+    "Dense-update proximity ranks support interventions differently from probe loss in the Muon states, while the AdamW endpoint has a different ordering. EF suppression also has mixed loss effects despite consistently improving dense proximity. These counterexamples constrain fidelity-based explanations without resolving long-horizon causality. Sources: diagnostics/N016-research-v1/records/n016-analyzer-update-02/results/n016-update-02.json; diagnostics/N016-research-v1/records/n016-analyzer-support-04/results/n016-support-04.json."
+  ],
+  "node_id": "N016",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can magnitude-selected structured coordinate sparsification with compact worker-local support and continuous FP32 error feedback retain fixed-gate quality while reducing four-GPU full-step cost?",
+  "research_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "819a65a4c9a1bcc3f5a450de8df770ccf5e9b93cb6922ed6815c6ab710183e05",
+      "path": "nodes/N016/engineering_analysis_v1.md",
+      "record_path": "nodes/N016/engineering_analysis_v1.json",
+      "sha256": "9a3d7ac72bd7acce8be8f930fc08a4cbc68ad05b4504fa31aeecc45eb50ffda7"
+    },
+    "research_analysis": {
+      "document_sha256": "d468ac9bcb5e38f62175a6d745ebb2a0f44b76c4152608ea157257d3af0b58c8",
+      "path": "nodes/N016/research_analysis_v1.md",
+      "record_path": "nodes/N016/research_analysis_v1.json",
+      "sha256": "ef84a3bc0bf2defedd4933ea584feb60f19e64d6b4c55c0d7b38456592aadc2e"
+    },
+    "spec": {
+      "path": "nodes/N016/spec.md",
+      "sha256": "a4c1e3b6999888c9b77947ad295ceb7424531694881490358f7f5ae5ff80c032"
+    }
+  },
+  "version": 1
+}

@@ -1,0 +1,63 @@
+---
+creator: research-N033
+created: 2026-10-31T02:00:00+08:00
+commit: 2410afc
+type: experiment
+claim: "Explicit FP32-to-FP64 conversion and integer sign-bit tagging restore the declared subnormal guard and scale payload in the dual-format codec under NVRTC defaults."
+status: confirmed
+confidence: high
+evidence:
+  attempt: n033-conversion-sign-cause2
+  verified: true
+based_on: [a14aeb5bce87326fe6f47419415640c964b916f8]
+touched: [comm_hooks/sparse_q4_hook.py]
+tags: [correctness, subnormal, ieee, gradient-compression]
+---
+
+# Correcting two subnormal paths: 94 CUDA checks pass per rank
+
+## Context
+
+N033 compares equal32byte top4-Q4 versus top5-Q3 packets, guarded by actual decoded FP32 residual SSE accumulated in FP64. Parent N024 and the compressor state remain fixed. GPU validation paused iteration2 at256, before compression onset1000. All values below come from the immutable diagnostic records listed in References. This note is archived through task commands; shared notes indexes are not edited directly.
+
+## Result
+
+| Intervention | H=[2^-130] packet | EF relative to CPU oracle | Full check outcome |
+| --- | --- | --- | --- |
+| Original a14aeb5 | Chooses parent instead of top5 | +2.802596928649634e-45 instead of -1.401298464324817e-45 | Fails first tiny case |
+| Explicit FP32-to-FP64 conversion only | Top5 codes match, scale magnitude becomes zero | Matches | Fails scale bytes28:31 |
+| Explicit conversion plus bitwise sign tag | All32 bytes match | Matches | 94checks/rank, world4, both dtypes and modes pass |
+
+The measured EF difference original-minus-oracle is4.203895392974451e-45. The local exploratory33.55M-coordinate encoder has parent approximately0.447-0.451ms versus corrected intervention0.968-1.069ms across ranks and repeats. These are synthetic CUDA-event timings, not complete-step savings. Original quality/cost/mechanism predictions remain untested by these checks.
+
+## Mechanism
+
+- Original inline FP32 arithmetic preserves subnormals, but implicit conversion into the FP64 scoring path did not preserve the declared comparison. Explicit PTX `cvt.f64.f32` restores the expected mode and EF in the controlled one-change intervention.
+- Unary floating negation used to tag the top5 scale independently flushes the subnormal magnitude. The conversion-only intervention therefore subtracts a nonzero local reconstruction but transmits negative-zero scale, breaking actual-delivery accounting.
+- Integer OR of the scale sign bit preserves its magnitude. With both changes the complete synthetic packet/EF/mean/hook/DDP suite passes.
+- This is an implementation correction. It does not establish better loss, optimizer behavior, real-H distortion or end-to-end runtime.
+
+## What did not work
+
+1. CPU-only packet/state checks passed but did not cover NVRTC conversion/negation behavior. The archived warnings correctly left native CUDA untested.
+2. Correcting conversion alone solved mode and EF but left an incorrect on-wire scale. A packet-level oracle was necessary; checking only local EF would miss the second defect.
+3. Earlier precommit Q3 packing assembled three codes where a crossing byte required four; the scalar CPU oracle exposed and fixed that before managed execution. That separate correction did not use a training trajectory.
+
+## Surprises / open questions
+
+The registered format could behave incorrectly even with explicit IEEE add/subtract/multiply/divide: conversion and tagging are additional precision-sensitive operations. Full finite-input behavior is not proved by the covered cases. No universal native-FP32 SSE guarantee or Muon convergence claim follows.
+
+## Next
+
+1. Already registered design3, preserving core hypothesis/parent: commit both corrections, run the final charged trajectory from scratch with early checkpoint, then validate the committed source. The exceptional third trajectory is justified by this measured implementation error; do not allocate a fourth.
+2. Run matched saved-state real-H probes at1000/4000 and complete fixed quality; local fidelity and learning remain separate questions.
+3. Measure fixed complete-step timing; synthetic encoder overhead alone does not determine practical cost.
+
+## References
+
+- `eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-cuda-check2/records/n033-cuda-check2/stderr.log`
+- `eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-conversion-cause2/records/n033-conversion-cause2/results/conversion-cause-0.json`
+- `eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-conversion-sign-cause2/records/n033-conversion-sign-cause2/results/cuda-check-0.json` and ranks1-3
+- [Registered predictions and decisions](notes/nodes/N033/research.json)
+- [Infrastructure loss](diagnostics/N033-research-N033/attachments/n033-infra-note/recovery-without-checkpoint.md)
+- [Parent research](notes/nodes/N024/research_analysis_v1.md), [parent engineering](notes/nodes/N024/engineering_analysis_v1.md)

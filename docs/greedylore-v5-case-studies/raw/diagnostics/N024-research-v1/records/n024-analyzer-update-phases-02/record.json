@@ -1,0 +1,57 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n024_update_probe.py",
+    "--all-phases",
+    "--output",
+    "results/update-v2.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/workspace",
+  "diagnostic_id": "N024-research-v1/n024-analyzer-update-phases-02",
+  "evidence_hash": "08f60e5eeabe59e261a46655a47bd9ea5450b126ea37537c202190bfa15ebf2b",
+  "exit_code": 0,
+  "finished_at": 1793345519.7430341,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N024",
+  "queue_seconds": 1.2898283931426704,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/record.json",
+  "record_ref": "diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/record.json",
+  "request_id": "n024-analyzer-update-phases-02",
+  "requested_at": 1793345329.3725939,
+  "research_sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/results",
+  "runtime_seconds": 188.70559404511005,
+  "started": true,
+  "started_at": 1793345331.035588,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/stderr.log",
+  "stderr_tail": " inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/records/n024-analyzer-update-phases-02/stdout.log",
+  "stdout_tail": ", \"clipping_active\": false}, \"parent_repeat\": {\"probe_loss\": 3.639330407078939, \"probe_loss_change\": 0.000929123222275674, \"local_composed_sse\": 0.5921984721442027, \"incoming_ef_energy\": 0.10020843512193114, \"raw_grad_energy\": 1.8088265275329767, \"global_native_sse\": 0.037130577633393974, \"global_target_energy\": 0.12194935865292282, \"preclip_norm\": 0.291015625, \"clipping_active\": false}}, \"update_comparisons\": {\"parent_to_candidate\": {\"cosine\": 0.9110567171728875, \"norm_ratio\": 1.0127910356894687, \"relative_difference\": 0.4246475357966826, \"changed_parameter_fraction\": 0.10625706288798095}, \"parent_to_full_h\": {\"cosine\": 0.7714056984383715, \"norm_ratio\": 1.1493714473138497, \"relative_difference\": 0.7401292831254602, \"changed_parameter_fraction\": 0.3113397814018043}, \"parent_to_parent_repeat\": {\"cosine\": 1.0, \"norm_ratio\": 1.0, \"relative_difference\": 0.0, \"changed_parameter_fraction\": 0.0}}, \"candidate_minus_parent_probe_loss\": -2.84791716604893e-05, \"local_sse_reduction\": 0.08672940582277344, \"global_sse_reduction\": 0.08740297544946951}, {\"sample\": 1, \"document_start\": 330000, \"per_rank_update_examples\": 16, \"per_rank_probe_examples\": 16, \"baseline_probe_loss\": 3.5164243478372286, \"branches\": {\"parent\": {\"probe_loss\": 3.5184385730576055, \"probe_loss_change\": 0.002014225220376975, \"local_composed_sse\": 0.6019928688994225, \"incoming_ef_energy\": 0.10020843512193114, \"raw_grad_energy\": 1.839752651504131, \"global_native_sse\": 0.03795635975291974, \"global_target_energy\": 0.12419949212518931, \"preclip_norm\": 0.294921875, \"clipping_active\": false}, \"candidate\": {\"probe_loss\": 3.5186680792589176, \"probe_loss_change\": 0.002243731421688988, \"local_composed_sse\": 0.54989585512863, \"incoming_ef_energy\": 0.10020843512193114, \"raw_grad_energy\": 1.839752651504131, \"global_native_sse\": 0.03463817580781842, \"global_target_energy\": 0.12419949212518931, \"preclip_norm\": 0.30078125, \"clipping_active\": false}, \"full_h\": {\"probe_loss\": 3.5182471043460435, \"probe_loss_change\": 0.0018227565088149156, \"local_composed_sse\": 0.0, \"incoming_ef_energy\": 0.10020843512193114, \"raw_grad_energy\": 1.839752651504131, \"global_native_sse\": 3.418903014894521e-07, \"global_target_energy\": 0.12419949212518931, \"preclip_norm\": 0.3515625, \"clipping_active\": false}, \"parent_repeat\": {\"probe_loss\": 3.5184385730576055, \"probe_loss_change\": 0.002014225220376975, \"local_composed_sse\": 0.6019928688994225, \"incoming_ef_energy\": 0.10020843512193114, \"raw_grad_energy\": 1.839752651504131, \"global_native_sse\": 0.03795635975291974, \"global_target_energy\": 0.12419949212518931, \"preclip_norm\": 0.294921875, \"clipping_active\": false}}, \"update_comparisons\": {\"parent_to_candidate\": {\"cosine\": 0.9118769020190161, \"norm_ratio\": 1.0126835388871516, \"relative_difference\": 0.4226612042769816, \"changed_parameter_fraction\": 0.10640899902233547}, \"parent_to_full_h\": {\"cosine\": 0.772752527930099, \"norm_ratio\": 1.1479450241913094, \"relative_difference\": 0.7373079002888541, \"changed_parameter_fraction\": 0.31169439242948055}, \"parent_to_parent_repeat\": {\"cosine\": 1.0, \"norm_ratio\": 1.0, \"relative_difference\": 0.0, \"changed_parameter_fraction\": 0.0}}, \"candidate_minus_parent_probe_loss\": 0.00022950620131201305, \"local_sse_reduction\": 0.08654091512086748, \"global_sse_reduction\": 0.08742102685034436}], \"scope\": \"Constructed isolated updates on two predeclared C4 validation slices, not original-stream continuation. Same checkpoint model/optimizer/EF/bucket layout and RNG per arm; all actual optimizer states restored, scheduler held at saved rates for one step. Same-H two-of-eight archived native codec versus four-of-sixteen native codec. Full-H FP64 mean is a diagnostic intervention, not quality bound or cheap method. Model/optimizer differ together across endpoints. Probe documents separate from update documents; formal validation overlap unverified. Probe loss recomputed with FP32 cross entropy from native BF16 logits and pooled valid-token weighting; training backward still uses original model loss. Parent repeated exactly to check branch resets. No alternative EF/optimizer histories evolve.\"}\n",
+  "timeout": 600.0
+}

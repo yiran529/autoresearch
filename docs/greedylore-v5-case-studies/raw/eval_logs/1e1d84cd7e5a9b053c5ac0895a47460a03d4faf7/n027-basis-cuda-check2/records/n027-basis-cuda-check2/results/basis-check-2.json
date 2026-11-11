@@ -1,0 +1,93 @@
+{
+  "rank": 2,
+  "world": 4,
+  "device": "cuda:2",
+  "checks": 881,
+  "rows": [
+    {
+      "dtype": "torch.float32",
+      "kind": "random",
+      "parent_sse": 25.366661249711377,
+      "candidate_sse": 21.39029053729064,
+      "flag_rate": 0.505859375
+    },
+    {
+      "dtype": "torch.float32",
+      "kind": "zero",
+      "parent_sse": 0.0,
+      "candidate_sse": 0.0,
+      "flag_rate": 0.0
+    },
+    {
+      "dtype": "torch.float32",
+      "kind": "ties",
+      "parent_sse": 6144.0,
+      "candidate_sse": 4608.0,
+      "flag_rate": 1.0
+    },
+    {
+      "dtype": "torch.float32",
+      "kind": "coherent",
+      "parent_sse": 24.0,
+      "candidate_sse": 18.0,
+      "flag_rate": 1.0
+    },
+    {
+      "dtype": "torch.float32",
+      "kind": "subnormal",
+      "parent_sse": 4.7638628442203586e-85,
+      "candidate_sse": 2.5863460740051766e-85,
+      "flag_rate": 0.92578125
+    },
+    {
+      "dtype": "torch.float32",
+      "kind": "large",
+      "parent_sse": 2.5904926458706337e+43,
+      "candidate_sse": 2.1953401553839726e+43,
+      "flag_rate": 0.51953125
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "kind": "random",
+      "parent_sse": 26.141795003508832,
+      "candidate_sse": 22.066791674646552,
+      "flag_rate": 0.517578125
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "kind": "zero",
+      "parent_sse": 0.0,
+      "candidate_sse": 0.0,
+      "flag_rate": 0.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "kind": "ties",
+      "parent_sse": 6144.0,
+      "candidate_sse": 4608.0,
+      "flag_rate": 1.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "kind": "coherent",
+      "parent_sse": 24.0,
+      "candidate_sse": 18.0,
+      "flag_rate": 1.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "kind": "subnormal",
+      "parent_sse": 0.0,
+      "candidate_sse": 0.0,
+      "flag_rate": 0.0
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "kind": "large",
+      "parent_sse": 2.566339793050858e+43,
+      "candidate_sse": 2.1649142189645378e+43,
+      "flag_rate": 0.501953125
+    }
+  ],
+  "limitations": "Finite codec and synthetic hook/optimizer/DDP checks; no full-model training or checkpoint disk roundtrip."
+}

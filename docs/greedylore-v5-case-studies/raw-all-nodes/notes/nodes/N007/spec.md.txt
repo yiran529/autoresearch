@@ -1,0 +1,152 @@
+node_id: N007
+parent_node: N005
+parent_commit: 7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee
+base_commit: 7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee
+hypothesis: Outgoing EF contains useful deferred update information but biases the
+  refreshed raw-gradient dictionary toward stale accumulated directions; keeping the
+  passing 10% delivered impulse while reducing EF in dictionary construction improves
+  subsequent compression/learning enough to justify one extra dense refresh payload.
+selection_rationale: 'N005 Research Analysis v1: full release loss3.719658 fails,
+  damped0.1 loss3.621635 passes; both delivery and dictionary target change, leaving
+  Q1 unresolved. Clipping alone does not explain update changes. N003 Analysis finds
+  raw-gradient/EF-target mismatch and large outside-span residual; this motivates
+  a falsifiable target separation rather than assuming geometry predicts loss. N005
+  is completed and eligible; selected Research7eb3e1c is clean code parent.'
+delta: Retain release0.1, width12r, native scoring, rank and cadence; independently
+  set dictionary EF weight0. Pack raw gradient and residual in one refresh AllReduce,
+  build dictionary from mean(g), deliver mean(g)+0.1mean(e), reset local EF. This
+  refines N005's coupled refresh protocol, not a new low-rank primitive. Ordinary
+  steps unchanged.
+risk: Raw-gradient dictionaries may represent the EF-augmented ordinary target worse;
+  additional refresh payload, packing/copies and temporary storage may erase practical
+  benefit. Rounding and RNG history after first differing refresh confound endpoint
+  causal attribution. Native refresh output rounding changes versus mean(g+0.1e).
+falsification_criteria: Development final loss/dense>1.05 rejects quality compatibility.
+  No improvement over N0053.621635 weakens the learning prediction, with one-seed
+  historical comparator limits. Same-state raw basis worse on both fresh raw-gradient
+  and compensated targets weakens stale-direction explanation. Complete-cycle cost>1.10
+  times parent145.522/187.868ms weakens acceptable efficiency prediction.
+analysis_refs:
+  parent_research: nodes/N005/research_analysis_v1.md
+  parent_engineering: nodes/N005/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Under lock read Tree and N001-N006 registered Specs, N005 Analysis/Evaluation/Engineering
+    and fixed Research code. N001 lifetime; N002 score sketch; N003 dictionary width;
+    N004 PowerSGD; N005 coupled residual delivery/dictionary; N006 alternate PowerSGD
+    range reuse. None separates N005 dictionary EF weight from fixed damped delivery.
+    Keep one Parent N005 and REFINE mode.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+research_intent:
+  problem_ref: N005:Q1
+  question: Can separating the refresh dictionary target from the delivered residual
+    impulse improve damped-release GreedyLoRE while retaining its quality and complete-cycle
+    efficiency?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N007/research.json:
+    iterations[0].design (sha256 a6e30a4b9c74a6e045fe51a6032ccadf548a4c59b6783db3352d0d72e365127e)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N007/research.json: iterations[0].design (sha256 a6e30a4b9c74a6e045fe51a6032ccadf548a4c59b6783db3352d0d72e365127e)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Directly addresses N005 Q1's coupled dictionary/delivery uncertainty
+    with a deployable fixed0.1-delivery/raw-basis branch, rather than claiming to
+    implement its full crossed continuation diagnostic. Parent evidence shows local
+    clipping costs but not endpoint cause. Keep core target-separation hypothesis
+    fixed across any appended design.
+  engineering_review: Read Engineering Summary and N005 Engineering Analysis v1, Research
+    and fixed-SHA hook/policy. Defer E3 overlap/cache/Future bundle despite5.74/8.01percent
+    speed gains, to isolate target separation against selected Research. Inherit already-committed
+    runtime compatibility fixes; reverse patch check passes. Engineering quality is
+    provisional and does not supply fresh target evidence. Reuse randomized dictionary
+    and refresh telemetry; preserve optimizer and recipes.
+parent_handover:
+  path: nodes/N005/handover.json
+  sha256: 24e8d873485a94e11cabfd19fa17274d6180bb9fabb491649e4d8102f1c7ac98
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 60e4f8fb656d006371a82b00bfe47c547e2f56ff1af0844351c33ed4fd056814
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N005/research.json
+    - notes/nodes/N003/research_analysis_v1.json
+    - code/6b4ac4127a1c0881767b76513b5528d34fd51233/method_policy.py
+    - code/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/method_policy.py
+    - code/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/comm_hooks/subspace_hook.py
+    - code/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/optimizer/muon.py
+    - eval_logs/6b4ac4127a1c0881767b76513b5528d34fd51233/n005-complete1/quality-result.json
+    - eval_logs/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/n005-train2/quality-result.json
+    - eval_logs/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/final-19c7ff83b14ddf86a84dee077af94d35/quality-result.json
+    - eval_logs/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/final-f96474acdf267ee5bf62a3141a24f3bf/quality-result.json
+    - eval_logs/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/final-9c1aa5f9005b5fb758449d0a8f8a07f0/timing-result.json
+    - eval_logs/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/final-9c1aa5f9005b5fb758449d0a8f8a07f0/timing/evaluation_context.json
+    - diagnostics/N005-research-v1/records/n005-analyze-clipping01/record.json
+    - diagnostics/N005-research-v1/records/n005-analyze-clipping01/results/n005_clip_probe.json
+    - diagnostics/N005-research-v1/records/n005-analyze-future02/record.json
+    - diagnostics/N005-research-v1/records/n005-analyze-future02/results/n005_future_probe.json
+    follow_up_questions:
+    - discriminator: 'With host-provided exact next batches, restore the matching
+        pre-refresh state and run independent diagnostic branches that cross the existing
+        full/damped release values with raw/compensated basis targets. Keep ordinary
+        compression, clipping, optimizer history and dictionary randomness matched.
+        Measure independent later-stream loss immediately and through the following
+        compression window; separately repeat the clipping intervention at another
+        refresh. An effect confined to compensated-basis branches supports retargeting;
+        an effect surviving a fixed basis supports delivered-update/history effects.
+        These are mechanism controls, not proposed deployable changes. Sources motivating
+        this test: code/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/comm_hooks/subspace_hook.py;
+        diagnostics/N005-research-v1/records/n005-analyze-clipping01/results/n005_clip_probe.json.'
+      id: Q1
+      importance: 'N005 establishes a clipping cost on one later-stream probe, but
+        release also changes the dictionary and subsequent update history. Separating
+        these effects determines whether the original useful-residual explanation
+        survives beyond a local intervention. Sources: diagnostics/N005-research-v1/records/n005-analyze-future02/results/n005_future_probe.json;
+        evidence/notes/nodes/N005/research.json.'
+      question: How much of the full-release training disadvantage comes from clipped
+        refresh updates versus the compensated dictionary built at those refreshes?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'Closing the refresh EF identity is insufficient for this training recipe: full
+      release fails development quality, whereas the selected 10% release deliberately
+      discards the remainder and passes all numeric quality gates while retaining
+      benchmark efficiency. Sources: evidence/notes/nodes/N005/research.json; evidence/eval_logs/6b4ac4127a1c0881767b76513b5528d34fd51233/n005-complete1/quality-result.json;
+      evidence/eval_logs/7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee/n005-train2/quality-result.json.'
+    - 'The inherited residual-usefulness question now has optimizer and local task-loss
+      evidence: release changes actual Muon updates, and a later-stream probe shows
+      a small damped-release benefit alongside a full-release clipping cost. Previously
+      trained probes give a different ordering. This narrows the explanation without
+      establishing outside-span usefulness or the cause of full-run failure. Sources:
+      diagnostics/N005-research-v1/records/n005-analyze-clipping01/results/n005_clip_probe.json;
+      diagnostics/N005-research-v1/records/n005-analyze-future02/results/n005_future_probe.json.'
+    node_id: N005
+    practical_verdict: solved
+    problem_ref: N003:Q1
+    question: Can dense refresh release accumulated EF and construct its dictionary
+      from the compensated target, preserving quality while retaining narrow-dictionary
+      efficiency?
+    research_sha: 7eb3e1c805709c9d69f6e59c6fff29e73f9bf1ee
+    sources:
+      engineering_analysis:
+        document_sha256: fb20113206b3fe2c5715f469b71e21c74aebbed4e0cae700b4f69361fff58dec
+        path: nodes/N005/engineering_analysis_v1.md
+        record_path: nodes/N005/engineering_analysis_v1.json
+        sha256: 4c4bcaf7aeeab4920f66ebdad4442a7eab46b94986fca499c6abf0295fa73946
+      research_analysis:
+        document_sha256: 074d69b7b5eac7dfe1f7a7e8ca371b195c7c694bc92607f1358428388173c39c
+        path: nodes/N005/research_analysis_v1.md
+        record_path: nodes/N005/research_analysis_v1.json
+        sha256: 7c8f74f967f2e668d34d72fe4e24475aef6d8523ec4f9da7b660ecbb1c4af7fc
+      spec:
+        path: nodes/N005/spec.md
+        sha256: 93af6668c1cf1c90f4c7b705a017734ea95cb908f256d0376d990e4efc507070
+    version: 1

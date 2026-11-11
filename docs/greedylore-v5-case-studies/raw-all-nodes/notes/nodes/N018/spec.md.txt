@@ -1,0 +1,164 @@
+node_id: N018
+parent_node: N000
+parent_commit: 5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e
+base_commit: 5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e
+hypothesis: A rotating leader selects one high-magnitude compensated coordinate per
+  group of four; similarity of useful coordinates across workers and continuous local
+  FP32 EF make this common support sufficiently informative for the fixed gate, while
+  directly reducing values removes replicated worker packets and rank-wise decode
+  cost.
+selection_rationale: Choose eligible clean N000 Research5b9a4b0 as common anchor for
+  an EXPLORE communication protocol. N000 Research/Engineering v1 report passing quality
+  but198.584/296.517ms slower than dense153.403/232.346ms. N016 Research v1 establishes
+  local block top1 quality; its Engineering v1 isolates transport as largest synthetic
+  hook stage and rejects pipeline overlap. N014 fixed cyclic support passes development
+  but fails transfer. These sources motivate content-dependent common support, with
+  no claim that local reconstruction predicts learning.
+delta: Replace Parent dictionaries/scoring/exclusions/resets with rotating-leader
+  block top1 shared support and continuous FP32 EF across all coordinates. Unlike
+  N016 each worker uses the same leader-selected mask, supports are broadcast once
+  and native values AllReduced rather than worker packet AllGather. Unlike N014 the
+  support uses current compensated magnitudes. Unlike N011/15/17 there is no value
+  quantization codec or low-rank branch. Borrow ScaleCom cyclic-leader idea but use
+  exact blockwise compact2bit support, no global topk sort and no low-pass residual
+  filter.
+risk: Leader-local magnitude can miss globally useful or follower-specific coordinates;
+  common support has no per-follower quarter-energy bound. Sparse bursts can distort
+  Muon/AdamW history. Broadcast introduces a dependency; BF16 collective accumulation
+  rounding and repeated FP32 EF bandwidth can erase benefits. No coordinate-age guarantee,
+  optimizer convergence guarantee or multi-seed reliability claim.
+falsification_criteria: Reject on divergent supports, incorrect mean/residual/phase
+  or nonfinite ordinary inputs. Completed development loss>3.6715558937128505 fails
+  quality. Full-step timing no faster than dense in either precision contradicts cost
+  prediction. If common support loses most global energy compared with packet-matched
+  local support, cross-worker similarity explanation weakens even if quality passes.
+analysis_refs:
+  parent_research: nodes/N000/research_analysis_v1.md
+  parent_engineering: nodes/N000/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: EXPLORE
+method_registration:
+  overlap_review: Read all registered N000-N017 Spec hypotheses, N016/N017 full origins/designs,
+    current Tree and Research/Engineering summaries. N001/2/3/5/7 dictionaries; N004/6/8/9/10/12/13
+    low-rank; N011 quantization; N014 cyclic content-independent shared masks; N015/17
+    low-rank/quantized routing; N016 content-selected worker-local supports with AllGather.
+    No existing branch uses rotating-leader common magnitude support with compact
+    Broadcast plus directly reduced sparse values. Rechecked current Tree/Specs after
+    acquiring lease; N017 remains shape-selective hybrid.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+  - nodes/N012/spec.md
+  - nodes/N013/spec.md
+  - nodes/N014/spec.md
+  - nodes/N015/spec.md
+  - nodes/N016/spec.md
+  - nodes/N017/spec.md
+research_intent:
+  problem_ref: null
+  question: Can leader-coordinated structured magnitude support preserve quality while
+    replacing worker-replicated sparse AllGather with support Broadcast plus value
+    AllReduce?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N018/research.json:
+    iterations[0].design (sha256 83fba3f9d315929ee1990084225dc02a7a1ecc98a46a3e77294a083a04931cfe)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N018/research.json: iterations[0].design (sha256 83fba3f9d315929ee1990084225dc02a7a1ecc98a46a3e77294a083a04931cfe)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Independent exploration of Parent quality-cost bottleneck, not
+    direct resolution of N000 Q1 basis mismatch or Q2 refresh discard. Remove both
+    persistent bases and reset boundaries. N016 local-support and N014 temporal-mask
+    results provide contrasting evidence; do not reproduce either validated method.
+  engineering_review: Read N000 Engineering v1, Engineering Summary and N016 Engineering
+    v1. Apply supplied runtime JSON normalization/Git-less patch separately before
+    managed runs; no algorithmic credit. Borrow N016 explicit IEEE FP32/subnormal
+    helpers, compact bit support and NCCL-derived producing-stream Future dependency.
+    Defer decoder pipeline/vector optimizations that did not demonstrate robust full-step
+    benefit. Remove rank-wise decode through protocol change rather than claiming
+    an engineering-equivalent optimization.
+parent_handover:
+  path: nodes/N000/handover.json
+  sha256: 8a52b38b3f62940eddec24daf972cb285b92205588bd98a35710c48658c55475
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: be4b840fc7c8dde0213c4d6e34f39e85813e63d877fed7dd45d13ef25363fe58
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - eval_logs/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/f15900495f44424692e156e5789d9b0f/evaluation_context.json
+    - code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/comm_hooks/subspace_hook.py
+    - code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/method_policy.py
+    - code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/optimizer/muon.py
+    - diagnostics/N000-research-v1/records/n000-vision-geometry-01/record.json
+    - diagnostics/N000-research-v1/records/n000-vision-geometry-02/record.json
+    - diagnostics/N000-research-v1/records/n000-vision-geometry-03/record.json
+    - diagnostics/N000-research-v1/records/n000-vision-geometry-03/results/vision_probe_followup.json
+    follow_up_questions:
+    - discriminator: Restore identical model, optimizer, EF, batch and RNG state;
+        compare stored-basis and freshly generated raw-gradient-basis shadow updates
+        using exact energies in both, holding H fixed. Measure actual parameter increments
+        and loss on an independent development batch, retaining the native branch
+        as a reference. Repeat at one additional training phase before inferring a
+        training mechanism.
+      id: Q1
+      importance: 'Basis replacement substantially improves geometry, while exact
+        scoring fails to improve dense-update proximity. Resolving this determines
+        whether the representation gap is a useful training target. Source: diagnostics/N000-research-v1/records/n000-vision-geometry-03/results/vision_probe_followup.json.'
+      question: Does the measured basis mismatch affect task loss, or mainly reconstruction
+        components with limited optimization relevance?
+    - discriminator: From a saved pre-refresh state, measure local and averaged outgoing
+        residuals. On the same next batch and optimizer history, compare native raw-gradient
+        refresh with an idealized diagnostic branch including the outgoing residual
+        in the dense update. Evaluate independent after-step probe loss and subsequent
+        residual state; treat the intervention as a causal test without assuming deployment
+        cost or long-run benefit.
+      id: Q2
+      importance: 'Code establishes residual removal, but current measurements do
+        not show its effect at a boundary. Residual cancellation, useful accumulated
+        information and optimizer insensitivity remain competing explanations. Source:
+        code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/comm_hooks/subspace_hook.py.'
+      question: At an authentic refresh boundary, is the discarded residual consequential
+        for the next update and probe loss?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'The tested final vision state has ample rank-64 representation capacity, but
+      substantial stored-basis restriction. Rebuilding from current raw gradients
+      closes part, not all, of that restriction when EF-augmented inputs are held
+      fixed. Source: diagnostics/N000-research-v1/records/n000-vision-geometry-03/results/vision_probe_followup.json.'
+    - 'Exact directional energies improve reconstruction yet slightly worsen proximity
+      to a matched dense Muon update in this replay. Reconstruction quality alone
+      cannot select the better optimization intervention. Source: diagnostics/N000-research-v1/records/n000-vision-geometry-03/results/vision_probe_followup.json.'
+    - 'The submitted refresh operation combines basis replacement with uncompensated
+      residual discard, so those effects require separate causal tests. Source: code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/comm_hooks/subspace_hook.py.'
+    node_id: N000
+    practical_verdict: partially_solved
+    problem_ref: null
+    question: Provided GreedyLoRE r32/EF14 baseline.
+    research_sha: 5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e
+    sources:
+      engineering_analysis:
+        document_sha256: db7a1d6972d9199d60cb7171eee5b1fea7246b1809c7d8e09c9bb353e6ff8b5f
+        path: nodes/N000/engineering_analysis_v1.md
+        record_path: nodes/N000/engineering_analysis_v1.json
+        sha256: d4e61220bd8d1f051cba9ecf2949e7482438ae82c1944a98f3da9a2142cb6b91
+      research_analysis:
+        document_sha256: fb052d831b282bf70c283ce80dfa0c1a13fc96b8d44c46d2a6d1a580aed052e8
+        path: nodes/N000/research_analysis_v1.md
+        record_path: nodes/N000/research_analysis_v1.json
+        sha256: 726c4430027633f93fa335be6d8622fbe25ad14bb0fd878620b749d3859db2dc
+      spec:
+        path: nodes/N000/spec.md
+        sha256: 7e0978efe1ec1b90efdcefeea3d152fb3c91f54dbb463e08654a955529b30dfb
+    version: 1

@@ -1,0 +1,127 @@
+{
+  "passed": true,
+  "code": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/code/2410afc4f56b989b4040e0b9930011dfbf428102",
+  "checkpoint_step": 4000,
+  "world": 4,
+  "samples": [
+    {
+      "start": 60000,
+      "per_rank_examples": 128,
+      "arms": {
+        "parent": {
+          "local_sse": 0.15317476813817535,
+          "omission_sse": 0.1468200756636014,
+          "rounding_sse": 0.006354692474573959,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.49740984589385817,
+          "alternative_packets": 0,
+          "packets": 4190808,
+          "global_native_sse": 0.010321572668255861,
+          "global_target_energy": 0.05011315007206296,
+          "finite": true
+        },
+        "candidate": {
+          "local_sse": 0.13165350312525495,
+          "omission_sse": 0.11664451392761516,
+          "rounding_sse": 0.015008989197639794,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.49740984589385817,
+          "alternative_packets": 3305944,
+          "packets": 4190808,
+          "global_native_sse": 0.00874358718574686,
+          "global_target_energy": 0.05011315007206296,
+          "finite": true
+        },
+        "fixed5": {
+          "local_sse": 0.14791931765036742,
+          "omission_sse": 0.1107291335926237,
+          "rounding_sse": 0.03719018405774373,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.49740984589385817,
+          "alternative_packets": 4190808,
+          "packets": 4190808,
+          "global_native_sse": 0.00981772766257916,
+          "global_target_energy": 0.05011315007206296,
+          "finite": true
+        },
+        "candidate_repeat": {
+          "local_sse": 0.13165350312525495,
+          "omission_sse": 0.11664451392761516,
+          "rounding_sse": 0.015008989197639794,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.49740984589385817,
+          "alternative_packets": 3305944,
+          "packets": 4190808,
+          "global_native_sse": 0.00874358718574686,
+          "global_target_energy": 0.05011315007206296,
+          "finite": true
+        }
+      },
+      "local_reduction": 0.14050137156732345,
+      "global_reduction": 0.15288227222990136,
+      "alternative_fraction": 0.7888559914937644,
+      "guard_local_reduction_vs_fixed5": 0.10996409923658179,
+      "guard_global_reduction_vs_fixed5": 0.10940825756722194
+    },
+    {
+      "start": 80000,
+      "per_rank_examples": 128,
+      "arms": {
+        "parent": {
+          "local_sse": 0.15339186927641335,
+          "omission_sse": 0.1464140814175843,
+          "rounding_sse": 0.006977787858829049,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.4932849901215566,
+          "alternative_packets": 0,
+          "packets": 4190808,
+          "global_native_sse": 0.010427058596225003,
+          "global_target_energy": 0.04948086160165872,
+          "finite": true
+        },
+        "candidate": {
+          "local_sse": 0.13194344165980476,
+          "omission_sse": 0.11632520976362529,
+          "rounding_sse": 0.015618231896179474,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.4932849901215566,
+          "alternative_packets": 3309602,
+          "packets": 4190808,
+          "global_native_sse": 0.008842211281953814,
+          "global_target_energy": 0.04948086160165872,
+          "finite": true
+        },
+        "fixed5": {
+          "local_sse": 0.14753741153923156,
+          "omission_sse": 0.1104214843581388,
+          "rounding_sse": 0.03711592718109276,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.4932849901215566,
+          "alternative_packets": 4190808,
+          "packets": 4190808,
+          "global_native_sse": 0.009919593548679268,
+          "global_target_energy": 0.04948086160165872,
+          "finite": true
+        },
+        "candidate_repeat": {
+          "local_sse": 0.13194344165980476,
+          "omission_sse": 0.11632520976362529,
+          "rounding_sse": 0.015618231896179474,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.4932849901215566,
+          "alternative_packets": 3309602,
+          "packets": 4190808,
+          "global_native_sse": 0.008842211281953814,
+          "global_target_energy": 0.04948086160165872,
+          "finite": true
+        }
+      },
+      "local_reduction": 0.13982766960065107,
+      "global_reduction": 0.1519937094095707,
+      "alternative_fraction": 0.7897288541970904,
+      "guard_local_reduction_vs_fixed5": 0.1056950214643031,
+      "guard_global_reduction_vs_fixed5": 0.1086115334704314
+    }
+  ],
+  "scope": "Additional guard-specific investigation selected after onset observed81percent top5 packets; fresh validation slices60000/80000 locked before endpoint outcomes. Fixed5 is synthetic forced-format intervention with no evolved history. Two validation slices with formal128/rank batch and saved BF16 model/EF/bucket layout/RNG. No optimizer updates, no evolved alternative histories; aggregate uses native final cast. Overlap with formal validation unverified. Geometry and mode rates do not imply loss or quality superiority. Omission/rounding are local composed squared errors. Parent codec fixed N024 Research SHA."
+}

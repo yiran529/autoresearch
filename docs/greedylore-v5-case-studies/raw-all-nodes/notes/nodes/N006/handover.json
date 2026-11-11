@@ -1,0 +1,68 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "aad0dc02c88abae59ff583dff7eb4b42b98c5d924eee41b5d1f39074bf47a163",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N006/research.json",
+    "notes/nodes/N004/research_analysis_v1.json",
+    "notes/nodes/N004/engineering_analysis_v1.json",
+    "code/46cbac9206d8e513c2b07c1edf4e77af71ed5662/method_policy.py",
+    "code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/method_policy.py",
+    "code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/comm_hooks/power_track_hook.py",
+    "code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/diagnostic_checkpoint.py",
+    "code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/optimizer/muon.py",
+    "eval_logs/46cbac9206d8e513c2b07c1edf4e77af71ed5662/n006-reuse-probe1/records/n006-reuse-probe1/results/reuse-probe.json",
+    "eval_logs/46cbac9206d8e513c2b07c1edf4e77af71ed5662/n006-complete1/process.json",
+    "eval_logs/46cbac9206d8e513c2b07c1edf4e77af71ed5662/n006-complete1-recover2/process.json",
+    "eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/n006-train2/quality-result.json",
+    "eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/n006-timing2/timing-result.json",
+    "eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-b8a03e156b27093093fe393a46967c3d/timing-result.json",
+    "eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-b8a03e156b27093093fe393a46967c3d/timing/evaluation_context.json",
+    "eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-f40d139ed7ecac9ed8f1360c5f34570f/quality-result.json",
+    "eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-e7aa032ef7f44ced9df87e4371e10398/quality-result.json",
+    "diagnostics/N006-research-v1/records/n006-selected-recovery-01/record.json",
+    "diagnostics/N006-research-v1/records/n006-selected-recovery-01/results/n006-selected-recovery.json",
+    "diagnostics/N006-research-v1/records/n006-fresh-probe-02/record.json",
+    "diagnostics/N006-research-v1/records/n006-fresh-probe-02/stderr.log"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "Restore the selected state and compare native versus one forced refresh over genuine consecutive training minibatches, using a fixed fresh probe. At the next scheduled refresh, use same-state shadows independently including incoming EF in range construction and right-coefficient input, alongside both/neither controls. Measure actual parameter increments and phase-by-phase probe loss. EF-dependent recovery supports deferred-signal repair; recovery without EF, or disappearance on new minibatches, favors history or repetition effects.",
+      "id": "Q1",
+      "importance": "The Node establishes non-negligible lag and transient recovery, but does not identify the recovery channel. This gives the inherited EF-channel question a concrete phase-specific target relevant to the range-reuse explanation. Sources: diagnostics/N006-research-v1/records/n006-selected-recovery-01/results/n006-selected-recovery.json; evidence/notes/nodes/N004/research_analysis_v1.json.",
+      "question": "Does retained EF cause the next-refresh catch-up, or does it arise from changed Q and Muon history under repeated minibatches?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "Alternating range construction at the selected wider rank supplies a quality-compatible, dense-beating timing point beyond the parent's every-step design, while retaining higher language loss and substantially slower recorded vision training. Sources: evidence/notes/nodes/N004/research_analysis_v1.json; evidence/eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/n006-train2/quality-result.json; evidence/eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-b8a03e156b27093093fe393a46967c3d/timing-result.json; evidence/eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-e7aa032ef7f44ced9df87e4371e10398/quality-result.json.",
+    "The early rank-8 lag observation extends to the selected rank-12 final state. A new four-update intervention reveals temporary next-refresh catch-up and a returning reuse penalty, narrowing the explanation from negligible lag to a possible within-cycle compensation effect. Fresh-data confirmation remains unavailable. Sources: evidence/eval_logs/46cbac9206d8e513c2b07c1edf4e77af71ed5662/n006-reuse-probe1/records/n006-reuse-probe1/results/reuse-probe.json; diagnostics/N006-research-v1/records/n006-selected-recovery-01/results/n006-selected-recovery.json; diagnostics/N006-research-v1/records/n006-fresh-probe-02/record.json.",
+    "The selected refinement reduces collective stages without necessarily reducing factor payload relative to its lower-rank parent; for square matrices the payload increases 12.5%. This separates the verified protocol change from an unsupported bandwidth explanation. Sources: code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/comm_hooks/power_track_hook.py; code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/method_policy.py; evidence/notes/nodes/N004/research_analysis_v1.json."
+  ],
+  "node_id": "N006",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can alternating warm range refresh and fixed-basis projection reduce PowerTrack synchronization and QR cost while preserving the fixed quality gate?",
+  "research_sha": "0d9f3fb5b821825c20446427ccbd9f137a18c27a",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "cd522de892cd526332c2a9c65fa5a858be2365492eb07391a1a6271b009a7c6b",
+      "path": "nodes/N006/engineering_analysis_v1.md",
+      "record_path": "nodes/N006/engineering_analysis_v1.json",
+      "sha256": "406d3fac8103ebf978858345eea625e4c0f846f0374deff7c1f215732e8c35e1"
+    },
+    "research_analysis": {
+      "document_sha256": "2f794e50ab7a36b0d71ea57a857abaf28a5d3042ef0eda75840fb620b1619f78",
+      "path": "nodes/N006/research_analysis_v1.md",
+      "record_path": "nodes/N006/research_analysis_v1.json",
+      "sha256": "d29a772a504bcb7f3f4c8fbabe36d380dbd8ad51046d7d25bade052446b66235"
+    },
+    "spec": {
+      "path": "nodes/N006/spec.md",
+      "sha256": "78601955de054ba8bf7eed3170362bc95e479a8685eb75e103c8ee1eb3ab1ec6"
+    }
+  },
+  "version": 1
+}

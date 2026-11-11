@@ -1,0 +1,24 @@
+# Evaluation N017
+
+Selected Research SHA: `2218bbc785acd7d30219fbc31313ad2a00aedf1d`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | b5d4fe3c6cddc439b8401f131442aade47b41275 | research:N017 | crashed | — | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | — | — | [attempts/b5d4fe3c6cddc439b8401f131442aade47b41275.json](../../../attempts/b5d4fe3c6cddc439b8401f131442aade47b41275.json) |
+| research | 2218bbc785acd7d30219fbc31313ad2a00aedf1d | research:N017 | regressed | 1.3496460686146647 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | — | [attempts/2218bbc785acd7d30219fbc31313ad2a00aedf1d.json](../../../attempts/2218bbc785acd7d30219fbc31313ad2a00aedf1d.json) |
+| engineering | 01414bf24c5b1696e3e180b507dd00a752f176f2 | engineering:N017 | improved | 1.4021031068613594 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 30397cd44ae44100b03415d389261983:improved | [attempts/01414bf24c5b1696e3e180b507dd00a752f176f2.json](../../../attempts/01414bf24c5b1696e3e180b507dd00a752f176f2.json); [eval_logs/01414bf24c5b1696e3e180b507dd00a752f176f2/30397cd44ae44100b03415d389261983](../../../eval_logs/01414bf24c5b1696e3e180b507dd00a752f176f2/30397cd44ae44100b03415d389261983) |
+| engineering | 8394f9d9132bf6f54e3118823b39943b99e90ae6 | engineering:N017 | improved | 1.4109027294024687 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 65dcec418b2742a3aecb31c8f91e23ec:improved | [attempts/8394f9d9132bf6f54e3118823b39943b99e90ae6.json](../../../attempts/8394f9d9132bf6f54e3118823b39943b99e90ae6.json); [eval_logs/8394f9d9132bf6f54e3118823b39943b99e90ae6/65dcec418b2742a3aecb31c8f91e23ec](../../../eval_logs/8394f9d9132bf6f54e3118823b39943b99e90ae6/65dcec418b2742a3aecb31c8f91e23ec) |
+| engineering | 20631e715a1b01caac54d3d272f995a8aaaf8242 | engineering:N017 | improved | 1.42927121102263 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 2bd20706fe304cafac0ebd66241bcff4:improved | [attempts/20631e715a1b01caac54d3d272f995a8aaaf8242.json](../../../attempts/20631e715a1b01caac54d3d272f995a8aaaf8242.json); [eval_logs/20631e715a1b01caac54d3d272f995a8aaaf8242/2bd20706fe304cafac0ebd66241bcff4](../../../eval_logs/20631e715a1b01caac54d3d272f995a8aaaf8242/2bd20706fe304cafac0ebd66241bcff4) |
+| engineering | a2f26f1a15edb5ad6090adc8850a62ff0d7aec0d | engineering:N017 | regressed | 1.4059226526565327 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 24794df3997045b8b38ca264ef75727d:regressed | [attempts/a2f26f1a15edb5ad6090adc8850a62ff0d7aec0d.json](../../../attempts/a2f26f1a15edb5ad6090adc8850a62ff0d7aec0d.json); [eval_logs/a2f26f1a15edb5ad6090adc8850a62ff0d7aec0d/24794df3997045b8b38ca264ef75727d](../../../eval_logs/a2f26f1a15edb5ad6090adc8850a62ff0d7aec0d/24794df3997045b8b38ca264ef75727d) |
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| 2218bbc785acd7d30219fbc31313ad2a00aedf1d | — | — | — | — | measured | fixed_root_reference_unavailable |
+| 01414bf24c5b1696e3e180b507dd00a752f176f2 | 1.803962403318538 | 1.6724537709414595 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| 8394f9d9132bf6f54e3118823b39943b99e90ae6 | 1.8152841015230945 | 1.6829501187704603 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| 20631e715a1b01caac54d3d272f995a8aaaf8242 | 1.838917206739582 | 1.704860373588222 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| a2f26f1a15edb5ad6090adc8850a62ff0d7aec0d | 1.8088766760125556 | 1.6770097937739892 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

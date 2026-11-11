@@ -1,0 +1,62 @@
+{
+  "agent_id": "research-N021",
+  "commit_sha": "287688d73f7b1177b044143039bbec757178a798",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "check-commands.txt",
+      "sha256": "cff6a4a4f9e10038e6f426ca9ab61c4b906eaa730095d2781ad5060226cbb6fe",
+      "size_bytes": 1634
+    },
+    {
+      "name": "framework-check.log",
+      "sha256": "c5aee4517797e6f3e6ac863ee77969f1993f2e64886b06789a8d32bb74c6664b",
+      "size_bytes": 186
+    },
+    {
+      "name": "geometry-selfcheck.log",
+      "sha256": "e1347c21b714f4028ec1c7efd3496e685c874a10ffd72ca29fbd8bb0e48fa7d3",
+      "size_bytes": 218
+    },
+    {
+      "name": "geometry_selfcheck.py",
+      "sha256": "db5d6057f430c8ae060d5ff2264387239a8ac5275a329282671ac996b5aa6573",
+      "size_bytes": 1210
+    },
+    {
+      "name": "integration.log",
+      "sha256": "71b3ad77e04eb3314791d754a58d97743838f85f51bb72b64dcd4f05d7fcf3b0",
+      "size_bytes": 195
+    },
+    {
+      "name": "integration_check.py",
+      "sha256": "a7d917e5877521ae7ca71d1ac6b4bb8d1006b0893ead63f79f41fe03a2fc9eb8",
+      "size_bytes": 3374
+    },
+    {
+      "name": "selfcheck-world2.log",
+      "sha256": "d94ae3908393cfe3b73768d5e25ba91b6004867fe7b0ba4d0f07aa10cd86039f",
+      "size_bytes": 430
+    },
+    {
+      "name": "selfcheck-world4.log",
+      "sha256": "133260c7d0a94738f47fa26a2131077737b8654e4ff159ebe6cf4f516bc72be9",
+      "size_bytes": 860
+    },
+    {
+      "name": "selfcheck.py",
+      "sha256": "e4dccce3855083d75b54380448b3694f712f4212faa8001500ff574d7543abb2",
+      "size_bytes": 6017
+    },
+    {
+      "name": "support-family-derivation.md",
+      "sha256": "07af7cb32dfd1a6d8e228a1585963ab769eb6541d859c209aa2b2748a9cc8c5c",
+      "size_bytes": 3052
+    }
+  ],
+  "mode": "research",
+  "node_id": "N021",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n021-cpu-checks"
+}

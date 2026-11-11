@@ -1,0 +1,165 @@
+node_id: N006
+parent_node: N004
+parent_commit: 36c654c06d5b3b0830444257cf26ee3e7a29c372
+base_commit: 36c654c06d5b3b0830444257cf26ee3e7a29c372
+hypothesis: At rank8, the EF-augmented gradient range changes slowly enough over one
+  update that retaining the shared left basis for one intervening step preserves useful
+  coverage; continuous EF defers missed components to the next warm refresh, allowing
+  fewer dependent collective stages without periodic residual discard.
+selection_rationale: N004 Research v1 establishes rank8 quality ratio1.038265 and
+  final speed1.233529x dense; its warm reconstruction advantage and small reversed
+  immediate-loss ordering leave the necessary update frequency uncertain. N004 is
+  completed/eligible. N005 instead tests EF flush at N003 dictionary refresh; none
+  of N001-N005 amortizes PowerTrack range construction with continuous EF.
+delta: Keep N004 rank8 language/timing,rank64 vision and EF recurrence; alternate
+  current-input two-factor PowerSGD with one-stage projection using cached shared
+  P. Refresh Q from averaged right coefficients on every step, so next warm refresh
+  uses latest right range. This is semi-lazy PowerSGD range reuse, not a new low-rank
+  primitive; differs from GreedyLoRE full-dictionary top-r selection and periodic
+  SVD/reset.
+risk: Stale P can trap useful directions, enlarge residual and harm Muon learning;
+  warm reconstruction advantage need not predict loss. One-step lag and fewer QR operations
+  alter numerical/random history. Parent historical timing is not matched execution;
+  reduced payload need not reduce full-step time.
+falsification_criteria: Final development loss ratio>1.05 rejects quality compatibility.
+  Same-state reuse loses substantially more useful reconstruction/optimizer signal
+  than refresh, or residual grows without recovery, weakens slow-range explanation.
+  Full-cycle timing not faster than parent weakens practical cost hypothesis even
+  if collectives decrease.
+analysis_refs:
+  parent_research: nodes/N004/research_analysis_v1.md
+  parent_engineering: nodes/N004/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Under lock read current Tree and N001-N005 Specs; N001 changes GreedyLoRE
+    lifetime, N002 sketch scoring, N003 dictionary width, N004 current-input PowerSGD,
+    N005 EF boundary flush. N006 amortizes N004 shared P construction without SVD/scoring/reset;
+    substantive distinct refinement.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+research_intent:
+  problem_ref: null
+  question: Can alternating warm range refresh and fixed-basis projection reduce PowerTrack
+    synchronization and QR cost while preserving the fixed quality gate?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N006/research.json:
+    iterations[0].design (sha256 304e01bb3d278d912bd4a41b9f83575b5637570fa80b5f7eeb63442297b83c6a)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N006/research.json: iterations[0].design (sha256 304e01bb3d278d912bd4a41b9f83575b5637570fa80b5f7eeb63442297b83c6a)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Starting from the desired property of fewer dependent communication
+    stages, connected to N004 Q1 history-versus-learning uncertainty but not claiming
+    to answer its prescribed warm/cold experiment. Retain warm history, test less
+    frequent range construction with unchanged continuous EF. Distinct from active
+    N005 flush.
+  engineering_review: 'Read shared Engineering Summary plus N004 Engineering Analysis
+    v1 and fixed Research hook. E4 achieved130.318/167.469ms with exact finite synthetic
+    checks, but quality inherited. Defer foreach/storage/overlap/Future bundle to
+    isolate range reuse; use selected Research36c654c as parent. Runtime fixes already
+    inherited: verify supplied checkpoint normalization and Git-less timing patch
+    reverse applicability; these are support, not contribution.'
+parent_handover:
+  path: nodes/N004/handover.json
+  sha256: 134862d202a1176e3a5b498c258a5dc0b818d5609dd019b3b8880fcbdf3b40d6
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 825e490f74b89ea0ebb27d174b75b5e33bf1f6c67685c6dc6723507278611035
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N004/research.json
+    - notes/nodes/N000/research_analysis_v1.json
+    - code/d1de6aaa21306367d9da838d71fa8dbd85ce5d4d/method_policy.py
+    - code/36c654c06d5b3b0830444257cf26ee3e7a29c372/comm_hooks/power_track_hook.py
+    - code/36c654c06d5b3b0830444257cf26ee3e7a29c372/optimizer/muon.py
+    - eval_logs/d1de6aaa21306367d9da838d71fa8dbd85ce5d4d/n004-complete1/quality-result.json
+    - eval_logs/d1de6aaa21306367d9da838d71fa8dbd85ce5d4d/n004-timing1/timing-result.json
+    - eval_logs/d1de6aaa21306367d9da838d71fa8dbd85ce5d4d/n004-geometry1/records/n004-geometry1/results/geometry.json
+    - eval_logs/36c654c06d5b3b0830444257cf26ee3e7a29c372/n004-train2/quality-result.json
+    - eval_logs/36c654c06d5b3b0830444257cf26ee3e7a29c372/final-bceded754cc6e1413f1b303d47979db4/timing-result.json
+    - eval_logs/36c654c06d5b3b0830444257cf26ee3e7a29c372/final-bceded754cc6e1413f1b303d47979db4/timing/evaluation_context.json
+    - eval_logs/36c654c06d5b3b0830444257cf26ee3e7a29c372/final-95f8538cc75f71b70974162753ac5a9c/quality-result.json
+    - eval_logs/36c654c06d5b3b0830444257cf26ee3e7a29c372/final-dc143a8bc707c898cce5fbe23fb2b3e9/quality-result.json
+    - diagnostics/N004-research-v1/records/n004-final-geometry-01/record.json
+    - diagnostics/N004-research-v1/records/n004-final-geometry-01/results/r8-final.json
+    - diagnostics/N004-research-v1/records/n004-final-geometry-01/results/r32-final.json
+    - diagnostics/N004-research-v1/records/n004-update-probe-01/record.json
+    - diagnostics/N004-research-v1/records/n004-update-probe-01/results/r8-update.json
+    - diagnostics/N004-research-v1/records/n004-update-probe-01/results/r32-update.json
+    follow_up_questions:
+    - discriminator: At one earlier and one later checkpoint, restore identical model,
+        optimizer, EF, Q and RNG; compare native warm and prespecified cold shadow
+        branches on fresh training/probe batches. Measure actual updates and independent
+        probe loss immediately and after a bounded continuation, allowing each branch's
+        state to evolve independently.
+      id: Q1
+      importance: 'Warm history reliably improves reconstruction, but the tested task-loss
+        ordering reverses. Distinguishing an immediate optimizer interaction from
+        a longer-horizon tracking benefit determines whether geometric tracking is
+        an appropriate research target. Sources: diagnostics/N004-research-v1/records/n004-update-probe-01/results/r8-update.json;
+        diagnostics/N004-research-v1/records/n004-update-probe-01/results/r32-update.json.'
+      question: Does warm tracking improve subsequent learning despite its slightly
+        worse immediate probe loss than cold starts?
+    - discriminator: Use same-state diagnostic branches that independently include
+        incoming EF in range construction and in the right-factor input, alongside
+        native both/neither controls. Hold Q, raw gradients and optimizer history
+        fixed, measure actual updates and fresh probe loss, and repeat at another
+        phase. Treat the mixed branches solely as mechanism interventions.
+      id: Q2
+      importance: 'Removing EF worsens probe loss, but simultaneously changes P and
+        the reconstructed signal. The current intervention establishes their combined
+        effect and cannot identify which channel carries the benefit. Sources: diagnostics/N004-research-v1/records/n004-update-probe-01/results/r8-update.json;
+        diagnostics/N004-research-v1/records/n004-update-probe-01/results/r32-update.json.'
+      question: Does incoming EF help through the estimated range, through deferred
+        components reconstructed within that range, or their interaction?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'The rank-8 bundle achieves dense-beating contracted timing while retaining
+      all measured numeric quality gates; rank 32 instead provides better development
+      quality at higher cost. This advances beyond Root''s quality-compatible but
+      slower-than-dense result. Sources: evidence/notes/nodes/N000/research_analysis_v1.json;
+      evidence/notes/nodes/N004/research.json; evidence/eval_logs/36c654c06d5b3b0830444257cf26ee3e7a29c372/final-bceded754cc6e1413f1b303d47979db4/timing-result.json.'
+    - 'Actual-state evidence establishes the predicted warm-tracking reconstruction
+      advantage, including the previously described unavailable early replay. Final-checkpoint
+      interventions then narrow its interpretation: better reconstruction and closer
+      dense updates coexist with slightly worse immediate probe loss than cold starts.
+      Sources: evidence/eval_logs/d1de6aaa21306367d9da838d71fa8dbd85ce5d4d/n004-geometry1/diagnostic-result.json;
+      diagnostics/N004-research-v1/records/n004-final-geometry-01/results/r8-final.json;
+      diagnostics/N004-research-v1/records/n004-update-probe-01/results/r8-update.json;
+      diagnostics/N004-research-v1/records/n004-update-probe-01/results/r32-update.json.'
+    - 'Incoming EF improves local probe loss at both tested final states even while
+      moving the update away from dense. This supplies a causal local observation
+      about retained history, while leaving its range-construction versus deferred-component
+      channels and the parent''s refresh-boundary mechanism unresolved. Sources: diagnostics/N004-research-v1/records/n004-update-probe-01/results/r8-update.json;
+      diagnostics/N004-research-v1/records/n004-update-probe-01/results/r32-update.json;
+      evidence/spec.md.'
+    node_id: N004
+    practical_verdict: solved
+    problem_ref: null
+    question: Can current-input warm-started power iteration with continuous EF replace
+      stored-basis greedy selection and periodic SVD, preserving quality while improving
+      four-GPU complete-step efficiency?
+    research_sha: 36c654c06d5b3b0830444257cf26ee3e7a29c372
+    sources:
+      engineering_analysis:
+        document_sha256: f43501a111ae9f1216d1fb3752ac112526b3c0aaa40b9359467c362a80617ced
+        path: nodes/N004/engineering_analysis_v1.md
+        record_path: nodes/N004/engineering_analysis_v1.json
+        sha256: e9557a044781e3a76ba49015af339e753df2ef8c40521b97c2d4c283c7569b88
+      research_analysis:
+        document_sha256: bcd827be4f8d87d5f969ea42a9ea8341c6b22991838be114126a27de434735bc
+        path: nodes/N004/research_analysis_v1.md
+        record_path: nodes/N004/research_analysis_v1.json
+        sha256: 788da660c806d8895217278cfe368872616f6ea06df642105482a20d41d02d4d
+      spec:
+        path: nodes/N004/spec.md
+        sha256: bcb5e28c26beaf97c609e799db30abb014b6e59e1a7d6acac530ab1361504b87
+    version: 1

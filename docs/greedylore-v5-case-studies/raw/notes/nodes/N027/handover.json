@@ -1,0 +1,70 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "90628ab7427a0d539be738ac2738ebe0b783b0133df5c98ad491103f4bb57253",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N027/research.json",
+    "code/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/comm_hooks/sparse_q4_hook.py",
+    "code/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/method_policy.py",
+    "notes/nodes/N024/research_analysis_v1.md",
+    "notes/nodes/N024/engineering_analysis_v1.md",
+    "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-geometry-onset",
+    "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-geometry-endpoint",
+    "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-update-probe1/records/n027-basis-update-probe1/results/basis-update-probe.json",
+    "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-complete1/quality-result.json",
+    "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-6dd6cfb245f14c3889d659e83784c3ca/quality-result.json",
+    "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-bb244bfa2a59cb99305fc5d8ed99cea8/quality-result.json",
+    "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-1876758c8fc819c3e7e444eacc0ff663/timing-result.json",
+    "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-1876758c8fc819c3e7e444eacc0ff663/timing/evaluation_context.json",
+    "diagnostics/N027-research-v1/records/d2c72890eb2546ea8fca40b869e62624/results/n027-orientation.json",
+    "diagnostics/N027-research-v1/records/2898496eeb024db8acf68a716ad159b7/results/n027-orientation-fresh.json",
+    "diagnostics/N027-research-v1/records/b592fd237ed34a5bbf0c87af269969a4/record.json",
+    "diagnostics/N027-research-v1/records/a37640b81d6d470e8ab7a507be1ee07d/record.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From the common step-1000 checkpoint, run a short prespecified coordinate-versus-guarded continuation on the exact subsequent training stream with formal batch size, restored optimizer/scheduler/RNG and matching bucket layout. Let each branch retain its own EF and optimizer history; include an identical-rule repeat and locked separate early/later loss probes. Sources: code/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/diagnostic_checkpoint.py; evidence/eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-prefix1/checkpoints/llama130m_muon/step-00001000/manifest.json.",
+      "id": "Q1",
+      "importance": "Large conditional reconstruction improvements coexist with mixed immediate-loss ordering and only historical parent quality comparisons. Resolving this would distinguish a learning-relevant representation improvement from a fidelity gain that mainly redistributes updates. Source: evidence/eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-update-probe1/records/n027-basis-update-probe1/results/basis-update-probe.json.",
+      "question": "Does guarded basis selection produce a sustained learning advantage over coordinates when their EF and optimizer histories evolve independently?"
+    },
+    {
+      "discriminator": "On fixed endpoint gradients and sampled blocks, compare native H16 and the same signed-permutation controls for authentic g+e and raw g with incoming EF removed. Recompute the prescribed per-input scale and add a fixed-scale control to separate scale from residual effects. Match example counts when comparing saved and fresh batches; perform no optimizer updates. Existing inputs and controls are recorded in diagnostics/N027-research-v1/records/2898496eeb024db8acf68a716ad159b7/results/n027-orientation-fresh.json.",
+      "id": "Q2",
+      "importance": "The orientation ordering reverses between saved-batch and fresh-slice endpoint probes. Raw-gradient alignment and representation-shaped residual interaction imply different explanations of the method's applicability; the attempted ablation was interrupted by infrastructure interference. Sources: diagnostics/N027-research-v1/records/2898496eeb024db8acf68a716ad159b7/results/n027-orientation-fresh.json; diagnostics/N027-research-v1/records/d2c72890eb2546ea8fca40b869e62624/results/n027-orientation.json; diagnostics/N027-research-v1/records/a37640b81d6d470e8ab7a507be1ee07d/record.json.",
+      "question": "Is the fresh-endpoint native-H16 advantage already present in raw gradients, or does incoming EF create it?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N027 extends equal-packet quota pooling with a complementary basis family and achieves substantial additional conditional reconstruction gains while retaining numerical quality gates and standardized timing benefits. Its contribution is this tested integration; completed training does not establish parent superiority. Sources: evidence/spec.md; evidence/notes/nodes/N027/research.json; evidence/notes/nodes/N024/research_analysis_v1.md.",
+    "Independent controls establish that coordinate fallback is consequential: mandatory H16 worsens sampled reconstruction, and removing transformed-code clipping recovers only a small fraction of that penalty. This narrows the explanation from rotation alone to conditional complementarity. Sources: diagnostics/N027-research-v1/records/d2c72890eb2546ea8fca40b869e62624/results/n027-orientation.json; diagnostics/N027-research-v1/records/2898496eeb024db8acf68a716ad159b7/results/n027-orientation-fresh.json.",
+    "Orientation effects depend on input and state: signed-permutation controls nearly reproduce onset gains, but endpoint orderings reverse between saved-batch and fresh-slice probes. Together with the verified mixed immediate-loss response, this preserves reconstruction value while leaving both its history dependence and sustained learning relevance open. Sources: diagnostics/N027-research-v1/records/d2c72890eb2546ea8fca40b869e62624/results/n027-orientation.json; diagnostics/N027-research-v1/records/2898496eeb024db8acf68a716ad159b7/results/n027-orientation-fresh.json; evidence/eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-update-probe1/records/n027-basis-update-probe1/results/basis-update-probe.json."
+  ],
+  "node_id": "N027",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can padding-funded groupwise coordinate/Hadamard basis selection improve pooled sparse reconstruction at equal bytes while preserving fixed-gate quality and useful complete-step efficiency?",
+  "research_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "bd227eaa3ef0c6669e3b5bf80581f27ee1bc1e0aaaa97e630962f9fdca0fee85",
+      "path": "nodes/N027/engineering_analysis_v1.md",
+      "record_path": "nodes/N027/engineering_analysis_v1.json",
+      "sha256": "82c55fc3bf3e5d08ae309bfd08ba2950bf527761f472d2fa803d3cb8cf6f9fbc"
+    },
+    "research_analysis": {
+      "document_sha256": "c147f025a1c6de5f2a0ecb1d5cda7eff75c3bd3741137dd6f9055783dcaaee21",
+      "path": "nodes/N027/research_analysis_v1.md",
+      "record_path": "nodes/N027/research_analysis_v1.json",
+      "sha256": "b4a640111196722f4acc43f42196d62dc4e8db16c2e91e31fb8504ba8644ff6c"
+    },
+    "spec": {
+      "path": "nodes/N027/spec.md",
+      "sha256": "da91551deb68bd5b2b4b750246245ded3344baf231ce999a2109a291d334c063"
+    }
+  },
+  "version": 1
+}

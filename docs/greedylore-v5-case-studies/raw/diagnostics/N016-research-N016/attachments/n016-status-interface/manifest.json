@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N016",
+  "commit_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "status-response-limit.md",
+      "sha256": "91a5bd1bffacf442c0fc8ac9b2763115ccb403cc27ccc29185832b537d35baa1",
+      "size_bytes": 2817
+    }
+  ],
+  "mode": "research",
+  "node_id": "N016",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n016-status-interface"
+}

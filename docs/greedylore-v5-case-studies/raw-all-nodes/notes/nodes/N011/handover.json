@@ -1,0 +1,59 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "14d77419aecac76023cd65024e6c59d769e1cc624917cc96e1e33458db7fe71e",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N011/research.json",
+    "code/e1f37f2ed59196b94f94bcdaefa5b5703320d58f/comm_hooks/block4_hook.py",
+    "code/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/comm_hooks/block4_hook.py",
+    "code/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/optimizer/muon.py",
+    "eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/n011-complete2/quality-result.json",
+    "eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/final-f07eab11a9a8395aa1e20b9198d5f54f/quality-result.json",
+    "eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/final-18c4bacecc1ed121e6d093e6e8470881/quality-result.json",
+    "eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/final-69d320aec7be485688233156e717a492/timing-result.json",
+    "eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/final-69d320aec7be485688233156e717a492/timing/evaluation_context.json",
+    "eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/n011-fresh-geometry2/records/n011-fresh-geometry2/results/block4-fresh-geometry.json",
+    "diagnostics/N011-research-v1/records/n011-analyzer-ef-01/record.json",
+    "diagnostics/N011-research-v1/records/n011-analyzer-ef-01/results/n011-analyzer-ef-01.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From each saved language endpoint, restore the exact original stream, model, optimizer, scheduler, RNG and bucket layout. Compare native execution with a branch suppressing incoming EF only at the first update, then let both histories evolve independently through a short matched continuation. Measure actual increments and a fixed separate FP32-loss probe after the first update and later in the continuation. This distinguishes transient state perturbation from a persistent history effect without changing the training recipe.",
+      "id": "Q1",
+      "importance": "Persistence would strengthen retained history as a useful mechanism; disappearance or reversal would keep it as a locally favorable ingredient without explaining completed quality. Current evidence shows better separate-batch loss despite worse dense-update fidelity. Source: diagnostics/N011-research-v1/records/n011-analyzer-ef-01/results/n011-analyzer-ef-01.json.",
+      "question": "Does the small EF loss advantage persist on the original training stream as residual and optimizer histories adapt, or is it confined to final-state validation replays?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "All-coordinate packed quantization supplies a passing practical point with near-dense language quality and conditional standardized speed benefit, without establishing faster vision training or a causal advantage over individual low-rank components. Sources: evidence/eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/n011-complete2/quality-result.json; evidence/eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/final-f07eab11a9a8395aa1e20b9198d5f54f/quality-result.json; evidence/eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/final-18c4bacecc1ed121e6d093e6e8470881/quality-result.json; evidence/eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/final-69d320aec7be485688233156e717a492/timing-result.json.",
+    "The new controlled intervention extends the history-versus-dense-fidelity distinction beyond low-rank methods and previously seen saved probes: retained EF worsens gradient and realized-update proximity yet slightly lowers separate-batch loss at both language endpoints, without clipping activation. This narrows an explanation of success while leaving long-horizon usefulness unresolved. Sources: diagnostics/N011-research-v1/records/n011-analyzer-ef-01/results/n011-analyzer-ef-01.json; evidence/diagnostics/analysis-context-N011-research-v1/notes/nodes/N009/research_analysis_v1.json.",
+    "The error and cost explanations both require narrower scope: approximately 3% full-model local error coexists with head errors above 5%, and lower traffic than dense coexists with higher modeled traffic than Root. Neither a uniform fidelity claim nor a fewer-bytes-than-Root explanation is supported. Sources: evidence/eval_logs/bc2b7ab9c145fd6437b56933bc123fc9220f9d56/n011-fresh-geometry2/records/n011-fresh-geometry2/results/block4-fresh-geometry.json; evidence/diagnostics/N011-research-N011/attachments/n011-infra-and-payload/payload_model.json."
+  ],
+  "node_id": "N011",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can blockwise packed 4-bit quantization with continuous local EF replace subspace selection, cover the language head/embedding, preserve fixed quality, and reduce full-step cost?",
+  "research_sha": "bc2b7ab9c145fd6437b56933bc123fc9220f9d56",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "6e8b4e730f3f00fae1ea5b0f7ad33d7cbd56185308fb1099a2fb8f182cdf2461",
+      "path": "nodes/N011/engineering_analysis_v1.md",
+      "record_path": "nodes/N011/engineering_analysis_v1.json",
+      "sha256": "8f923d2d978d5b1eb7394d1b1e9a04591b928e810840c7e6197f3044006cbbad"
+    },
+    "research_analysis": {
+      "document_sha256": "042dfa6944ea7df6d398ca3cd9facfc64b60c45569da64af5cf20277120f418a",
+      "path": "nodes/N011/research_analysis_v1.md",
+      "record_path": "nodes/N011/research_analysis_v1.json",
+      "sha256": "f9e7f7056d9da6a3373c3d318f15979153a3764ae827e8e98883a1c043d977f8"
+    },
+    "spec": {
+      "path": "nodes/N011/spec.md",
+      "sha256": "1e18152a2e0fa62578a931f9bc63ee3fc60466ed0aab609e0c30570805803453"
+    }
+  },
+  "version": 1
+}

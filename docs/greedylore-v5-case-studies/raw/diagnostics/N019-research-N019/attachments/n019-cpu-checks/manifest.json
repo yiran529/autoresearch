@@ -1,0 +1,62 @@
+{
+  "agent_id": "research-N019",
+  "commit_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "check-commands.txt",
+      "sha256": "22b99eb278943dde1862aa61c502ef351ed30fbed1446def23c9b15ffb2037fd",
+      "size_bytes": 1279
+    },
+    {
+      "name": "design-analysis.txt",
+      "sha256": "42a376202b2f227b9b21d6d66402a3524b50ccbbeb8f7db2cc9e9fbfb1ab3d4a",
+      "size_bytes": 2382
+    },
+    {
+      "name": "integration.log",
+      "sha256": "71b3ad77e04eb3314791d754a58d97743838f85f51bb72b64dcd4f05d7fcf3b0",
+      "size_bytes": 195
+    },
+    {
+      "name": "integration_check.py",
+      "sha256": "9f7e9072fe173eb6a7edab578aa0307d9b22c0ba104553312eb4d05afe63b2cd",
+      "size_bytes": 3374
+    },
+    {
+      "name": "regression.log",
+      "sha256": "1417e37f4f911830f15a1ec51f5ddebabfde212677283bee0b9cf145ce3c44c6",
+      "size_bytes": 186
+    },
+    {
+      "name": "selfcheck-initial-failure.log",
+      "sha256": "19638dd57294ed5a0be7fddb9b680e3dc9e459bf0526ac82ac0298cb9249d5a2",
+      "size_bytes": 3699
+    },
+    {
+      "name": "selfcheck-initial.py",
+      "sha256": "073baf4bbe2708a1492c48b10c134f603222f53365e8185aaca3072eae1c832a",
+      "size_bytes": 5603
+    },
+    {
+      "name": "selfcheck-world2.log",
+      "sha256": "df147709a28c301aa2e73e270ac87ef6623b400487cea2a832928c3dda62aa40",
+      "size_bytes": 430
+    },
+    {
+      "name": "selfcheck-world4.log",
+      "sha256": "c833926788eca0baea29c91c22e67783a1a11fbe4e5de717032df810dd52d000",
+      "size_bytes": 860
+    },
+    {
+      "name": "selfcheck.py",
+      "sha256": "afc5406fa655ce761f6b0570ba3ba674c574d452d05356dd53af293687d13e13",
+      "size_bytes": 5882
+    }
+  ],
+  "mode": "research",
+  "node_id": "N019",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n019-cpu-checks"
+}

@@ -1,0 +1,60 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "-m",
+    "torch.distributed.run",
+    "--nproc_per_node",
+    "4",
+    "--rdzv_backend",
+    "c10d",
+    "--rdzv_endpoint",
+    "127.0.0.1:0",
+    "/workspace/experiments/n016_update_probe.py",
+    "--output",
+    "/workspace/results/n016-update-01.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-research-v1/workspace",
+  "diagnostic_id": "N016-research-v1/n016-analyzer-update-01",
+  "evidence_hash": "eab5d9005f54800a68488c99b81c2dc345d10b917f781c1a2dea674b02c3a892",
+  "exit_code": 1,
+  "finished_at": 1793269787.272526,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N016",
+  "queue_seconds": 36.00222035404295,
+  "reason": "socket.gaierror: [Errno -3] Temporary failure in name resolution",
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-research-v1/records/n016-analyzer-update-01/record.json",
+  "record_ref": "diagnostics/N016-research-v1/records/n016-analyzer-update-01/record.json",
+  "request_id": "n016-analyzer-update-01",
+  "requested_at": 1793269748.7883477,
+  "research_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-research-v1/records/n016-analyzer-update-01/results",
+  "runtime_seconds": 2.3876879210583866,
+  "started": true,
+  "started_at": 1793269784.8835723,
+  "status": "failed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-research-v1/records/n016-analyzer-update-01/stderr.log",
+  "stderr_tail": "G:__main__:\n*****************************************\nSetting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n*****************************************\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 905, in <module>\n    main()\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 348, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 901, in main\n    run(args)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 892, in run\n    elastic_launch(\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 133, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 255, in launch_agent\n    result = agent.run()\n             ^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/metrics/api.py\", line 124, in wrapper\n    result = f(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/agent/server/api.py\", line 680, in run\n    result = self._invoke_run(role)\n             ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/agent/server/api.py\", line 829, in _invoke_run\n    self._initialize_workers(self._worker_group)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/metrics/api.py\", line 124, in wrapper\n    result = f(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/agent/server/api.py\", line 652, in _initialize_workers\n    self._rendezvous(worker_group)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/metrics/api.py\", line 124, in wrapper\n    result = f(*args, **kwargs)\n             ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/agent/server/api.py\", line 489, in _rendezvous\n    rdzv_info = spec.rdzv_handler.next_rendezvous()\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/rendezvous/dynamic_rendezvous.py\", line 1150, in next_rendezvous\n    bootstrap_store_info = RendezvousStoreInfo.build(rank, store)\n                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/rendezvous/api.py\", line 77, in build\n    port = _get_free_port()\n           ^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/utils/distributed.py\", line 117, in get_free_port\n    sock = get_socket_with_port()\n           ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/utils/distributed.py\", line 139, in get_socket_with_port\n    addrs = socket.getaddrinfo(\n            ^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/socket.py\", line 974, in getaddrinfo\n    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nsocket.gaierror: [Errno -3] Temporary failure in name resolution\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-research-v1/records/n016-analyzer-update-01/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

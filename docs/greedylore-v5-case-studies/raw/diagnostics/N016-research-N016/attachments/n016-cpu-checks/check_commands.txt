@@ -1,0 +1,8 @@
+N016 CPU self-check evidence, code submitted after runtime commit2028831.
+Actual commands (cwd research-N016):
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m torch.distributed.run --standalone --nproc-per-node=2 /tmp/research-N016/selfcheck.py > /tmp/research-N016/selfcheck-world2.log 2>&1
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m torch.distributed.run --standalone --nproc-per-node=4 /tmp/research-N016/selfcheck.py > /tmp/research-N016/selfcheck-world4.log 2>&1
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m unittest tests.test_subspace_table_iv tests.test_table_v_timing tests.test_cifar_ddp -q > /tmp/research-N016/regression.log 2>&1
+CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python /tmp/research-N016/integration_check.py > /tmp/research-N016/integration.log 2>&1
+Two integration-script-only failures preserved: unsupported load_checkpoint(device=) argument, then incorrect --data-root instead of --data-dir. Corrected script passes; no candidate change was needed for these failures.
+Scope: independent Python per-group argmax, byte-level positions/values, zero/ties/tails/subnormal FP32/BF16;12-step multi-rank mock bucket with matrix/conv/vector segments;9-step real DDP AdamW; small CPU disk restore/next update; runtime helpers; vision attachment/passive timing telemetry;20 existing regression tests. No CUDA/full-model/data-stream replay equivalence claim.

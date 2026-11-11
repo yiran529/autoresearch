@@ -1,0 +1,53 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "bash",
+    "experiments/run-decoder.sh"
+  ],
+  "candidate_sha": "3e5090dc87f6f4dd8ccb3fc0034dff4009562cb7",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/code/3e5090dc87f6f4dd8ccb3fc0034dff4009562cb7",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace",
+  "diagnostic_id": "N016-engineer-E0015/n016-eng-decoder-05",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793269631.4923658,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N016",
+  "owner_agent_id": "engineer-E0015",
+  "queue_seconds": 1.5722564370371401,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-decoder-05/record.json",
+  "record_ref": "diagnostics/N016-engineer-E0015/records/n016-eng-decoder-05/record.json",
+  "request_id": "n016-eng-decoder-05",
+  "requested_at": 1793269608.1063762,
+  "research_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-decoder-05/results",
+  "runtime_seconds": 21.72054030606523,
+  "scripts_dir": "/tmp/engineer-E0015/n016/diagnostics/experiments",
+  "started": true,
+  "started_at": 1793269609.7663167,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-decoder-05/stderr.log",
+  "stderr_tail": "eprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  orig(r,a,world);grouped(r,b,world);torch.cuda.synchronize()\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/decode_probe.py:59: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  g=torch.randn(n,device='cuda',dtype=dtype);e=torch.zeros(n,device='cuda');p=m.encode_cuda(g,e);r=torch.empty(p.numel()*world,device='cuda',dtype=torch.uint8);dist.all_gather_into_tensor(r,p)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/decode_probe.py:59: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  g=torch.randn(n,device='cuda',dtype=dtype);e=torch.zeros(n,device='cuda');p=m.encode_cuda(g,e);r=torch.empty(p.numel()*world,device='cuda',dtype=torch.uint8);dist.all_gather_into_tensor(r,p)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/decode_probe.py:59: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  g=torch.randn(n,device='cuda',dtype=dtype);e=torch.zeros(n,device='cuda');p=m.encode_cuda(g,e);r=torch.empty(p.numel()*world,device='cuda',dtype=torch.uint8);dist.all_gather_into_tensor(r,p)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/decode_probe.py:59: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  g=torch.randn(n,device='cuda',dtype=dtype);e=torch.zeros(n,device='cuda');p=m.encode_cuda(g,e);r=torch.empty(p.numel()*world,device='cuda',dtype=torch.uint8);dist.all_gather_into_tensor(r,p)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/decode_probe.py:65: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  if scope=='decode':decoder(r,g,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/decode_probe.py:65: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  if scope=='decode':decoder(r,g,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/decode_probe.py:65: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  if scope=='decode':decoder(r,g,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/decode_probe.py:65: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  if scope=='decode':decoder(r,g,world)\nW1029 10:27:03.827000 22853016373056 torch/distributed/run.py:779] \nW1029 10:27:03.827000 22853016373056 torch/distributed/run.py:779] *****************************************\nW1029 10:27:03.827000 22853016373056 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \nW1029 10:27:03.827000 22853016373056 torch/distributed/run.py:779] *****************************************\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-decoder-05/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

@@ -1,0 +1,167 @@
+node_id: N012
+parent_node: N009
+parent_commit: aacc67cbd70e8f8832c90cd1e145e91905b4b3f5
+base_commit: aacc67cbd70e8f8832c90cd1e145e91905b4b3f5
+hypothesis: N009 rank12 loses useful signal partly because it omits same-step subspace
+  refinement, not solely because rank12 capacity is inadequate. A two-stage PowerSGD
+  correction every four compressed updates can repair cross-step tracking often enough
+  to pass quality while cheap alternating steps amortize its extra collective.
+selection_rationale: N009 Research Analysis v1 records rank12 loss3.692502 failing,
+  rank16 loss3.663931 passing, and same-state two-stage reconstruction0.893514 versus
+  native0.940357 at the early rank12 checkpoint. N006 rank12 refresh/reuse passes
+  loss3.641494. Choose N009 selected Research aacc67cbd70e8f8832c90cd1e145e91905b4b3f5
+  as closest one-stage comparator. These observations motivate a refinement-frequency
+  test; they do not establish reconstruction as a learning surrogate.
+delta: Retain N009 dense exclusions, continuous local EF, common factors, optimizer
+  and recipes. Language/timing rank12; every fourth compressed update is a left-phase
+  two-stage current-H correction, other updates alternate one-factor sides. Vision
+  keeps rank64 with the same period4 correction rule. Extra left-factor reduction
+  only on correction steps; final coefficients plus dense exclusions still use one
+  packed mean reduction.
+risk: Extra QR/reduction may erase lower-rank savings; geometry may improve without
+  useful optimizer signal, and rank12 may be intrinsically insufficient. Refinement
+  changes factor/EF history. One seed and historical parent GPU cohorts limit causal
+  attribution. Dense head/embedding dominate bytes. EF conserves pre-optimizer gradient
+  accounting rather than Muon/AdamW increments.
+falsification_criteria: Completed development loss/dense>1.05 rejects quality compatibility.
+  Failure to improve same-input reconstruction on correction events weakens tracking
+  rationale. No complete-cycle cost reduction versus historical rank16 N009 weakens
+  practical claim, with topology caveats. Incorrect recurrence, shared factors or
+  nonfinite outputs reject implementation. If period4 fails, period2 correction may
+  test correction frequency at fixed rank12 within the same hypothesis.
+analysis_refs:
+  parent_research: nodes/N009/research_analysis_v1.md
+  parent_engineering: nodes/N009/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Inspected current Tree and N000-N011 Specs, N009 Research/Engineering
+    Analyses and handover, N008/N010 evidence summaries. N006 refresh/reuse uses two-stage
+    construction every other update; N009 uses alternating one-factor half-iterations
+    every update; N010 extends head coverage; N011 block4 quantization is distinct.
+    N012 retains N009 exclusions and alternation but periodically completes its left
+    phase with a second current-input projection. This hybrid correction cadence is
+    absent from registered branches. No novelty claim for PowerSGD or alternating
+    projection primitives.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+research_intent:
+  problem_ref: null
+  question: Can an occasional current-input two-stage correction recover rank12 alternating-projection
+    quality while preserving lower complete-cycle cost than the selected rank16 parent?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N012/research.json:
+    iterations[0].design (sha256 1920269b16cbede45ef1409c7a45b5852719b8412d503179e0c91e51502a615d)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N012/research.json: iterations[0].design (sha256 1920269b16cbede45ef1409c7a45b5852719b8412d503179e0c91e51502a615d)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Desired-property refinement motivated by N009 omitted-refinement
+    geometry and failed rank12 quality, not a direct answer to Q1 fresh-minibatch
+    history interventions; problem_ref null. Original-stream independent continuations
+    remain separate future work.
+  engineering_review: Read Engineering Summary and N009 Engineering Analysis v1. Retain
+    Research completion/storage to keep the algorithm comparison transparent; defer
+    E1/E2 Future/overlap bundles despite bounded measured benefits. Verify inherited
+    checkpoint JSON normalization and Git-less archive fixes from required patch;
+    runtime support is not an algorithmic contribution. Preserve optimizer collectives
+    and all training/timing settings.
+parent_handover:
+  path: nodes/N009/handover.json
+  sha256: 465a0c0c4c3a54d8361acdd60f9a15b4e1c73171de9b0539f944daf12f4f2765
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 81c644f43268da2b36ffbfc8781a32609489ed011a143d0d2b87b62760628686
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N009/research.json
+    - code/82155be2b83757e54ccf867e752bcc7b7e083d73/method_policy.py
+    - code/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/method_policy.py
+    - code/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/comm_hooks/power_track_hook.py
+    - code/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/optimizer/muon.py
+    - eval_logs/82155be2b83757e54ccf867e752bcc7b7e083d73/n009-complete1/quality-result.json
+    - eval_logs/82155be2b83757e54ccf867e752bcc7b7e083d73/n009-tracking1/records/n009-tracking1/results/tracking-probe.json
+    - eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/n009-train2/quality-result.json
+    - eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-f001eb12758832fc9eaad5dfd31defec/quality-result.json
+    - eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-159530dccee2eefff2b3e65f2471c036/quality-result.json
+    - eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-c84d2ff0d470d791e4ca569828f4f7ad/timing-result.json
+    - eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-c84d2ff0d470d791e4ca569828f4f7ad/timing/evaluation_context.json
+    - diagnostics/analysis-context-N009-research-v1/notes/nodes/N006/research_analysis_v1.json
+    - diagnostics/N009-research-v1/records/89775938588f455fa378dbe9edfa9137/record.json
+    - diagnostics/N009-research-v1/records/89775938588f455fa378dbe9edfa9137/results/n009-selected-mechanism.json
+    - diagnostics/N009-research-v1/records/5856785cc65e4d1c82fd33eb3805572a/record.json
+    - diagnostics/N009-research-v1/records/5856785cc65e4d1c82fd33eb3805572a/results/n009-reverse-fp32-probe.json
+    follow_up_questions:
+    - discriminator: At an early and a late selected checkpoint, restore full state
+        and original-stream position. Compare native, cold-opposite-factor and incoming-EF-suppressed
+        controls over a bounded sequence of genuine consecutive minibatches at the
+        original batch size, allowing each branch to evolve independently. Measure
+        both phases with prespecified fresh FP32-loss probes, actual parameter increments
+        and residual delivery. Persistent native advantages would support useful retained
+        signal; disappearance or reversal outside saved examples would favor probe/history
+        dependence.
+      id: Q1
+      importance: 'N009 now demonstrates local probe benefits despite worse dense-update
+        proximity, but only on saved training examples. Resolving useful continuing
+        signal versus probe/history dependence would change which mechanism should
+        explain the quality-compatible one-factor protocol. Sources: diagnostics/N009-research-v1/records/5856785cc65e4d1c82fd33eb3805572a/results/n009-reverse-fp32-probe.json;
+        evidence/diagnostics/analysis-context-N009-research-v1/notes/nodes/N006/research_analysis_v1.json.'
+      question: Do warm factors and retained EF improve subsequent learning on new
+        minibatches, or mainly exploit directions associated with previously seen
+        probe examples?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'The one-factor protocol supplies a quality-compatible selected point, but the
+      rank correction consumes the predicted incremental efficiency advantage over
+      N006. Dense-relative speed remains supported within the recorded cross-topology
+      comparison. Sources: evidence/notes/nodes/N009/research.json; evidence/eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/n009-train2/quality-result.json;
+      evidence/eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-c84d2ff0d470d791e4ca569828f4f7ad/timing-result.json.'
+    - 'New selected-state interventions extend warm-factor coverage evidence to both
+      language workloads and show immediate saved-probe benefits from warm factors
+      and retained EF. AdamW simultaneously gives a concrete counterexample to dense-update
+      proximity as a sufficient explanation of probe benefit. This narrows the tracking
+      explanation without resolving inherited long-horizon recovery questions. Sources:
+      diagnostics/N009-research-v1/records/89775938588f455fa378dbe9edfa9137/results/n009-selected-mechanism.json;
+      diagnostics/N009-research-v1/records/5856785cc65e4d1c82fd33eb3805572a/results/n009-reverse-fp32-probe.json;
+      evidence/diagnostics/analysis-context-N009-research-v1/notes/nodes/N006/research_analysis_v1.json.'
+    - 'The selected 130M shape mix and dense exclusions narrow the bandwidth explanation:
+      modeled factor-element savings are 8.43%, but modeled total-message savings
+      are only approximately 0.254%. Collective-stage reduction and byte reduction
+      must therefore be judged separately. Sources: code/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/comm_hooks/power_track_hook.py;
+      evidence/eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/n009-train2/checkpoints/llama130m_muon/manifest.json;
+      evidence/diagnostics/analysis-context-N009-research-v1/notes/nodes/N006/research_analysis_v1.json.'
+    node_id: N009
+    practical_verdict: partially_solved
+    problem_ref: null
+    question: Can alternating current-input left and right projections replace N006
+      two-stage range refresh plus cached-left reuse with one factor collective every
+      step, retaining contracted quality and improving four-GPU full-cycle efficiency?
+    research_sha: aacc67cbd70e8f8832c90cd1e145e91905b4b3f5
+    sources:
+      engineering_analysis:
+        document_sha256: 11daa5c311815c5dbd0a2fd5af6ceb24f5287e1ca2020e4bbbc50b4313a9793e
+        path: nodes/N009/engineering_analysis_v1.md
+        record_path: nodes/N009/engineering_analysis_v1.json
+        sha256: 77e228c4cc37e3bde761b448165b949cafd428f00aa3d62c9b351e5eb327da9e
+      research_analysis:
+        document_sha256: 0be1af460d64c953ee9c13d0718b592c9032deed816fb0c8f6a746a1e0f77688
+        path: nodes/N009/research_analysis_v1.md
+        record_path: nodes/N009/research_analysis_v1.json
+        sha256: 001befdb2854c93aca96d54d70cc9595d2a56d4d1de42d4066b182f778287dff
+      spec:
+        path: nodes/N009/spec.md
+        sha256: c524227e52595ff78a5785563e526d8adbf842a7b3bab6b4f5c2cf2d492dce6d
+    version: 1

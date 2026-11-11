@@ -1,0 +1,194 @@
+node_id: N020
+parent_node: N017
+parent_commit: 2218bbc785acd7d30219fbc31313ad2a00aedf1d
+base_commit: 2218bbc785acd7d30219fbc31313ad2a00aedf1d
+hypothesis: The elongated residual contains useful information inaccessible to the
+  currently reused factor. Quantizing that post-projection residual every fourth compressed
+  update supplies complementary directions while leaving ordinary alternating tracking
+  intact; infrequency limits average traffic and continuous remainder retention avoids
+  full-release discard.
+selection_rationale: Choose eligible N017 selected Research2218bbc785acd7d30219fbc31313ad2a00aedf1d.
+  N017 Research Analysis v1 reports development3.536072 and passing transfer/vision,
+  but native elongated projection loses separate loss to exact compensated elongated
+  delivery in six of six local interventions, including four unclipped endpoint cases.
+  This motivates a deployable approximate residual channel rather than assuming one-step
+  effects persist. N011 demonstrates block4 full-coordinate quality; N007 warns that
+  full residual impulses can clip or harm development.
+delta: Retain N017 shape routing, ranks16(language/timing)/64(vision), ordinary projection,
+  native-dtype EF, shared factor updates, dense prefixes and square/exclusion block4
+  FP32 EF. Every fourth compressed update additionally quantize the locally computed
+  elongated post-projection residual R with the existing block128 signed4bit codec,
+  gather packets, and add their mean to the averaged low-rank reconstruction. Replace
+  native residual by the cast local quantization remainder. This sends residual matrices,
+  not factors or full H; unlike N012 its correction is outside the low-rank family,
+  unlike N007 it neither rebuilds a dictionary nor discards remaining EF, unlike N011
+  it does not quantize all elongated coordinates every step. Prior art PowerSGD https://arxiv.org/abs/1905.13727,
+  ACP-SGD https://arxiv.org/abs/2306.08881 and LQ-SGD https://arxiv.org/abs/2506.17974
+  establish existing low-rank/quantization primitives; novelty claim is bounded to
+  temporal residual delivery refinement, not their composition in general.
+risk: Periodic residual impulses may activate clipping or perturb Muon/AdamW histories.
+  Casting a FP32 codec remainder back to native EF incurs rounding as explicitly declared;
+  factor construction remains based on H and its pre-escape coefficient. An extra
+  AllGather/codec and native reconstruction addition can erase traffic savings. Single-seed
+  historical parent comparisons cannot isolate long-run causality or prove a universal
+  benefit.
+falsification_criteria: Reject wrong collective mean, phase, residual accounting,
+  nonfinite finite-input output or failed restoration. Predict completed development
+  passes1.05dense and improves N017 loss by at least0.015; no improvement weakens
+  useful residual-delivery refinement even if quality passes. Predict complete-cycle
+  BF16/FP32 timing faster than dense and within10percent of historical N017 Research.
+  Large clipping pulses or persistent quality regression weaken the hypothesis. Lower
+  geometric error alone does not establish learning benefit.
+analysis_refs:
+  parent_research: nodes/N017/research_analysis_v1.md
+  parent_engineering: nodes/N017/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Reviewed N000-N019 Specs, Tree, summaries, N017 full Research/Engineering
+    reports/handover and source. Dictionaries N001/2/3/5/7; lowrank tracking/rank/orientation
+    N004/6/8/9/10/12/13; allcoordinate quantization N011; temporal sparse N014; selective
+    layer routing N015/17; native magnitude sparse N016; leader common-support N018;
+    active sparse-value quantization N019. None periodically quantizes post-projection
+    elongated residuals as an additive escape channel while retaining native low-rank
+    factor tracking. Distinguish established hybrid primitives from the temporal delivery
+    question.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+  - nodes/N012/spec.md
+  - nodes/N013/spec.md
+  - nodes/N014/spec.md
+  - nodes/N015/spec.md
+  - nodes/N016/spec.md
+  - nodes/N017/spec.md
+  - nodes/N018/spec.md
+  - nodes/N019/spec.md
+research_intent:
+  problem_ref: null
+  question: Can a periodic quantized escape channel for elongated projection residuals
+    improve N017 learning while amortizing full-coordinate communication over four
+    updates?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N020/research.json:
+    iterations[0].design (sha256 6d64d08f07ea00fdd735b9f191660a072210ecf83e10307b87e6a9e79d83994d)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N020/research.json: iterations[0].design (sha256 6d64d08f07ea00fdd735b9f191660a072210ecf83e10307b87e6a9e79d83994d)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: 'Refine N017 remaining elongated restriction, motivated by its
+    Q1 and compensated-delivery evidence, but do not claim direct resolution of the
+    one-time intervention/persistence question: this is a recurring deployable policy
+    with its own evolving history, so problem_ref null. Test same-input residual contraction
+    plus from-scratch practical quality and complete-cycle cost; distinguish periodic
+    delivery from proof of persistent local intervention benefit.'
+  engineering_review: Read N017 Research/Engineering v1 and Engineering Summary. Parent
+    already commits both required runtime fixes; reverse-apply check passes before
+    implementation. They are runtime support without algorithmic credit. Reuse retained
+    N017 Engineering20631e715a1b01caac54d3d272f995a8aaaf8242 encoder batching/context
+    only, preserving tensor block boundaries/arithmetic; defer regressed batched decoder
+    and stream/pipeline prototypes. Parent Research remains the code anchor; engineering
+    timing is context, not a freshly matched comparator. Existing producing-stream
+    Future completion remains.
+parent_handover:
+  path: nodes/N017/handover.json
+  sha256: df746f4940f66b53d6602e1913e2c71ba57329a477b859e2b2024f4cb4e2fb43
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 302ded0c5d4c1e0df42771fdf841bd6fa6c08227fe39b6ccd57e062306b066ec
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N017/research.json
+    - code/b5d4fe3c6cddc439b8401f131442aade47b41275/pytorch-cifar/train_ddp.py
+    - code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/method_policy.py
+    - code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/comm_hooks/power_track_hook.py
+    - code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/comm_hooks/block4_hook.py
+    - eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/n017-complete2/quality-result.json
+    - eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-f2103f2db2429c87893d28a25394834f/quality-result.json
+    - eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-f1f70cf6f7b9c8e45e9168bfcd4d758d/quality-result.json
+    - eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-8fc240e8714a82dfc8404fd45d1cbc8a/timing-result.json
+    - eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-8fc240e8714a82dfc8404fd45d1cbc8a/timing/evaluation_context.json
+    - eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/n017-shape-probe2-cpu-reference/records/n017-shape-probe2-cpu-reference/results/shape-probe-cpu-reference.json
+    - diagnostics/N017-research-N017/attachments/n017-selfcheck2/vision-shapes.log
+    - diagnostics/N017-research-N017/attachments/n017-dispatch-and-payload/payload.log
+    - notes/nodes/N015/research_analysis_v1.md
+    - diagnostics/analysis-context-N017-research-v1/notes/nodes/N011/research_analysis_v1.md
+    - diagnostics/N017-research-v1/records/d38eb2ab6aa64f27a198ff3d38c5908c/record.json
+    - diagnostics/N017-research-v1/records/d38eb2ab6aa64f27a198ff3d38c5908c/results/n017-body-01.json
+    - diagnostics/N017-research-v1/records/6581e6da31554bb7a6be876d26e98406/record.json
+    - diagnostics/N017-research-v1/records/6581e6da31554bb7a6be876d26e98406/results/n017-body-02.json
+    - diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/record.json
+    - diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/results/n017-projection-03.json
+    - diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/scripts/n017_projection_probe.py
+    follow_up_questions:
+    - discriminator: 'Restore early and final language states with the exact original
+        stream, formal batch size, optimizer, scheduler, RNG and bucket layout. Compare
+        native execution with a one-time elongated-output intervention delivering
+        raw gradients or compensated H, then resume native operations while histories
+        evolve independently. Measure first-step and later actual increments, clipping
+        and a fixed separate loss probe; retain repeated native controls. This distinguishes
+        persistent benefit from transient delivery effects without interpreting the
+        diagnostic intervention as a deployable algorithm. Sources: code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/diagnostic_checkpoint.py;
+        diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/scripts/n017_projection_probe.py.'
+      id: Q1
+      importance: 'Persistence would strengthen projection restriction as a consequential
+        remaining quality limitation; disappearance or reversal would support a transient
+        history perturbation explanation. Current compensated delivery helps immediately
+        despite poorer raw-dense update fidelity. Source: diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/results/n017-projection-03.json.'
+      question: 'Does the locally useful elongated compensated information retain
+        a learning benefit after subsequent native updates, or is the improvement
+        transient within N017-trained histories? Source: diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/results/n017-projection-03.json.'
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'N017 adds a passing selective-coverage point with substantially better historical
+      parent language quality, but the BF16 parent-cost prediction fails and superiority
+      over whole-model quantization remains unestablished. Sources: evidence/notes/nodes/N017/research.json;
+      evidence/notes/nodes/N015/research_analysis_v1.md; evidence/eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-8fc240e8714a82dfc8404fd45d1cbc8a/timing-result.json;
+      evidence/diagnostics/analysis-context-N017-research-v1/notes/nodes/N011/research_analysis_v1.md.'
+    - 'New controlled evidence narrows the inherited body-compression question to
+      a remaining elongated-category local cost. Raw dense substitution improves twelve
+      of twelve probe comparisons; retaining compensated H while removing projection
+      improves six of six. Better loss can accompany worse raw-dense update fidelity,
+      including unclipped endpoint cases. These findings do not resolve independently
+      evolving long-run EF interactions. Sources: diagnostics/N017-research-v1/records/d38eb2ab6aa64f27a198ff3d38c5908c/results/n017-body-01.json;
+      diagnostics/N017-research-v1/records/6581e6da31554bb7a6be876d26e98406/results/n017-body-02.json;
+      diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/results/n017-projection-03.json.'
+    - 'Vision applicability is narrower than a generic transfer claim: dispatch is
+      corrected and the shared compressor passes, but zero ResNet tensors exercise
+      the new square-routing intervention. Sources: code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/pytorch-cifar/train_ddp.py;
+      evidence/diagnostics/N017-research-N017/attachments/n017-selfcheck2/vision-shapes.log;
+      evidence/eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-f1f70cf6f7b9c8e45e9168bfcd4d758d/quality-result.json.'
+    node_id: N017
+    practical_verdict: partially_solved
+    problem_ref: null
+    question: Can shape-selective coordinate coverage on square body matrices improve
+      N015 language quality while retaining useful low-rank savings on elongated matrices
+      under the four-GPU protocol?
+    research_sha: 2218bbc785acd7d30219fbc31313ad2a00aedf1d
+    sources:
+      engineering_analysis:
+        document_sha256: 2a42ee98ca25b1f6350966560c0fb3c3b7ba7d562064171744d93627d2becdff
+        path: nodes/N017/engineering_analysis_v1.md
+        record_path: nodes/N017/engineering_analysis_v1.json
+        sha256: 91174d1f7f27cf7be767305f070fce4ac070a56d2d1352ba14ec3aeb6b908015
+      research_analysis:
+        document_sha256: 1c86fd2f2ffb096f5ad0c37d46078f1af57d221f24c7efe3a06a48117179b87d
+        path: nodes/N017/research_analysis_v1.md
+        record_path: nodes/N017/research_analysis_v1.json
+        sha256: 3f44d94366cbeae2999272bf1b06b7cf8aa56d69859819163f79021720b53ff6
+      spec:
+        path: nodes/N017/spec.md
+        sha256: 40f3c847f45e8c478d7e88cf2d862f1ea321320a429e06da45cd970e9aea4d7e
+    version: 1

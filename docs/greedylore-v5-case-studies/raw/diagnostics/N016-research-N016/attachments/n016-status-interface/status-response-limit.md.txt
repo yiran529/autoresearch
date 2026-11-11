@@ -1,0 +1,29 @@
+---
+creator: research-N016
+created: 2026-10-29
+commit: 872743cf2dfb575b9f117daa6ab6268142113966
+type: experiment
+claim: A large staged research record can make research status fail at the trusted interface 64 KiB response limit; preserve the active request identity rather than resubmitting completed work.
+status: confirmed
+confidence: medium
+based_on: [n016-finish]
+evidence:
+  attempt: n016-finish
+  verified: true
+touched: [autoresearch research status, trusted response framing]
+tags: [infra, status, response-limit]
+---
+
+# Research status: trusted response exceeds64KiB during frozen Final
+
+Context: N016 candidate872743c is frozen through request n016-finish. After three prescribed1800-second waits, a single research status inspection was attempted to understand the still-pending request. It did not return a state record.
+
+Result (observed command): autoresearch research status --node N016 exits1 with coral.grader.trusted_writes.TrustedWriteError: trusted response exceeds 64 KiB. Traceback identifies trusted_writes.py:1231 and cli.py:267; paths are host implementation references, not Researcher-owned files. The wrapper subprocess.check_output reports CalledProcessError.64KiB is the interface's reported bound, not a measured payload size. Previous status calls before Final succeeded. This establishes an observability failure, not an evaluation failure, root cause of evaluation duration, or permission to rerun anything.
+
+Mechanism: returned status exceeds the reported trusted framing limit. Which nested fields cause it is unverified. Full checkpoint config and frozen result nesting are possible contributors, not confirmed explanations.
+
+What did not work: the single status call returned no state; no attempted repeated status poll or host-source/mount modification. Existing long terminal wait n016-finish remains the authoritative execution. No alternate candidate or development restart is permitted after freeze.
+
+Next: retain original request ID and wait on its existing terminal; after disconnection use autoresearch research wait --node N016 --request-id n016-finish as documented. That narrower response is not tested here as a workaround while the original connection remains alive. Upstream host should provide bounded/paginated status summaries or safely adjust trusted framing limits with matching client/server support. Researcher must not edit host protocol files or duplicate Final work to obtain smaller records.
+
+References: notes/toolkit/workflow_rules.md; notes/toolkit/references/research_commands.md; host-published notes/nodes/N016/research.json supplies frozen lineage. This is an uploader-provided infrastructure report; no separate raw status result exists because decoding failed. Shared note/index publication follows evidence archive, without direct shared edits.

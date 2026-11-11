@@ -1,0 +1,72 @@
+{
+  "agent_id": "research-N022",
+  "commit_sha": "efa276e33a9488a7215391dac5be600c2c3a2379",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "constant-probe-command.txt",
+      "sha256": "71aac85878886cdb8142782f2a28fc410839a85854df8612920d2caefd0e8a82",
+      "size_bytes": 498
+    },
+    {
+      "name": "constant-probe.json",
+      "sha256": "2f3ed468d2b1be710fa4db47b00a1553bc1231970a8a67980c907fa24d1686a0",
+      "size_bytes": 1147
+    },
+    {
+      "name": "constant-probe.py",
+      "sha256": "95ccba5a9c167619dbe93d5c60b19bb6b8eeb79989f1437e6277bb3fd218ebf0",
+      "size_bytes": 2000
+    },
+    {
+      "name": "cpu4-corrected.log",
+      "sha256": "4da74f53ba5e82b61cc8bb8ea08678a3400594a7b34851045c057bf5131c5a7c",
+      "size_bytes": 920
+    },
+    {
+      "name": "index.md",
+      "sha256": "c1d087e1ead990693527d42dc8358d49d1d32a0c2e9cc22eef35667184829bad",
+      "size_bytes": 242
+    },
+    {
+      "name": "integration-corrected.log",
+      "sha256": "ef081cb174d3826dd428bb7e73d8c171e9025779638db7b838202fdb003232ea",
+      "size_bytes": 211
+    },
+    {
+      "name": "kernel-check.json",
+      "sha256": "b69b4ca8481db6834ad7734abb9d09076623b4463df1bfd22e7674899223559a",
+      "size_bytes": 452
+    },
+    {
+      "name": "kernel-check.py",
+      "sha256": "8c6850fc0c0ab138fef53556f448c0fd0d708f425deda564be0abe97124615e5",
+      "size_bytes": 919
+    },
+    {
+      "name": "preflight-corrected.json",
+      "sha256": "56f0b350317213bf4ae534984483c3dd4d14e8bc853f0a8417e5c4de74cce275",
+      "size_bytes": 2140
+    },
+    {
+      "name": "subnormal-guard-cast.md",
+      "sha256": "1ca18777aa2e32e81ec3969c151e762e74a641bba950035c960bc4c1f3628dce",
+      "size_bytes": 7121
+    },
+    {
+      "name": "unexecuted-packing-idea.txt",
+      "sha256": "d5c309fc746161957d0f01238c9949fcc67dac022fc69f384a06edbda9d66cde",
+      "size_bytes": 1287
+    },
+    {
+      "name": "verification-corrected.txt",
+      "sha256": "1708c7266f1c6f3dec98a4fa3e2ede99a91313c6d6dba655d990fe34cff05f40",
+      "size_bytes": 2646
+    }
+  ],
+  "mode": "research",
+  "node_id": "N022",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n022-corrective-checks"
+}

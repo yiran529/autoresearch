@@ -1,0 +1,27 @@
+{
+  "agent_id": "research-N021",
+  "commit_sha": "44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "development-reflection.md",
+      "sha256": "ef020e1c9c914a0143f2388319827bc0f97d6f82df4c82e5307094afb95d1705",
+      "size_bytes": 7689
+    },
+    {
+      "name": "geometry-summary.json",
+      "sha256": "35a9d3a4ddfa71848fd625b6c86153c76a88772ee7eb211e276a78a0b479d6ec",
+      "size_bytes": 11031
+    },
+    {
+      "name": "summarize_geometry.py",
+      "sha256": "1462888685c4fdad37a37526efe4359a6135cf35d22807620c902895a1f53048",
+      "size_bytes": 4738
+    }
+  ],
+  "mode": "research",
+  "node_id": "N021",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n021-development-reflection"
+}

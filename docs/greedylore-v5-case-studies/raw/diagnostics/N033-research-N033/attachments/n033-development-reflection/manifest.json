@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "development-reflection.md",
+      "sha256": "4cf79da9dbcd6069428bf9f591f65794a9f19d2d5c4899b1d2a0b3e13178675c",
+      "size_bytes": 10499
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-development-reflection"
+}

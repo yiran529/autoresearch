@@ -1,0 +1,27 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "checkpoint-check-corrected.log",
+      "sha256": "83597f7738f30246c194fd98fda18c7b35adeb7d11fca9c0a869c88ea42b0982",
+      "size_bytes": 175
+    },
+    {
+      "name": "cpu-check-corrected.log",
+      "sha256": "7e5eef43ad0da9191b4f72a489b110d6991be356c3285f2357a6d8a984da1c38",
+      "size_bytes": 93
+    },
+    {
+      "name": "preflight-corrected.json",
+      "sha256": "af35f963c80f331663d6330b0bf6fcf22a839c8da108aec552d0ca249386cd21",
+      "size_bytes": 2140
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-corrected-checks"
+}

@@ -1,0 +1,70 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "ffe721b1e73858cea6ad21af2535c4404e5b6159ca5673761c2286fb20c86b5d",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N023/research.json",
+    "code/809dab9ca2bbf5824747df3caf48baf1f58c0a8b/comm_hooks/atom_q4_hook.py",
+    "code/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/comm_hooks/atom_q4_hook.py",
+    "code/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/comm_hooks/sparse_q4_hook.py",
+    "code/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/method_policy.py",
+    "diagnostics/N023-research-N023/attachments/n023-mid-geometry-summary/mid-geometry-summary.json",
+    "diagnostics/N023-research-N023/attachments/n023-development-conclusion/end-geometry-summary.json",
+    "eval_logs/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/n023-end-geometry2/records/n023-end-geometry2/results/geometry-0.json",
+    "eval_logs/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/n023-complete2/quality-result.json",
+    "eval_logs/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/n023-timing2/timing-result.json",
+    "eval_logs/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/final-a594042979dd39be7177042a1cc1c1a9/timing-result.json",
+    "eval_logs/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/final-a594042979dd39be7177042a1cc1c1a9/timing/evaluation_context.json",
+    "eval_logs/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/final-d0bd0c8de312a63ad35639ef6771bf00/quality-result.json",
+    "eval_logs/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/final-c111af35d2860d2fd7653fc2932909eb/quality-result.json",
+    "notes/nodes/N019/research_analysis_v1.md",
+    "diagnostics/analysis-context-N023-research-v1/context.json",
+    "diagnostics/N023-research-v1/records/n023-analyzer-updates-01/record.json",
+    "diagnostics/N023-research-v1/records/n023-analyzer-updates-02/record.json",
+    "diagnostics/N023-research-v1/records/n023-analyzer-updates-02/results/n023-updates-02.json",
+    "diagnostics/N023-research-v1/records/n023-analyzer-orientation-01/record.json",
+    "diagnostics/N023-research-v1/records/n023-analyzer-orientation-01/results/n023-orientation-01.json",
+    "diagnostics/N023-research-v1/records/n023-analyzer-orientation-02/record.json",
+    "diagnostics/N023-research-v1/records/n023-analyzer-orientation-02/results/n023-orientation-02.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From a shared dense-prefix checkpoint at update 1000, restore identical original-stream position, model, optimizer, scheduler, RNG and bucket layout. Compare prespecified short continuations using the existing coordinate and adaptive codecs, allowing each branch's feedback and optimizer states to evolve independently. Evaluate locked separate fresh probes and an identical-codec repeat control. Persistent favorable loss differences would support a closed-loop representation benefit; fading or reversing differences would favor history conditioning. Sources: code/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/diagnostic_checkpoint.py; code/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/comm_hooks/atom_q4_hook.py; code/ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77/comm_hooks/sparse_q4_hook.py.",
+      "id": "Q1",
+      "importance": "Same-state geometry gains and favorable historical endpoints cannot distinguish sustained representation benefits from candidate-history conditioning and mixed immediate loss effects. The answer determines whether the measured distortion advantage explains practical quality. Sources: evidence/notes/nodes/N023/research.json; diagnostics/N023-research-v1/records/n023-analyzer-updates-02/results/n023-updates-02.json.",
+      "question": "Does the adaptive dictionary retain its quality advantage when coordinate and adaptive branches evolve their own residual and optimizer histories from a common compression onset?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N023 demonstrates substantial reconstruction value from expanding the atom family at one coefficient per four inputs, including an exploratory equal-byte advantage over the staged pooled-coordinate comparator. Its registered quality and cost targets are met, with favorable historical quality endpoints and slower standardized steps than N019. Sources: evidence/spec.md; evidence/diagnostics/N023-research-N023/attachments/n023-development-conclusion/end-geometry-summary.json; evidence/notes/nodes/N023/research.json; evidence/notes/nodes/N019/research_analysis_v1.md.",
+    "Independent controls narrow the coherence explanation: generic dictionary capacity contributes in Gaussian inputs, while orientation alignment is present in development raw gradients and absent under the tested transfer orientation comparison. Residual alignment alone does not predict compensated-input alignment. Sources: diagnostics/N023-research-v1/records/n023-analyzer-orientation-01/results/n023-orientation-01.json; diagnostics/N023-research-v1/records/n023-analyzer-orientation-02/results/n023-orientation-02.json.",
+    "Fresh controlled updates connect geometry to actual optimizer behavior: all six reconstruction comparisons improve, five immediate loss comparisons improve, and one worsens with inactive clipping and exact repeat controls. This extends the inherited warning about reconstruction surrogates to adaptive atomic representations, while leaving evolving-history causality unresolved. Source: diagnostics/N023-research-v1/records/n023-analyzer-updates-02/results/n023-updates-02.json."
+  ],
+  "node_id": "N023",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can data-dependent choice between coordinate and four-coordinate orthogonal atoms reduce omission at one coefficient per four inputs, and improve quality with a bounded support-bit and complete-step cost premium?",
+  "research_sha": "ad5d1065060ba7ba7fc92ec0bff25ef2fb1dac77",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "f392334edb6c028cc8a672eb84571a0272934234d42274edf3e0a1d225ff4134",
+      "path": "nodes/N023/engineering_analysis_v1.md",
+      "record_path": "nodes/N023/engineering_analysis_v1.json",
+      "sha256": "8d812dd8b9e683fc0ffaf6ca666acf493d3d4c4a5f9b6bbeede4949b3c6f4bec"
+    },
+    "research_analysis": {
+      "document_sha256": "bfd42d65e9c978699a12f134288337d98a9eac8ab9a3bbd31bcaa25ed8e4ddf1",
+      "path": "nodes/N023/research_analysis_v1.md",
+      "record_path": "nodes/N023/research_analysis_v1.json",
+      "sha256": "78503717da0a71828ba689ca01784a5e778cacc23be2b855104ed35aa5049ceb"
+    },
+    "spec": {
+      "path": "nodes/N023/spec.md",
+      "sha256": "2336d3bf4b35926c1a7e9de84b407961b345a9f35dafea44eefe3dfd348c265d"
+    }
+  },
+  "version": 1
+}

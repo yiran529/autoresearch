@@ -1,0 +1,2 @@
+Command actually executed: OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python /tmp/research-N022/constant-probe.py > /tmp/research-N022/constant-probe.json
+Candidate a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a, CPU synthetic only. The ideal common constant-gradient behavior was predicted in mechanism-plan.txt before this probe. Its numerical magnitudes are observations, not prior predictions; cancellation control is deliberately constructed. No optimizer or quality evidence.

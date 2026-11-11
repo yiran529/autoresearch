@@ -1,0 +1,69 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "302ded0c5d4c1e0df42771fdf841bd6fa6c08227fe39b6ccd57e062306b066ec",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N017/research.json",
+    "code/b5d4fe3c6cddc439b8401f131442aade47b41275/pytorch-cifar/train_ddp.py",
+    "code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/method_policy.py",
+    "code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/comm_hooks/power_track_hook.py",
+    "code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/comm_hooks/block4_hook.py",
+    "eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/n017-complete2/quality-result.json",
+    "eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-f2103f2db2429c87893d28a25394834f/quality-result.json",
+    "eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-f1f70cf6f7b9c8e45e9168bfcd4d758d/quality-result.json",
+    "eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-8fc240e8714a82dfc8404fd45d1cbc8a/timing-result.json",
+    "eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-8fc240e8714a82dfc8404fd45d1cbc8a/timing/evaluation_context.json",
+    "eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/n017-shape-probe2-cpu-reference/records/n017-shape-probe2-cpu-reference/results/shape-probe-cpu-reference.json",
+    "diagnostics/N017-research-N017/attachments/n017-selfcheck2/vision-shapes.log",
+    "diagnostics/N017-research-N017/attachments/n017-dispatch-and-payload/payload.log",
+    "notes/nodes/N015/research_analysis_v1.md",
+    "diagnostics/analysis-context-N017-research-v1/notes/nodes/N011/research_analysis_v1.md",
+    "diagnostics/N017-research-v1/records/d38eb2ab6aa64f27a198ff3d38c5908c/record.json",
+    "diagnostics/N017-research-v1/records/d38eb2ab6aa64f27a198ff3d38c5908c/results/n017-body-01.json",
+    "diagnostics/N017-research-v1/records/6581e6da31554bb7a6be876d26e98406/record.json",
+    "diagnostics/N017-research-v1/records/6581e6da31554bb7a6be876d26e98406/results/n017-body-02.json",
+    "diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/record.json",
+    "diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/results/n017-projection-03.json",
+    "diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/scripts/n017_projection_probe.py"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "Restore early and final language states with the exact original stream, formal batch size, optimizer, scheduler, RNG and bucket layout. Compare native execution with a one-time elongated-output intervention delivering raw gradients or compensated H, then resume native operations while histories evolve independently. Measure first-step and later actual increments, clipping and a fixed separate loss probe; retain repeated native controls. This distinguishes persistent benefit from transient delivery effects without interpreting the diagnostic intervention as a deployable algorithm. Sources: code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/diagnostic_checkpoint.py; diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/scripts/n017_projection_probe.py.",
+      "id": "Q1",
+      "importance": "Persistence would strengthen projection restriction as a consequential remaining quality limitation; disappearance or reversal would support a transient history perturbation explanation. Current compensated delivery helps immediately despite poorer raw-dense update fidelity. Source: diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/results/n017-projection-03.json.",
+      "question": "Does the locally useful elongated compensated information retain a learning benefit after subsequent native updates, or is the improvement transient within N017-trained histories? Source: diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/results/n017-projection-03.json."
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N017 adds a passing selective-coverage point with substantially better historical parent language quality, but the BF16 parent-cost prediction fails and superiority over whole-model quantization remains unestablished. Sources: evidence/notes/nodes/N017/research.json; evidence/notes/nodes/N015/research_analysis_v1.md; evidence/eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-8fc240e8714a82dfc8404fd45d1cbc8a/timing-result.json; evidence/diagnostics/analysis-context-N017-research-v1/notes/nodes/N011/research_analysis_v1.md.",
+    "New controlled evidence narrows the inherited body-compression question to a remaining elongated-category local cost. Raw dense substitution improves twelve of twelve probe comparisons; retaining compensated H while removing projection improves six of six. Better loss can accompany worse raw-dense update fidelity, including unclipped endpoint cases. These findings do not resolve independently evolving long-run EF interactions. Sources: diagnostics/N017-research-v1/records/d38eb2ab6aa64f27a198ff3d38c5908c/results/n017-body-01.json; diagnostics/N017-research-v1/records/6581e6da31554bb7a6be876d26e98406/results/n017-body-02.json; diagnostics/N017-research-v1/records/e6933a22f9864228ad070fe46c95e5af/results/n017-projection-03.json.",
+    "Vision applicability is narrower than a generic transfer claim: dispatch is corrected and the shared compressor passes, but zero ResNet tensors exercise the new square-routing intervention. Sources: code/2218bbc785acd7d30219fbc31313ad2a00aedf1d/pytorch-cifar/train_ddp.py; evidence/diagnostics/N017-research-N017/attachments/n017-selfcheck2/vision-shapes.log; evidence/eval_logs/2218bbc785acd7d30219fbc31313ad2a00aedf1d/final-f1f70cf6f7b9c8e45e9168bfcd4d758d/quality-result.json."
+  ],
+  "node_id": "N017",
+  "practical_verdict": "partially_solved",
+  "problem_ref": null,
+  "question": "Can shape-selective coordinate coverage on square body matrices improve N015 language quality while retaining useful low-rank savings on elongated matrices under the four-GPU protocol?",
+  "research_sha": "2218bbc785acd7d30219fbc31313ad2a00aedf1d",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "2a42ee98ca25b1f6350966560c0fb3c3b7ba7d562064171744d93627d2becdff",
+      "path": "nodes/N017/engineering_analysis_v1.md",
+      "record_path": "nodes/N017/engineering_analysis_v1.json",
+      "sha256": "91174d1f7f27cf7be767305f070fce4ac070a56d2d1352ba14ec3aeb6b908015"
+    },
+    "research_analysis": {
+      "document_sha256": "1c86fd2f2ffb096f5ad0c37d46078f1af57d221f24c7efe3a06a48117179b87d",
+      "path": "nodes/N017/research_analysis_v1.md",
+      "record_path": "nodes/N017/research_analysis_v1.json",
+      "sha256": "3f44d94366cbeae2999272bf1b06b7cf8aa56d69859819163f79021720b53ff6"
+    },
+    "spec": {
+      "path": "nodes/N017/spec.md",
+      "sha256": "40f3c847f45e8c478d7e88cf2d862f1ea321320a429e06da45cd970e9aea4d7e"
+    }
+  },
+  "version": 1
+}

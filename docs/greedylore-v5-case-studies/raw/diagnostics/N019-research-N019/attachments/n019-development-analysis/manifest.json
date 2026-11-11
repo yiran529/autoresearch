@@ -1,0 +1,32 @@
+{
+  "agent_id": "research-N019",
+  "commit_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "development-summary.json",
+      "sha256": "8f84e96a3950a2f5eb4c9d18b5ef2ee15914ed01e8d8cb3e42a282c8346d1888",
+      "size_bytes": 1055
+    },
+    {
+      "name": "geometry-summary.json",
+      "sha256": "55e93e3f57345d913c274cdeda9e2186d96d3cb90f1ab18e7fe6ce386a710bd6",
+      "size_bytes": 5181
+    },
+    {
+      "name": "summarize-development.py",
+      "sha256": "9abc44ca33b8617bd1c6e005554d23372f6dab2773cdd030b73af8d955d4f6a4",
+      "size_bytes": 1732
+    },
+    {
+      "name": "summarize-geometry.py",
+      "sha256": "b98e6bd2279a2897d90e37bce0d3714811fcc0ac19bae5903d4f736c513a8978",
+      "size_bytes": 2611
+    }
+  ],
+  "mode": "research",
+  "node_id": "N019",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n019-development-analysis"
+}

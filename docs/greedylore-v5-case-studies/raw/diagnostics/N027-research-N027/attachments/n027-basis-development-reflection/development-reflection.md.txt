@@ -1,0 +1,31 @@
+---
+creator: research-N027
+created: 2026-10-30
+commit: 1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7
+type: experiment
+claim: Guarded pooled bases lower same-input onset reconstruction error at equal packet bytes while meeting the registered development cost targets.
+status: confirmed
+confidence: medium
+based_on: [N024, N023, N025]
+evidence:
+  attempt: n027-basis-timing1
+  geometry: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-geometry-onset
+  timing: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-timing1
+  verified: true
+touched: [comm_hooks/sparse_q4_hook.py, method_policy.py, submission.yaml]
+---
+# Equal-byte pooled bases:14.74percent onset local-error reduction
+
+Context: N027 REFINE, N024 Research Parent a8c72f04. Candidate1e1d84cd. One trajectory paused at1000 dense-prefix updates, no compressed candidate-quality evidence yet. Fixed Llama130M/Muon/BF16 training seed1243. Fresh geometry32validation examples/rank at280000+512rank, frozen beforehand. The same candidate is resumed without changes for contracted completion.
+
+Result: actual four-rank CUDA packet/EF/decode, hooks/AdamW and convolution+matrix DDP pass881checks/rank in n027-basis-cuda-check2. At identical H on32worker/bucket rows, local SSE falls14.737577percent, actual native global SSE falls18.347604percent, flags select H16 on40.421432percent of groups. Packet lengths and parent scale bytes match; zero native group guard violations. These exceed the original5percent local target at onset only. Global rows counted once per bucket, local rows summed over workers.
+
+Cost: independent fixed350M/AdamW timing, period1,400compressed events/rank in each of four dtype/repetition cells. BF16/FP32 means118.741974/122.143700ms, spreads3.494974/0.804870percent. Matching dense speedups1.291905/1.902235, performance_eligible=true, comparable topology. Registered faster-than-dense and <=15percent historical N024 time predictions met numerically. N024 Research115.259377/122.048254ms ran across topology, so small parent deltas are not causal or replicated method-overhead estimates; global-lookup engineering also differs. Timing is not quality evidence or a complete-training-speedup claim.
+
+Mechanism: fixed scales, same support quota and bytes isolate a complementary sparse representation. Local guard preserves coordinate fallback; transformed coefficients may clip at parent scale. Random synthetic gains show generic family capacity, not learned orientation. No predictor state or extra collective is added. Candidate reconstruction, aggregate error, actual optimizer increments, task loss and completed quality are distinct levels.
+
+What did not work: original CPU harness attempted to deepcopy ProcessGroup and failed; rebuilt serializable fields while retaining process group, then passes521checks/rank at2ranks. Initial managed scripts_dir sibling /tmp/research-N027-basis rejected beforeGPU; exact /tmp/research-N027/basis-20261030 accepted without code change. Combined literature/source/review archive exceeded32KiB and was split into source/synthesis and review bundles. Mandatory transformed-only coding was rejected conceptually before training because it removes fallback; no N027 measured trial of that alternative is claimed.
+
+Surprises/open questions: native distortion improves substantially without additional packet bytes; whether optimizer/task loss benefits remains unknown. Transform and double scoring did not cause the feared large complete-step penalty under this one timing window, without a profile attributing cost. Parent comparison is historical. Endpoint candidate-history geometry and locked restored-state update probes will bound remaining understanding; they cannot resolve independently evolving histories.
+
+Next: complete same iteration/SHA from saved full state to4000, repeat fresh endpoint geometry at290000+512rank, optionally run the archived basis-vs-coordinate update/repeat discriminator. Nominate only with completed fixed-gate evidence. No hyperparameter revision is motivated by current data. Search accounting so far includes dense prefix, one development timing, two successful managed diagnostics plus retained path rejection; archive records distinguish search from runtime costs.

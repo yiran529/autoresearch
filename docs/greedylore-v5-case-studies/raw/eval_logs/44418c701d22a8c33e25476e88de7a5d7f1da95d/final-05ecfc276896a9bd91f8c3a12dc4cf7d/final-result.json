@@ -1,0 +1,1045 @@
+{
+  "best_epoch": 39,
+  "best_validation_accuracy": 75.24,
+  "compressor": "sparse_q4_ef",
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "ddp_dense_reference_bits": null,
+  "ddp_payload_bits": null,
+  "ddp_payload_scope": "estimated per-rank collective inputs including warmup, SVD refresh and score probes; excludes network replication and DDP buffers",
+  "diagnostic_checkpoint": {
+    "config": {
+      "batch_size": 32,
+      "beta_ef": 0.0,
+      "checkpoint_interval_steps": 1000,
+      "checkpoint_policy": "diagnostic periodic and final snapshots; no exact vision resume",
+      "checkpoint_root": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/runs/final-05ecfc276896a9bd91f8c3a12dc4cf7d/checkpoints/resnet18_cifar100_muon",
+      "communication_bit_estimates": false,
+      "compress_rank": 64,
+      "compression_stage": "DDP gradients before Muon momentum/orthogonalization",
+      "compressor": "sparse_q4_ef",
+      "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+      "cuda_version": "12.1",
+      "cuda_visible_devices": "0,1,2,3",
+      "data_dir": "/home/wyr/ARC-TopK-release/data",
+      "dataset": "cifar100",
+      "dry_run": false,
+      "dtype": "float32",
+      "epochs": 40,
+      "error_inherit": 0.0,
+      "evaluation_split": "validation",
+      "global_batch_size": 128,
+      "gpu_name": "NVIDIA GeForce RTX 4090",
+      "lr": 0.02,
+      "min_compression_rate": 2.0,
+      "model": "ResNet18",
+      "muon_adjust_lr": "spectral_norm",
+      "muon_compile": false,
+      "muon_epsilon": 1e-08,
+      "muon_local_orthogonalization": false,
+      "muon_mu": 0.95,
+      "muon_scalar_beta1": 0.9,
+      "muon_scalar_beta2": 0.999,
+      "muon_scalar_eps": 1e-08,
+      "muon_scalar_lr": 0.0005,
+      "muon_scalar_weight_decay": 0.0005,
+      "no_download": true,
+      "optimizer": "muon",
+      "orthogonalization_dtype": "bfloat16",
+      "output_dir": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/runs/final-05ecfc276896a9bd91f8c3a12dc4cf7d/quality/resnet18_cifar100_muon",
+      "parameter_count": 11220132,
+      "partition_train_samples": 45000,
+      "resume_policy": "restart_from_scratch",
+      "scheduler": "cosine to zero, epoch steps, no LR warmup",
+      "seed": 1243,
+      "smoke_steps": 0,
+      "split_seed": 1243,
+      "split_sha256": "f74cf0860d1aa79c2357b215ed37e1efaddad358502ff625f960a06fa8e7882b",
+      "start_compress_iter": 4000,
+      "steps_per_epoch": 352,
+      "stop_after_steps": 14080,
+      "torch_version": "2.4.0+cu121",
+      "torchvision_version": "0.19.0+cu121",
+      "training_metrics": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/runs/final-05ecfc276896a9bd91f8c3a12dc4cf7d/training_metrics.jsonl",
+      "uncompressed_names": [
+        "linear"
+      ],
+      "update_proj_gap": 1,
+      "use_error_feedback": "ef14",
+      "validation_per_class": 50,
+      "wandb_mode": "disabled",
+      "wandb_project": "GreedyLore-CIFAR",
+      "weight_decay": 0.0005,
+      "workers": 2,
+      "workload": "resnet18_cifar100_muon",
+      "world_size": 4
+    },
+    "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+    "data_stream_replay": "unavailable",
+    "errors": [],
+    "files": {
+      "model.pt": {
+        "sha256": "f5c129f98fddb475545450854f9015cab2396f484b4359aeb6d50eccc970a8b2",
+        "size_bytes": 44958718
+      },
+      "rank-0.pt": {
+        "sha256": "7de9418b553d47f23f4dcdae5486f851ca62137b7a823e21b9d89daaaf8a14d1",
+        "size_bytes": 90305620
+      },
+      "rank-1.pt": {
+        "sha256": "b5c9fb0f0465c7fb27d84d0de15844c7c2217ee394f7a3b2ec33057c07a8dd8e",
+        "size_bytes": 90305684
+      },
+      "rank-2.pt": {
+        "sha256": "af86782b0a4d296782e18d22629da8504801906f1eca2de375179b5ed3dd7e33",
+        "size_bytes": 90305684
+      },
+      "rank-3.pt": {
+        "sha256": "12d419a88685a19dccafe91c4e641181e6e9a305c57deb4993e2e1f9ab6a9ced",
+        "size_bytes": 90305684
+      }
+    },
+    "limitations": [
+      "No original dataloader position is saved; not exact training-stream replay.",
+      "Use matching code, world size and DDP bucket layout."
+    ],
+    "model_layout": [
+      [
+        "conv1.weight",
+        [
+          64,
+          3,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "bn1.weight",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "bn1.bias",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "bn1.running_mean",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "bn1.running_var",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer1.0.conv1.weight",
+        [
+          64,
+          64,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn1.weight",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn1.bias",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn1.running_mean",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn1.running_var",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer1.0.conv2.weight",
+        [
+          64,
+          64,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn2.weight",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn2.bias",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn2.running_mean",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn2.running_var",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.0.bn2.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer1.1.conv1.weight",
+        [
+          64,
+          64,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn1.weight",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn1.bias",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn1.running_mean",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn1.running_var",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer1.1.conv2.weight",
+        [
+          64,
+          64,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn2.weight",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn2.bias",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn2.running_mean",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn2.running_var",
+        [
+          64
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer1.1.bn2.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer2.0.conv1.weight",
+        [
+          128,
+          64,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn1.weight",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn1.bias",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn1.running_mean",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn1.running_var",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer2.0.conv2.weight",
+        [
+          128,
+          128,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn2.weight",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn2.bias",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn2.running_mean",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn2.running_var",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.bn2.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer2.0.shortcut.0.weight",
+        [
+          128,
+          64,
+          1,
+          1
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.shortcut.1.weight",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.shortcut.1.bias",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.shortcut.1.running_mean",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.shortcut.1.running_var",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.0.shortcut.1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer2.1.conv1.weight",
+        [
+          128,
+          128,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn1.weight",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn1.bias",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn1.running_mean",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn1.running_var",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer2.1.conv2.weight",
+        [
+          128,
+          128,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn2.weight",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn2.bias",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn2.running_mean",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn2.running_var",
+        [
+          128
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer2.1.bn2.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer3.0.conv1.weight",
+        [
+          256,
+          128,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn1.weight",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn1.bias",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn1.running_mean",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn1.running_var",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer3.0.conv2.weight",
+        [
+          256,
+          256,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn2.weight",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn2.bias",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn2.running_mean",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn2.running_var",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.bn2.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer3.0.shortcut.0.weight",
+        [
+          256,
+          128,
+          1,
+          1
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.shortcut.1.weight",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.shortcut.1.bias",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.shortcut.1.running_mean",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.shortcut.1.running_var",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.0.shortcut.1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer3.1.conv1.weight",
+        [
+          256,
+          256,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn1.weight",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn1.bias",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn1.running_mean",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn1.running_var",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer3.1.conv2.weight",
+        [
+          256,
+          256,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn2.weight",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn2.bias",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn2.running_mean",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn2.running_var",
+        [
+          256
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer3.1.bn2.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer4.0.conv1.weight",
+        [
+          512,
+          256,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn1.weight",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn1.bias",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn1.running_mean",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn1.running_var",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer4.0.conv2.weight",
+        [
+          512,
+          512,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn2.weight",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn2.bias",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn2.running_mean",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn2.running_var",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.bn2.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer4.0.shortcut.0.weight",
+        [
+          512,
+          256,
+          1,
+          1
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.shortcut.1.weight",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.shortcut.1.bias",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.shortcut.1.running_mean",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.shortcut.1.running_var",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.0.shortcut.1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer4.1.conv1.weight",
+        [
+          512,
+          512,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn1.weight",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn1.bias",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn1.running_mean",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn1.running_var",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn1.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "layer4.1.conv2.weight",
+        [
+          512,
+          512,
+          3,
+          3
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn2.weight",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn2.bias",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn2.running_mean",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn2.running_var",
+        [
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "layer4.1.bn2.num_batches_tracked",
+        [],
+        "torch.int64"
+      ],
+      [
+        "linear.weight",
+        [
+          100,
+          512
+        ],
+        "torch.float32"
+      ],
+      [
+        "linear.bias",
+        [
+          100
+        ],
+        "torch.float32"
+      ]
+    ],
+    "status": "complete",
+    "update_step": 14080,
+    "version": 1,
+    "world_size": 4
+  },
+  "elapsed_seconds": 456.4764275001362,
+  "eligible": false,
+  "epoch": 40,
+  "evaluation_split": "validation",
+  "evidence_path": "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/final-05ecfc276896a9bd91f8c3a12dc4cf7d",
+  "final_validation_accuracy": 75.24,
+  "final_validation_loss": 1.302249600291252,
+  "learning_rates": [
+    3.082666266872037e-05,
+    7.706665667180088e-07,
+    7.706665667180088e-07
+  ],
+  "muon_collective_bits": {
+    "gradient_presence": 17571840,
+    "orthogonalization_results": 8470816358400
+  },
+  "muon_payload_scope": "existing optimizer AllGather estimate: world_size*(world_size-1)*input_bits; different scope from per-rank DDP inputs, do not sum directly",
+  "resume_policy": "restart_from_scratch",
+  "run_id": "final-05ecfc276896a9bd91f8c3a12dc4cf7d",
+  "split_sha256": "f74cf0860d1aa79c2357b215ed37e1efaddad358502ff625f960a06fa8e7882b",
+  "status": "completed",
+  "train_accuracy": 99.91333333333333,
+  "train_loss": 0.006053747759397245,
+  "train_samples": 45000,
+  "training_recipe": {
+    "adjust_lr": "spectral_norm",
+    "augmentation": "cifar_random_crop4_flip",
+    "bias_bn_weight_decay": 0.0,
+    "dataset": "cifar100",
+    "epochs": 40,
+    "evaluation_split": "validation",
+    "lr_warmup_steps": 0,
+    "matrix_learning_rate": 0.02,
+    "matrix_momentum": 0.95,
+    "model": "resnet18",
+    "nesterov": true,
+    "optimizer": "muon",
+    "per_device_batch_size": 32,
+    "precision": "fp32",
+    "scalar_betas": [
+      0.9,
+      0.999
+    ],
+    "scalar_eps": 1e-08,
+    "scalar_learning_rate": 0.0005,
+    "schedule": "epoch_cosine",
+    "seed": 1243,
+    "split_algorithm": "stratified-per-class-random-v1",
+    "split_seed": 1243,
+    "validation_per_class": 50,
+    "weight_decay": 0.0005,
+    "workers": 2
+  },
+  "update_step": 14080,
+  "validation_accuracy": 75.24,
+  "validation_loss": 1.302249600291252,
+  "validation_samples": 5000,
+  "world_size": 4
+}

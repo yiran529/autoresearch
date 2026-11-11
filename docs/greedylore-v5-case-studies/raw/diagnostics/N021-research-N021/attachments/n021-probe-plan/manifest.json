@@ -1,0 +1,32 @@
+{
+  "agent_id": "research-N021",
+  "commit_sha": "44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "cuda_check.py",
+      "sha256": "9a87e430844eb6d5891a0f443dc0eb8fb8915d8181d4689630dd3ca456e6ba35",
+      "size_bytes": 6244
+    },
+    {
+      "name": "endpoint-plan.json",
+      "sha256": "ac3a184a73ea57731b94fac55743cbdf4b770df31ae0d9a2bc0b3adf5c5331be",
+      "size_bytes": 1745
+    },
+    {
+      "name": "geometry_probe.py",
+      "sha256": "cfa45bf8b5c6c1eedd7a442a435b14e22cfc4ff01c97e36374f83e3660979c1b",
+      "size_bytes": 7456
+    },
+    {
+      "name": "scalar_oracle.py",
+      "sha256": "e4dccce3855083d75b54380448b3694f712f4212faa8001500ff574d7543abb2",
+      "size_bytes": 6017
+    }
+  ],
+  "mode": "research",
+  "node_id": "N021",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n021-probe-plan"
+}

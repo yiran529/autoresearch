@@ -1,0 +1,66 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "40dda878cfeae522590cb1a26ab795724ad98f64e24e49e6e47e4cf0cc6f7dc4",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N015/research.json",
+    "code/78e46f77e7f75937675fb273795b090cffaab948/method_policy.py",
+    "code/78e46f77e7f75937675fb273795b090cffaab948/comm_hooks/power_track_hook.py",
+    "code/78e46f77e7f75937675fb273795b090cffaab948/comm_hooks/block4_hook.py",
+    "code/78e46f77e7f75937675fb273795b090cffaab948/optimizer/muon_utils.py",
+    "diagnostics/N015-research-N015/attachments/n015-cpu-checks/exact_failure.log",
+    "diagnostics/N015-research-N015/attachments/n015-payload-check/payload.log",
+    "eval_logs/78e46f77e7f75937675fb273795b090cffaab948/n015-complete2/quality-result.json",
+    "eval_logs/78e46f77e7f75937675fb273795b090cffaab948/n015-geometry2-ipv4/records/n015-geometry2-ipv4/results/hybrid-geometry.json",
+    "eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-c164a4ed7a47dcf414d0c53318cd8e87/quality-result.json",
+    "eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-d4b6e340b7b1d1135083e09b020e010a/quality-result.json",
+    "eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-c2798249f40dd09f60be2050db745590/timing-result.json",
+    "eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-c2798249f40dd09f60be2050db745590/timing/evaluation_context.json",
+    "diagnostics/N015-research-v1/records/n015-analyzer-exclusions-01/record.json",
+    "diagnostics/N015-research-v1/records/n015-analyzer-exclusions-01/results/n015-analyzer-exclusions-01.json",
+    "diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/record.json",
+    "diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/results/n015-analyzer-exclusions-02.json",
+    "diagnostics/analysis-context-N015-research-v1/notes/nodes/N010/research_analysis_v1.md",
+    "diagnostics/analysis-context-N015-research-v1/notes/nodes/N011/research_analysis_v1.md"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From an early and late saved language state, restore the exact training-stream position, model, optimizer, scheduler, RNG and bucket layout. Compare native hybrid execution with dense aggregation of exclusions while preserving body packing. Let both branches evolve independently over a bounded sequence of original-size consecutive minibatches, measuring actual increments and a prespecified separate FP32 loss probe after the first and later updates. Persistent small differences support stable coexistence; growing or reversing differences support accumulated interaction. Sources: code/78e46f77e7f75937675fb273795b090cffaab948/diagnostic_checkpoint.py; diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/scripts/n015_analyzer_probe.py.",
+      "id": "Q1",
+      "importance": "The current tests support local compatibility but cannot distinguish stable coexistence from accumulated interaction. Resolving this would change whether preserved quality is explained as a benign transport substitution or as a history-dependent balance. Sources: diagnostics/N015-research-v1/records/n015-analyzer-exclusions-01/results/n015-analyzer-exclusions-01.json; diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/results/n015-analyzer-exclusions-02.json.",
+      "question": "Do the small immediate exclusion effects remain small as exclusion EF, optimizer moments and body factors adapt independently, or do they accumulate into consequential drift or compensation?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N015 supplies a passing mixed-compressor point that substantially reduces modeled post-prefix dense-exclusion transport at four workers. It preserves quality near historical N009, but does not establish the original BF16 incremental timing target or superiority over all-coordinate quantization. Sources: evidence/notes/nodes/N015/research.json; evidence/eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-c2798249f40dd09f60be2050db745590/timing-result.json; evidence/diagnostics/analysis-context-N015-research-v1/notes/nodes/N011/research_analysis_v1.md.",
+    "Fresh controlled interventions distinguish local compatibility from positive interaction: exclusion quantization has small, sign-changing loss effects, while body compression has a substantially larger adverse same-state probe effect across both batch sets. Exclusion EF consistently worsens dense-update fidelity but has conditional loss effects, extending and narrowing inherited history-versus-fidelity evidence. Sources: diagnostics/N015-research-v1/records/n015-analyzer-exclusions-01/results/n015-analyzer-exclusions-01.json; diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/results/n015-analyzer-exclusions-02.json.",
+    "The transport benefit has an explicit worker-count boundary under the archived ring model: packet AllGather replication can exceed dense exclusion transport at eight BF16 workers or sixteen FP32 workers. This narrows applicability beyond the evaluated four-worker setting without claiming measured scaling behavior. Sources: evidence/diagnostics/N015-research-N015/attachments/n015-payload-check/payload.log; code/78e46f77e7f75937675fb273795b090cffaab948/comm_hooks/power_track_hook.py; code/78e46f77e7f75937675fb273795b090cffaab948/comm_hooks/block4_hook.py."
+  ],
+  "node_id": "N015",
+  "practical_verdict": "partially_solved",
+  "problem_ref": null,
+  "question": "Can layer-selective block4 EF quantization remove the dense-exclusion communication floor of alternating low-rank projections while preserving the fixed quality gate?",
+  "research_sha": "78e46f77e7f75937675fb273795b090cffaab948",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "3688902ffa73207ea1ce23c037779399ff09e70a39a7788d57585fb7dd86c715",
+      "path": "nodes/N015/engineering_analysis_v1.md",
+      "record_path": "nodes/N015/engineering_analysis_v1.json",
+      "sha256": "537ddb7cdf363112137e623aadc4aa508e3b3043ee490079bcc6805d477ea996"
+    },
+    "research_analysis": {
+      "document_sha256": "90ca438b7ac4bfc5e3861b768ae9bb7366c57dbaeb370d23872e510783139f8f",
+      "path": "nodes/N015/research_analysis_v1.md",
+      "record_path": "nodes/N015/research_analysis_v1.json",
+      "sha256": "a471b62455e95302a9df8c3e88414e9d57bab5d52c97a0b6c32387d144eee93a"
+    },
+    "spec": {
+      "path": "nodes/N015/spec.md",
+      "sha256": "712abc030b5ed37548b4d62686ebba165151a614afe5d4475cb51b506a35e4b1"
+    }
+  },
+  "version": 1
+}

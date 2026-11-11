@@ -1,0 +1,198 @@
+{
+  "source_sha": "efa276e33a9488a7215391dac5be600c2c3a2379",
+  "checkpoint_alias": "/workspace/checkpoints/0629f85ffbaa4d9d765920c3",
+  "scope": "Endpoint weights, outgoing EF/predictor, saved bucket parameter order. Full saved terminal training batch18 per rank plus validation32 per rank. Geometry only: no optimizer update, no original-stream continuation, no explanation of completed accuracy established. BN buffers and RNG reset before every gradient. Validation has deterministic normalization and no training augmentation. Fresh probe offsets0/256 in fixed stratified validation set; exploratory transfer test. This execution corrects the exploratory predecessor validation normalization to the exact formal runner constants; saved training inputs were already normalized and unchanged.",
+  "probes": [
+    {
+      "probe_loss_local": 0.0013740705326199532,
+      "local_gram_order": [
+        "g",
+        "e",
+        "h",
+        "p"
+      ],
+      "allrank_gram_upper": [
+        [
+          6.076789990144776,
+          2.807612255770902,
+          8.884402248653172,
+          0.08447017194849213
+        ],
+        [
+          0.0,
+          3.488489587269175,
+          6.296101845960435,
+          -0.001197757274016689
+        ],
+        [
+          0.0,
+          0.0,
+          15.180504100271474,
+          0.08327241467985799
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.019846014134091438
+        ]
+      ],
+      "cos_p_g": 0.24323698762445467,
+      "cos_p_e": -0.004552117392575146,
+      "cos_p_h": 0.15171251690705098,
+      "cos_g_e": 0.6097914070886379,
+      "local_raw_sse": 7.628140663499293,
+      "local_guarded_sse": 7.501942476592107,
+      "local_unguarded_sse": 7.5112397581542965,
+      "local_guard_gain": 0.01654376767212029,
+      "unguarded_gain": 0.015324954074899089,
+      "mode_fraction": 0.37285244929156497,
+      "noef_raw_sse": 2.836350628817413,
+      "noef_guarded_sse": 2.820368600980469,
+      "noef_unguarded_sse": 2.830566908461985,
+      "noef_guard_gain": 0.005634715142255775,
+      "native_mean_errors": {
+        "raw_vs_mean_h": 0.47695069107008004,
+        "raw_vs_mean_g": 0.36358344604413484,
+        "guarded_vs_mean_h": 0.46759607326893,
+        "guarded_vs_mean_g": 0.35744486105914286,
+        "unguarded_vs_mean_h": 0.4630257334731429,
+        "unguarded_vs_mean_g": 0.3542632807984812,
+        "mean_g_energy": 0.38011939498450026,
+        "mean_h_energy": 0.9488700924218503
+      },
+      "rank_identical_predictor": true,
+      "guard_accounting_checks": true,
+      "input": "saved_training",
+      "examples_per_rank": 18
+    },
+    {
+      "probe_loss_local": 1.3509281873703003,
+      "local_gram_order": [
+        "g",
+        "e",
+        "h",
+        "p"
+      ],
+      "allrank_gram_upper": [
+        [
+          257.21020057733705,
+          0.08311915105480235,
+          257.29331974757355,
+          0.01718709362952075
+        ],
+        [
+          0.0,
+          3.488489587269175,
+          3.5716087399251166,
+          -0.001197757274016689
+        ],
+        [
+          0.0,
+          0.0,
+          260.8649285082817,
+          0.015989336300085425
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.019846014134091438
+        ]
+      ],
+      "cos_p_g": 0.007607145109259997,
+      "cos_p_e": -0.004552117392575146,
+      "cos_p_h": 0.007027258691138472,
+      "cos_g_e": 0.0027748421914973944,
+      "local_raw_sse": 119.00543020593265,
+      "local_guarded_sse": 118.83574135776057,
+      "local_unguarded_sse": 118.97709207128337,
+      "local_guard_gain": 0.0014258916410658795,
+      "unguarded_gain": 0.00023812471918505107,
+      "mode_fraction": 0.5117616190193708,
+      "noef_raw_sse": 117.6040627165086,
+      "noef_guarded_sse": 117.44612867535206,
+      "noef_unguarded_sse": 117.59369735874007,
+      "noef_guard_gain": 0.0013429301463611099,
+      "native_mean_errors": {
+        "raw_vs_mean_h": 7.283271680678098,
+        "raw_vs_mean_g": 7.322224310512764,
+        "guarded_vs_mean_h": 7.270525737698181,
+        "guarded_vs_mean_g": 7.313404502351997,
+        "unguarded_vs_mean_h": 7.27760406956999,
+        "unguarded_vs_mean_g": 7.3242289407831365,
+        "mean_g_energy": 15.557706184364617,
+        "mean_h_energy": 15.807297189726551
+      },
+      "rank_identical_predictor": true,
+      "guard_accounting_checks": true,
+      "input": "validation",
+      "offset": 0,
+      "examples_per_rank": 32
+    },
+    {
+      "probe_loss_local": 1.5884016752243042,
+      "local_gram_order": [
+        "g",
+        "e",
+        "h",
+        "p"
+      ],
+      "allrank_gram_upper": [
+        [
+          297.77872264823503,
+          0.021664904486697112,
+          297.80038756441655,
+          -0.05475412499054481
+        ],
+        [
+          0.0,
+          3.488489587269175,
+          3.5101544931192916,
+          -0.001197757274016689
+        ],
+        [
+          0.0,
+          0.0,
+          301.31054207059424,
+          -0.055951882216403084
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.019846014134091438
+        ]
+      ],
+      "cos_p_g": -0.022523369602427717,
+      "cos_p_e": -0.004552117392575146,
+      "cos_p_h": -0.022880783362930694,
+      "cos_g_e": 0.0006721887379548332,
+      "local_raw_sse": 137.46803202973462,
+      "local_guarded_sse": 137.29739669960085,
+      "local_unguarded_sse": 137.49575784949224,
+      "local_guard_gain": 0.0012412728080435365,
+      "unguarded_gain": -0.0002016892171092799,
+      "mode_fraction": 0.49526569166533574,
+      "noef_raw_sse": 136.10526693153304,
+      "noef_guarded_sse": 135.95151661493787,
+      "noef_unguarded_sse": 136.15935593427116,
+      "noef_guard_gain": 0.001129642666014563,
+      "native_mean_errors": {
+        "raw_vs_mean_h": 8.844092265621619,
+        "raw_vs_mean_g": 8.92988146663055,
+        "guarded_vs_mean_h": 8.833312079910327,
+        "guarded_vs_mean_g": 8.922942533833496,
+        "unguarded_vs_mean_h": 8.84805395119606,
+        "unguarded_vs_mean_g": 8.942143137318029,
+        "mean_g_energy": 19.659761426854686,
+        "mean_h_energy": 19.81434584381202
+      },
+      "rank_identical_predictor": true,
+      "guard_accounting_checks": true,
+      "input": "validation",
+      "offset": 256,
+      "examples_per_rank": 32
+    }
+  ]
+}

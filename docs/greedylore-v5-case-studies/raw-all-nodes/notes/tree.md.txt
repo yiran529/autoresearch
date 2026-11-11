@@ -1,0 +1,44 @@
+# Research Tree
+
+Open a Node's index for its code SHAs, reports and persistent evidence.
+
+| Node | Parent | Research mode | Research | Analysis | Engineering | Node status |
+| --- | --- | --- | --- | --- | --- | --- |
+| [N000](nodes/N000/README.md) | Root | — | completed | completed | completed | completed |
+| [N001](nodes/N001/README.md) | [N000](nodes/N000/README.md) | REFINE | completed | completed | completed | completed |
+| [N002](nodes/N002/README.md) | [N000](nodes/N000/README.md) | REFINE | completed | completed | completed | completed |
+| [N003](nodes/N003/README.md) | [N000](nodes/N000/README.md) | REFINE | completed | completed | completed | completed |
+| [N004](nodes/N004/README.md) | [N000](nodes/N000/README.md) | EXPLORE | completed | completed | completed | completed |
+| [N005](nodes/N005/README.md) | [N003](nodes/N003/README.md) | REFINE | completed | completed | completed | completed |
+| [N006](nodes/N006/README.md) | [N004](nodes/N004/README.md) | REFINE | completed | completed | completed | completed |
+| [N007](nodes/N007/README.md) | [N005](nodes/N005/README.md) | REFINE | completed | completed | completed | completed |
+| [N008](nodes/N008/README.md) | [N004](nodes/N004/README.md) | REFINE | completed | completed | completed | completed |
+| [N009](nodes/N009/README.md) | [N006](nodes/N006/README.md) | REFINE | completed | completed | completed | completed |
+| [N010](nodes/N010/README.md) | [N009](nodes/N009/README.md) | REFINE | completed | completed | skipped | completed |
+| [N011](nodes/N011/README.md) | [N000](nodes/N000/README.md) | EXPLORE | completed | completed | completed | completed |
+| [N012](nodes/N012/README.md) | [N009](nodes/N009/README.md) | REFINE | completed | completed | completed | completed |
+| [N013](nodes/N013/README.md) | [N012](nodes/N012/README.md) | REFINE | completed | completed | completed | completed |
+| [N014](nodes/N014/README.md) | [N000](nodes/N000/README.md) | EXPLORE | completed | completed | skipped | completed |
+| [N015](nodes/N015/README.md) | [N009](nodes/N009/README.md) | REFINE | completed | completed | completed | completed |
+| [N016](nodes/N016/README.md) | [N000](nodes/N000/README.md) | EXPLORE | completed | completed | completed | completed |
+| [N017](nodes/N017/README.md) | [N015](nodes/N015/README.md) | REFINE | completed | completed | completed | completed |
+| [N018](nodes/N018/README.md) | [N000](nodes/N000/README.md) | EXPLORE | completed | completed | skipped | completed |
+| [N019](nodes/N019/README.md) | [N016](nodes/N016/README.md) | REFINE | completed | completed | completed | completed |
+| [N020](nodes/N020/README.md) | [N017](nodes/N017/README.md) | REFINE | completed | completed | completed | completed |
+| [N021](nodes/N021/README.md) | [N019](nodes/N019/README.md) | REFINE | completed | completed | completed | completed |
+| [N022](nodes/N022/README.md) | [N019](nodes/N019/README.md) | EXPLORE | completed | completed | completed | completed |
+| [N023](nodes/N023/README.md) | [N019](nodes/N019/README.md) | EXPLORE | completed | completed | completed | completed |
+| [N024](nodes/N024/README.md) | [N021](nodes/N021/README.md) | REFINE | completed | completed | completed | completed |
+| [N025](nodes/N025/README.md) | [N024](nodes/N024/README.md) | REFINE | completed | completed | completed | completed |
+| [N026](nodes/N026/README.md) | [N000](nodes/N000/README.md) | EXPLORE | completed | completed | skipped | completed |
+| [N027](nodes/N027/README.md) | [N024](nodes/N024/README.md) | REFINE | completed | completed | completed | completed |
+| [N028](nodes/N028/README.md) | [N025](nodes/N025/README.md) | REFINE | completed | completed | completed | completed |
+| [N029](nodes/N029/README.md) | [N028](nodes/N028/README.md) | REFINE | completed | completed | completed | completed |
+| [N030](nodes/N030/README.md) | [N024](nodes/N024/README.md) | REFINE | completed | completed | completed | completed |
+| [N031](nodes/N031/README.md) | [N024](nodes/N024/README.md) | REFINE | completed | completed | completed | completed |
+| [N032](nodes/N032/README.md) | [N024](nodes/N024/README.md) | REFINE | completed | completed | completed | completed |
+| [N033](nodes/N033/README.md) | [N024](nodes/N024/README.md) | REFINE | completed | completed | completed | completed |
+| [N034](nodes/N034/README.md) | [N024](nodes/N024/README.md) | REFINE | completed | completed | completed | completed |
+| [N035](nodes/N035/README.md) | [N031](nodes/N031/README.md) | REFINE | completed | completed | skipped | completed |
+| [N036](nodes/N036/README.md) | [N033](nodes/N033/README.md) | REFINE | completed | completed | active | in_progress |
+| [N037](nodes/N037/README.md) | [N033](nodes/N033/README.md) | REFINE | active | — | blocked | in_progress |

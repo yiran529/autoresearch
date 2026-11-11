@@ -1,0 +1,176 @@
+node_id: N013
+parent_node: N012
+parent_commit: d7666099b837dd037d7b85fe0cba4a2f81655109
+base_commit: d7666099b837dd037d7b85fe0cba4a2f81655109
+hypothesis: N012 correction produces a useful updated right subspace, but its following
+  right projection discards that factor and annihilates incoming correction residual
+  in exact arithmetic. Continuing with a left projection using the new right factor
+  can expose retained residual sooner and improve learning without another collective
+  stage.
+selection_rationale: N012 Research Analysis v1 reports rank12 development loss3.657534
+  passing, and establishes the immediate-right residual-delivery exclusion and overwritten
+  correction right factor. This offers a specific state-transition refinement with
+  a discriminating matched replay, unlike further rank/cadence search. Use selected
+  Research d7666099b837dd037d7b85fe0cba4a2f81655109; quality and cost are not inferred
+  from geometry.
+delta: Keep rank12 language/timing,rank64 vision,period4 two-stage left correction,continuous
+  local EF,dense exclusions and optimizer. Change ordinary phases from right,left,right
+  to left,right,left after each correction, immediately consuming corrected Q. Compared
+  with N009/N006 this retains N012 periodic correction rather than pure alternation
+  or cached-left reuse. This is a factor-state scheduling refinement of established
+  PowerSGD/ACP primitives.
+risk: Earlier residual delivery may amplify stale or unhelpful components; Muon numerical
+  sensitivity can dominate geometric effects. Phase reversal changes which matrix
+  side is projected, rectangular factor bytes, factor history and next correction
+  seed. One seed and historical parent comparison do not isolate learning cause or
+  variance. No universal reconstruction or update-proximity benefit is assumed.
+falsification_criteria: Incorrect common-coordinate aggregation/EF recurrence or nonfinite
+  output rejects implementation. No material increase in next-step residual projection
+  weakens the temporal channel. No separate fresh-probe benefit weakens its learning
+  explanation. Completed development loss above dense*1.05 rejects viability; loss
+  not below historical N0123.657534 contradicts the initial quality prediction. Timing
+  above parent by more than3 percent in either precision contradicts comparable-cost
+  prediction, subject to hardware caveats.
+analysis_refs:
+  parent_research: nodes/N012/research_analysis_v1.md
+  parent_engineering: nodes/N012/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: 'Inspected registry through N012, all N001-N012 research.json method
+    fields, Tree, N009/N012 handovers and N012 fixed-SHA hook. N006 repeats corrected-left/right
+    reuse; N009 alternates one-factor sides; N010 extends head coverage; N008 changes
+    range EF weight; N011 block4 quantizes; N012 adds periodic correction but follows
+    it with right,left,right. Proposed correction,left,right,left schedule explicitly
+    consumes the otherwise overwritten corrected right factor. Closest primitives:
+    PowerSGD https://arxiv.org/abs/1905.13727 and ACP-SGD https://arxiv.org/abs/2306.08881
+    checked29Oct2026; no primitive-novelty claim.'
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+  - nodes/N012/spec.md
+research_intent:
+  problem_ref: N012:Q1
+  question: Does using the newly corrected right factor on the next minibatch remove
+    the post-correction residual-delivery delay and improve rank12 quality at comparable
+    complete-cycle cost?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N013/research.json:
+    iterations[0].design (sha256 f39704297787c890f29926c2868880e85d32e261320273d7beab0e667fc94473)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N013/research.json: iterations[0].design (sha256 f39704297787c890f29926c2868880e85d32e261320273d7beab0e667fc94473)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Address N012:Q1 by deliberately changing correction-factor consumption,
+    thereby testing the delayed-delivery channel. Matched actual-state candidate/parent-order
+    replay and, when original stream reconstruction is feasible, independently evolving
+    fresh-minibatch branches distinguish delivery from immediate correction capture.
+    This is a bounded refinement, not a complete causal decomposition of all numerical
+    optimizer effects.
+  engineering_review: Read engineering_summary.md and N012 Engineering Analysis v1.
+    E2 completion/overlap has matched-cohort5.56/7.18 percent gains with bounded exact
+    checks. Defer that bundle for a transparent one-component Research comparison
+    from the selected Research SHA. Inherit and verify checkpoint JSON normalization
+    and Git-less timing archive changes using the supplied reverse patch check; commit
+    required runtime support if absent. Runtime support is not the algorithmic contribution.
+parent_handover:
+  path: nodes/N012/handover.json
+  sha256: 18a75c9b243579698ac219da325ae789f14373f8e09c2c9edd13547ec12a78b0
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 4f88031211d3f23fcebad3e23ae68bbea74ff9f69e15e970e1c7bce73323598f
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N012/research.json
+    - code/d7666099b837dd037d7b85fe0cba4a2f81655109/method_policy.py
+    - code/d7666099b837dd037d7b85fe0cba4a2f81655109/comm_hooks/power_track_hook.py
+    - code/d7666099b837dd037d7b85fe0cba4a2f81655109/c4/run_llama_pretraining.py
+    - code/d7666099b837dd037d7b85fe0cba4a2f81655109/optimizer/muon.py
+    - eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/n012-train1/quality-result.json
+    - eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/n012-correction-probe2/records/n012-correction-probe2/results/correction-probe.json
+    - eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-55faf4476b13f9a2d61733cce536b66d/quality-result.json
+    - eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-dec53c7db0fcdb9a21e81b0158c1a8b9/quality-result.json
+    - eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-5a51f01eae4019d7ca55f8e35e08fc13/timing-result.json
+    - eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-5a51f01eae4019d7ca55f8e35e08fc13/timing/evaluation_context.json
+    - notes/nodes/N009/research_analysis_v1.md
+    - notes/nodes/N009/engineering_analysis_v1.md
+    - diagnostics/analysis-context-N012-research-v1/notes/nodes/N006/research_analysis_v1.md
+    - diagnostics/N012-research-v1/records/n012-analyzer-delivery1/record.json
+    - diagnostics/N012-research-v1/records/n012-analyzer-delivery1/results/n012_residual_delivery.json
+    - diagnostics/N012-research-v1/records/n012-analyzer-delivery2/record.json
+    - diagnostics/N012-research-v1/records/n012-analyzer-delivery3/record.json
+    - diagnostics/N012-research-v1/records/n012-analyzer-delivery3/results/n012_update_delivery_check.json
+    - diagnostics/N012-research-v1/records/n012-analyzer-delivery4/record.json
+    - diagnostics/N012-research-v1/records/n012-analyzer-delivery4/results/n012_update_delivery_check.json
+    follow_up_questions:
+    - discriminator: At authentic early and late correction boundaries, restore full
+        rank-12 state and original-stream position. Compare native correction with
+        the existing one-factor operation on identical new minibatches, allowing branch
+        histories to evolve independently through a complete cycle. Include matched
+        incoming-EF suppression at the following right phase and identical-gradient
+        null controls. Measure actual increments, pre-rounding Muon outputs and prespecified
+        separate FP32-loss probes. This distinguishes immediate capture benefits from
+        subsequent history effects and numerical sensitivity.
+      id: Q1
+      importance: 'The rank-12 quality-compatible endpoint supports practical feasibility,
+        but current reconstruction and saved-batch interventions cannot establish
+        its learning cause. Resolving these competing explanations would change whether
+        capture quality is a useful basis for judging correction cadence. Sources:
+        evidence/notes/nodes/N012/research.json; diagnostics/N012-research-v1/records/n012-analyzer-delivery4/results/n012_update_delivery_check.json.'
+      question: "Which of immediate current-input capture, delayed residual delivery\
+        \ and numerical optimizer sensitivity explains correction\u2019s effect on\
+        \ fresh-data learning?"
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - "N012 adds a quality-compatible rank-12 point consistent with the proposed rescue,\
+      \ but does not establish an improved quality\u2013cost frontier over the selected\
+      \ parent. Its original incremental timing prediction fails numerically while\
+      \ dense-relative efficiency remains supported. Sources: evidence/notes/nodes/N012/research.json;\
+      \ evidence/eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/n012-train1/quality-result.json;\
+      \ evidence/eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-5a51f01eae4019d7ca55f8e35e08fc13/timing-result.json."
+    - 'The correction/next-right interaction creates an exact-arithmetic residual-delivery
+      exclusion, confirmed approximately in both final language states. Later ordinary
+      phases deliver substantial retained residual. This extends the inherited tracking
+      discussion with a concrete temporal mechanism, without resolving fresh-data
+      usefulness. Sources: code/d7666099b837dd037d7b85fe0cba4a2f81655109/comm_hooks/power_track_hook.py;
+      diagnostics/N012-research-v1/records/n012-analyzer-delivery1/results/n012_residual_delivery.json.'
+    - 'Numerically small residual-related gradient differences can materially alter
+      native Muon parameter increments, with exact null controls and sensitivity already
+      visible before parameter rounding. Therefore ideal projection identities and
+      gradient proximity alone cannot certify optimizer-level insignificance. Learning
+      relevance remains unknown. Sources: diagnostics/N012-research-v1/records/n012-analyzer-delivery3/results/n012_update_delivery_check.json;
+      diagnostics/N012-research-v1/records/n012-analyzer-delivery4/results/n012_update_delivery_check.json.'
+    node_id: N012
+    practical_verdict: partially_solved
+    problem_ref: null
+    question: Can an occasional current-input two-stage correction recover rank12
+      alternating-projection quality while preserving lower complete-cycle cost than
+      the selected rank16 parent?
+    research_sha: d7666099b837dd037d7b85fe0cba4a2f81655109
+    sources:
+      engineering_analysis:
+        document_sha256: c328389ca1880a107d8476ee019cbb07590b9c835b1a9b07f5525fbc3dff58b2
+        path: nodes/N012/engineering_analysis_v1.md
+        record_path: nodes/N012/engineering_analysis_v1.json
+        sha256: 11daaef06c07927b68af29ff42f64d6544bf0a73c2b78aa258d12dc50297bd6f
+      research_analysis:
+        document_sha256: 23e68c8588cf4cab70408bdd3af0e5d0594e4ad2bf64770f23fe2a8850e120e4
+        path: nodes/N012/research_analysis_v1.md
+        record_path: nodes/N012/research_analysis_v1.json
+        sha256: db6cefab38322175d007cd60d1e2bdd8e1e118a69afb9b40152a72bd9f1bde74
+      spec:
+        path: nodes/N012/spec.md
+        sha256: 88678b8ef9cb5e5bc7a4b53ee5b225e30e524dfb30fbc254b5d16193aad36781
+    version: 1

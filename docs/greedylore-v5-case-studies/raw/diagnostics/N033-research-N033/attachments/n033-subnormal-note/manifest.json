@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "subnormal-guard-scale.md",
+      "sha256": "09530b3598d3ed36bb80b1b2937ac13dc25314953b2b4d1711e52c24ed1d559d",
+      "size_bytes": 4920
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-subnormal-note"
+}

@@ -1,0 +1,62 @@
+---
+creator: research-N033
+created: 2026-10-31T00:00:00+08:00
+commit: a14aeb5bce87326fe6f47419415640c964b916f8
+type: experiment
+claim: "A host-classified infrastructure failure without any complete checkpoint cannot exact-continue within its iteration; an earlier planned pause can reduce uncheckpointed work."
+status: confirmed
+confidence: medium
+based_on: [a14aeb5bce87326fe6f47419415640c964b916f8]
+evidence:
+  attempt: n033-prefix-recovery1
+  verified: true
+  paths:
+  - eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-prefix1/process.json
+  - eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-prefix1/training_metrics.jsonl
+  - notes/nodes/N033/research.json
+touched: [diagnostic_checkpoint.py, notes/toolkit/workflow_research.md]
+tags: [infra, checkpoint, staged-research]
+---
+
+# Recovering without a checkpoint: update 666 cannot resume exactly
+
+## Context
+
+N033 iteration1 used the unchanged registered candidate and a planned pause at update1000. The assignment was interrupted before the first scheduled checkpoint. This records execution behavior, not an algorithm failure. Task publication rules require this scratch note to be archived through `autoresearch evidence archive`; the Node README automatically indexes the archive rather than directly editing the shared notes index.
+
+## Result
+
+| Request | Mode | Outcome |
+| --- | --- | --- |
+| n033-prefix1 | train, iteration1 | `InfraFailure: Researcher assignment or GPU lease ended`; last metric update666, exit143 |
+| n033-prefix-recovery1 | same iteration/SHA recovery | `InfraFailure: no complete checkpoint remains for exact continuation; stop and redesign` |
+
+Against the planned pause1000, completed metrics stopped334 updates earlier. Both numbers come from the request and terminal training metrics. No completed quality result or compressed update was observed. Existing budget use is preserved; no reset or off-path training is authorized.
+
+## Mechanism
+
+- The fixed scheduled checkpoint interval was1000, also the requested pause. Before that boundary, no complete saved state was returned.
+- Exact continuation requires model, optimizer, compressor, scheduler, RNG and stream position. Logged loss at666 cannot replace that state.
+- `research recover` reconciled the terminal request but did not create a missing checkpoint or restart training.
+- The recovery request was host-classified as infrastructure failure, yet the continuation path still rejected missing complete state. This finding is scoped to this host/version, not all possible recovery implementations.
+
+## What did not work
+
+- Reconnecting the original request correctly retrieved its terminal infrastructure failure; it did not restore unsaved progress.
+- Same-iteration recovery with the unchanged SHA was refused for lack of a complete checkpoint. Do not repeat that request blindly or manufacture an empty commit.
+
+## Surprises / open questions
+
+The documented infrastructure retry allowance does not imply that any missing prefix can restart within the same iteration. Host error explicitly directs stop/redesign. Original mechanism, quality and cost predictions remain untested beyond archived CPU checks. Whether the earlier pause protects a subsequent interruption remains untested at note creation.
+
+## Next
+
+1. Pre-run recovery inspection: `autoresearch research status --node N033 --summary`, then `autoresearch research wait --node N033 --request-id n033-prefix1`. Inspect checkpoint access/retention and failure reason before resubmission.
+2. Already recorded: close iteration1 with revise; append an execution-staging refinement, then charge a new from-scratch trajectory at unchanged code SHA, pause256 before continuing toward1000. The256 boundary is a recoverability choice, not a training-recipe change or algorithm contribution.
+3. Upstream host improvement, outside Researcher edit scope: make the staged research command documentation state the no-checkpoint restart rule explicitly, or expose an authorized restart operation whose budget semantics are clear. Do not patch protected host code locally.
+
+## References
+
+- [Research record](notes/nodes/N033/research.json): decisions and preserved original predictions.
+- [Execution supplement](notes/toolkit/workflow_research.md): continuation state and budget rules.
+- [CPU checkpoint test](diagnostics/N033-research-N033/attachments/n033-checkpoint-check/checkpoint-check.log): actual small disk save/load and identical next model/EF/scheduler/RNG update pass, which does not recover absent training tensors.

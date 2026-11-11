@@ -1,0 +1,3011 @@
+{
+  "engineering_attempts": [
+    {
+      "commit_sha": "e4199e86fe20e82c280ae007e99fb3c342d0a90e",
+      "comparability": "comparable",
+      "eval_refs": [
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/evaluation_context.json",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.json",
+        "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.jsonl"
+      ],
+      "run_ids": [
+        "009a731029fe4c6a972a997c76053703"
+      ],
+      "status": "improved",
+      "timestamp": "2026-10-30T07:22:25.063990+00:00"
+    }
+  ],
+  "evaluation_snapshot": "# Evaluation N024\n\nSelected Research SHA: `a8c72f04ac1e59d1a450123a99a46afef7997eb5`\n\n| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |\n| --- | --- | --- | --- | ---: | --- | --- | --- | --- |\n| research | a8c72f04ac1e59d1a450123a99a46afef7997eb5 | research:N024 | regressed | 1.5917733383917378 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | — | [attempts/a8c72f04ac1e59d1a450123a99a46afef7997eb5.json](../../../attempts/a8c72f04ac1e59d1a450123a99a46afef7997eb5.json) |\n| engineering | e4199e86fe20e82c280ae007e99fb3c342d0a90e | engineering:N024 | improved | 1.627751551551622 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 009a731029fe4c6a972a997c76053703:improved | [attempts/e4199e86fe20e82c280ae007e99fb3c342d0a90e.json](../../../attempts/e4199e86fe20e82c280ae007e99fb3c342d0a90e.json); [eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703](../../../eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703) |\n\nHardware comparison warnings (cross_topology / 跨拓扑比较):\n\n- `a8c72f04ac1e59d1a450123a99a46afef7997eb5`: topology_fingerprint differs from the baseline.\n- `a8c72f04ac1e59d1a450123a99a46afef7997eb5`: numa_nodes differ from the baseline.\n\nAdvisory utility (optional; never a selection or exploration gate):\n\n| commit | U | S | worst loss increase | reference | quality source | unavailable reason |\n| --- | ---: | ---: | ---: | --- | --- | --- |\n| a8c72f04ac1e59d1a450123a99a46afef7997eb5 | — | — | — | — | measured | fixed_root_reference_unavailable |\n| e4199e86fe20e82c280ae007e99fb3c342d0a90e | 2.1471436723891153 | 1.941611288946033 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |\n\nEvidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.\n",
+  "evaluation_version": "3aaf0a200c6b949d1b1f44e7fa52f061101f7b63c78a2c5a4dda814302739d9c",
+  "evidence_manifest": {
+    "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+    "engineering_attempts": [
+      {
+        "commit_sha": "e4199e86fe20e82c280ae007e99fb3c342d0a90e",
+        "comparability": "comparable",
+        "eval_refs": [
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/evaluation_context.json",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.json",
+          "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.jsonl"
+        ],
+        "run_ids": [
+          "009a731029fe4c6a972a997c76053703"
+        ],
+        "status": "improved",
+        "timestamp": "2026-10-30T07:22:25.063990+00:00"
+      }
+    ],
+    "evaluation_version": "3aaf0a200c6b949d1b1f44e7fa52f061101f7b63c78a2c5a4dda814302739d9c",
+    "evidence_paths": [
+      "evidence/diagnostics/N024-engineer-E0022/attachments/n024-e-decoder-reflection",
+      "evidence/diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost",
+      "evidence/diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost",
+      "evidence/diagnostics/N024-research-N024/attachments/n024-cpu-checks",
+      "evidence/diagnostics/N024-research-N024/attachments/n024-locked-geometry",
+      "evidence/diagnostics/N024-research-N024/attachments/n024-synthetic-geometry",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1",
+      "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/evaluation_context.json",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.json",
+      "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.jsonl",
+      "evidence/evaluation.md",
+      "evidence/notes/nodes/N021/engineering_analysis_v1.json",
+      "evidence/notes/nodes/N021/engineering_analysis_v1.md",
+      "evidence/notes/nodes/N021/research_analysis_v1.json",
+      "evidence/notes/nodes/N021/research_analysis_v1.md",
+      "evidence/notes/nodes/N024/research.json",
+      "evidence/spec.md"
+    ],
+    "evidence_records": [
+      {
+        "path": "diagnostics/N024-engineer-E0022/attachments/n024-e-decoder-reflection/decoder-reflection.md",
+        "sha256": "cb4305364d5fb2dd4ec9af0fcd2eb3284cc4940d16989cb5faa5d47dab62f9b0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/attachments/n024-e-decoder-reflection/final-preflight.json",
+        "sha256": "4ccc6fa39bb774d2b133b283441a74f8f97ddf04076ec45ef40682aa84ae9a4b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/attachments/n024-e-decoder-reflection/manifest.json",
+        "sha256": "ab929f8f8abef758bf0c6eb8de075b5cfe7a056e6044bdf6b0383d541e4993de",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/artifact_inventory.json",
+        "sha256": "54877bcb1a3f24e67011b0de693f9ccf8b62b1cda5ccca8a7bbaa563a5519f04",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/.agents/skills/experiment-results-reporting/SKILL.md",
+        "sha256": "273c61b7470a24d7f17e253a541fe576bfa9fbe6031dd0c993ee36f4b3e89689",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/.agents/skills/experiment-results-reporting/references/concise-template.md",
+        "sha256": "cf92251954353070c0288d65eb90c339db51bb3d35f63b76fe7380244b443e19",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/.agents/skills/greedy-lore-experiment-workflow/SKILL.md",
+        "sha256": "2ee72f1594f970b82f8295e0e82bab90a85da4ec68c35d1de6fc45b16fbd9539",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/configs/llama_130m.json",
+        "sha256": "21f33d6a29062d0ef28e12379f03eb9f0efc27fe9849e91bfca7d05334a561c6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/configs/llama_1b.json",
+        "sha256": "81205ac273e999bcb0ead2a5bef82a9ac4b926e1e73d427ecf18353d794e1c95",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/configs/llama_350m.json",
+        "sha256": "c236d16168c108d29c051ca012d96ed1dee6f77d0fc47bb739a8650506687c6c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/configs/llama_60m_table_iv.json",
+        "sha256": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/pept_utils/args_utils.py",
+        "sha256": "4faceaf7d520624fc7e4a30f7ac63df4385c3c6cb54f6123c09f3fad3943edb9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/pept_utils/c4_data.py",
+        "sha256": "f8fb74127ef13a80a8f75b0e3f9278ed1117ee5d9ec35637ef0555c517cc0cc5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/pept_utils/dataloader.py",
+        "sha256": "bd28a4e3bb9d466197926282ac411ea9cdd6750a51c8f61ab7f966a15ff0c99d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/pept_utils/metrics.py",
+        "sha256": "5e39ec23221824eae252f5c83766eaff07d976f1497f60c962c8952b444371b6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/pept_utils/modeling_llama.py",
+        "sha256": "31155b9e724da6c9f355706b4e49b655f388c35906cc85734b76fefacfdeb799",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/pept_utils/training_utils.py",
+        "sha256": "6f7f3e946a4c3bcfbd0e86bd95c30a9dc5a7628d81e364d60da3860573a370a8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/run_llama_pretraining.py",
+        "sha256": "def6f2400f2d6c1101e1d0808482cf2cd9fb63010bd319deae1619a92333be5f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/scripts/queue_table_iv_130m_muon_lr.py",
+        "sha256": "0528fa922a24b7e22d27537e0d1706d41f8130fb95c9be2431103e5f27e2f03c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/scripts/queue_table_iv_350m_muon.py",
+        "sha256": "cb56f163e2a4d8b37297750fc6b418fd32969ffb47095bd07e063dec2a606df2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/scripts/run_table_v_adam_350m.py",
+        "sha256": "979b5d68842114647761eab9c7ef800cd32dd6b90fec9853f8b2ce3a0fc11a36",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/scripts/run_table_v_muon.py",
+        "sha256": "929c5c91b29429be3aeda8fc2f9b72222e664677e5358ea38aaa9addbc6b1ae9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/scripts/run_table_v_muon_setting_matrix.py",
+        "sha256": "9032c30c3e0b9cb08cdf1bd584455cf8310a37737f141d52dd7a369ce42eef1c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/scripts/run_table_v_muon_strict_blocking.py",
+        "sha256": "e3db3e15b0439f86f5191542dd3d2211e757dc4dcd896e9ef752521066549042",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/scripts/sweep_table_iv_130m_lr.py",
+        "sha256": "bfd89f61d3c7629477f4d299f206f631b87f0d7ca497060c44db478b417989c0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/c4/table_v_timing.py",
+        "sha256": "8b94871050497654a7b573f8e4a8668288ebe0fc17688919c3c66e4f8123d0b6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/__init__.py",
+        "sha256": "ad0dc69a87cc1d59b0183ee653e6694b3ea36a913836f7ff5b3ef8657bb06ea5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/block_top1_hook.py",
+        "sha256": "99aa9a563dcb011296bca73c66b82bf6309133d603737956aab54544aa20a629",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/ddp_zero_hook.py",
+        "sha256": "65e00ae49ba38fd8cb1c9d452327192a8786e4ba64fe2ca916b616fb7a9bbe88",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/debugging_hooks.py",
+        "sha256": "233ea90be5fc6f37af113dec7537e9ccdcee5787abb097b5a49598b1faf20d62",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/default_hooks.py",
+        "sha256": "1e738d139aa9a64e2173d913421651124ba560fcbec2ef36f0c87b8d7ed131d9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/fake_powersgd_hook.py",
+        "sha256": "f9707c594b8f5b7c151382355c7a47d90dd740817d7314c87c45953739d9141e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/fake_subspace_hook.py",
+        "sha256": "094fe77718247d93da2b9f023a87848a2b0d572bae31b3d192f1589fd555d2be",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/flex_quant_hooks.py",
+        "sha256": "4afbb27cf7f89d9d017e694565224d0e2f55a19a59932a17fc087a0063973a52",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/lore_hook.py",
+        "sha256": "3f4b9fdb0a46537c46cf6d62fd6ca168c7489a11041fc6d8c61aab226cc57b85",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/optimizer_overlap_hooks.py",
+        "sha256": "81879bd2ce498871f10139c9630924a17187903ad188dac3317349fa9af3163b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/original_powerSGD_hook.py",
+        "sha256": "01e13b37cca1c296fa99b5f982fb8940c65434d9f5a909c6c0785489bcd3a19c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/post_localSGD_hook.py",
+        "sha256": "cdfd4f59c518315b6061294d489c13d840c0996a6e4e7ed93276e31f1fa7b6a6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/powerSGD_hook.py",
+        "sha256": "961f08598f6123922a4f3d4ddbbb3ce1fee04faf381338e1b344d5435d0ae883",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/sparse_hook.py",
+        "sha256": "f22d4430a8431cb0c4b6254f8627235ee4334ddf03aef9160b429c71bee58997",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/sparse_q4_hook.py",
+        "sha256": "b4ca7e7929e14340dac8d3c709b70ec19d3bf8d571fc62c295810d4a22c4bc3e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/subspace_hook.py",
+        "sha256": "d91d67ba24e144b40bf37e787249e030b71e342c7c49584bcb9b5e08c49fef46",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/comm_hooks/utils.py",
+        "sha256": "53a8b1142a059988eb3bb38fd3d8288c8e8eae84c15db6eafe8995e570bb23e4",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/compression_config.py",
+        "sha256": "066b7739477d45cc24a0481584f389669c596eed3f3ef744387daf1e51ba7ff8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/diagnostic_checkpoint.py",
+        "sha256": "8b84413841e6b4f38fc4e9c0c3a39103f3a064036a333820aa8cd08fbe33f333",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/greedylore-agent-guidance.md",
+        "sha256": "5ab6a769fb4ea36237c414169b32cd00a4752777d62e7b78966a74545e2ee670",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/results.md",
+        "sha256": "37bc55a344ef61205f709affebaaec8332f82b9fe0fa7d8859a56d0a30e119f1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/superpowers/plans/2026-09-15-greedy-lore-uv-environment.md",
+        "sha256": "16cbe96cc43a59b3455c95eed889ef1fd8013827556b325191153bb577099b0d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/superpowers/plans/2026-09-24-muon-integration.md",
+        "sha256": "00203575edebab520681c7a25ce7d0264d7e602dbaccf74a8e9b7114ba1ecce0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/superpowers/specs/2026-09-24-muon-integration-design.md",
+        "sha256": "7c2482571eda1019aa51da4ca903ae270c3b3e92cb57d84f07c0874f6d339e64",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/table-iv-350m-muon-protocol.md",
+        "sha256": "21790cbf810f47e243da3a63f48ee16b62ab0ccbbb00e46e9e054438a946d2fc",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/table-v-adam-350m-protocol.md",
+        "sha256": "6b470dfa770e0685046f48c23acc6af82a0d189083fc09808cabbe79c843add7",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/table-v-muon-protocol.md",
+        "sha256": "073d3321be69bd83823b906f747e3c4fe182c0989910fcdc9421525c8c8b2f9f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/table-v-muon-setting-matrix.md",
+        "sha256": "f5fa6b8a5c5f392594378a8c76261cb4c774bba17dc9c03b16d88196abb3c583",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/table-v-muon-strict-blocking.md",
+        "sha256": "91edc5a0a632ec7a06726287ff5c3c7297f302cf3446773193c42f7a7d429874",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/worklog/M001-dense-muon-table-iv.md",
+        "sha256": "9aef3780edd176e655a71fed88739e9f130ac73e5b06811af0d354caeb0a27f8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/worklog/M002-greedylore-muon-table-iv.md",
+        "sha256": "727605e8cadc53233fcac1afb1319bf58ccd5255d2868d00d9e9f8a84653d8c1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/worklog/M003-dense-adamw-table-iv.md",
+        "sha256": "9fdae1abcfcc9cc694679dce282a31a962b1585c46005cfe9cfde1e8e9558ae6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/worklog/M004-powersgd-muon-table-v.md",
+        "sha256": "347b1501a0493caa113e75d1978462944cacc78c44d7a3abc9a7d21613b430b2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/worklog/M005-greedylore-adam-table-v.md",
+        "sha256": "6e499515de4523a942c662ca3f6261f61efacae97e143f180198ffe4d33048fb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/docs/worklog/M016-blocktop1-ef.md",
+        "sha256": "88061b32dffc38a14b0627ba82d0074e3a77b63d66e50a4134b56f01fb873d3f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/glue/local_glue.py",
+        "sha256": "420155f79e0a667a9f399e8aaaa7aa575b2215d209de0b07529952516c8318a6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/glue/run_glue_no_trainer_HF.py",
+        "sha256": "095faee69c005ab532837b61997554eb1610196e202c6b685f5c21bcbe42ba20",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/glue/utils.py",
+        "sha256": "8b552bad52c2dadee9ee51f1a3b900e89b6aabc6ee904bf0925a59cf5354115d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/method_policy.py",
+        "sha256": "003d75fa55db09bd1c719efc13be01a742979bdf0b25d2e80062e69d5d925308",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/__init__.py",
+        "sha256": "101244a6e430bb4aa440a0c235b2cbac7a81b4fd18d9608b5a7f3830136d845b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/galore_adamw.py",
+        "sha256": "2dd9d148c4bf72b9a3f81295c6ede8315754b1bd29e8ec87318edb5209fdc025",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/galore_projector.py",
+        "sha256": "0cf522880e0fb92462ae93f44a2684311b077e05b1c8a8e49c165f72f7af8946",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/golore_adamw.py",
+        "sha256": "303e50ff1664cf75a002e11aeea7306fb55d0a3ff7b687f6191fbfb4737c10cd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/golore_projector.py",
+        "sha256": "f8b40db1cf0f06518fbfaf5fcbde20ea99a84303f0895d0fb31a7ef1fedfbb38",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/muon.py",
+        "sha256": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/muon_utils.py",
+        "sha256": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/onebit_adam.py",
+        "sha256": "346cf70e77197d878be4ccd41980583fe70413bd008fab0252daaad1787a4ddb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/onebit_adammini.py",
+        "sha256": "a04bfcf4558e4b3804a20960fd5d59fd0c7ae8ec21280b0f7bc43e57b9cbfbaa",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/onebit_utils.py",
+        "sha256": "87c31107bcdfd711bdc4c4c1bf9b9bb52ccef2f821be50d5e5517468b858dd6f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/optimizer/precond_adam.py",
+        "sha256": "841195b2c7bca33a2af931bff9b047a055c6b9c073e203367339253fe99677b6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pyproject.toml",
+        "sha256": "05c7bd51cf0c4da92e94dd2ead6ba8f77909e20ca7f5f1acaed312122da33f0e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/README.md",
+        "sha256": "726ba7a920af7e4f457fa379f701a56ba2d5019dc7c12f4c3336853068c96291",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/main.py",
+        "sha256": "b530247b67f1d7ea3221493b97332970f73d39bc13a298b0cae8533aecd71044",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/__init__.py",
+        "sha256": "52e08c404afcaffc95c5d38ea4f2850f3ba66742fcac3409464ebf61a35ff3f3",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/densenet.py",
+        "sha256": "617c3a85b760e5606d75e45453ee3c90f7eedea4bf0070ffafc6ed4424249290",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/dla.py",
+        "sha256": "110e9b7317f74d51a1c859bb672ff9e9ca7016a389b7abf0491228fb528c0d59",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/dla_simple.py",
+        "sha256": "c7454baa2ed7e71406275f4232f29e2b4d4a9034cc9cc3d724e65839f62beea1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/dpn.py",
+        "sha256": "d99b63939f23dd1cbc18c1432de2b8f63a7d4248729f45d31e9092d7919c1b37",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/efficientnet.py",
+        "sha256": "58adf6107ffbe8cf073d03da21c804e38fde8593695542ef7ae5e7c32d86f333",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/googlenet.py",
+        "sha256": "165d505255db8e9f38d1dc041a7f1541904aa2f229aff725262ce00bbf2cdd70",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/lenet.py",
+        "sha256": "bb87a7053653351d346f3b69a7f3713567cd9a9fa74a5d3454af9f5e24b867db",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/mobilenet.py",
+        "sha256": "3f6ef2c6371289b50908f1b60c4c533c025ec120294e802861c373fe853761ff",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/mobilenetv2.py",
+        "sha256": "7e5ee0d8d9ecd923fb9acb28499d44554d57091f5f81375e1a731d8624d928b0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/pnasnet.py",
+        "sha256": "f6421290b066d8e1ea9d983def4c390431c8679a73c58faabf67dd6bee34cecf",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/preact_resnet.py",
+        "sha256": "3cb4ae02d7c419dc3b9adccc47617e0310805c3cfa07dfee1b73816a5ff2a04a",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/regnet.py",
+        "sha256": "a694137f828af1ba5eca57a28f8d8c59c5932b5361bd86b33a241c3cd0013c32",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/resnet.py",
+        "sha256": "7bcbe6bba6544645a5da6037bf3e5ddf90e97d0b3ef4183be90e17a0443b4510",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/resnext.py",
+        "sha256": "da94de29613d495384ec8ae4a24031149798e1a541b96bca0d7323da6a70b098",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/senet.py",
+        "sha256": "d790bd677eec6ff126c686731624f8634361d7d21742ddeea0aa37cad72f6071",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/shufflenet.py",
+        "sha256": "49e88cb68accd64351bf4bcccc53ce8de7f9a45b8d9c0c36e5d534f6b2a91390",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/shufflenetv2.py",
+        "sha256": "5fa2c82d48ee9feec75c44126f75bfe33050c63f8b1e626251635b9c86678f25",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/models/vgg.py",
+        "sha256": "20f9a5ef048ef91c3144ecbb22708347d48299ad419bbfc122b74ceed89d3016",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/train_ddp.py",
+        "sha256": "2d53417a69a71cd3b8303955a3aa8e6ce6f0f9f7a03f7e5f5fe376288b45f0b9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/pytorch-cifar/utils.py",
+        "sha256": "ac04aa21d03d96c4273b779ff9de0956cd37d073d93cfcf1e1f92e9bb5f17b20",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/readme.md",
+        "sha256": "43dd70d8854612e187d7e7573221296ebc0ba9da86998258d9d17f22bf21b161",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/requirements.txt",
+        "sha256": "f9e3ad4b7a6b4ea4745e4c192668cc31e84f2a3426bd503dba12636974191a2d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/source_manifest.json",
+        "sha256": "e0ceabfb8465de73f31fd45594fcd7e2b847337861de34db25fd1e1f85724188",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/submission.yaml",
+        "sha256": "17191370258295d85376be1c763ee34376b77e8f95947a9d142b02797f84e18a",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/__init__.py",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_c4_130m_muon_lr_queue.py",
+        "sha256": "b8a239c027c158fac44ff25490ed619f2ca8d7cb1d7a3ca8cc695e4fe2384351",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_c4_130m_sweep.py",
+        "sha256": "b871a8a9151e75229d079ae6dfee0dcf0455c9f5ad6365296d90bb93a5c9b6a1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_c4_350m_queue.py",
+        "sha256": "0120b942ab2cffce19a40c12260dae1a0f0b71f93525600139b620739d3d7f45",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_c4_dataloader.py",
+        "sha256": "c45b7395d416edb4f633664ee5c9b683deb6d51a203112e76eaf5d6cf75cb0fa",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_c4_local_data.py",
+        "sha256": "62664dce703e02bc7702ccca051432d20e45ac242df20c2cb4326da54ff0b9bd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_c4_model_setup.py",
+        "sha256": "20cb03d3baeee9423b6e22af55b5b0dc5a96a38bc47e6944bd764b283911ae91",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_cifar_ddp.py",
+        "sha256": "f622cf0af93f63057da43b580e44e443708af42d8c98417070597e5c30fa3a12",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_glue_cli.py",
+        "sha256": "6486e9bae3a0dfa747e62ed4db637d224354b3b38670225d0c7822639b152a0e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_local_glue.py",
+        "sha256": "3540568eb18569afd41fbad26c3e34decccd8dc76fd14ed058c704d1d9072b96",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_muon.py",
+        "sha256": "f86eba47570bb43c7ef7f74322ee40ece9f0349741f46fd8c92f0edc07645079",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_muon_entrypoints.py",
+        "sha256": "8aa315029001a41351326eae23bf87e3b49eaba4335a88db40830289b55f68fa",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_subspace_table_iv.py",
+        "sha256": "cbec3edb959fcebb2a3cfea11a32a843edbd524625b80c6f2199d3b0a1dfb432",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/tests/test_table_v_timing.py",
+        "sha256": "ba5f48b3c3691fe8f4202188f7e19769f059e2e217a2233e7359709e54f6d689",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/code/db7efbc0e501ef7302938b46ecc0b1e32fa62e4c/training_stream.py",
+        "sha256": "dbfa7250a0b0dc428bf2b573a9d1019f64642e7f6a806b71c18f4073f6b08d12",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/execution/experiments/anchor.py",
+        "sha256": "d567d6cb7f7c2199e3bee3da9c222702f8a54ff408e1f87e06d9a67da2b1670f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/execution/experiments/probe.py",
+        "sha256": "4e571f3f91b77ec2eb7ed51b6e32f00e412a233219caf0ec4d491fabb4bd8afd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/execution/results/probe-0.json",
+        "sha256": "c4172f5ad2890ff10b4700baee6b7122fda7e9bf92a3721493e22d5476b2c94b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/execution/results/probe-1.json",
+        "sha256": "563223d140605ce35308fa739ecf764a15c5aefe2e52d3a2bcb2ca020528c4da",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/execution/results/probe-2.json",
+        "sha256": "c3318d5a3b61c4eeee6d392f9a6fd20bfe58f92511c94b70e960172d3c914e9e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/execution/results/probe-3.json",
+        "sha256": "c814e390485c6190ef12a73aa21aa133fef1720203498c3ab48563890b71c204",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/record.json",
+        "sha256": "2f4da567e4bbc9af01ea40d6809e9ad9257687726b8624373ab80e95e72342f9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/results/probe-0.json",
+        "sha256": "c4172f5ad2890ff10b4700baee6b7122fda7e9bf92a3721493e22d5476b2c94b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/results/probe-1.json",
+        "sha256": "563223d140605ce35308fa739ecf764a15c5aefe2e52d3a2bcb2ca020528c4da",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/results/probe-2.json",
+        "sha256": "c3318d5a3b61c4eeee6d392f9a6fd20bfe58f92511c94b70e960172d3c914e9e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/results/probe-3.json",
+        "sha256": "c814e390485c6190ef12a73aa21aa133fef1720203498c3ab48563890b71c204",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/scripts/anchor.py",
+        "sha256": "d567d6cb7f7c2199e3bee3da9c222702f8a54ff408e1f87e06d9a67da2b1670f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/scripts/probe.py",
+        "sha256": "4e571f3f91b77ec2eb7ed51b6e32f00e412a233219caf0ec4d491fabb4bd8afd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/stderr.log",
+        "sha256": "e02dae633a0ea765445a4e5b7e0d25f632a5df45ec593701508f7f20bb931fe7",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/artifact_inventory.json",
+        "sha256": "ee0d4b10ff36c9cfc76d722e652f40e3e3aee24d8e4e5d4cf297b2c713a37533",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/.agents/skills/experiment-results-reporting/SKILL.md",
+        "sha256": "273c61b7470a24d7f17e253a541fe576bfa9fbe6031dd0c993ee36f4b3e89689",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/.agents/skills/experiment-results-reporting/references/concise-template.md",
+        "sha256": "cf92251954353070c0288d65eb90c339db51bb3d35f63b76fe7380244b443e19",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/.agents/skills/greedy-lore-experiment-workflow/SKILL.md",
+        "sha256": "2ee72f1594f970b82f8295e0e82bab90a85da4ec68c35d1de6fc45b16fbd9539",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/__init__.py",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/configs/llama_130m.json",
+        "sha256": "21f33d6a29062d0ef28e12379f03eb9f0efc27fe9849e91bfca7d05334a561c6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/configs/llama_1b.json",
+        "sha256": "81205ac273e999bcb0ead2a5bef82a9ac4b926e1e73d427ecf18353d794e1c95",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/configs/llama_350m.json",
+        "sha256": "c236d16168c108d29c051ca012d96ed1dee6f77d0fc47bb739a8650506687c6c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/configs/llama_60m_table_iv.json",
+        "sha256": "fc15fdbddb80c161f2c26f7a1f088e8cbfb8b9f15fe541ecd4e16c85ad550305",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/pept_utils/args_utils.py",
+        "sha256": "4faceaf7d520624fc7e4a30f7ac63df4385c3c6cb54f6123c09f3fad3943edb9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/pept_utils/c4_data.py",
+        "sha256": "f8fb74127ef13a80a8f75b0e3f9278ed1117ee5d9ec35637ef0555c517cc0cc5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/pept_utils/dataloader.py",
+        "sha256": "bd28a4e3bb9d466197926282ac411ea9cdd6750a51c8f61ab7f966a15ff0c99d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/pept_utils/metrics.py",
+        "sha256": "5e39ec23221824eae252f5c83766eaff07d976f1497f60c962c8952b444371b6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/pept_utils/modeling_llama.py",
+        "sha256": "31155b9e724da6c9f355706b4e49b655f388c35906cc85734b76fefacfdeb799",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/pept_utils/training_utils.py",
+        "sha256": "6f7f3e946a4c3bcfbd0e86bd95c30a9dc5a7628d81e364d60da3860573a370a8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/run_llama_pretraining.py",
+        "sha256": "def6f2400f2d6c1101e1d0808482cf2cd9fb63010bd319deae1619a92333be5f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/scripts/queue_table_iv_130m_muon_lr.py",
+        "sha256": "0528fa922a24b7e22d27537e0d1706d41f8130fb95c9be2431103e5f27e2f03c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/scripts/queue_table_iv_350m_muon.py",
+        "sha256": "cb56f163e2a4d8b37297750fc6b418fd32969ffb47095bd07e063dec2a606df2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/scripts/run_table_v_adam_350m.py",
+        "sha256": "979b5d68842114647761eab9c7ef800cd32dd6b90fec9853f8b2ce3a0fc11a36",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/scripts/run_table_v_muon.py",
+        "sha256": "929c5c91b29429be3aeda8fc2f9b72222e664677e5358ea38aaa9addbc6b1ae9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/scripts/run_table_v_muon_setting_matrix.py",
+        "sha256": "9032c30c3e0b9cb08cdf1bd584455cf8310a37737f141d52dd7a369ce42eef1c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/scripts/run_table_v_muon_strict_blocking.py",
+        "sha256": "e3db3e15b0439f86f5191542dd3d2211e757dc4dcd896e9ef752521066549042",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/scripts/sweep_table_iv_130m_lr.py",
+        "sha256": "bfd89f61d3c7629477f4d299f206f631b87f0d7ca497060c44db478b417989c0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/c4/table_v_timing.py",
+        "sha256": "8b94871050497654a7b573f8e4a8668288ebe0fc17688919c3c66e4f8123d0b6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/__init__.py",
+        "sha256": "ad0dc69a87cc1d59b0183ee653e6694b3ea36a913836f7ff5b3ef8657bb06ea5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/block_top1_hook.py",
+        "sha256": "99aa9a563dcb011296bca73c66b82bf6309133d603737956aab54544aa20a629",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/ddp_zero_hook.py",
+        "sha256": "65e00ae49ba38fd8cb1c9d452327192a8786e4ba64fe2ca916b616fb7a9bbe88",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/debugging_hooks.py",
+        "sha256": "233ea90be5fc6f37af113dec7537e9ccdcee5787abb097b5a49598b1faf20d62",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/default_hooks.py",
+        "sha256": "1e738d139aa9a64e2173d913421651124ba560fcbec2ef36f0c87b8d7ed131d9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/fake_powersgd_hook.py",
+        "sha256": "f9707c594b8f5b7c151382355c7a47d90dd740817d7314c87c45953739d9141e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/fake_subspace_hook.py",
+        "sha256": "094fe77718247d93da2b9f023a87848a2b0d572bae31b3d192f1589fd555d2be",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/flex_quant_hooks.py",
+        "sha256": "4afbb27cf7f89d9d017e694565224d0e2f55a19a59932a17fc087a0063973a52",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/lore_hook.py",
+        "sha256": "3f4b9fdb0a46537c46cf6d62fd6ca168c7489a11041fc6d8c61aab226cc57b85",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/optimizer_overlap_hooks.py",
+        "sha256": "81879bd2ce498871f10139c9630924a17187903ad188dac3317349fa9af3163b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/original_powerSGD_hook.py",
+        "sha256": "01e13b37cca1c296fa99b5f982fb8940c65434d9f5a909c6c0785489bcd3a19c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/post_localSGD_hook.py",
+        "sha256": "cdfd4f59c518315b6061294d489c13d840c0996a6e4e7ed93276e31f1fa7b6a6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/powerSGD_hook.py",
+        "sha256": "961f08598f6123922a4f3d4ddbbb3ce1fee04faf381338e1b344d5435d0ae883",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/sparse_hook.py",
+        "sha256": "f22d4430a8431cb0c4b6254f8627235ee4334ddf03aef9160b429c71bee58997",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/sparse_q4_hook.py",
+        "sha256": "7318bb0ea5ab924b535ffb9820dcf78d31b03a2f4144173f0d93005e0c1ba0a8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/subspace_hook.py",
+        "sha256": "d91d67ba24e144b40bf37e787249e030b71e342c7c49584bcb9b5e08c49fef46",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/comm_hooks/utils.py",
+        "sha256": "53a8b1142a059988eb3bb38fd3d8288c8e8eae84c15db6eafe8995e570bb23e4",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/compression_config.py",
+        "sha256": "066b7739477d45cc24a0481584f389669c596eed3f3ef744387daf1e51ba7ff8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/diagnostic_checkpoint.py",
+        "sha256": "8b84413841e6b4f38fc4e9c0c3a39103f3a064036a333820aa8cd08fbe33f333",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/greedylore-agent-guidance.md",
+        "sha256": "5ab6a769fb4ea36237c414169b32cd00a4752777d62e7b78966a74545e2ee670",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/results.md",
+        "sha256": "37bc55a344ef61205f709affebaaec8332f82b9fe0fa7d8859a56d0a30e119f1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/superpowers/plans/2026-09-15-greedy-lore-uv-environment.md",
+        "sha256": "16cbe96cc43a59b3455c95eed889ef1fd8013827556b325191153bb577099b0d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/superpowers/plans/2026-09-24-muon-integration.md",
+        "sha256": "00203575edebab520681c7a25ce7d0264d7e602dbaccf74a8e9b7114ba1ecce0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/superpowers/specs/2026-09-24-muon-integration-design.md",
+        "sha256": "7c2482571eda1019aa51da4ca903ae270c3b3e92cb57d84f07c0874f6d339e64",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/table-iv-350m-muon-protocol.md",
+        "sha256": "21790cbf810f47e243da3a63f48ee16b62ab0ccbbb00e46e9e054438a946d2fc",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/table-v-adam-350m-protocol.md",
+        "sha256": "6b470dfa770e0685046f48c23acc6af82a0d189083fc09808cabbe79c843add7",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/table-v-muon-protocol.md",
+        "sha256": "073d3321be69bd83823b906f747e3c4fe182c0989910fcdc9421525c8c8b2f9f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/table-v-muon-setting-matrix.md",
+        "sha256": "f5fa6b8a5c5f392594378a8c76261cb4c774bba17dc9c03b16d88196abb3c583",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/table-v-muon-strict-blocking.md",
+        "sha256": "91edc5a0a632ec7a06726287ff5c3c7297f302cf3446773193c42f7a7d429874",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/worklog/M001-dense-muon-table-iv.md",
+        "sha256": "9aef3780edd176e655a71fed88739e9f130ac73e5b06811af0d354caeb0a27f8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/worklog/M002-greedylore-muon-table-iv.md",
+        "sha256": "727605e8cadc53233fcac1afb1319bf58ccd5255d2868d00d9e9f8a84653d8c1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/worklog/M003-dense-adamw-table-iv.md",
+        "sha256": "9fdae1abcfcc9cc694679dce282a31a962b1585c46005cfe9cfde1e8e9558ae6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/worklog/M004-powersgd-muon-table-v.md",
+        "sha256": "347b1501a0493caa113e75d1978462944cacc78c44d7a3abc9a7d21613b430b2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/worklog/M005-greedylore-adam-table-v.md",
+        "sha256": "6e499515de4523a942c662ca3f6261f61efacae97e143f180198ffe4d33048fb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/docs/worklog/M016-blocktop1-ef.md",
+        "sha256": "88061b32dffc38a14b0627ba82d0074e3a77b63d66e50a4134b56f01fb873d3f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/glue/local_glue.py",
+        "sha256": "420155f79e0a667a9f399e8aaaa7aa575b2215d209de0b07529952516c8318a6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/glue/run_glue_no_trainer_HF.py",
+        "sha256": "095faee69c005ab532837b61997554eb1610196e202c6b685f5c21bcbe42ba20",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/glue/utils.py",
+        "sha256": "8b552bad52c2dadee9ee51f1a3b900e89b6aabc6ee904bf0925a59cf5354115d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/method_policy.py",
+        "sha256": "003d75fa55db09bd1c719efc13be01a742979bdf0b25d2e80062e69d5d925308",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/__init__.py",
+        "sha256": "101244a6e430bb4aa440a0c235b2cbac7a81b4fd18d9608b5a7f3830136d845b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/galore_adamw.py",
+        "sha256": "2dd9d148c4bf72b9a3f81295c6ede8315754b1bd29e8ec87318edb5209fdc025",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/galore_projector.py",
+        "sha256": "0cf522880e0fb92462ae93f44a2684311b077e05b1c8a8e49c165f72f7af8946",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/golore_adamw.py",
+        "sha256": "303e50ff1664cf75a002e11aeea7306fb55d0a3ff7b687f6191fbfb4737c10cd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/golore_projector.py",
+        "sha256": "f8b40db1cf0f06518fbfaf5fcbde20ea99a84303f0895d0fb31a7ef1fedfbb38",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/muon.py",
+        "sha256": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/muon_utils.py",
+        "sha256": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/onebit_adam.py",
+        "sha256": "346cf70e77197d878be4ccd41980583fe70413bd008fab0252daaad1787a4ddb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/onebit_adammini.py",
+        "sha256": "a04bfcf4558e4b3804a20960fd5d59fd0c7ae8ec21280b0f7bc43e57b9cbfbaa",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/onebit_utils.py",
+        "sha256": "87c31107bcdfd711bdc4c4c1bf9b9bb52ccef2f821be50d5e5517468b858dd6f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/optimizer/precond_adam.py",
+        "sha256": "841195b2c7bca33a2af931bff9b047a055c6b9c073e203367339253fe99677b6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pyproject.toml",
+        "sha256": "05c7bd51cf0c4da92e94dd2ead6ba8f77909e20ca7f5f1acaed312122da33f0e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/README.md",
+        "sha256": "726ba7a920af7e4f457fa379f701a56ba2d5019dc7c12f4c3336853068c96291",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/main.py",
+        "sha256": "b530247b67f1d7ea3221493b97332970f73d39bc13a298b0cae8533aecd71044",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/__init__.py",
+        "sha256": "52e08c404afcaffc95c5d38ea4f2850f3ba66742fcac3409464ebf61a35ff3f3",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/densenet.py",
+        "sha256": "617c3a85b760e5606d75e45453ee3c90f7eedea4bf0070ffafc6ed4424249290",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/dla.py",
+        "sha256": "110e9b7317f74d51a1c859bb672ff9e9ca7016a389b7abf0491228fb528c0d59",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/dla_simple.py",
+        "sha256": "c7454baa2ed7e71406275f4232f29e2b4d4a9034cc9cc3d724e65839f62beea1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/dpn.py",
+        "sha256": "d99b63939f23dd1cbc18c1432de2b8f63a7d4248729f45d31e9092d7919c1b37",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/efficientnet.py",
+        "sha256": "58adf6107ffbe8cf073d03da21c804e38fde8593695542ef7ae5e7c32d86f333",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/googlenet.py",
+        "sha256": "165d505255db8e9f38d1dc041a7f1541904aa2f229aff725262ce00bbf2cdd70",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/lenet.py",
+        "sha256": "bb87a7053653351d346f3b69a7f3713567cd9a9fa74a5d3454af9f5e24b867db",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/mobilenet.py",
+        "sha256": "3f6ef2c6371289b50908f1b60c4c533c025ec120294e802861c373fe853761ff",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/mobilenetv2.py",
+        "sha256": "7e5ee0d8d9ecd923fb9acb28499d44554d57091f5f81375e1a731d8624d928b0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/pnasnet.py",
+        "sha256": "f6421290b066d8e1ea9d983def4c390431c8679a73c58faabf67dd6bee34cecf",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/preact_resnet.py",
+        "sha256": "3cb4ae02d7c419dc3b9adccc47617e0310805c3cfa07dfee1b73816a5ff2a04a",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/regnet.py",
+        "sha256": "a694137f828af1ba5eca57a28f8d8c59c5932b5361bd86b33a241c3cd0013c32",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/resnet.py",
+        "sha256": "7bcbe6bba6544645a5da6037bf3e5ddf90e97d0b3ef4183be90e17a0443b4510",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/resnext.py",
+        "sha256": "da94de29613d495384ec8ae4a24031149798e1a541b96bca0d7323da6a70b098",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/senet.py",
+        "sha256": "d790bd677eec6ff126c686731624f8634361d7d21742ddeea0aa37cad72f6071",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/shufflenet.py",
+        "sha256": "49e88cb68accd64351bf4bcccc53ce8de7f9a45b8d9c0c36e5d534f6b2a91390",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/shufflenetv2.py",
+        "sha256": "5fa2c82d48ee9feec75c44126f75bfe33050c63f8b1e626251635b9c86678f25",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/models/vgg.py",
+        "sha256": "20f9a5ef048ef91c3144ecbb22708347d48299ad419bbfc122b74ceed89d3016",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/train_ddp.py",
+        "sha256": "2d53417a69a71cd3b8303955a3aa8e6ce6f0f9f7a03f7e5f5fe376288b45f0b9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/pytorch-cifar/utils.py",
+        "sha256": "ac04aa21d03d96c4273b779ff9de0956cd37d073d93cfcf1e1f92e9bb5f17b20",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/readme.md",
+        "sha256": "43dd70d8854612e187d7e7573221296ebc0ba9da86998258d9d17f22bf21b161",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/requirements.txt",
+        "sha256": "f9e3ad4b7a6b4ea4745e4c192668cc31e84f2a3426bd503dba12636974191a2d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/source_manifest.json",
+        "sha256": "e0ceabfb8465de73f31fd45594fcd7e2b847337861de34db25fd1e1f85724188",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/submission.yaml",
+        "sha256": "a19da40cf33853477a306b4ea5d81f692183175fa1f33c06d9578803f9deb048",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/__init__.py",
+        "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_c4_130m_muon_lr_queue.py",
+        "sha256": "b8a239c027c158fac44ff25490ed619f2ca8d7cb1d7a3ca8cc695e4fe2384351",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_c4_130m_sweep.py",
+        "sha256": "b871a8a9151e75229d079ae6dfee0dcf0455c9f5ad6365296d90bb93a5c9b6a1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_c4_350m_queue.py",
+        "sha256": "0120b942ab2cffce19a40c12260dae1a0f0b71f93525600139b620739d3d7f45",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_c4_dataloader.py",
+        "sha256": "c45b7395d416edb4f633664ee5c9b683deb6d51a203112e76eaf5d6cf75cb0fa",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_c4_local_data.py",
+        "sha256": "62664dce703e02bc7702ccca051432d20e45ac242df20c2cb4326da54ff0b9bd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_c4_model_setup.py",
+        "sha256": "20cb03d3baeee9423b6e22af55b5b0dc5a96a38bc47e6944bd764b283911ae91",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_cifar_ddp.py",
+        "sha256": "f622cf0af93f63057da43b580e44e443708af42d8c98417070597e5c30fa3a12",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_glue_cli.py",
+        "sha256": "6486e9bae3a0dfa747e62ed4db637d224354b3b38670225d0c7822639b152a0e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_local_glue.py",
+        "sha256": "3540568eb18569afd41fbad26c3e34decccd8dc76fd14ed058c704d1d9072b96",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_muon.py",
+        "sha256": "f86eba47570bb43c7ef7f74322ee40ece9f0349741f46fd8c92f0edc07645079",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_muon_entrypoints.py",
+        "sha256": "8aa315029001a41351326eae23bf87e3b49eaba4335a88db40830289b55f68fa",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_subspace_table_iv.py",
+        "sha256": "cbec3edb959fcebb2a3cfea11a32a843edbd524625b80c6f2199d3b0a1dfb432",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/tests/test_table_v_timing.py",
+        "sha256": "ba5f48b3c3691fe8f4202188f7e19769f059e2e217a2233e7359709e54f6d689",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/code/c4bb520f21d88037ad023425c84930beb3ed659d/training_stream.py",
+        "sha256": "dbfa7250a0b0dc428bf2b573a9d1019f64642e7f6a806b71c18f4073f6b08d12",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/experiments/anchor.py",
+        "sha256": "d567d6cb7f7c2199e3bee3da9c222702f8a54ff408e1f87e06d9a67da2b1670f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/experiments/global_lookup.py",
+        "sha256": "b4ca7e7929e14340dac8d3c709b70ec19d3bf8d571fc62c295810d4a22c4bc3e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/experiments/probe.py",
+        "sha256": "4e571f3f91b77ec2eb7ed51b6e32f00e412a233219caf0ec4d491fabb4bd8afd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/experiments/split2.py",
+        "sha256": "5a35c0af6c88467c9968727aaa59ed7e85cebffd2dbdb9c412793e7098696295",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/results/probe-0.json",
+        "sha256": "c4172f5ad2890ff10b4700baee6b7122fda7e9bf92a3721493e22d5476b2c94b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/results/probe-1.json",
+        "sha256": "563223d140605ce35308fa739ecf764a15c5aefe2e52d3a2bcb2ca020528c4da",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/results/probe-2.json",
+        "sha256": "c3318d5a3b61c4eeee6d392f9a6fd20bfe58f92511c94b70e960172d3c914e9e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/results/probe-3.json",
+        "sha256": "c814e390485c6190ef12a73aa21aa133fef1720203498c3ab48563890b71c204",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/results/split2-0.json",
+        "sha256": "67bd259e8947d7cdc0f18512b55e8537ae4fabf694640f58c9bc67b116f56cbe",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/results/split2-1.json",
+        "sha256": "99285dffeada28e48c8a16a8ce6618593d74176635c3bd00501710c94d01db94",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/results/split2-2.json",
+        "sha256": "36ab544e5c1b1f048b2680c7b29ee64cc93563b1014b6fb80f089a8fb920ed11",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/execution/results/split2-3.json",
+        "sha256": "e485d29cf9940e38581ed1e057e1450ecc66e92ce035bf9bbdd12d7a78ca479a",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/input-results/probe-0.json",
+        "sha256": "c4172f5ad2890ff10b4700baee6b7122fda7e9bf92a3721493e22d5476b2c94b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/input-results/probe-1.json",
+        "sha256": "563223d140605ce35308fa739ecf764a15c5aefe2e52d3a2bcb2ca020528c4da",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/input-results/probe-2.json",
+        "sha256": "c3318d5a3b61c4eeee6d392f9a6fd20bfe58f92511c94b70e960172d3c914e9e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/input-results/probe-3.json",
+        "sha256": "c814e390485c6190ef12a73aa21aa133fef1720203498c3ab48563890b71c204",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/record.json",
+        "sha256": "ab242764781b39968eb819b7990425b2d943985722b24c9649816cf6d21fbc78",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results/probe-0.json",
+        "sha256": "c4172f5ad2890ff10b4700baee6b7122fda7e9bf92a3721493e22d5476b2c94b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results/probe-1.json",
+        "sha256": "563223d140605ce35308fa739ecf764a15c5aefe2e52d3a2bcb2ca020528c4da",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results/probe-2.json",
+        "sha256": "c3318d5a3b61c4eeee6d392f9a6fd20bfe58f92511c94b70e960172d3c914e9e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results/probe-3.json",
+        "sha256": "c814e390485c6190ef12a73aa21aa133fef1720203498c3ab48563890b71c204",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results/split2-0.json",
+        "sha256": "67bd259e8947d7cdc0f18512b55e8537ae4fabf694640f58c9bc67b116f56cbe",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results/split2-1.json",
+        "sha256": "99285dffeada28e48c8a16a8ce6618593d74176635c3bd00501710c94d01db94",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results/split2-2.json",
+        "sha256": "36ab544e5c1b1f048b2680c7b29ee64cc93563b1014b6fb80f089a8fb920ed11",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/results/split2-3.json",
+        "sha256": "e485d29cf9940e38581ed1e057e1450ecc66e92ce035bf9bbdd12d7a78ca479a",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/scripts/anchor.py",
+        "sha256": "d567d6cb7f7c2199e3bee3da9c222702f8a54ff408e1f87e06d9a67da2b1670f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/scripts/global_lookup.py",
+        "sha256": "b4ca7e7929e14340dac8d3c709b70ec19d3bf8d571fc62c295810d4a22c4bc3e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/scripts/probe.py",
+        "sha256": "4e571f3f91b77ec2eb7ed51b6e32f00e412a233219caf0ec4d491fabb4bd8afd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/scripts/split2.py",
+        "sha256": "5a35c0af6c88467c9968727aaa59ed7e85cebffd2dbdb9c412793e7098696295",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/stderr.log",
+        "sha256": "ba769d49426b7f333a2766a21157363c4aa2da0c8a5ff77f340ffcac311f4556",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-cpu-checks/cpu2.log",
+        "sha256": "57c2e9af92f6fa4ed1331223e7fb564e2aa8776f760e7551e55beebf0cd78d81",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-cpu-checks/cpu4.log",
+        "sha256": "5761f7aaaa59b8277d16894ee2a784fb8fd827cbbf78a588713eb70e4669ee02",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-cpu-checks/manifest.json",
+        "sha256": "5d4aba1529ee7981c0989751d2e4a2c7b3c584d57cef22b6f31067b2e55f5cff",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-cpu-checks/runtime.log",
+        "sha256": "49f8c946ecbc232a375581c65a585737603a2a7cf1e544ab71ef2e8b99e0e3df",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-cpu-checks/runtime_check.py",
+        "sha256": "1c16160bbdd537882acbd86fc2ab10ce572cccafe5d5623eedaded22ce9f1f59",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-cpu-checks/selfcheck.py",
+        "sha256": "c80adba4697b01b0e69253ace6c827e709c471a45d6a82335b6cf9fd498985a6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-locked-geometry/geometry_probe.py",
+        "sha256": "2777246dad593d42ce6f9fda86e64c97689100a81eea176b14d985fd1cfc6ab9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-locked-geometry/manifest.json",
+        "sha256": "6f118cae6089f5a3edc4a5eeac2d6418b6ded3f6a98bb74b55cca3bc191a7b65",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-locked-geometry/support-budget.txt",
+        "sha256": "b8d2b2e17fbc41ab0db2497d374de9530952f304be3063e82f6876fa4175f4a7",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-synthetic-geometry/manifest.json",
+        "sha256": "5672bd3954dfd02d670ebe71b32aa22bff56d310514326fb37c980afe9be3e5c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-synthetic-geometry/synthetic_geometry.log",
+        "sha256": "28f3b3028322204040b2b1e03697a3fceede55debb66f252902c05f9be59627a",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N024-research-N024/attachments/n024-synthetic-geometry/synthetic_geometry.py",
+        "sha256": "c9ab6fc14bf934950a9d81966b7acd6da1da63f07358c8cc52c61f1476906147",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/artifact_inventory.json",
+        "sha256": "b5e79c6d9765066e7f9096690dea40bceb0fefc92421ffbdf72510162bcd96ec",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/environment-command.json",
+        "sha256": "2e2bf70951d4ee71bda7414d65f4458e173b16a1015ac58ad04613b2b15719fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/runtime-preflight.process/1fdd345f734a42d4973b344a3f37df73.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/runtime-preflight.process/1fdd345f734a42d4973b344a3f37df73.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "b804757bc1bb322a9c7b6bea8789e2c8af52f883e00c166a0505fbf07c828bbe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "2cab7ae69a946a451391ed45075345b088243a2de490f87acff066369baa8b8c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_bf16.process/de19d4abc6e8400ba7006c2d849efb94.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_bf16.process/de19d4abc6e8400ba7006c2d849efb94.stdout.log",
+        "sha256": "5b4f717e14cd6e528a0a501d6f6c86b7eb7773805d8aa32b3a2d8c02a182d358",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "1e3f147ee45e5d67d95f9cc7af2ba9298a3a274919b2f72e508a028737617dea",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "0d4f590580ec0163516c63028e3fbc298e09baf0f2d55984819241ffbb5154c5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "6158c4539e87bb3a49c94b4d6a8c85fb7209c2851bcaddf28b237b5a2f94bacc",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_fp32.process/c7827b7524b042bf9a1da3b855be83cc.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_fp32.process/c7827b7524b042bf9a1da3b855be83cc.stdout.log",
+        "sha256": "5b12353a6f0268171649a83a932fcdacb5b7881def2bd8492e8a625fb2664db7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "bb99a98925a21753ee5c23740e3ae8f1d983bc9ca353455af01548f8eb10f986",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "d488a0e3bcef8a41ca3aad5d05163e9f5cd60fbbdc65735d4b742c86e4afe63f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "037fd31bd62d0b81549f99a8ab39885c58de3e5ec1b20846181509221aa9870c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_bf16.process/6cfc400c5acf430cb61a5d4288fe300e.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_bf16.process/6cfc400c5acf430cb61a5d4288fe300e.stdout.log",
+        "sha256": "aca18f6f131fcddec91ab70d6f9da63051e43582956cd25d2290cb326ce4c293",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "81cfe0a4543d76c667e036066e272080f7e1ba86d52e3243fa3249cff25b9f4d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "97f759e63653fdaebf9de4c705e212c17f8a1367f381614f369bba48e7311370",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "6548acdd2688c099e1975f86dfc374ecec0f7233442fbedb18727a4ece69c18e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_fp32.process/76fe530cb6d648f79699d5c5e63bb355.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_fp32.process/76fe530cb6d648f79699d5c5e63bb355.stdout.log",
+        "sha256": "1acc1f0523c9c0d6351f8f40d1297ee792b83743af041ef0a258d93fb9111626",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "2d5ac853006f372ada73203323a36f4363c10bdeaac8408e35f610e966eb9146",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/evaluation_context.json",
+        "sha256": "b844db591188ba883f33909e8903c73b1994d54ce9d4c81893a9431f0208d92a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/gpu_resources.json",
+        "sha256": "de39947e54e88c2fd4f8af3fc7f47ebee57e45c12bb845b880acaa3c3fbb73a1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/gpu_resources.jsonl",
+        "sha256": "ddd7e56f5ee46cf09f96097d5c8cd6d01603a77364fe59d623ef6d5bbc6afcf5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing/source_identity.json",
+        "sha256": "981540764ba8739a68ea4657d66aac21fd1637992adbcf6ff8186f90cb04b3ad",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f/timing-result.json",
+        "sha256": "c31a99408be7a32b2a7a67ff213e1949803ed3c8e3e4e8c087755a6426acb809",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/artifact_inventory.json",
+        "sha256": "03676326ddd94640ac3640e7d47255c716505e9738dcfa64d94b5ef986e4491e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/checkpoints/llama60m_adamw/manifest.json",
+        "sha256": "c6f0fae3c2013d0d9afef62b1969370909159082566858d03a87670be1a2d88f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/checkpoints/llama60m_adamw/step-00001000/manifest.json",
+        "sha256": "75ff6ccfc77d22723669438d85a62d7069bab63c22bc9911a0dcfc4eefa472a7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/checkpoints/llama60m_adamw/step-00002000/manifest.json",
+        "sha256": "d93d0d3d66d8eeaf4ca32a51ff0a0d11a6b3b6bec0301c64079060f16524930f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/checkpoints/llama60m_adamw/step-00003000/manifest.json",
+        "sha256": "ca7e19795ac4967eeac2fa8d89808c2a0596e90acb7380f09dd20998a10d18b9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/checkpoints/llama60m_adamw/step-00004000/manifest.json",
+        "sha256": "f18cb0116443591301f18fb76419457e006ec99c2209ba6838f871887512c114",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/checkpoints/llama60m_adamw/step-00005000/manifest.json",
+        "sha256": "c6f0fae3c2013d0d9afef62b1969370909159082566858d03a87670be1a2d88f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/environment-command.json",
+        "sha256": "2e2bf70951d4ee71bda7414d65f4458e173b16a1015ac58ad04613b2b15719fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/final-result.json",
+        "sha256": "998af5e890266026528b258e28730739113638a1eb817f64ac01cb61d92262cf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/process.json",
+        "sha256": "e578ab65e3437540d58dd3dc60a4f859196f875316cbcd7acda51f669ec0fb91",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/quality/llama60m_adamw/all_results.json",
+        "sha256": "bd33957099c094696fd2eba1cee69fa92cec354418a802973fafc89216be8cbf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/quality/llama60m_adamw.process/1fefcc425ab74c25b5ce0c6ea4d3d1be.stderr.log",
+        "sha256": "6af70902de87e92347eb6de5de06158a7e3515768b8f7844f0c85b8a1ae0228f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/quality/llama60m_adamw.process/1fefcc425ab74c25b5ce0c6ea4d3d1be.stdout.log",
+        "sha256": "fdbea61df0e2022a76706e78ba918fde5af8c4097fc3bcf13f4ed84c5f150d96",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/quality-result.json",
+        "sha256": "da46063ad0f665e61918a1634a2433fb97f0a6ff44c49ac0e7d97c8f999ce033",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/runtime-preflight.process/052f547c7c384aad92217425b4789384.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/runtime-preflight.process/052f547c7c384aad92217425b4789384.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa/training_metrics.jsonl",
+        "sha256": "afba2900a8857cd7639072640a4542706d3eee12789d1b55eb009587ad6b1adf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/artifact_inventory.json",
+        "sha256": "df3f4b52a9bc136be77b7248ea217c2f0dd7e17bca3ff481c86508afb6efc9d3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/manifest.json",
+        "sha256": "8c60c4b674280ddd0aa8e49930d941c40b0c56cfb9306cdf39e6253a7ed709f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00001000/manifest.json",
+        "sha256": "4918c03ffbbd9b96c5230161bf6f87ef4f48367942902aab386a2c50bd8e8493",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00002000/manifest.json",
+        "sha256": "34893034d706fc654fc29816b0fa5ed3e0414926ff54fe2451a59ecbae4daa05",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00003000/manifest.json",
+        "sha256": "c0e9488a5d0cc896f86eb06a3b363b8d72ba0a57f134ddc2cfb522cec744a1a2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00004000/manifest.json",
+        "sha256": "b06ebafd21aa210f20d06715ca3131da001bcc2cfad455997bf1f0bc3d5508b0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00005000/manifest.json",
+        "sha256": "6df101ebf53e01138dbab6738948035e97cfd3901e8d65523e2a2c4427fb5bf6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00006000/manifest.json",
+        "sha256": "40c961a2badfaa4b27bbce271da071d8721208c744e8f5fcedd0283c7313e9a3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00007000/manifest.json",
+        "sha256": "42b6704f35ebf089780a3450db77f80fc4fdee5f68e8c0659180771b297715d9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00008000/manifest.json",
+        "sha256": "7e078c6db70966681743cd286062580fec74982804ec76d99745d0b7267d47af",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00009000/manifest.json",
+        "sha256": "a8f5b010f2e74af4870a70011167d7fd315be604fb5c11a1ff180bfd9f701829",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00010000/manifest.json",
+        "sha256": "cd1c201d2fd0beb98d0d31685bc33693b496583a74797c645f668175fb35f33a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00011000/manifest.json",
+        "sha256": "c32c05613766b401f6351cc2863f4e2cf179de3fdb888e61b4b2070bc624dcd0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00012000/manifest.json",
+        "sha256": "8fa6920ffcee99a2426cbfee5adbf8b2e12cb26983a730d26a1ff34fab89434c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00013000/manifest.json",
+        "sha256": "998ae0ceda54a53588b81318f68413a2fabaa99aaab1a6ba6eeedce084021d06",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00014000/manifest.json",
+        "sha256": "7739b05d67e66afb36c0786dfd0150593e7d3a6165df21233156d9c9eb54d93b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/checkpoints/resnet18_cifar100_muon/step-00014080/manifest.json",
+        "sha256": "8c60c4b674280ddd0aa8e49930d941c40b0c56cfb9306cdf39e6253a7ed709f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/environment-command.json",
+        "sha256": "2e2bf70951d4ee71bda7414d65f4458e173b16a1015ac58ad04613b2b15719fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/final-result.json",
+        "sha256": "b12f2af54fcfbe6455c753302445bb4577d1a05a23ac0708f7c6df641d46ae09",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/process.json",
+        "sha256": "3106ce95681c792be7d8cc13eb0b1653117ea5c90762079542651de63e49e055",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/quality/resnet18_cifar100_muon/all_results.json",
+        "sha256": "981c7551bdcf88dddf2c6d6826f19dd83c8cd2c15d2b431f103296529e1f3ca8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/quality/resnet18_cifar100_muon/config.json",
+        "sha256": "5c4d7b8989424beb56364ae756b115623ebc80579d6b34aa828f1c2805ff38ce",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/quality/resnet18_cifar100_muon/metrics.jsonl",
+        "sha256": "b51153f8bfb733c9db649e0f1b9c9eefda66b7e389384dfa00a290c97348e838",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/quality/resnet18_cifar100_muon.process/d30091aaa0c74907b2f410a9d26bc500.stderr.log",
+        "sha256": "17233c55a8597ef379f81b8663a3adeab2d68207069cc01bc057620c2e94767f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/quality/resnet18_cifar100_muon.process/d30091aaa0c74907b2f410a9d26bc500.stdout.log",
+        "sha256": "90856962007526431663685d7a57d01c95c97a5c630545a7ac3a9f122b01fd59",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/quality-result.json",
+        "sha256": "9ac68ac9c59d19dd3745494bab3770eedf51fec359665da8798dab97a2015fc5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/runtime-preflight.process/2bf1059a917b456f8c854d843e835ade.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/runtime-preflight.process/2bf1059a917b456f8c854d843e835ade.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/artifact_inventory.json",
+        "sha256": "8b4998bedd5717a538f033eb8bd88fea937acc095ec55e2c74156fad069a55b5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/checkpoints/llama130m_muon/manifest.json",
+        "sha256": "e977d1b4c7757d006b315788fc8937661919a679dfdabf94210e9c5d6e2e5325",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/checkpoints/llama130m_muon/step-00002000/manifest.json",
+        "sha256": "343ddcf1f0aca84e20244bc27d667eb83f5879ce7d1d31a401f2446cb882f924",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/checkpoints/llama130m_muon/step-00003000/manifest.json",
+        "sha256": "d281605d56c4bdf579304fa8a3c11824aaad72f578da514123196d217bd2b27a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/checkpoints/llama130m_muon/step-00004000/manifest.json",
+        "sha256": "e977d1b4c7757d006b315788fc8937661919a679dfdabf94210e9c5d6e2e5325",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/environment-command.json",
+        "sha256": "2e2bf70951d4ee71bda7414d65f4458e173b16a1015ac58ad04613b2b15719fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/process.json",
+        "sha256": "eae52520b7648e2593eb0d3ea87c0c6a318efaf599ad0b4ef094bf7a7456e32b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/quality/llama130m_muon/all_results.json",
+        "sha256": "95ad67de9f09d6652333d322f658d54c78a64ffd8fbe8a30343e7753604af2d7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/quality/llama130m_muon.process/6506042e347d4714a104db6a6d3148ce.stderr.log",
+        "sha256": "221c8474a1f3dd38f8a7a34d1d6b41dd505a44e1c6d08b23abb9c956ae1c10ef",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/quality/llama130m_muon.process/6506042e347d4714a104db6a6d3148ce.stdout.log",
+        "sha256": "e8d5d357c3f8e42c0d0daa1a1db8199171b5dfa54fe1e335b671c323378e6c90",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/quality-result.json",
+        "sha256": "018c5e95b156286529013a84b46bfbb1718d97838becd81e92d264e2910020c5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/runtime-preflight.process/0aa75450c5614b0db2edb4556393ddd6.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/runtime-preflight.process/0aa75450c5614b0db2edb4556393ddd6.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1/training_metrics.jsonl",
+        "sha256": "734c278899dff6523f917f0681c5bc14bc5e4a6d2dedd0edbab943e7f490a4b1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1/artifact_inventory.json",
+        "sha256": "e49cbe37af1a0262a8d0e815442bb3210f47f6b1f1ae76086eeb811da1cda01d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1/diagnostic-result.json",
+        "sha256": "fdebb8e020897a8c14843db06854f2a6ffa628b22b967e27751572cd09986653",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1/records/n024-cuda-check1/execution/experiments/selfcheck.py",
+        "sha256": "3b69c619b834fb134dfb8c38447603d2cd2df0d47a3014ce6340ca86cc098007",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1/records/n024-cuda-check1/scripts/selfcheck.py",
+        "sha256": "3b69c619b834fb134dfb8c38447603d2cd2df0d47a3014ce6340ca86cc098007",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1/records/n024-cuda-check1/stderr.log",
+        "sha256": "2fc7b7de12d2b0fee926caa26310c0b4aaf5e38c7cdc7834fa46afcb83c333d5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1/records/n024-cuda-check1/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1/workspace/experiments/selfcheck.py",
+        "sha256": "3b69c619b834fb134dfb8c38447603d2cd2df0d47a3014ce6340ca86cc098007",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/artifact_inventory.json",
+        "sha256": "ba387503686bf37b72802125d03476e68f4dc21defc77bf061bae9d020dc4983",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/diagnostic-result.json",
+        "sha256": "6c8638140b83df2d41212511446adf15640b7a0e7782e67e8edc95bf7e3d0262",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/execution/experiments/selfcheck.py",
+        "sha256": "e96b02dd433ba0533921c9d44c924f0a6beed408af4d6c69793f160a1c4e8e66",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/execution/results/cuda-check.rank0.json",
+        "sha256": "05f60ff13b5a9544aa8d135a28890484228efa5148a2adf008cf7252d5ee65d9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/execution/results/cuda-check.rank1.json",
+        "sha256": "0e22c991a7affab8bd5bc5f3d24a575d038ddc43bf3de4223bfdf27b701e6a0c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/execution/results/cuda-check.rank2.json",
+        "sha256": "b75bf1a22f293ee4f83770877888cf4df9555cecab5dbb675c07d4c07c05f07a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/execution/results/cuda-check.rank3.json",
+        "sha256": "ee841024701e14cb41809b0850063374e0f88a42652a03214469576f4bf337d9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/results/cuda-check.rank0.json",
+        "sha256": "05f60ff13b5a9544aa8d135a28890484228efa5148a2adf008cf7252d5ee65d9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/results/cuda-check.rank1.json",
+        "sha256": "0e22c991a7affab8bd5bc5f3d24a575d038ddc43bf3de4223bfdf27b701e6a0c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/results/cuda-check.rank2.json",
+        "sha256": "b75bf1a22f293ee4f83770877888cf4df9555cecab5dbb675c07d4c07c05f07a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/results/cuda-check.rank3.json",
+        "sha256": "ee841024701e14cb41809b0850063374e0f88a42652a03214469576f4bf337d9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/scripts/selfcheck.py",
+        "sha256": "e96b02dd433ba0533921c9d44c924f0a6beed408af4d6c69793f160a1c4e8e66",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/stderr.log",
+        "sha256": "1e2127282cfa00437d0b29d8c0079ef8748ff0dbd534f03c313edba18fd4eaa2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/records/n024-cuda-check2/stdout.log",
+        "sha256": "37c9a2124550ecaca56bd30d0d20ad76592a3407d68bfcc87febb97ee290af70",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/workspace/experiments/selfcheck.py",
+        "sha256": "e96b02dd433ba0533921c9d44c924f0a6beed408af4d6c69793f160a1c4e8e66",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/workspace/results/cuda-check.rank0.json",
+        "sha256": "05f60ff13b5a9544aa8d135a28890484228efa5148a2adf008cf7252d5ee65d9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/workspace/results/cuda-check.rank1.json",
+        "sha256": "0e22c991a7affab8bd5bc5f3d24a575d038ddc43bf3de4223bfdf27b701e6a0c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/workspace/results/cuda-check.rank2.json",
+        "sha256": "b75bf1a22f293ee4f83770877888cf4df9555cecab5dbb675c07d4c07c05f07a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2/workspace/results/cuda-check.rank3.json",
+        "sha256": "ee841024701e14cb41809b0850063374e0f88a42652a03214469576f4bf337d9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/artifact_inventory.json",
+        "sha256": "95b0293d4cecba5930c64954c1631ae6f1f891797d6efbe87a0b10d1d330f70d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/diagnostic-result.json",
+        "sha256": "2d6b2b2ed0bce3ac35fe663fa75e0cf9b6b6e08173b71a18896383314615f5b1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/execution/experiments/geometry_probe.py",
+        "sha256": "2777246dad593d42ce6f9fda86e64c97689100a81eea176b14d985fd1cfc6ab9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/execution/experiments/parent_q4.py",
+        "sha256": "24258f8cb1261ca6e4de700ca5cc34aa264cd31286974cf7ec8fd6d9afdd5959",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/execution/results/geometry-0.json",
+        "sha256": "2ee215ec93f2b0d05450e393eeb33fd6993ef7c9a8e862faad1a7d422fa0479e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/execution/results/geometry-1.json",
+        "sha256": "5370853000b1d4d7fa07583a040c4ad2f07ac94f0c04bd408a230a3c64dd3fa8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/execution/results/geometry-2.json",
+        "sha256": "144ccff6bb63417c546fea206815528b2ff3021ce0e91516066a9d4c2920bea0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/execution/results/geometry-3.json",
+        "sha256": "a1aa25cc86caa029d8077eb59e6fff9365c161defb93cb5ecc0efac66c8fa867",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/results/geometry-0.json",
+        "sha256": "2ee215ec93f2b0d05450e393eeb33fd6993ef7c9a8e862faad1a7d422fa0479e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/results/geometry-1.json",
+        "sha256": "5370853000b1d4d7fa07583a040c4ad2f07ac94f0c04bd408a230a3c64dd3fa8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/results/geometry-2.json",
+        "sha256": "144ccff6bb63417c546fea206815528b2ff3021ce0e91516066a9d4c2920bea0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/results/geometry-3.json",
+        "sha256": "a1aa25cc86caa029d8077eb59e6fff9365c161defb93cb5ecc0efac66c8fa867",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/scripts/geometry_probe.py",
+        "sha256": "2777246dad593d42ce6f9fda86e64c97689100a81eea176b14d985fd1cfc6ab9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/scripts/parent_q4.py",
+        "sha256": "24258f8cb1261ca6e4de700ca5cc34aa264cd31286974cf7ec8fd6d9afdd5959",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/stderr.log",
+        "sha256": "c018b09b3ec9e2b6d401276b79baa947e5296cf5b1dbf6d0a965521a4199edd7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/records/n024-geometry-endpoint/stdout.log",
+        "sha256": "b9f6a7f0264f83d81e11dab083e05924c980a143dc6c92174b7899abeda38762",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/workspace/experiments/geometry_probe.py",
+        "sha256": "2777246dad593d42ce6f9fda86e64c97689100a81eea176b14d985fd1cfc6ab9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/workspace/experiments/parent_q4.py",
+        "sha256": "24258f8cb1261ca6e4de700ca5cc34aa264cd31286974cf7ec8fd6d9afdd5959",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/workspace/results/geometry-0.json",
+        "sha256": "2ee215ec93f2b0d05450e393eeb33fd6993ef7c9a8e862faad1a7d422fa0479e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/workspace/results/geometry-1.json",
+        "sha256": "5370853000b1d4d7fa07583a040c4ad2f07ac94f0c04bd408a230a3c64dd3fa8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/workspace/results/geometry-2.json",
+        "sha256": "144ccff6bb63417c546fea206815528b2ff3021ce0e91516066a9d4c2920bea0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint/workspace/results/geometry-3.json",
+        "sha256": "a1aa25cc86caa029d8077eb59e6fff9365c161defb93cb5ecc0efac66c8fa867",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/artifact_inventory.json",
+        "sha256": "07fba955293177310483f79e57f33618596fd559c34c14a22847b225e4e8449d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/diagnostic-result.json",
+        "sha256": "bf4c99436e8330f586260573a692236335d62e99ddc1b5cddaaefb369b053d81",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/execution/experiments/geometry_probe.py",
+        "sha256": "2777246dad593d42ce6f9fda86e64c97689100a81eea176b14d985fd1cfc6ab9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/execution/experiments/parent_q4.py",
+        "sha256": "24258f8cb1261ca6e4de700ca5cc34aa264cd31286974cf7ec8fd6d9afdd5959",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/execution/results/geometry-0.json",
+        "sha256": "0920bf601f328252f0db67a2eb58d27e18ff8d6cb0bdf100fba5e0d472eb05c7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/execution/results/geometry-1.json",
+        "sha256": "c598fbf0b84db4768d313ee416821dbeee273936a6fe6f4f8c267cb49ca2b091",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/execution/results/geometry-2.json",
+        "sha256": "1c64c4897537e2beb493839d308fe8d7e8014d209991d4ec99ca2cd5766dc954",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/execution/results/geometry-3.json",
+        "sha256": "50a4e0cc2c8cde381eec69ed2248ddf09eb7b7e6eded7527d88d9903eb1156bc",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/results/geometry-0.json",
+        "sha256": "0920bf601f328252f0db67a2eb58d27e18ff8d6cb0bdf100fba5e0d472eb05c7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/results/geometry-1.json",
+        "sha256": "c598fbf0b84db4768d313ee416821dbeee273936a6fe6f4f8c267cb49ca2b091",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/results/geometry-2.json",
+        "sha256": "1c64c4897537e2beb493839d308fe8d7e8014d209991d4ec99ca2cd5766dc954",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/results/geometry-3.json",
+        "sha256": "50a4e0cc2c8cde381eec69ed2248ddf09eb7b7e6eded7527d88d9903eb1156bc",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/scripts/geometry_probe.py",
+        "sha256": "2777246dad593d42ce6f9fda86e64c97689100a81eea176b14d985fd1cfc6ab9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/scripts/parent_q4.py",
+        "sha256": "24258f8cb1261ca6e4de700ca5cc34aa264cd31286974cf7ec8fd6d9afdd5959",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/stderr.log",
+        "sha256": "9b58b69d9f3c1656db95c35c903f54ae2e2c2326fe3b1e84118d9454c4e04a3a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/records/n024-geometry-onset/stdout.log",
+        "sha256": "4b63eaa723cb2764cfdf21022442c14c59668674d5fe19e677aac85e88ed0d6b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/workspace/experiments/geometry_probe.py",
+        "sha256": "2777246dad593d42ce6f9fda86e64c97689100a81eea176b14d985fd1cfc6ab9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/workspace/experiments/parent_q4.py",
+        "sha256": "24258f8cb1261ca6e4de700ca5cc34aa264cd31286974cf7ec8fd6d9afdd5959",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/workspace/results/geometry-0.json",
+        "sha256": "0920bf601f328252f0db67a2eb58d27e18ff8d6cb0bdf100fba5e0d472eb05c7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/workspace/results/geometry-1.json",
+        "sha256": "c598fbf0b84db4768d313ee416821dbeee273936a6fe6f4f8c267cb49ca2b091",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/workspace/results/geometry-2.json",
+        "sha256": "1c64c4897537e2beb493839d308fe8d7e8014d209991d4ec99ca2cd5766dc954",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset/workspace/results/geometry-3.json",
+        "sha256": "50a4e0cc2c8cde381eec69ed2248ddf09eb7b7e6eded7527d88d9903eb1156bc",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/artifact_inventory.json",
+        "sha256": "3b1f6d5d94f54ec784702fae4f1f234975f0201d52747d80cfffc0a5d4be1ca1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/checkpoints/llama130m_muon/manifest.json",
+        "sha256": "af85326c700d674755f2b0ce93ab9460acdb0851544f61937c5eddbe4f9d86c0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/checkpoints/llama130m_muon/step-00001000/manifest.json",
+        "sha256": "af85326c700d674755f2b0ce93ab9460acdb0851544f61937c5eddbe4f9d86c0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/environment-command.json",
+        "sha256": "2e2bf70951d4ee71bda7414d65f4458e173b16a1015ac58ad04613b2b15719fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/environment.stderr.log",
+        "sha256": "d0174ff9ff2114c5d73a8eefe743a3b427429e543fd466706c35cd398ea53da2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/process.json",
+        "sha256": "18c8105d2523bc1ef5904ddbd90f63f2c5125ec3820dba0ac3bb898dab9ea2fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/quality/llama130m_muon/all_results.json",
+        "sha256": "e6e49ea232abb3954e5438a31b788a5e9b453084f16abcb3a27448b877814016",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/quality/llama130m_muon.process/a1fb7edcb89046d38f2446ea93d46303.stderr.log",
+        "sha256": "67a55e5037687645d54299bd2a5158c4d349fc5e24512968795ce19333882f26",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/quality/llama130m_muon.process/a1fb7edcb89046d38f2446ea93d46303.stdout.log",
+        "sha256": "5500008ec8a7ffe252dcf3e4ffcd4c6a7fcc5450c67161e8c21f738d945ea1cf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/quality-result.json",
+        "sha256": "8f87acdf9d0d030a1deb3878127a8f2317fa752ba7b45988297a96b0fbee7f4a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/runtime-preflight.process/88a73ad9e3914362bfb55cf1b0bb04af.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/runtime-preflight.process/88a73ad9e3914362bfb55cf1b0bb04af.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1/training_metrics.jsonl",
+        "sha256": "2639aae80deb2de2e83ca702e26595402d1cfa4be62e55905a150261e61bfe1b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/artifact_inventory.json",
+        "sha256": "1e057a2ae69d975db8d54ca8cfbf4a2bb432a72db28c2b5f6f96a10436bb5b49",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/environment-command.json",
+        "sha256": "2e2bf70951d4ee71bda7414d65f4458e173b16a1015ac58ad04613b2b15719fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/runtime-preflight.process/0c256a7cb5f242e190a191bfb43c89a0.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/runtime-preflight.process/0c256a7cb5f242e190a191bfb43c89a0.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "726fe18aa7ef774e1b8a68d311d30b6562a8e1f111f0a1dc4d17dddab5478050",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "86e6506241c0bcb16050e998b0b40edd2702f503eff746598e30d27036be53a5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_bf16.process/6b76ff160fd34dc796f73ef90697559f.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_bf16.process/6b76ff160fd34dc796f73ef90697559f.stdout.log",
+        "sha256": "3667d0f1102124d32e5d565d2933794e3c3e18b431164bfe8ef57a36a2f0aad2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "e1cb6bf559d1a25615b563de6cd25d8ff11c8dbfde6e7696ac33494865515e5e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "3166c40c6f0643ef525396af223dc7671e1c6d51a828bf2d256e6d744ac89300",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "ec5404539c51a3a1c08478f6c07cf21a795d152563fac30d6932f0af6be46a96",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_fp32.process/e30cb4ece8ab450aa9bc4a961701a46f.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_fp32.process/e30cb4ece8ab450aa9bc4a961701a46f.stdout.log",
+        "sha256": "685fa4b564566ee24f8540a42ced5906c6e4c367789a7fc41bb8591139f01da4",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "ed91058ecfd5288b891a421344d64b476675f8fd0937427bc94da1e4ba74337b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "64dd110dc06681713947dfece724596550814b0ee3434405626236c4d9ab9275",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "3096a1a6a446abc3b189dd65fb163b15300d6e45946edbc6878eb42c829920f8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_bf16.process/1749d175e8654d5a88ca46416d00d1a1.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_bf16.process/1749d175e8654d5a88ca46416d00d1a1.stdout.log",
+        "sha256": "e976240a563fa595f6ad3919ce15946d67c8779cce2843032aa791729a805524",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "d62740a3a636dd8973760e344940156c877456be1c64a2f5c90ea9d1e796a245",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "e3f80ffb22cee2bdca499cf9536e9f4b5d790731308cfe76b7a4b252848b0654",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "df940abeb576a235d4e577153f89fcdea55c5e05bcc0625cb30972cde6226e0b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_fp32.process/413b07f41a924af586cf7c137ecb5806.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_fp32.process/413b07f41a924af586cf7c137ecb5806.stdout.log",
+        "sha256": "753d9339405ff1bbe104485a3b7ac676a4c881e8bfc4de65e694f2161f33c98d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "1b2d1ea52236f9503b1adac93e7717945e74d450b0f0dc2051b37de038c3bb93",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/evaluation_context.json",
+        "sha256": "b844db591188ba883f33909e8903c73b1994d54ce9d4c81893a9431f0208d92a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/gpu_resources.json",
+        "sha256": "6952894513b326a75281a1026a226ae304b8bb8b2abc30a24141903246290eb6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/gpu_resources.jsonl",
+        "sha256": "04b26b73262c3cce5711ed29913699deb9331ac404e76ecb6c02052aae36ebcd",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing/source_identity.json",
+        "sha256": "981540764ba8739a68ea4657d66aac21fd1637992adbcf6ff8186f90cb04b3ad",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1/timing-result.json",
+        "sha256": "62c47b085745aad5c5a18119201035bae91f3e11638085d7c116dcfd976af02d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "bd74a2b34d0d1084ea32d9c8a4abf2fad6cf55e347b193211285adbf6261227e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "f8be7a0f4f3fd5dccd441afdfdfa73d469a4e416c7d704af48399bdeea13ac9d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process/0ba68c844eb149668ad8ecab96da1737.stderr.log",
+        "sha256": "9f268d10ea9bb5865d55b4a287f7e8a9adf859b1c563afa4a870e847b3cc120c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process/0ba68c844eb149668ad8ecab96da1737.stdout.log",
+        "sha256": "5cea0e83fd6eba13b04445c25cf3cb0929170ecbc3364a1fc4ed35775a28c8d6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "dfe93643940fe80caa466b8b3ab5a057db0c931716c0d8487bcb9f33e29faf6e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "982942452327038a84af5e4d6ba78e2925b7be9e23c410554961fe6fbeb07559",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "525d34958f8763debf6d64654bd091d4a1fedb975187c22756385fd27cede7fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process/c71e8997539d4ed6bbfdd612980e2a32.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process/c71e8997539d4ed6bbfdd612980e2a32.stdout.log",
+        "sha256": "62e7e1c68ce8acbec97ed6e08ebb718c4d31c618dc12c029cc13caa3f1612fa5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "fcc5bb4dd33d6e487cec13db833a88a378b23007516b131da806b32341266e43",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "92869a7a7d4570ac304cee67b2bea2f3d85a00e2f95aeb3dfa22495c6f4723d7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "58978e367ab14ef4bd8eca2c2bc67ed64a67f877f100e0d67df445d13c7a81c5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process/687dfbed1ecc4054848fe22ea6da226e.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process/687dfbed1ecc4054848fe22ea6da226e.stdout.log",
+        "sha256": "622bffb378ee6cd9c667f07e466e813ed44a2ff223b13cc9cb646f2f4234cfb8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "62b361a57f8c259001785a15440ec923ce48bab5b42ea563edf4f2eb27227506",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "ebe64f64608d5d598a41a250a0423a567bb0eb68ad28aabe257696d9ae7f9197",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "564156002645d14786ba3820a27291cf41456d9c6d7adac1726b79bc83201acb",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process/9796522f9a22420db5bdbdc2236cce24.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process/9796522f9a22420db5bdbdc2236cce24.stdout.log",
+        "sha256": "3066c7226c4d2e1b74b3db29a7553a15b84c9af0497221561b84bdc16f74020a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "4c85b7ca7998a7e4ee143e196a81602b36aff900c06a894de62d835f307beb30",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/evaluation_context.json",
+        "sha256": "613d05c5e089201ffaadc7df1cc6c5210cc6da3f35e7bd8446907f9ea534ee57",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.json",
+        "sha256": "10e2c0a4f296f2815a4e66f74a4e2ecc62c59522df09c87d5de8deeb61e4a356",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.jsonl",
+        "sha256": "23e443c323dad64b6c8cb4b0e42b750684d921ca6b81f3f5d154dc7ce8d06f89",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/source_identity.json",
+        "sha256": "8d1962dca457e97dc67414579050a57c577093c297458e385b3ba1b6951542ce",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "bd74a2b34d0d1084ea32d9c8a4abf2fad6cf55e347b193211285adbf6261227e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "f8be7a0f4f3fd5dccd441afdfdfa73d469a4e416c7d704af48399bdeea13ac9d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process/0ba68c844eb149668ad8ecab96da1737.stderr.log",
+        "sha256": "9f268d10ea9bb5865d55b4a287f7e8a9adf859b1c563afa4a870e847b3cc120c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process/0ba68c844eb149668ad8ecab96da1737.stdout.log",
+        "sha256": "5cea0e83fd6eba13b04445c25cf3cb0929170ecbc3364a1fc4ed35775a28c8d6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "dfe93643940fe80caa466b8b3ab5a057db0c931716c0d8487bcb9f33e29faf6e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "982942452327038a84af5e4d6ba78e2925b7be9e23c410554961fe6fbeb07559",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "525d34958f8763debf6d64654bd091d4a1fedb975187c22756385fd27cede7fe",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process/c71e8997539d4ed6bbfdd612980e2a32.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process/c71e8997539d4ed6bbfdd612980e2a32.stdout.log",
+        "sha256": "62e7e1c68ce8acbec97ed6e08ebb718c4d31c618dc12c029cc13caa3f1612fa5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "fcc5bb4dd33d6e487cec13db833a88a378b23007516b131da806b32341266e43",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "92869a7a7d4570ac304cee67b2bea2f3d85a00e2f95aeb3dfa22495c6f4723d7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "58978e367ab14ef4bd8eca2c2bc67ed64a67f877f100e0d67df445d13c7a81c5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process/687dfbed1ecc4054848fe22ea6da226e.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process/687dfbed1ecc4054848fe22ea6da226e.stdout.log",
+        "sha256": "622bffb378ee6cd9c667f07e466e813ed44a2ff223b13cc9cb646f2f4234cfb8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "62b361a57f8c259001785a15440ec923ce48bab5b42ea563edf4f2eb27227506",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "ebe64f64608d5d598a41a250a0423a567bb0eb68ad28aabe257696d9ae7f9197",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "564156002645d14786ba3820a27291cf41456d9c6d7adac1726b79bc83201acb",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process/9796522f9a22420db5bdbdc2236cce24.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process/9796522f9a22420db5bdbdc2236cce24.stdout.log",
+        "sha256": "3066c7226c4d2e1b74b3db29a7553a15b84c9af0497221561b84bdc16f74020a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "4c85b7ca7998a7e4ee143e196a81602b36aff900c06a894de62d835f307beb30",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/evaluation_context.json",
+        "sha256": "613d05c5e089201ffaadc7df1cc6c5210cc6da3f35e7bd8446907f9ea534ee57",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.json",
+        "sha256": "10e2c0a4f296f2815a4e66f74a4e2ecc62c59522df09c87d5de8deeb61e4a356",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.jsonl",
+        "sha256": "23e443c323dad64b6c8cb4b0e42b750684d921ca6b81f3f5d154dc7ce8d06f89",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N021/engineering_analysis_v1.json",
+        "sha256": "1db9957535451dd606d1ca680b1ee0f864f81071ffca3773433d79d7f088f424",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N021/engineering_analysis_v1.md",
+        "sha256": "e6ea9c4e94c723efce13d0c984170d405c66f5e41f5c62e84cd039eefef7ce70",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N021/research_analysis_v1.json",
+        "sha256": "3782d1e1cc032343f988e204475913c86bf217a6ee8fb2bd61344cb9e77a130a",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N021/research_analysis_v1.md",
+        "sha256": "2888774dea32ae360d1808c024d30d72c3ea90c493b2db36a5bc67e752c791fe",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N024/research.json",
+        "sha256": "9328504035328a523ac4323bc7848c51dda71003b4e14f822f27bc8f7e504c0c",
+        "status": "present"
+      }
+    ],
+    "mode": "engineering",
+    "node_id": "N024",
+    "research_sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+    "spec_sha256": "4857f7013cd22f75c0f67b8ce1eb7415d89e0d75a72777076d4cee6e471c2113"
+  },
+  "evidence_manifest_hash": "ef59d2287d47430638d976645d66528cddfcc28704f03652474a92d48b871cf7",
+  "evidence_paths": [
+    "evidence/diagnostics/N024-engineer-E0022/attachments/n024-e-decoder-reflection",
+    "evidence/diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost",
+    "evidence/diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost",
+    "evidence/diagnostics/N024-research-N024/attachments/n024-cpu-checks",
+    "evidence/diagnostics/N024-research-N024/attachments/n024-locked-geometry",
+    "evidence/diagnostics/N024-research-N024/attachments/n024-synthetic-geometry",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-0e5a0e5ace80d1d1a873c7b4d36a213f",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-25727d275d76b603f381cea4d49d97aa",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/final-d4e985e3570eaa86535bc86bea413cfa",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-complete1",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check1",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-cuda-check2",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-endpoint",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-geometry-onset",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-prefix1",
+    "evidence/eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_bf16.process",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r1-350m_adamw_fp32.process",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_bf16.process",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/efficiency/r2-350m_adamw_fp32.process",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/evaluation_context.json",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.json",
+    "evidence/eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/gpu_resources.jsonl",
+    "evidence/evaluation.md",
+    "evidence/notes/nodes/N021/engineering_analysis_v1.json",
+    "evidence/notes/nodes/N021/engineering_analysis_v1.md",
+    "evidence/notes/nodes/N021/research_analysis_v1.json",
+    "evidence/notes/nodes/N021/research_analysis_v1.md",
+    "evidence/notes/nodes/N024/research.json",
+    "evidence/spec.md"
+  ],
+  "findings": [
+    "Claim recovered active, fixed anchor a8c72f04ac1e59d1a450123a99a46afef7997eb5, selected_iteration1 in nodes/N024/research.json, limits4 successful/10 total. Clean initial Worktree at anchor, no prior Engineering Attempts or unpublished finish. Runtime compatibility patch already committed in inherited source; git apply --reverse --check .codex/notes/toolkit/references/reused_root_runtime_compatibility.patch passed before GPU work and at final source. No runtime-support algorithmic credit; recipes, seeds, compressor and optimizer semantics preserved.",
+    "Only formal Attempt: request n024-e-timing1, candidate e4199e86fe20e82c280ae007e99fb3c342d0a90e, grader009a731029fe4c6a972a997c76053703, terminal improved, score1.627751551551622. Evidence attempts/e4199e86fe20e82c280ae007e99fb3c342d0a90e.json and eval_logs/e4199e86fe20e82c280ae007e99fb3c342d0a90e/009a731029fe4c6a972a997c76053703/evaluation_context.json. No formal failure, infrastructure retry or regression in this claim; anchor Research regressed status remains recorded.",
+    "Formal BF16 mean0.1118465549935354s, relative spread0.03655263907360681; FP32 mean0.1202739132149145s, spread0.005315013407404316. Research means0.11525937682192307/0.12204825367894954s and spreads0.009758438365536684/0.003633572085528723. Observed reductions2.961%/1.454%, score+2.260%. Contract50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304, performance_eligible=true, period1,400 measured updates and400 compressed events/rank/cell, two repetitions/dtype, Llama350M AdamW batch1. Candidate uses four RTX4090 GPUs and is comparable to dense baseline; Research anchor used a different GPU group/topology. This limits anchor-vs-engineering causal comparison despite the host improved label.",
+    "Managed diagnostic n024-e-global-check-cost, committed db7efbc0e501ef7302938b46ecc0b1e32fa62e4c, exit0,10.217s, four GPUs. Record diagnostics/N024-engineer-E0022/records/n024-e-global-check-cost/record.json and results/probe-{0,1,2,3}.json. All ranks pass784 byte-exact comparisons against Research: unchanged packet bytes, FP32 EF, decoder outputs, hook gradients and AdamW parameters across seven-step sequences with two dense-prefix steps and compression. Counters, payload and event lists match. Both dtypes, nine lengths1..1048577, zeros, equal-magnitude ties, subnormals,1e20 outliers and random values included. Additional arithmetic-only worlds1/2/3/4/8 and six scales0..2^100 included. Actual collectives world4 only.",
+    "Paired alternating12-sample CUDA-event decoder medians in n024-e-global-check-cost at350M coordinates: BF16 anchor2.131456-2.137600ms, candidate1.676288-1.691616ms; FP32 anchor2.341376-2.510848ms, candidate2.257408-2.421760ms.33.55M results retained too. Proposed mechanism is reduced serialization of varying support-table indices in constant memory; no assembly/counter measurement proves that specific cause. Lookup contents, index and arithmetic unchanged. Local savings smaller than formal mean difference, so they do not explain all of it. Do not add isolated durations into formal step time.",
+    "Managed diagnostic n024-e-split2-check-cost, committed c4bb520 (full fixed SHA in record), exit0,9.829s. Record diagnostics/N024-engineer-E0022/records/n024-e-split2-check-cost/record.json, results/split2-{0,1,2,3}.json. Same784 checks/rank pass against global split-four. At350M coordinates BF16 split-four1.678336-1.686992ms versus split-two1.954816-1.965568ms; FP32 split-four2.312192-2.408944ms versus split-two2.243584-2.321920ms. Reject split-two because BF16 penalty exceeds small FP32 benefit. No formal slot spent. These paired results were on the other four-GPU group; compare within each record, not across diagnostics. Results directory may retain probe-*.json from previous run; those are not split2 execution outputs.",
+    "Final restored HEAD1163f2c has comm_hooks/sparse_q4_hook.py identical to measured e4199e86fe20e82c280ae007e99fb3c342d0a90e; only submission rationale differs. Preferred scored candidate remains e4199e86fe20e82c280ae007e99fb3c342d0a90e. Final autoresearch preflight passed metadata, ownership, protocol assets, resources, static entry and CPU namespace checks; reverse runtime patch and git diff --check pass, clean Worktree. Persistent reflection and preflight: diagnostics/N024-engineer-E0022/attachments/n024-e-decoder-reflection/decoder-reflection.md and final-preflight.json. Reflection skill lint passed. Attachment identifies uploader interpretation/content, not host-certified execution; managed records supply actual GPU execution.",
+    "Stopping uses1/4 successful and1/10 total formal capacity,2/10 successful and2/20 total diagnostic capacity; both diagnostics terminal, no failures/retries/resets. The targeted lookup has bounded exact validation and local benefit, while tested output-parallelism alternative regresses BF16. Prior N021 Engineering analysis reports failed tree-packing and single-output alternatives, reducing support for repeating those. No remaining material low-risk decoder opportunity is supported by current evidence. Further encoder/transport/buffer/overlap work needs representative full-model timeline and lifetime attribution first; speculative redesign is not justified merely to consume capacity. Remaining costs are implementation or mixed/unattributed costs, not proven intrinsic algorithmic lower bounds."
+  ],
+  "limitations": [
+    "Quality inherited (provisional) from fixed Research anchor, not remeasured. Finite exact synthetic differentials cannot prove arbitrary-input or long-trajectory preservation. No new quality gate evidence or universal equality claim. Independent Research Analysis publication remains required for Node inheritance.",
+    "Formal anchor hardware differs; candidate BF16 relative spread3.655% exceeds observed2.961% mean reduction. Only two repetitions per dtype. No matched-hardware repeated anchor full-step execution or causal statistical speedup proof. Local paired decoder improvement is firmer than the full-step attribution.",
+    "Synthetic codec measurements represent large payload scale but omit real model bucket distribution, data/H2D/optimizer critical paths and stream overlap. Large decode microbenchmarks repeat the local packet across ranks; correctness probes use actual four-rank gathered distinct messages. No full-model profiler or assembly/occupancy diagnosis; do not generalize measured current costs into algorithmic lower bounds.",
+    "Other world sizes validate arithmetic only, not actual distributed collectives. Tests omit NaN/Inf or malformed packets, all finite extreme combinations, full-model optimizer trajectories, and full checkpoint roundtrips for Engineering source. Checkpoint runtime fixes and encoder/state schema unchanged; no full repository test suite run.",
+    "Only one formal candidate measured. Diagnostic split-two variant rejected without scoring; final restored HEAD is not a new measured substitute. No candidates or summary changes after finish. Remaining overlap/encoder opportunities unresolved rather than ruled out.",
+    "Quality is inherited (provisional) from Research SHA a8c72f04ac1e59d1a450123a99a46afef7997eb5; it was not remeasured."
+  ],
+  "mode": "engineering",
+  "node_id": "N024",
+  "research_sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "summary": "N024 Engineering completed against selected Research iteration1/a8c72f04ac1e59d1a450123a99a46afef7997eb5. Retain measured candidate e4199e86fe20e82c280ae007e99fb3c342d0a90e: move the unchanged 1820-entry combinatorial support table from constant to read-only global device memory, preserving the four-coordinate decoder layout. Paired synthetic decoder cost improves, especially BF16. Formal score1.6277515516 versus Research1.5917733384, with means111.846555/120.273913ms BF16/FP32 versus115.259377/122.048254ms. Full-step attribution remains uncertain because Research ran on a different GPU group and candidate BF16 spread is3.655%. Quality inherited (provisional). Reject split-two layout after exact checks and BF16 regression. Stop after bounded target validation and alternative screening, not because of the highest score alone."
+}

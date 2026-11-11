@@ -1,0 +1,10 @@
+{
+  "type": "coral",
+  "subtype": "prompt",
+  "source": "workflow",
+  "agent_id": "research-N012",
+  "prompt": "Start the host-bound `research` assignment for Node `N012`.\n\nRead `AGENTS.md` and `.codex/roles/research-N012.md` for the objective, inputs, available operations and deliverables. Continue from the existing Node record and Worktree; choose the experiment or optimization approach yourself.\n\nUse `autoresearch research status --node N012` for saved jobs/results. Reconnect after a disconnected wait with `autoresearch research wait --node N012 --request-id <saved-id>` to retrieve the existing execution.\n\n- Do not repeat completed steps, switch Node or reset budgets.\n\nHost feedback for this assignment:\nHost runtime compatibility: reused baseline code predates two runtime-only fixes. Before running new managed training/timing, incorporate the applicable changes from notes/toolkit/references/reused_root_runtime_compatibility.patch into your candidate and commit. They normalize checkpoint JSON config comparison and tolerate Git-less timing archives; preserve compressor/optimizer semantics, seeds, training and timing recipes. The patch is runtime support, not an algorithmic contribution. All normal constraints apply.\n",
+  "timestamp": "2026-10-28T19:02:12.084261+00:00",
+  "task_name": "GreedyLoRE v5 fresh Root analysis and engineering",
+  "task_description": "Improve the pinned GreedyLoRE seed while preserving the fixed quality gate\nand optimizing the fixed four-GPU efficiency protocol. Formal evaluation is\ncontrolled by taskdata/eval_contract.yaml and published only through trusted\ntask-specific commands.\n"
+}

@@ -1,0 +1,14 @@
+{
+  "source_commit": "432b9c4a16e773e6811286eb91dfbbf3fa2f1598",
+  "manager_pid": 2974882,
+  "manager_unchanged": true,
+  "updated_files": [
+    "run/.coral/public/notes/toolkit/workflow_rules.md",
+    "run/.coral/public/notes/toolkit/references/evaluation_tasks.md",
+    "run/.coral/public/notes/toolkit/README.md",
+    "run/.coral/public/roles/research-N001.md",
+    "run/agents/research-N001/AGENTS.md"
+  ],
+  "live_startup_cache": "Existing manager keeps compiled startup wording until restart.",
+  "updated_at": "2026-10-27T15:18:22.355919+00:00"
+}

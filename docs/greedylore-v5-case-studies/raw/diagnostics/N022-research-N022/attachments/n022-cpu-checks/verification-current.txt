@@ -1,0 +1,11 @@
+N022 candidate a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a.
+Commands actually executed in this assignment:
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m torch.distributed.run --standalone --nproc-per-node=2 /tmp/research-N022/selfcheck.py : exit0,154checks/rank.
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m torch.distributed.run --standalone --nproc-per-node=4 /tmp/research-N022/selfcheck.py : exit0,154checks/rank.
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python /tmp/research-N022/integration_check.py : exit0, exact disk-checkpoint next update including predictor/EF.
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m unittest tests.test_subspace_table_iv tests.test_table_v_timing tests.test_cifar_ddp -q : exit0,20tests.
+git diff --check : exit0.
+git apply --reverse --check .codex/notes/toolkit/references/reused_root_runtime_compatibility.patch : exit0; required fixes inherited from2028831.
+autoresearch preflight --sha a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a : passed metadata,ownership,protocol_assets,resources,static entry and CPU namespace; protected contract hash50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304, protocol staged-v2. This resolves the shell's unexposed taskdata YAML without altering contract.
+Initial cpu2 harness failure: asserted every perfect-prediction block must select mode1, but a one-coordinate tail is already exactly representable by raw codec and correctly ties to mode0. Fixed this assertion and a separately noticed dense comparator alias by cloning; no candidate code change. Original script and failure log retained in n022-initial-harness archive. Later removal of unused single-rank CUDA-loop gather in selfcheck has no CPU effect. CPU4 ran the final archived script.
+Scope: small synthetic CPU checks, not CUDA/full-model/long training. Local SSE guard is not global-error or learning guarantee. Legacy Oct23-27 files under /tmp/research-N022 predate this assignment and are excluded from all execution/evidence.

@@ -1,0 +1,51 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "34f3d8f422572ae29cb4888de309c4f28cc670a954b8cdce556ea79c61eb7e45",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N026/research.json",
+    "code/14fdccb70a391d43e3a32cc796ed1e1fef86ccbd/comm_hooks/recycled_sketch_hook.py",
+    "code/14fdccb70a391d43e3a32cc796ed1e1fef86ccbd/pytorch-cifar/train_ddp.py",
+    "eval_logs/14fdccb70a391d43e3a32cc796ed1e1fef86ccbd/n026-geometry3/records/n026-geometry3/results/geometry.json",
+    "eval_logs/14fdccb70a391d43e3a32cc796ed1e1fef86ccbd/final-f37e2963beef1286541a2a57a627fdc5/timing-result.json",
+    "diagnostics/N026-research-v1/records/n026-analyzer-confirm-01/results/confirm.json",
+    "diagnostics/N026-research-v1/records/n026-analyzer-support-01/results/support.json",
+    "diagnostics/N026-research-v1/records/n026-analyzer-routing-01/results/routing.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "Restore identical early and endpoint language states, including optimizer, EF, basis, bucket layout and exact training-stream position. Compare native recycling with selector-discard controls over several complete 16-step cycles, letting each branch maintain its own correct residual and optimizer history. Lock separate probe batches and include a repeat branch. Measure persistence or reversal of task-loss differences alongside reconstruction and actual increments; interpret this as bounded causal continuation, not full-training superiority.",
+      "id": "Q1",
+      "importance": "The integrated language runs pass, but same-state probes show mixed loss effects and refute the simple checkpoint-age explanation. Distinguishing sustained benefit from candidate-history conditioning would change whether recycling itself deserves credit for practical quality. Sources: evidence/notes/nodes/N026/research.json; diagnostics/N026-research-v1/records/n026-analyzer-confirm-01/results/confirm.json.",
+      "question": "Does recycling’s reconstruction advantage produce a persistent task-loss benefit once residual, support and optimizer histories evolve independently?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "The failed vision component executed legacy rank-4, gap-16 subspace compression. It cannot reject recycled-sketch vision applicability, although the submitted system fails the required gate. Source: diagnostics/N026-research-v1/records/n026-analyzer-routing-01/results/routing.json.",
+    "Independent execution of the locked confirmation plan reverses three of four exploratory loss signs while retaining the reconstruction benefit. The early-help/late-harm explanation is weakened; fidelity and immediate learning remain distinct. Source: diagnostics/N026-research-v1/records/n026-analyzer-confirm-01/results/confirm.json.",
+    "Exact global support reveals a substantial reconstruction gap, but choosing remaining-error rather than total energy adds little geometric benefit at these states. Mixed optimizer-loss responses persist even under stronger support interventions. Source: diagnostics/N026-research-v1/records/n026-analyzer-support-01/results/support.json.",
+    "Language quality and complete-cycle timing establish a useful bounded operating point, while isolated recycling causality and intended vision transfer remain unresolved. Sources: evidence/notes/nodes/N026/research.json; evidence/eval_logs/14fdccb70a391d43e3a32cc796ed1e1fef86ccbd/final-f37e2963beef1286541a2a57a627fdc5/timing-result.json; diagnostics/N026-research-v1/records/n026-analyzer-routing-01/results/routing.json."
+  ],
+  "node_id": "N026",
+  "practical_verdict": "partially_solved",
+  "problem_ref": null,
+  "question": "Can recycling globally reduced selector sketches into dense current-step projections make coordinated block sparsification preserve quality at useful four-GPU cost?",
+  "research_sha": "14fdccb70a391d43e3a32cc796ed1e1fef86ccbd",
+  "sources": {
+    "engineering_analysis": null,
+    "research_analysis": {
+      "document_sha256": "772480e1854b235600447bd83e4f5170842e5943830bc75063c88d6b3a256bf5",
+      "path": "nodes/N026/research_analysis_v1.md",
+      "record_path": "nodes/N026/research_analysis_v1.json",
+      "sha256": "11c7d775f25be08eb6dddc0b94dcfde8133db2802caa1f858addf6642291d753"
+    },
+    "spec": {
+      "path": "nodes/N026/spec.md",
+      "sha256": "cca408e752a5c14bb9a666118851f2641ab7e4cbccf8ec804dc01254fb56bab6"
+    }
+  },
+  "version": 1
+}

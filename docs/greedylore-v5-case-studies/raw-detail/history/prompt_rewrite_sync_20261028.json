@@ -1,0 +1,310 @@
+{
+  "source_commit": "47f82601c6a4fff2adca8d6ff662370ef644ba29",
+  "previous_commit": "f0d3db727088200df44fba92d1bd4892cf19ec3f",
+  "synced_at": "2026-10-28T09:57:47.294159+00:00",
+  "backup": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/prompt-rewrite-sync-20261028T095747Z",
+  "source_files": [
+    {
+      "path": "coral/agent/dynamic.py",
+      "before": "6d2c7e894959d4425b39b6b2196361907f2513e16ed9bb1a67f869d425473c72",
+      "after": "75d6978b9ba32390eff4ea4c73ed0b34d44c4f2864a14ce3c5d70912cb647f28",
+      "merged_local_changes": false
+    },
+    {
+      "path": "coral/template/coral_md.py",
+      "before": "623fa4e632a1b8556d6575a44583a8753d95b4c5d1f5024466e98301c4e166dd",
+      "after": "ae54a1c94644cee09097e9a4417d22742d3998e1f947cc12dc2a1d165b80159a",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/README.md",
+      "before": null,
+      "after": "044b6b552747d39934a9b23fe201a364c007ab67557b6cf72065b877991ca569",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/astra-analyzer-context-design.md",
+      "before": null,
+      "after": "2ee4d6543a03b5c90521372c810417df0ff055dbfa8b018d75a7dcfd9c03a8a1",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/astra-analyzer-context-review.md",
+      "before": null,
+      "after": "3b291bd8a83c8f9f97b1121c40c9422468721e1929ccfb727106da280c0caca1",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/astra-english-fidelity-review.md",
+      "before": null,
+      "after": "6d423b07d1d309bff218c84643f8bd92f87183851b9e01dc4a5fcd22248bb35f",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/astra-requirements.md",
+      "before": null,
+      "after": "814416159fe66858cc9fa7268c95acf4a912271e350959e4179987c1293f3a62",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/astra-review-final.md",
+      "before": null,
+      "after": "5215e7fabaf1a7376f17fb712cfebea55030d295546076dd4d41638a531d3237",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/astra-review-round1.md",
+      "before": null,
+      "after": "6a95818220e74216ee4b90eaafbd9f1b7848c8d7fa700ecc739a3e716e50dab2",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/drafts/prompts/global_memory_manager.md",
+      "before": null,
+      "after": "aac8ec958f2887188ca9090b146290c48df4d7437fdd716687b21aabdfcc33ea",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/drafts/prompts/research_analysis.md",
+      "before": null,
+      "after": "699acc3679e07d14386a63e9f4c986157053836ef752b85ba44b263152e2f7ef",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/drafts/roles/engineer.md",
+      "before": null,
+      "after": "981a484db1442e292178731ad41c2c6cc1d43b4d036c2ec545c87ec98b38b003",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/drafts/roles/researcher.md",
+      "before": null,
+      "after": "6e61a915b08f2fae37bf5b8b1ab70b4d50070a1bb4eccd3eefa0a4e69758b80f",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/drafts/roles/workflow_rules.md",
+      "before": null,
+      "after": "2f1e8a1152c473f78de985e6e357858c4406f948ff82f216576c787270150bf3",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/drafts/startup.md",
+      "before": null,
+      "after": "106a61d0a556018fa9e069ffe2b77281b5fe48498685a25da5a3e57fbf8205b6",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/implementation-verification.md",
+      "before": null,
+      "after": "c415ff742fd2c76b6d744a24b155c294127da98a09b99e5191e20fc8bb6d7424",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/originals/coral/agent/dynamic.py",
+      "before": null,
+      "after": "6d2c7e894959d4425b39b6b2196361907f2513e16ed9bb1a67f869d425473c72",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/originals/coral/template/coral_md.py",
+      "before": null,
+      "after": "623fa4e632a1b8556d6575a44583a8753d95b4c5d1f5024466e98301c4e166dd",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/prompts/global_memory_manager.md",
+      "before": null,
+      "after": "3b7ccaaa6c634b5f37c3c552880bca231bd7f2342884fc5fcfdc4708b8d3ab1a",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/prompts/research_analysis.md",
+      "before": null,
+      "after": "4e2a1ad69a8e203b99ae9e2c39bcedf3dcc20f9344d520e9c8e6ade49f310a36",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/roles/engineer.md",
+      "before": null,
+      "after": "366914f91c692640882afb1ce433fb3debda5b5b873ddde646599c2ed4e39c52",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/roles/researcher.md",
+      "before": null,
+      "after": "eb8fd3009008b1aaf1e9f5fd6f347389b25e80f1bf819497605d34673014351d",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/roles/workflow_rules.md",
+      "before": null,
+      "after": "57e87221e8f127eded07242baacb7bbfa953b88b46f07393127e240e2b70d2b9",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/revision-notes.md",
+      "before": null,
+      "after": "f5d45a55f4d4a53f4d511869bc4a980c3464ae0a340ee6a6537f52fb33c72ee6",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/source-manifest.json",
+      "before": null,
+      "after": "d7b790510b3f1762aae2521b0c8a0267395e2a3796da814895ddccf9a1ea8326",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/translation-structure.json",
+      "before": null,
+      "after": "d073ca4afc66bee82e3486a1435f1070e1ad91313c72ae58d06d984bec592caf",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/verification.json",
+      "before": null,
+      "after": "f4d93f46d9bdd1e98ae04f45d208db4822c3721bff217d687a281667094c39b2",
+      "merged_local_changes": false
+    },
+    {
+      "path": "docs/prompt-rewrite-20261028/writing-rules.md",
+      "before": null,
+      "after": "472cfe0b812fa598be3c6aa6450f7a522bc0103e2a991ceced267d549660aa21",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis.py",
+      "before": "99b834d9952cd92d99d3711a53f5a78270467da82c7a0cd1cd9dbb8bfd84ec0f",
+      "after": "61ceedafcded8561452bbe8774ffcba2c578932a4b1d69a913118b90092e6c5b",
+      "merged_local_changes": true
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis_context.py",
+      "before": null,
+      "after": "5614a95cffd81ea8300e28871e778a00becb4493d394c950efa8978c225145a8",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis_sources.py",
+      "before": "6bec5e542b56df2d1d470130952f7ef605a9c4985011d956f1adea24f7c81c9e",
+      "after": "b0271e5731d7f6c9a61d9ab47ffa5b317992b78faf71ed23b7355a44d3236efd",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/memory.py",
+      "before": "15330798d3007c503f2938d5592f2bfca7c3b30707b2c7c619149dcd05d06675",
+      "after": "7676ef09a8328599ab870dbda06ae4ad65dad1956b1e427023171f463ea252b6",
+      "merged_local_changes": true
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/prompts/global_memory_manager.md",
+      "before": "3b7ccaaa6c634b5f37c3c552880bca231bd7f2342884fc5fcfdc4708b8d3ab1a",
+      "after": "389581b6bc22b7aa74e52a40e362477255e9172f88fb3f4a2a94129aaf90c20e",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/prompts/research_analysis.md",
+      "before": "4e2a1ad69a8e203b99ae9e2c39bcedf3dcc20f9344d520e9c8e6ade49f310a36",
+      "after": "b81e49af8b653e941574577e408d5cc845a5a9cd61edd65d28b6c786687a2fcc",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/roles/engineer.md",
+      "before": "366914f91c692640882afb1ce433fb3debda5b5b873ddde646599c2ed4e39c52",
+      "after": "34fee9807a4270ce9da1b87953a2a57d5436076caef7f0ac2d9437ca391d1fc6",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/roles/researcher.md",
+      "before": "f4153eda8a93b62743e33eebf9fa2def5d67d7816974238fdfb0e4419640e439",
+      "after": "b54490027fda93f9faed3d666d821ecb2f3240e7f146117530112d71a01b61b8",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/roles/workflow_rules.md",
+      "before": "57e87221e8f127eded07242baacb7bbfa953b88b46f07393127e240e2b70d2b9",
+      "after": "08ff1b4d503c36f0a0febd37938c7b6d56f339b8a70214eaec5747379b3a0fbd",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/tests/staged_simulation_support.py",
+      "before": "c3dcc5b2469e95b7a173392f370f286778020007075a7803198eaf1020383fbb",
+      "after": "b7be27679f76b252e2fe9a4e0b7308e93663af2c69079f73124a93fedf38cec2",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/tests/test_analysis_recovery.py",
+      "before": "7dabb99a66f94472f5156478722af7ea7245463b7ad2a42fb71823ba3d5d31b8",
+      "after": "52d7b46302fc7ea109a01b6bd39115fadce7b5748737421e7ea537e04b25196e",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/tests/test_analyzer_public_context.py",
+      "before": null,
+      "after": "b0ea58810add694e09568b29aea66166a5f32b57c23abb703c89558e7e6f8206",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/tests/test_handoff_assets.py",
+      "before": "bc4a46da5578e8e995829fd7efdbaa51a29808a855957611a0af7145a41c771f",
+      "after": "235e49d0db724077fc896903f520b4eb6f431069ae3d6cfcaf2b528483493225",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/tests/test_handover_evidence.py",
+      "before": "eb09980fd9ff6ad41b96201e096ca8cbdd425420af566e3fcc012bdb6c793196",
+      "after": "7bd1c21b7433674eb4ffe262d88911a81132a7806cf75f7633eefd0a61e39877",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tasks/greedylore_autoresearch/tests/test_origin_registration.py",
+      "before": "d9b7eab86fd316e441672b7da9af8432d55b2732d17544352f2cee6a2234aa3f",
+      "after": "8559706cd24516a4e6aa923bd1800ed03314123b133d78a1c43433adb8dff8fa",
+      "merged_local_changes": false
+    },
+    {
+      "path": "tests/test_dynamic_agents.py",
+      "before": "c9b120a07a96cc6e5770770198530f169c81e0d9799c46cf3e36b074a040ec2d",
+      "after": "cbbe02206eb99723cc0a121a068e6791f7ddd1f55aa002017cf3294d72f9ee6f",
+      "merged_local_changes": false
+    }
+  ],
+  "delivered": [
+    "run/.coral/public/roles/engineer-E0001.md",
+    "run/.coral/public/roles/engineer-E0002.md",
+    "run/.coral/public/roles/engineer-E0003.md",
+    "run/.coral/public/roles/engineer-E0004.md",
+    "run/.coral/public/roles/engineer-E0005.md",
+    "run/.coral/public/roles/engineer-E0006.md",
+    "run/.coral/public/roles/engineer-E0007.md",
+    "run/.coral/public/roles/engineer-E0008.md",
+    "run/.coral/public/roles/research-N001.md",
+    "run/.coral/public/roles/research-N002.md",
+    "run/.coral/public/roles/research-N003.md",
+    "run/.coral/public/roles/research-N004.md",
+    "run/.coral/public/roles/research-N005.md",
+    "run/.coral/public/roles/research-N006.md",
+    "run/.coral/public/roles/research-N007.md",
+    "run/.coral/public/roles/research-N008.md",
+    "run/.coral/public/roles/research-N009.md",
+    "run/.coral/public/notes/toolkit/workflow_rules.md"
+  ],
+  "protected_unchanged": 42,
+  "local_runtime_patch_preserved": true,
+  "processes_restarted": false,
+  "live_startup_cache": "Running manager retains compiled startup functions; active sessions retain existing context.",
+  "generated_instructions_updated": [
+    "run/agents/research-N009/AGENTS.md"
+  ],
+  "target_regression": "246 passed in 12.17s; includes preserved v5 Memory model configuration tests.",
+  "verification": {
+    "actual_import_root": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source",
+    "new_analyzer_context_loaded": true,
+    "english_prompts_and_delivery_hashes_verified": true,
+    "v5_model_options_preserved": true,
+    "manager_pid_preserved": 941145,
+    "live_manager_alive": true,
+    "new_public_roles_verified": 17,
+    "generated_instructions_match_template": true
+  }
+}

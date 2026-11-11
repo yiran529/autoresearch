@@ -1,0 +1,57 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "4446b1800193956d722c0f292145a6413c70ac455ee4e7d167c0c4b9b21b76cb",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N018/research.json",
+    "notes/nodes/N000/research_analysis_v1.md",
+    "code/d2e2e8681b0d253772f3f11a6d16c434c2e40602/comm_hooks/leader_block_hook.py",
+    "code/d2e2e8681b0d253772f3f11a6d16c434c2e40602/method_policy.py",
+    "eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/n018-geometry/records/n018-geometry/results/geometry.json",
+    "eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/n018-train1-complete/quality-result.json",
+    "eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/final-377fff269b9e3cd628374ebd02f86aa6/final-result.json",
+    "eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/final-17d528962f1469f5a841233ba46427ed/final-result.json",
+    "eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/final-e6160d34aef28b84a72f2e6d5713903a/timing-result.json",
+    "eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/final-e6160d34aef28b84a72f2e6d5713903a/timing/evaluation_context.json",
+    "diagnostics/N018-research-v1/records/7588d5ad2ee448a58f669e90d9ca31e9/record.json",
+    "diagnostics/N018-research-v1/records/7588d5ad2ee448a58f669e90d9ca31e9/results/n018_shadow.json",
+    "diagnostics/N018-research-v1/records/c9ee16e3267746bab56dad100d04447f/record.json",
+    "diagnostics/N018-research-v1/records/63055a3f357d43dd9d439fc0f19e769b/record.json",
+    "diagnostics/N018-research-v1/records/63055a3f357d43dd9d439fc0f19e769b/results/n018_confirm_utf8.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From authentic early and late 60M/AdamW states, compare short matched-stream continuations spanning complete leader cycles using native leader support, ideal global common support, and independent-local support at the same local density. Let EF and optimizer histories evolve independently, retain repeated native controls, and measure later separate-probe loss and actual increments. Persistent oracle benefit would support accumulated selection error; benefit restricted to independent supports despite better common-oracle reconstruction would implicate support synchrony/history. Treat oracle coordination as an uncosted intervention. Source motivating these controls: diagnostics/N018-research-v1/records/63055a3f357d43dd9d439fc0f19e769b/results/n018_confirm_utf8.json.",
+      "id": "Q1",
+      "importance": "The same-density oracle improves immediate loss, while the completed transfer run fails. Distinguishing selection quality from common-support history would determine whether the observed local gap explains the practical failure. Sources: diagnostics/N018-research-v1/records/63055a3f357d43dd9d439fc0f19e769b/results/n018_confirm_utf8.json; evidence/eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/final-377fff269b9e3cd628374ebd02f86aa6/final-result.json.",
+      "question": "Does the leader-selection deficit accumulate into transfer-quality loss, or does synchronized support create harmful histories even when common-support selection is globally informed? Source: diagnostics/N018-research-v1/records/63055a3f357d43dd9d439fc0f19e769b/results/n018_confirm_utf8.json."
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "The previously measured representation deficit has local task-loss consequences: global-oracle selection at unchanged shared density improves all 24 tested leader comparisons on fresh diagnostic probes. This narrows the explanation from shared-support capacity alone to a consequential leader-selection gap, without establishing durable training benefit or an efficient oracle implementation. Source: diagnostics/N018-research-v1/records/63055a3f357d43dd9d439fc0f19e769b/results/n018_confirm_utf8.json.",
+    "The apparent uniform benefit of incoming EF in saved-minibatch replay does not generalize to fresh early-state probes. Suppression helps early and hurts later, while consistently improving raw-dense increment proximity. EF benefit therefore requires phase/provenance qualification, and dense-update fidelity cannot select the better local intervention. Sources: diagnostics/N018-research-v1/records/7588d5ad2ee448a58f669e90d9ca31e9/results/n018_shadow.json; diagnostics/N018-research-v1/records/63055a3f357d43dd9d439fc0f19e769b/results/n018_confirm_utf8.json.",
+    "N018 provides a concrete counterexample to broad quality preservation by this coordinated-support policy: development and vision pass, yet completed language transfer fails substantially despite a separately confirmed standardized timing gain. The result preserves the protocol's measured cost value while rejecting its complete fixed-contract practical claim. Sources: evidence/notes/nodes/N018/research.json; evidence/eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/final-377fff269b9e3cd628374ebd02f86aa6/final-result.json; evidence/eval_logs/d2e2e8681b0d253772f3f11a6d16c434c2e40602/final-e6160d34aef28b84a72f2e6d5713903a/timing-result.json."
+  ],
+  "node_id": "N018",
+  "practical_verdict": "not_solved",
+  "problem_ref": null,
+  "question": "Can leader-coordinated structured magnitude support preserve quality while replacing worker-replicated sparse AllGather with support Broadcast plus value AllReduce?",
+  "research_sha": "d2e2e8681b0d253772f3f11a6d16c434c2e40602",
+  "sources": {
+    "engineering_analysis": null,
+    "research_analysis": {
+      "document_sha256": "72306cf1c25c2e3239ebf8fe4339264218be4a7f236c609deede37e575f9e2b7",
+      "path": "nodes/N018/research_analysis_v1.md",
+      "record_path": "nodes/N018/research_analysis_v1.json",
+      "sha256": "598abce24982fea8d3d26ba902d4a1635ec15e41864b52e058d1b67c63a41b3c"
+    },
+    "spec": {
+      "path": "nodes/N018/spec.md",
+      "sha256": "330127c7af14b43169c76ccdce389a440cd59b414d2acc0e27555b7f82e6fde0"
+    }
+  },
+  "version": 1
+}

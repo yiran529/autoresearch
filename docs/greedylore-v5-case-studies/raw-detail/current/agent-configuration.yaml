@@ -1,0 +1,70 @@
+agents:
+  count: 1
+  runtime: codex
+  model: gpt-6.1-sol
+  gateway:
+    enabled: false
+    port: 4000
+    config: ''
+    api_key: ''
+  warmstart:
+    enabled: false
+  runtime_options: {}
+  isolate_user: ''
+  sandbox:
+    enabled: true
+    provider: srt
+    network: allowlist
+    srt_command:
+    - /home/wyr/.local/lib/coral-engineer-tools/srt/node_modules/.bin/srt
+    allowed_domains:
+    - api.openai.com
+    - chatgpt.com
+    - '*.openai.com'
+    - '*.chatgpt.com'
+    deny_read: []
+    allow_read:
+    - /home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/autoresearch/src
+    - /home/wyr/greedy_lore/.venv
+    - /home/wyr/.local/share/uv/python
+    - /home/wyr/greedy_lore/c4/c4_en/en
+    - /home/wyr/.cache/huggingface/hub/models--t5-base
+    - /home/wyr/ARC-TopK-release/data
+    - /home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.sandbox/codex-cli-home
+    allow_write:
+    - /home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.sandbox/codex-cli-home
+    extra_settings:
+      network:
+        allowAllUnixSockets: true
+  assignments:
+  - runtime: ''
+    model: gpt-6.1-sol
+    count: 1
+    runtime_options:
+      role_file: /home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/roles/researcher.md
+      staged_role_file: /home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/roles/researcher.md
+      model_reasoning_effort: high
+    role: research
+  - runtime: ''
+    model: gpt-6.1-sol
+    count: 1
+    runtime_options:
+      role_file: /home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/coral-source/tasks/greedylore_autoresearch/roles/engineer.md
+      model_reasoning_effort: medium
+    role: engineering
+  dynamic:
+    enabled: true
+    max_researchers: 2
+    max_engineers: 2
+  max_turns: 0
+  timeout: 10800
+  heartbeat_enabled: false
+  heartbeat: []
+  skills: []
+  research: true
+  stagger_seconds: 0
+  restart_burst_threshold: 3
+  restart_burst_window: 30
+  restart_pause_seconds: 300
+  grader_pending_max_age: 176400
+  min_clean_runtime_seconds: 60

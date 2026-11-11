@@ -1,0 +1,57 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n019_precision_probe.py",
+    "--output",
+    "results/n019-precision-01.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/workspace",
+  "diagnostic_id": "N019-research-v1/n019-analyzer-precision-01",
+  "evidence_hash": "b7b18db5383ad3b49e8c6942011008ed172ead5ffadd81b2b310d0dc5ed5bbae",
+  "exit_code": 1,
+  "finished_at": 1793311448.2868254,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N019",
+  "queue_seconds": 278.4467981630005,
+  "reason": "============================================================",
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/records/n019-analyzer-precision-01/record.json",
+  "record_ref": "diagnostics/N019-research-v1/records/n019-analyzer-precision-01/record.json",
+  "request_id": "n019-analyzer-precision-01",
+  "requested_at": 1793311151.2824714,
+  "research_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/records/n019-analyzer-precision-01/results",
+  "runtime_seconds": 18.23837508028373,
+  "started": true,
+  "started_at": 1793311430.0469203,
+  "status": "failed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/records/n019-analyzer-precision-01/stderr.log",
+  "stderr_tail": "5da08f462/nodes/N019/diagnostics/N019-research-v1/workspace/experiments/n019_precision_probe.py\", line 129, in <module>\n[rank3]:     p=argparse.ArgumentParser(); p.add_argument('--output',required=True); main(p.parse_args())\n[rank3]:                                                                            ^^^^^^^^^^^^^^^^^^^^\n[rank3]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/workspace/experiments/n019_precision_probe.py\", line 99, in main\n[rank3]:     model.train(); ddp.zero_grad(set_to_none=True); ddp(**update).loss.backward()\n[rank3]:                                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank3]:   File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_tensor.py\", line 521, in backward\n[rank3]:     torch.autograd.backward(\n[rank3]:   File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/autograd/__init__.py\", line 289, in backward\n[rank3]:     _engine_run_backward(\n[rank3]:   File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/autograd/graph.py\", line 768, in _engine_run_backward\n[rank3]:     return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass\n[rank3]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank3]:   File \"/workspace/code/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/diagnostic_checkpoint.py\", line 119, in recorded_hook\n[rank3]:     raise ValueError('checkpoint DDP bucket layout mismatch; establish matching buckets before restoration')\n[rank3]: ValueError: checkpoint DDP bucket layout mismatch; establish matching buckets before restoration\nW1029 22:04:07.307000 23108940797760 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 67 closing signal SIGTERM\nW1029 22:04:07.308000 23108940797760 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 68 closing signal SIGTERM\nW1029 22:04:07.308000 23108940797760 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 70 closing signal SIGTERM\nE1029 22:04:07.686000 23108940797760 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 2 (pid: 69) of binary: /home/wyr/greedy_lore/.venv/bin/python\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 905, in <module>\n    main()\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 348, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 901, in main\n    run(args)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 892, in run\n    elastic_launch(\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 133, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 264, in launch_agent\n    raise ChildFailedError(\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\nexperiments/n019_precision_probe.py FAILED\n------------------------------------------------------------\nFailures:\n  <NO_OTHER_FAILURES>\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-10-29_22:04:07\n  host      : wqd10nba10g5\n  rank      : 2 (local_rank: 2)\n  exitcode  : 1 (pid: 69)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/records/n019-analyzer-precision-01/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

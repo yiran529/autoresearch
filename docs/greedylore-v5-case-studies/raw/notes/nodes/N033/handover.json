@@ -1,0 +1,61 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "93556ca68ecbb000ec1eb6c77ce19dd25c061bdc0a06a604c1458eb43fefc679",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N033/research.json",
+    "code/2410afc4f56b989b4040e0b9930011dfbf428102/comm_hooks/sparse_q4_hook.py",
+    "code/a14aeb5bce87326fe6f47419415640c964b916f8/comm_hooks/sparse_q4_hook.py",
+    "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-onset3/records/n033-geometry-onset3/results/geometry-onset.json",
+    "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-endpoint3/records/n033-geometry-endpoint3/results/geometry-endpoint.json",
+    "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-guard-endpoint3/records/n033-guard-endpoint3/results/guard-endpoint.json",
+    "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-complete3/quality-result.json",
+    "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-fea1521e5ee13c66620012d1376f9477/quality-result.json",
+    "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-9f18c4913bc80fc82bed1c9a3617a18a/quality-result.json",
+    "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-9f954236bdc51647c23d0a0905102c95/timing-result.json",
+    "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-9f954236bdc51647c23d0a0905102c95/timing/evaluation_context.json",
+    "notes/nodes/N024/research_analysis_v1.md",
+    "diagnostics/N033-research-v1/records/9cdbcddb267f4d31bfa81049c69aee84/record.json",
+    "diagnostics/N033-research-v1/records/b14faf2f2fc04a0d903b1b6fa2662b11/record.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From the shared step-1000 checkpoint, compare short prespecified continuations of guarded, forced-top5 and forced-top4 operations on the exact subsequent training stream at the formal batch size. Restore matching model, optimizer, scheduler, RNG and bucket layout; let each branch retain its own EF and optimizer history. Include an identical-guard repeat and locked separate probe documents. Compare sustained probe-loss ordering alongside compensated-input error, fresh-gradient delivery error and actual stored updates. This distinguishes a learning-relevant fallback from a conditional representation gain that disappears or reverses through history. Source: evidence/eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-onset3/checkpoints/llama130m_muon/step-00001000/manifest.json.",
+      "id": "Q1",
+      "importance": "The guard improves endpoint reconstruction substantially, but historical quality differences are small and mixed, and measured runtime exceeds the historical parent. Resolving whether precision-sensitive fallback improves learning would change the assessment of its practical value. Sources: evidence/eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-guard-endpoint3/records/n033-guard-endpoint3/results/guard-endpoint.json; evidence/notes/nodes/N024/research_analysis_v1.md.",
+      "question": "Does the guard’s conditional fidelity advantage over fixed top5 persist as a learning advantage when EF and optimizer histories evolve independently?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N033 extends the equal-byte investigation from quota pooling to density–precision allocation: approximately 14–17% lower conditional local error than top4-Q4 accompanies passing fixed quality and cost predictions. This establishes another feasible representation tradeoff, without establishing a superior parent frontier. Sources: evidence/spec.md; evidence/eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-onset3/records/n033-geometry-onset3/results/geometry-onset.json; evidence/eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-endpoint3/records/n033-geometry-endpoint3/results/geometry-endpoint.json; evidence/notes/nodes/N024/research_analysis_v1.md.",
+    "The guard has measurable conditional value beyond a fixed denser format: approximately 11% lower local and aggregate error on fresh endpoint slices rejects the negligible-guard rival there. Whether that fidelity advantage matters to learning remains open, as does N024’s inherited independent-history question. Sources: evidence/eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-guard-endpoint3/records/n033-guard-endpoint3/results/guard-endpoint.json; evidence/notes/nodes/N024/research_analysis_v1.md.",
+    "The arithmetic investigation identifies two separate failure sites: subnormal residual conversion can alter mode selection, and floating sign tagging can erase transmitted scale magnitude even after EF is corrected. Both corrections are necessary for the tested packet/EF consistency; their practical training impact was not isolated. Sources: evidence/eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-conversion-cause2/records/n033-conversion-cause2/results/conversion-cause-0.json; evidence/eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-conversion-sign-cause2/records/n033-conversion-sign-cause2/results/conversion-cause-0.json; code/2410afc4f56b989b4040e0b9930011dfbf428102/comm_hooks/sparse_q4_hook.py."
+  ],
+  "node_id": "N033",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can a guarded equal-wire choice between top4of16 Q4 and top5of16 Q3 trade precision for less omission, improving sparse gradient reconstruction while retaining fixed-gate quality and practical runtime?",
+  "research_sha": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "c8fde88fe8c61577ec19598443b116f0c0af372373ceb016a6e8cd0329b9da6c",
+      "path": "nodes/N033/engineering_analysis_v1.md",
+      "record_path": "nodes/N033/engineering_analysis_v1.json",
+      "sha256": "241b0dffd307baad20ebec429bf0c760d86fc8b492a60ef2f18f42d146ca3999"
+    },
+    "research_analysis": {
+      "document_sha256": "666ee0fb4665ef119751d17046dd2d12e00cad4b716aaee2b0915593cd70ca85",
+      "path": "nodes/N033/research_analysis_v1.md",
+      "record_path": "nodes/N033/research_analysis_v1.json",
+      "sha256": "34e1b59eaad3636ff53213222eaf52c2ef82cd9acc4f721956e541b2df6434f1"
+    },
+    "spec": {
+      "path": "nodes/N033/spec.md",
+      "sha256": "aa9ce6f7cf926ac4ea2882078c69b10015a9265c7dea8810ac033913ae37f8b7"
+    }
+  },
+  "version": 1
+}

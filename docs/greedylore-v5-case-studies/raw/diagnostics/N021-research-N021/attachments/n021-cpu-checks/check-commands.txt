@@ -1,0 +1,12 @@
+N021 CPU self-check commands, run in candidate worktree after registration, 2026-10-29 UTC.
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m torch.distributed.run --standalone --nproc-per-node=2 /tmp/research-N021/selfcheck.py
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m torch.distributed.run --standalone --nproc-per-node=4 /tmp/research-N021/selfcheck.py
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python /tmp/research-N021/integration_check.py
+Parent source for geometry oracle: git show 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c:comm_hooks/sparse_q4_hook.py > /tmp/research-N021/parent_q4.py
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=.:/tmp/research-N021 .venv/bin/python /tmp/research-N021/geometry_selfcheck.py
+Existing framework tests run at unchanged parent integration files while registration awaited:
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' .venv/bin/python -m unittest tests.test_table_v_timing tests.test_cifar_ddp -q
+Runtime check passed at Parent and candidate, existing fixes retained without algorithm credit:
+git apply --reverse --check .codex/notes/toolkit/references/reused_root_runtime_compatibility.patch
+git diff --check
+Coverage: independent scalar oracle, BF16/FP32 lengths1/3/4/5/7/8/9/15/16/17/127/128/129/257/513; zero, ties, random, tiny subnormal, outlier. CPU2/4rank each192 cases,12 recurrent steps plus state packing,9 Conv2d+Linear AdamW updates; world1 checkpoint restore/next update and dispatch. Geometry120 normal same-input cases plus constructed conflict. No CUDA/data/full-model/long-run coverage yet.

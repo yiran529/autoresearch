@@ -1,0 +1,3002 @@
+{
+  "agent_id": "research-N010",
+  "evaluation_stages": {
+    "development": "llama130m_muon",
+    "final_quality": [
+      "llama60m_adamw",
+      "resnet18_cifar100_muon"
+    ]
+  },
+  "final_evaluation": {},
+  "frozen": true,
+  "iterations": [
+    {
+      "code_sha": "2790b0fdf800209da5de0728ad65f6ab6b44e522",
+      "decisions": [
+        {
+          "action": "continue",
+          "reason": "n010-timing1 completed, performance_eligible true, matching dense hardware and valid400-step/period2 coverage with400 actual orthogonalization events per rank. Means BF160.12706527978356463 s and FP320.15733474880107678 s; versus historical N009 Final129.509741/164.761925ms, reductions1.887%/4.507% (cross-topology parent comparison, two repeats/spreads0.003667/0.009419). The original >=3% both-precision cost prediction is contradicted in BF16, supported numerically in FP32; no isolated causal speedup claim. Modeled development cycle payload falls44.4488%, supporting the payload prediction, from diagnostics/N010-research-N010/attachments/n010-selfcheck1/payload.log. CPU equation/EF/serialization/conv/head tests pass there; quality and warm-head prediction remain untested. Smaller full-step means and dense-relative score1.33524 justify fixed from-scratch quality testing at this SHA rather than rank tuning. Known mapping boundary: rank128 fails native min-rate guard for60M head32000x256, so any final60M pass would test dense-head fallback; development/timing compress the head. Continue iteration1 with pause1600, then matched-state head geometry and same-SHA completion. Runtime compatibility inherited and checked in archived runtimecheck.log; no recipes changed."
+        },
+        {
+          "action": "continue",
+          "reason": "n010-train1 reached requested1600 pause with complete checkpoint; logged dense-prefix loss/LR/token fields through1000 match historical N009, then methods diverge. At1600 candidate minibatch loss4.09375 versus historical4.0625 is a partial single-batch observation, not a quality endpoint. n010-head-probe1 outer request is infra_failed on legacy research_diagnostics mirror, but canonical diagnostic-result.json proves completed exit0, runtime21.779859s; records/n010-head-probe1/results/head-probe.json survives under eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1. research recover preserved terminal failure without rerun. Retain this infrastructure counterevidence; do not submit duplicate GPU probe or change shared host paths. In two saved-batch replay phases, exactly one head is compressed, warm/cold compensated mean reconstruction squared errors0.483899/0.831345 and0.644286/0.996071 support original useful-warm-head prediction. Native errors0.483918/0.644314 align with geometry; EF accounting discrepancies0.006143/0.006305 of raw norm are finite BF16 rounding, below one BF16 epsilon; local CPU independent recurrence checks also passed. Replay preclip norms0.396484/0.378906 <1. Exploratory best rank128 errors0.313437/0.369992 and rank2560.177390/0.200540 show both tracking and capacity limits, not a quality explanation or cheap implementation. Whole-bucket local EF norm1.843967/1.914023 must not be attributed solely to the head. Both phases reuse saved training data at the original batch128/rank, second phase after one native branch update; no fresh-data/probe/generalization claim. Candidate remains untouched and mechanism is locally supported; completed quality remains unknown. Continue same iteration/SHA from full checkpoint to4000 before deciding any capacity repair. Added head group also changes factor-initialization draw consumption relative to parent, limiting pure coverage attribution; matched prefix alone does not eliminate that confound. Timing evidence n010-timing1 remains promising with the BF16 prediction miss already recorded."
+        },
+        {
+          "action": "revise",
+          "reason": "n010-complete1 completed4000 updates at final_eval_loss3.6811274345459206, host quality_pass false and eligible false; this rejects the original fixed-gate quality prediction despite only0.01719658 higher loss than historical N0093.66393085709203 (the weaker <=parent+0.02 prediction holds). Do not nominate this candidate. n010-timing1 is valid and promising at127.0653/157.3347ms, though the >=3% BF16 gain prediction misses and historical parent topology differs. Matched-state n010-head-probe1 supports useful warm head directions but actual errors0.483918/0.644314 exceed rank128 oracle0.313437/0.369992; exploratory rank256 oracle0.177390/0.200540 supports remaining head-capacity uncertainty. This does not establish capacity as the cause of final failure: factor draws, tracking, optimizer history and clipping outside replay remain alternatives. Append one within-hypothesis capacity correction, rank128->256 for lm_head only, preserving transformer rank16, dense embeddings, period2/EF/rounding and fixed recipes. Timing screen first because larger head QR/factors can consume communication savings; train from scratch only if cost remains useful. This is design2 and would be trajectory2, not a restart/count reset. Canonical diagnostic completed exit0 despite outer mirror infra failure; note preserved at diagnostics/N010-research-N010/attachments/n010-diag-infra/diagnostic-publication-infra.md."
+        }
+      ],
+      "design": {
+        "mechanism": "N009 source and analysis show dense embedding/head exclusions dominate total messages. Applying higher-rank projection only to the output head targets this floor while preserving ordinary transformer capacity. Shared orthonormal coordinates permit legal mean aggregation and local EF accounting. Warm history may cover head directions better than cold probes. Rival: head is sensitive/high rank and tall QR/matmul costs dominate, so communication reduction has no practical value. Sources: nodes/N009/research_analysis_v1.md; fixed N009 power_track_hook.py and utils.py; ACP-SGD https://arxiv.org/abs/2306.08881 and PowerSGD https://arxiv.org/abs/1905.13727. No novelty claim.",
+        "method": "N009 alternating projection H_i=g_i+e_i; phase0 Q=qr(previous averaged right factor), A_i=H_i Q, output=mean(A_i) Q^T; phase1 P=qr(previous averaged left factor), B_i=H_i^T P, output=P mean(B_i)^T. Local EF is H_i minus its actual local reconstruction; averaged coefficients become next opposite factor. Extend eligibility only for names containing lm_head at rank128 (capped by dimensions and native min-rate guard), selected via a committed method_policy helper used by shared hook. Other matrices rank16 language/timing, rank64 vision; embeddings stay dense. Prefixes and period2 unchanged. Pack head coefficients with existing dense/factor payload, one reduction per compressed bucket.",
+        "predictions": "Mechanism: head now has finite shared factors and nonzero EF, embeddings remain exactly dense, and packed elements over a period2 cycle decrease at least30% in language layouts versus parent; actual local recurrence closes within dtype precision. At a paused trained state warm head reconstruction should beat fixed cold Gaussian projection on matched compensated inputs in both phases. Quality: full development dense-relative loss<=1.05, with final loss no more than0.02 worse than historical N0093.663931. Cost: development 350M BF16 and FP32 complete-cycle means each at least3% below historical N009129.510/164.762ms; hardware differences qualify attribution. These are predictions, not gates beyond host quality/resource protocol.",
+        "tests": "Run CPU multi-rank independent-equation checks through both phases including truly compressed conv, head, embedding, dense vectors, fallback and zero/rank-deficient inputs; inspect packed element counts and state serializer. Archive checks before managed work. Timing screen first to test whether tall-head cost defeats savings. If promising, fixed from-scratch development trajectory with pause1600 and managed matched-state warm/cold head geometry diagnostic, then exact same-SHA completion; do not infer loss from geometry. Compare completed quality with dense and historical N009. At most one justified rank128->256 capacity repair normally, or rank reduction if timing explicitly shows QR-cost failure; preserve core head-coverage question and record failed expectations."
+      },
+      "id": 1,
+      "observations": [
+        {
+          "checkpoint_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-train1/checkpoints/llama130m_muon/step-00001600",
+          "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+          "eligible": false,
+          "evidence_path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1",
+          "run_id": "n010-train1",
+          "status": "paused",
+          "update_step": 1600,
+          "world_size": 4
+        },
+        {
+          "best_eval_loss": 3.6811274345459206,
+          "best_eval_ppl": 39.69111799378068,
+          "best_eval_step": 4000,
+          "checkpoint_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-complete1/checkpoints/llama130m_muon/step-00004000",
+          "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+          "diagnostic_checkpoint": {
+            "config": {
+              "activation_checkpointing": true,
+              "asset_sha256": {
+                "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/config.json": "46dd7cb62d29c81fb551e0ef1ea274c24a46ba441eeb948897706252933df033",
+                "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+                "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/tokenizer.json": "d2acde0d8d71dd30a711834b07781b9c89feaac33fd332f60507699282740066",
+                "c4/configs/llama_130m.json": "21f33d6a29062d0ef28e12379f03eb9f0efc27fe9849e91bfca7d05334a561c6"
+              },
+              "batch_size": 128,
+              "beta1": 0.9,
+              "beta2": 0.999,
+              "beta_ef": 0.0,
+              "bucket_size": 512,
+              "check_grad": false,
+              "code_sha256": "bd89493060ea8434b7738b564fa86063643654daeb3936a76fa5f47ea71bd68a",
+              "compress_rank": 16,
+              "compress_ratio": 0.08,
+              "compressor": "top_subspace",
+              "continue_from": null,
+              "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+              "dataloader_ordered_delivery": true,
+              "dataloader_persistent_workers": false,
+              "dataloader_prefetch_factor": 2,
+              "dataset_path": "/home/wyr/greedy_lore/c4/c4_en/en",
+              "datasets_version": "5.0.1",
+              "dtype": "bfloat16",
+              "effective_workers": 4,
+              "eps": 1e-08,
+              "error_inherit": 1,
+              "eval_every": 20000,
+              "grad_clipping": 1.0,
+              "gradient_accumulation": 1,
+              "lr": 0.01,
+              "max_length": 256,
+              "max_train_tokens": null,
+              "min_compression_rate": 2.0,
+              "min_lr_ratio": 0.1,
+              "model": {
+                "_name_or_path": "c4/configs/llama_130m.json",
+                "add_cross_attention": false,
+                "architectures": [
+                  "LLaMAForCausalLM"
+                ],
+                "attention_bias": false,
+                "attention_dropout": 0.0,
+                "bad_words_ids": null,
+                "begin_suppress_tokens": null,
+                "bos_token_id": 0,
+                "chunk_size_feed_forward": 0,
+                "cross_attention_hidden_size": null,
+                "decoder_start_token_id": null,
+                "diversity_penalty": 0.0,
+                "do_sample": false,
+                "dtype": null,
+                "early_stopping": false,
+                "encoder_no_repeat_ngram_size": 0,
+                "eos_token_id": 1,
+                "exponential_decay_length_penalty": null,
+                "finetuning_task": null,
+                "forced_bos_token_id": null,
+                "forced_eos_token_id": null,
+                "head_dim": 64,
+                "hidden_act": "silu",
+                "hidden_size": 768,
+                "id2label": {
+                  "0": "LABEL_0",
+                  "1": "LABEL_1"
+                },
+                "initializer_range": 0.02,
+                "intermediate_size": 2048,
+                "is_decoder": false,
+                "is_encoder_decoder": false,
+                "label2id": {
+                  "LABEL_0": 0,
+                  "LABEL_1": 1
+                },
+                "length_penalty": 1.0,
+                "max_length": 20,
+                "max_position_embeddings": 2048,
+                "max_sequence_length": 1024,
+                "min_length": 0,
+                "mlp_bias": false,
+                "model_type": "llama",
+                "no_repeat_ngram_size": 0,
+                "num_attention_heads": 12,
+                "num_beam_groups": 1,
+                "num_beams": 1,
+                "num_hidden_layers": 12,
+                "num_key_value_heads": 12,
+                "num_return_sequences": 1,
+                "output_attentions": false,
+                "output_hidden_states": false,
+                "output_scores": false,
+                "pad_token_id": -1,
+                "prefix": null,
+                "pretraining_tp": 1,
+                "problem_type": null,
+                "pruned_heads": {},
+                "remove_invalid_values": false,
+                "repetition_penalty": 1.0,
+                "return_dict": true,
+                "return_dict_in_generate": false,
+                "rms_norm_eps": 1e-06,
+                "rope_scaling": null,
+                "rope_theta": 10000.0,
+                "sep_token_id": null,
+                "suppress_tokens": null,
+                "task_specific_params": null,
+                "temperature": 1.0,
+                "tf_legacy_loss": false,
+                "tie_encoder_decoder": false,
+                "tie_word_embeddings": false,
+                "tokenizer_class": null,
+                "top_k": 50,
+                "top_p": 1.0,
+                "torchscript": false,
+                "transformers_version": "4.57.6",
+                "typical_p": 1.0,
+                "use_bfloat16": false,
+                "use_cache": true,
+                "vocab_size": 32000
+              },
+              "model_config": "c4/configs/llama_130m.json",
+              "muon_adjust_lr": "spectral_norm",
+              "muon_compile": false,
+              "muon_epsilon": 1e-08,
+              "muon_local_orthogonalization": false,
+              "muon_mu": 0.95,
+              "muon_scalar_beta1": 0.9,
+              "muon_scalar_beta2": 0.999,
+              "muon_scalar_eps": 1e-08,
+              "muon_scalar_lr": 0.001,
+              "muon_scalar_weight_decay": 0.0,
+              "num_training_steps": 20000,
+              "optimizer": "muon",
+              "proj_type": "std",
+              "quantization_bits": 8,
+              "rand_ratio": 2,
+              "rank": 16,
+              "repeat_training_data": false,
+              "scale": 1.0,
+              "scale_method": "max",
+              "scheduler": "cosine",
+              "seed": 1243,
+              "sigma_type": 0,
+              "single_gpu": false,
+              "sparse_type": "tensor",
+              "start_compress_iter": 1000,
+              "stop_after_steps": 4000,
+              "tokenizer_path": "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1",
+              "torch_version": "2.4.0+cu121",
+              "total_batch_size": 512,
+              "transformers_version": "4.57.6",
+              "update_proj_gap": 2,
+              "use_error_feedback": "ef14",
+              "use_hf_model": false,
+              "warmup_steps": 2000,
+              "weight_decay": 0.0,
+              "workers": 4,
+              "world_size": 4
+            },
+            "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+            "data_stream_replay": "exact",
+            "errors": [],
+            "files": {
+              "model.pt": {
+                "sha256": "087d0d4c4d04cf44582549f89e67d93f918bc7bddb013dda11ce008fa531448d",
+                "size_bytes": 268261628
+              },
+              "rank-0.pt": {
+                "sha256": "248da5aaf9ad8d77359487fef2adba2a52d13ee462a4e406ab9abd503b5a8848",
+                "size_bytes": 846338928
+              },
+              "rank-1.pt": {
+                "sha256": "4fa83a8c96067c07cac0c76dd0b3ff1531483633cf9b89024cd4071b2ff6eaa1",
+                "size_bytes": 846338928
+              },
+              "rank-2.pt": {
+                "sha256": "1a4cde0aa2e092aa3b829f0de0fda9e18624b96bd7034f0da0cbdb6dd0d80668",
+                "size_bytes": 846338928
+              },
+              "rank-3.pt": {
+                "sha256": "28d2034e54c409833a7b8792416e0b97eee445024d2c920bc1f08ebb3ed9f754",
+                "size_bytes": 846338928
+              }
+            },
+            "limitations": [
+              "Replay requires unchanged deterministic data, tokenizer, code and ordered DataLoader settings.",
+              "Use matching code, world size and DDP bucket layout."
+            ],
+            "model_layout": [
+              [
+                "model.embed_tokens.weight",
+                [
+                  32000,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.norm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "lm_head.weight",
+                [
+                  32000,
+                  768
+                ],
+                "torch.bfloat16"
+              ]
+            ],
+            "status": "complete",
+            "update_step": 4000,
+            "version": 1,
+            "world_size": 4
+          },
+          "dtype": "bfloat16",
+          "eligible": false,
+          "evidence_path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1",
+          "final_eval_loss": 3.6811274345459206,
+          "final_eval_ppl": 39.69111799378068,
+          "final_eval_tokens": 10048075,
+          "optimizer": "muon",
+          "quality_pass": false,
+          "run_id": "n010-complete1",
+          "status": "completed",
+          "update_step": 4000,
+          "wandb_link": null,
+          "world_size": 4
+        }
+      ],
+      "runs": [
+        {
+          "request_id": "n010-train1.begin",
+          "status": "paused"
+        },
+        {
+          "request_id": "n010-complete1.begin",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "timings": [
+        {
+          "context": {
+            "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+            "monitor_interval_seconds": 1.0,
+            "plan": {
+              "host_override": null,
+              "maximum_iterations": 800,
+              "measured_iterations": 400,
+              "minimum_iterations": 400,
+              "period_steps": 2,
+              "requested_steps": null,
+              "version": "bounded-cycles-v2",
+              "window_covers_period": true
+            }
+          },
+          "repeat_reason": null,
+          "request_id": "n010-timing1",
+          "result": {
+            "bundle": {
+              "aggregated": 1.3352401119544295,
+              "feedback": "",
+              "is_public": true,
+              "metadata": {
+                "comparability": "comparable",
+                "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+                "evaluation_policy": {
+                  "max_relative_eval_loss": 1.05,
+                  "version": "quality-gated-efficiency-v2",
+                  "workload_policies": {
+                    "llama130m_muon": {
+                      "comparison": "candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss",
+                      "max_relative_eval_loss": 1.05,
+                      "metric": "final_eval_loss"
+                    },
+                    "llama60m_adamw": {
+                      "comparison": "candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss",
+                      "max_relative_eval_loss": 1.05,
+                      "metric": "final_eval_loss"
+                    },
+                    "resnet18_cifar100_muon": {
+                      "comparison": "dense final_validation_accuracy - candidate final_validation_accuracy <= max_accuracy_drop_pp",
+                      "max_accuracy_drop_pp": 1.0,
+                      "metric": "final_validation_accuracy",
+                      "selection": "final_epoch",
+                      "split_seed": 1243,
+                      "validation_examples": 5000
+                    }
+                  }
+                },
+                "evidence_paths": [
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/efficiency/r1-350m_adamw_bf16",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/efficiency/r1-350m_adamw_bf16.process",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/efficiency/r1-350m_adamw_fp32",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/efficiency/r1-350m_adamw_fp32.process",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/efficiency/r2-350m_adamw_fp32",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/efficiency/r2-350m_adamw_fp32.process",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/efficiency/r2-350m_adamw_bf16",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/efficiency/r2-350m_adamw_bf16.process",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/gpu_resources.jsonl",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/gpu_resources.json",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing1/timing/evaluation_context.json"
+                ],
+                "failure_class": null,
+                "hardware_comparison": {
+                  "allowed": true,
+                  "baseline": {
+                    "gpu_names": [
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090"
+                    ],
+                    "gpu_uuids": [
+                      "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+                      "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+                      "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+                      "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+                    ],
+                    "nccl_env": {
+                      "NCCL_DEBUG": "INFO",
+                      "NCCL_P2P_DISABLE": "1",
+                      "NCCL_SHM_DISABLE": "0"
+                    },
+                    "numa_nodes": [
+                      3,
+                      2,
+                      1,
+                      0
+                    ],
+                    "topology_fingerprint": "16c8c8d8545d0950931908de357d479caef5bb4f76ab35fd3e4cf3eefdc6f416"
+                  },
+                  "candidate": {
+                    "gpu_names": [
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090"
+                    ],
+                    "gpu_uuids": [
+                      "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+                      "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+                      "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+                      "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+                    ],
+                    "nccl_env": {
+                      "NCCL_DEBUG": "INFO",
+                      "NCCL_P2P_DISABLE": "1",
+                      "NCCL_SHM_DISABLE": "0"
+                    },
+                    "numa_nodes": [
+                      3,
+                      2,
+                      1,
+                      0
+                    ],
+                    "topology_fingerprint": "16c8c8d8545d0950931908de357d479caef5bb4f76ab35fd3e4cf3eefdc6f416"
+                  },
+                  "differences": {},
+                  "reason": null,
+                  "status": "comparable",
+                  "warnings": []
+                },
+                "ineligibility_reasons": [],
+                "measurement_kind": "research_timing",
+                "performance_eligible": true,
+                "quality_source": "not_measured",
+                "source_commit": "2790b0fdf800209da5de0728ad65f6ab6b44e522",
+                "timing_protocol": {
+                  "cycle_evidence": [
+                    {
+                      "cell": "350m_adamw_bf16",
+                      "confirmed": true,
+                      "coverage_scope": "declared_periods",
+                      "event_count_per_rank": 400,
+                      "reason": null,
+                      "repetition": 0
+                    },
+                    {
+                      "cell": "350m_adamw_fp32",
+                      "confirmed": true,
+                      "coverage_scope": "declared_periods",
+                      "event_count_per_rank": 400,
+                      "reason": null,
+                      "repetition": 0
+                    },
+                    {
+                      "cell": "350m_adamw_fp32",
+                      "confirmed": true,
+                      "coverage_scope": "declared_periods",
+                      "event_count_per_rank": 400,
+                      "reason": null,
+                      "repetition": 1
+                    },
+                    {
+                      "cell": "350m_adamw_bf16",
+                      "confirmed": true,
+                      "coverage_scope": "declared_periods",
+                      "event_count_per_rank": 400,
+                      "reason": null,
+                      "repetition": 1
+                    }
+                  ],
+                  "host_override": null,
+                  "maximum_iterations": 800,
+                  "measured_iterations": 400,
+                  "minimum_iterations": 400,
+                  "period_steps": 2,
+                  "reference_window_matches": true,
+                  "requested_steps": null,
+                  "version": "bounded-cycles-v2",
+                  "window_covers_period": true
+                }
+              },
+              "scores": {
+                "bf16_speedup": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "bf16_speedup",
+                  "value": 1.2072801545965166
+                },
+                "bf16_timing_mean": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "bf16_timing_mean",
+                  "value": 0.12706527978356463
+                },
+                "bf16_timing_spread": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "bf16_timing_spread",
+                  "value": 0.0036668920681228174
+                },
+                "efficiency_score": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "efficiency_score",
+                  "value": 1.3352401119544295
+                },
+                "fp32_speedup": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "fp32_speedup",
+                  "value": 1.4767625805693183
+                },
+                "fp32_timing_mean": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "fp32_timing_mean",
+                  "value": 0.15733474880107678
+                },
+                "fp32_timing_spread": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "fp32_timing_spread",
+                  "value": 0.009418522350820836
+                }
+              }
+            },
+            "evidence_path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1",
+            "performance_eligible": true,
+            "status": "completed"
+          },
+          "sha": "2790b0fdf800209da5de0728ad65f6ab6b44e522"
+        }
+      ]
+    },
+    {
+      "code_sha": "a229445385bd9455da6c28cee5f88d36da4ebbb7",
+      "decisions": [
+        {
+          "action": "continue",
+          "reason": "n010-timing2 completed and published at a229445385bd9455da6c28cee5f88d36da4ebbb7, performance_eligible true. BF16/FP32 means124.157808698947/159.173218058422ms and aggregate dense-relative1.342960 meet design2 <=10% cost-increase and >=1.20 predictions. All four cells have confirmed400-step period2 coverage and400 orthogonalization events/rank, matching reference windows. Dense and design1 comparisons are cross_topology; do not attribute small rank256-versus128 differences to rank. However parent N009 development n009-timing2 used identical recorded GPU UUIDs/cohort, NUMA/topology and NCCL settings, and means131.720373954740/166.931707332260ms: current means lower5.7414%/4.6477%. Two repetitions are bounded evidence, not randomized confidence intervals or training speed. Corrected layout model excludes384 rotary inv_freq non-gradient buffer elements per step: parent phase elements50694912/50449152, rank12830214912/25971456 (44.449169% cycle reduction; archived original44.448832%), rank25634310912/26069760 (40.302308%). This supports >=30% payload prediction, not measured network traffic; preserve the earlier modeling error. Archived tests at diagnostics/N010-research-N010/attachments/n010-check256 pass worlds2/4 FP32/BF1614 steps, actual rank256 head, conv, dense embeddings/fallback, zero/rank-deficient head, state serialization, exact shared outputs/factors and bit/event counters. Initial old4eps FP32 EF identity tolerance failed at4.9709e-7, preserved in n010-check256-failure; focused independent oracle reproduces identity error within4.68e-10 and head output within9.09e-8. No candidate algorithm correction was made; final numerical tolerance is explicitly scoped, not a universal proof. Runtime patch already inherited/committed, reverse check passes. Design1 completed quality fails3.681127; useful warm-head geometry and exploratory rank256 bound motivate this one capacity correction but do not establish capacity as cause. Design2 quality improvement>=0.012 and fixed gate remain untested. Cost is useful enough to run trajectory2 from scratch at fixed4000 updates, matching model/data seed and initializing all method state normally. No prefix/checkpoint reuse or reset of the consumed first trajectory; no new probe needed before the endpoint. Final60M remains dense-head fallback under native guard; do not claim compressed-head transfer. Preserve all original mechanism/cost/quality predictions and their separate verdicts."
+        },
+        {
+          "action": "stop",
+          "reason": "Stop after the two registered capacity tests. n010-train2 at a229445385bd9455da6c28cee5f88d36da4ebbb7 completed4000 updates with final_eval_loss3.6724590204467025,10048075 evaluation tokens and four ranks; the host reports quality_pass false and eligible false. Rank128 at2790b0fdf800209da5de0728ad65f6ab6b44e522 also completed4000 with loss3.6811274345459206 and failed. Rank256 improves loss by0.008668414099218, below the original >=0.012 prediction, and does not recover the fixed<=1.05 gate. Both remain above historical N0093.66393085709203. Do not nominate either and do not weaken/round the gate. Exact logged loss/LR/token fields through the common first1000 dense updates match between trajectories; thereafter rank changes factor draws and optimization history, so the improvement is a tested bundle observation, not isolated causal capacity proof.\nMechanism and practical findings remain separate: CPU independent equations/state/rank/conv/head tests pass with documented numerical tolerance correction and initial failure preserved; n010-head-probe1's exit-zero canonical GPU replay supports warm-head usefulness at the rank128 step1600 state (errors0.483899/0.644286 vs cold0.831345/0.996071), with inactive replay clipping and saved/repeated training data. Its exploratory rank256 oracle motivated this correction but did not predict the full quality rescue. Canonical records survive despite outer publication infra failure, already archived; no duplicate GPU probe/retry was run. Rank256 trained-state geometry, optimizer-sensitive head effects, fresh-data causal benefit and other seeds remain untested.\nCorrected modeled cycle payload savings44.449169%/40.302308% exceed both designs >=30% prediction, excluding non-gradient rotary buffers; this is packed-element modeling, not measured network traffic. n010-timing1 and n010-timing2 are completed and valid with full400-step period2 coverage. Rank256 means124.157809/159.173218ms satisfy its cost bound; matched N009-development hardware means131.720374/166.931707ms give bounded reductions5.7414%/4.6477%. Rank128 versus rank256 timing crosses cohort/topology; do not infer larger rank causes speed. Dense-relative1.342960 is cross-topology and does not replace quality. Original design1 BF16>=3% cost prediction missed against historical Final parent, as already recorded. No full-training/time-to-quality speedup is established.\nThis implements design2 tests stopping condition when the capacity correction still fails quality. A third point chosen only to cross a narrow gate would be a further rank sweep, without a new discriminating mechanism test; it is not justified here. Stop without exhausting hard caps and preserve the negative result and unresolved head tracking/EF/optimizer alternatives, rather than claim compression is impossible. Per-workload policy is committed:60M head falls back to dense at both ranks; vision compression is unchanged; neither Final transfer nor vision was executed for these ineligible candidates and no compressed-head transfer claim is supported.\nSearch accounting:2 append-only designs;2 complete from-scratch4000-update training trajectories (8000 total candidate updates). n010-train1 pause1600 plus n010-complete1 updates1601-4000 is exactly one trajectory; n010-train2 is the second. Two development timing executions, one GPU diagnostic execution with2 isolated saved-batch updates and a terminal publication failure, zero GPU infrastructure execution retries. CPU self-check failure, correction and reference test are archived at n010-check256-failure/n010-check256; runtime support remains inherited/committed and unchanged. All development work is terminal. Freeze the complete record through research finish with selected_iteration null; no eligible candidate exists for Final evaluation. Useful bounded understanding and cost evidence are retained for independent Analysis."
+        }
+      ],
+      "design": {
+        "mechanism": "Completed rank128 quality fails at3.681127 even though warm directions help in the paused checkpoint. Same-state exploratory best-rank256 head error0.177390/0.200540 versus best-rank1280.313437/0.369992 motivates a capacity correction that can carry more deferred head directions. Useful warm history is supported but finite-rank and stale-basis loss both remain. Rival: higher capacity does not correct alternating-factor lag or optimizer-sensitive history, and extra tall QR work erases speed. Pure endpoint attribution is limited because changing rank changes factor initialization draw consumption.",
+        "method": "Keep design1 N009 ACP/continuous-local-EF transport, transformer language/timing rank16, vision rank64, dense embeddings, prefixes, min-rate guard2, one packed factor mean per compressed bucket and period2. Change only method_policy.projection_rank for lm_head from128 to256, capped by dimensions and native eligibility. New candidate initializes all method state from scratch with the fixed model/data seed; no checkpoint reuse from rank128. The60M head remains dense fallback under the declared guard; vision unaffected.",
+        "predictions": "Mechanism: head effective rank256 on development/timing, one packed reduction per compressed bucket unchanged, dense embeddings unchanged; modeled development two-step packed elements remain >=30% below parent. More head capacity is predicted to lower completed development loss by at least0.012 from3.681127 and recover dense-relative<=1.05. This is an uncertain capacity mechanism test, not a proven consequence of the Gram bound. Cost: BF16/FP32 full-cycle means no more than10% above design1 127.065280/157.334749ms, retaining at least1.20 aggregate dense speed; failure to preserve useful cost can terminate screening before training. Final60M remains dense-head fallback and cannot validate compressed-head transfer.",
+        "tests": "Repeat relevant CPU independent-equation checks on actual rank256 head with large enough synthetic shape to pass the native guard, plus genuinely compressed conv, exclusions, both phases, zeros/rank-deficient state, serialization and counter/bit checks; archive exact scripts/logs. Submit one managed timing for design2, inspect full-cycle/event/hardware evidence and both precisions. If not cost-dominated, run the second fixed4000-update from-scratch development trajectory with matching initialization/data order, then compare completed loss to design1, historical parent and same-contract dense. Reuse completed design1 mechanism diagnostic as motivation; no duplicate probe or extra candidate state/training. Stop if corrected candidate still cannot satisfy quality/cost; no blind rank sweep."
+      },
+      "id": 2,
+      "observations": [
+        {
+          "best_eval_loss": 3.6724590204467025,
+          "best_eval_ppl": 39.34854587057089,
+          "best_eval_step": 4000,
+          "checkpoint_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-train2/checkpoints/llama130m_muon/step-00004000",
+          "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+          "diagnostic_checkpoint": {
+            "config": {
+              "activation_checkpointing": true,
+              "asset_sha256": {
+                "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/config.json": "46dd7cb62d29c81fb551e0ef1ea274c24a46ba441eeb948897706252933df033",
+                "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/spiece.model": "d60acb128cf7b7f2536e8f38a5b18a05535c9e14c7a355904270e15b0945ea86",
+                "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1/tokenizer.json": "d2acde0d8d71dd30a711834b07781b9c89feaac33fd332f60507699282740066",
+                "c4/configs/llama_130m.json": "21f33d6a29062d0ef28e12379f03eb9f0efc27fe9849e91bfca7d05334a561c6"
+              },
+              "batch_size": 128,
+              "beta1": 0.9,
+              "beta2": 0.999,
+              "beta_ef": 0.0,
+              "bucket_size": 512,
+              "check_grad": false,
+              "code_sha256": "26cf30d661f8b29cbe5ac6b651694f52f09ebde3e01b45596a6c7edcd0149285",
+              "compress_rank": 16,
+              "compress_ratio": 0.08,
+              "compressor": "top_subspace",
+              "continue_from": null,
+              "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+              "dataloader_ordered_delivery": true,
+              "dataloader_persistent_workers": false,
+              "dataloader_prefetch_factor": 2,
+              "dataset_path": "/home/wyr/greedy_lore/c4/c4_en/en",
+              "datasets_version": "5.0.1",
+              "dtype": "bfloat16",
+              "effective_workers": 4,
+              "eps": 1e-08,
+              "error_inherit": 1,
+              "eval_every": 20000,
+              "grad_clipping": 1.0,
+              "gradient_accumulation": 1,
+              "lr": 0.01,
+              "max_length": 256,
+              "max_train_tokens": null,
+              "min_compression_rate": 2.0,
+              "min_lr_ratio": 0.1,
+              "model": {
+                "_name_or_path": "c4/configs/llama_130m.json",
+                "add_cross_attention": false,
+                "architectures": [
+                  "LLaMAForCausalLM"
+                ],
+                "attention_bias": false,
+                "attention_dropout": 0.0,
+                "bad_words_ids": null,
+                "begin_suppress_tokens": null,
+                "bos_token_id": 0,
+                "chunk_size_feed_forward": 0,
+                "cross_attention_hidden_size": null,
+                "decoder_start_token_id": null,
+                "diversity_penalty": 0.0,
+                "do_sample": false,
+                "dtype": null,
+                "early_stopping": false,
+                "encoder_no_repeat_ngram_size": 0,
+                "eos_token_id": 1,
+                "exponential_decay_length_penalty": null,
+                "finetuning_task": null,
+                "forced_bos_token_id": null,
+                "forced_eos_token_id": null,
+                "head_dim": 64,
+                "hidden_act": "silu",
+                "hidden_size": 768,
+                "id2label": {
+                  "0": "LABEL_0",
+                  "1": "LABEL_1"
+                },
+                "initializer_range": 0.02,
+                "intermediate_size": 2048,
+                "is_decoder": false,
+                "is_encoder_decoder": false,
+                "label2id": {
+                  "LABEL_0": 0,
+                  "LABEL_1": 1
+                },
+                "length_penalty": 1.0,
+                "max_length": 20,
+                "max_position_embeddings": 2048,
+                "max_sequence_length": 1024,
+                "min_length": 0,
+                "mlp_bias": false,
+                "model_type": "llama",
+                "no_repeat_ngram_size": 0,
+                "num_attention_heads": 12,
+                "num_beam_groups": 1,
+                "num_beams": 1,
+                "num_hidden_layers": 12,
+                "num_key_value_heads": 12,
+                "num_return_sequences": 1,
+                "output_attentions": false,
+                "output_hidden_states": false,
+                "output_scores": false,
+                "pad_token_id": -1,
+                "prefix": null,
+                "pretraining_tp": 1,
+                "problem_type": null,
+                "pruned_heads": {},
+                "remove_invalid_values": false,
+                "repetition_penalty": 1.0,
+                "return_dict": true,
+                "return_dict_in_generate": false,
+                "rms_norm_eps": 1e-06,
+                "rope_scaling": null,
+                "rope_theta": 10000.0,
+                "sep_token_id": null,
+                "suppress_tokens": null,
+                "task_specific_params": null,
+                "temperature": 1.0,
+                "tf_legacy_loss": false,
+                "tie_encoder_decoder": false,
+                "tie_word_embeddings": false,
+                "tokenizer_class": null,
+                "top_k": 50,
+                "top_p": 1.0,
+                "torchscript": false,
+                "transformers_version": "4.57.6",
+                "typical_p": 1.0,
+                "use_bfloat16": false,
+                "use_cache": true,
+                "vocab_size": 32000
+              },
+              "model_config": "c4/configs/llama_130m.json",
+              "muon_adjust_lr": "spectral_norm",
+              "muon_compile": false,
+              "muon_epsilon": 1e-08,
+              "muon_local_orthogonalization": false,
+              "muon_mu": 0.95,
+              "muon_scalar_beta1": 0.9,
+              "muon_scalar_beta2": 0.999,
+              "muon_scalar_eps": 1e-08,
+              "muon_scalar_lr": 0.001,
+              "muon_scalar_weight_decay": 0.0,
+              "num_training_steps": 20000,
+              "optimizer": "muon",
+              "proj_type": "std",
+              "quantization_bits": 8,
+              "rand_ratio": 2,
+              "rank": 16,
+              "repeat_training_data": false,
+              "scale": 1.0,
+              "scale_method": "max",
+              "scheduler": "cosine",
+              "seed": 1243,
+              "sigma_type": 0,
+              "single_gpu": false,
+              "sparse_type": "tensor",
+              "start_compress_iter": 1000,
+              "stop_after_steps": 4000,
+              "tokenizer_path": "/home/wyr/.cache/huggingface/hub/models--t5-base/snapshots/a9723ea7f1b39c1eae772870f3b547bf6ef7e6c1",
+              "torch_version": "2.4.0+cu121",
+              "total_batch_size": 512,
+              "transformers_version": "4.57.6",
+              "update_proj_gap": 2,
+              "use_error_feedback": "ef14",
+              "use_hf_model": false,
+              "warmup_steps": 2000,
+              "weight_decay": 0.0,
+              "workers": 4,
+              "world_size": 4
+            },
+            "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+            "data_stream_replay": "exact",
+            "errors": [],
+            "files": {
+              "model.pt": {
+                "sha256": "f6fbfd947c799fbad820dae05601a30f79ec7fe540c429983738899bbade8dbd",
+                "size_bytes": 268261628
+              },
+              "rank-0.pt": {
+                "sha256": "78bec4cc67da3a088dbb7f077a290920c40fc99e7b7a90c126131232abdb7585",
+                "size_bytes": 854719408
+              },
+              "rank-1.pt": {
+                "sha256": "b7dbbbcb7b9e4a43329645404589ca649804884eb70234efdf797d82e3679da4",
+                "size_bytes": 854719408
+              },
+              "rank-2.pt": {
+                "sha256": "acf9d00795e721efe030c5f73752da16454f77f1956272a5f586fce5a44683d1",
+                "size_bytes": 854719408
+              },
+              "rank-3.pt": {
+                "sha256": "5ed254b5d1a31d0ad540b7ab8c3dee7db60213c65bfd68adcfdc63a93496e2b6",
+                "size_bytes": 854719408
+              }
+            },
+            "limitations": [
+              "Replay requires unchanged deterministic data, tokenizer, code and ordered DataLoader settings.",
+              "Use matching code, world size and DDP bucket layout."
+            ],
+            "model_layout": [
+              [
+                "model.embed_tokens.weight",
+                [
+                  32000,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.0.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.1.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.2.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.3.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.4.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.5.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.6.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.7.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.8.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.9.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.10.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.q_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.k_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.v_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.o_proj.weight",
+                [
+                  768,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.self_attn.rotary_emb.inv_freq",
+                [
+                  32
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.mlp.gate_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.mlp.down_proj.weight",
+                [
+                  768,
+                  2048
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.mlp.up_proj.weight",
+                [
+                  2048,
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.input_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.layers.11.post_attention_layernorm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "model.norm.weight",
+                [
+                  768
+                ],
+                "torch.bfloat16"
+              ],
+              [
+                "lm_head.weight",
+                [
+                  32000,
+                  768
+                ],
+                "torch.bfloat16"
+              ]
+            ],
+            "status": "complete",
+            "update_step": 4000,
+            "version": 1,
+            "world_size": 4
+          },
+          "dtype": "bfloat16",
+          "eligible": false,
+          "evidence_path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2",
+          "final_eval_loss": 3.6724590204467025,
+          "final_eval_ppl": 39.34854587057089,
+          "final_eval_tokens": 10048075,
+          "optimizer": "muon",
+          "quality_pass": false,
+          "run_id": "n010-train2",
+          "status": "completed",
+          "update_step": 4000,
+          "wandb_link": null,
+          "world_size": 4
+        }
+      ],
+      "runs": [
+        {
+          "request_id": "n010-train2.begin",
+          "status": "completed"
+        }
+      ],
+      "status": "completed",
+      "timings": [
+        {
+          "context": {
+            "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+            "monitor_interval_seconds": 1.0,
+            "plan": {
+              "host_override": null,
+              "maximum_iterations": 800,
+              "measured_iterations": 400,
+              "minimum_iterations": 400,
+              "period_steps": 2,
+              "requested_steps": null,
+              "version": "bounded-cycles-v2",
+              "window_covers_period": true
+            }
+          },
+          "repeat_reason": null,
+          "request_id": "n010-timing2",
+          "result": {
+            "bundle": {
+              "aggregated": 1.34296015260304,
+              "feedback": "Warning [cross_topology]: topology_fingerprint differs from the baseline. numa_nodes differ from the baseline.",
+              "is_public": true,
+              "metadata": {
+                "comparability": "cross_topology",
+                "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+                "evaluation_policy": {
+                  "max_relative_eval_loss": 1.05,
+                  "version": "quality-gated-efficiency-v2",
+                  "workload_policies": {
+                    "llama130m_muon": {
+                      "comparison": "candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss",
+                      "max_relative_eval_loss": 1.05,
+                      "metric": "final_eval_loss"
+                    },
+                    "llama60m_adamw": {
+                      "comparison": "candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss",
+                      "max_relative_eval_loss": 1.05,
+                      "metric": "final_eval_loss"
+                    },
+                    "resnet18_cifar100_muon": {
+                      "comparison": "dense final_validation_accuracy - candidate final_validation_accuracy <= max_accuracy_drop_pp",
+                      "max_accuracy_drop_pp": 1.0,
+                      "metric": "final_validation_accuracy",
+                      "selection": "final_epoch",
+                      "split_seed": 1243,
+                      "validation_examples": 5000
+                    }
+                  }
+                },
+                "evidence_paths": [
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/efficiency/r1-350m_adamw_bf16",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/efficiency/r1-350m_adamw_bf16.process",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/efficiency/r1-350m_adamw_fp32",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/efficiency/r1-350m_adamw_fp32.process",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/efficiency/r2-350m_adamw_fp32",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/efficiency/r2-350m_adamw_fp32.process",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/efficiency/r2-350m_adamw_bf16",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/efficiency/r2-350m_adamw_bf16.process",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/gpu_resources.jsonl",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/gpu_resources.json",
+                  "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N010/runs/n010-timing2/timing/evaluation_context.json"
+                ],
+                "failure_class": null,
+                "hardware_comparison": {
+                  "allowed": true,
+                  "baseline": {
+                    "gpu_names": [
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090"
+                    ],
+                    "gpu_uuids": [
+                      "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+                      "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+                      "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+                      "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+                    ],
+                    "nccl_env": {
+                      "NCCL_DEBUG": "INFO",
+                      "NCCL_P2P_DISABLE": "1",
+                      "NCCL_SHM_DISABLE": "0"
+                    },
+                    "numa_nodes": [
+                      3,
+                      2,
+                      1,
+                      0
+                    ],
+                    "topology_fingerprint": "16c8c8d8545d0950931908de357d479caef5bb4f76ab35fd3e4cf3eefdc6f416"
+                  },
+                  "candidate": {
+                    "gpu_names": [
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090",
+                      "NVIDIA GeForce RTX 4090"
+                    ],
+                    "gpu_uuids": [
+                      "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+                      "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+                      "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+                      "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+                    ],
+                    "nccl_env": {
+                      "NCCL_DEBUG": "INFO",
+                      "NCCL_P2P_DISABLE": "1",
+                      "NCCL_SHM_DISABLE": "0"
+                    },
+                    "numa_nodes": [
+                      7,
+                      6,
+                      5,
+                      4
+                    ],
+                    "topology_fingerprint": "a0ae6f8a24ae5dbf02bbb5266cbca732042c0869a4560618612a9e07eb37d328"
+                  },
+                  "differences": {
+                    "gpu_uuids": {
+                      "baseline": [
+                        "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+                        "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+                        "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+                        "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+                      ],
+                      "candidate": [
+                        "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+                        "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+                        "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+                        "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+                      ]
+                    },
+                    "numa_nodes": {
+                      "baseline": [
+                        3,
+                        2,
+                        1,
+                        0
+                      ],
+                      "candidate": [
+                        7,
+                        6,
+                        5,
+                        4
+                      ]
+                    },
+                    "topology_fingerprint": {
+                      "baseline": "16c8c8d8545d0950931908de357d479caef5bb4f76ab35fd3e4cf3eefdc6f416",
+                      "candidate": "a0ae6f8a24ae5dbf02bbb5266cbca732042c0869a4560618612a9e07eb37d328"
+                    }
+                  },
+                  "reason": null,
+                  "status": "cross_topology",
+                  "warnings": [
+                    "topology_fingerprint differs from the baseline.",
+                    "numa_nodes differ from the baseline."
+                  ]
+                },
+                "ineligibility_reasons": [],
+                "measurement_kind": "research_timing",
+                "performance_eligible": true,
+                "quality_source": "not_measured",
+                "source_commit": "a229445385bd9455da6c28cee5f88d36da4ebbb7",
+                "timing_protocol": {
+                  "cycle_evidence": [
+                    {
+                      "cell": "350m_adamw_bf16",
+                      "confirmed": true,
+                      "coverage_scope": "declared_periods",
+                      "event_count_per_rank": 400,
+                      "reason": null,
+                      "repetition": 0
+                    },
+                    {
+                      "cell": "350m_adamw_fp32",
+                      "confirmed": true,
+                      "coverage_scope": "declared_periods",
+                      "event_count_per_rank": 400,
+                      "reason": null,
+                      "repetition": 0
+                    },
+                    {
+                      "cell": "350m_adamw_fp32",
+                      "confirmed": true,
+                      "coverage_scope": "declared_periods",
+                      "event_count_per_rank": 400,
+                      "reason": null,
+                      "repetition": 1
+                    },
+                    {
+                      "cell": "350m_adamw_bf16",
+                      "confirmed": true,
+                      "coverage_scope": "declared_periods",
+                      "event_count_per_rank": 400,
+                      "reason": null,
+                      "repetition": 1
+                    }
+                  ],
+                  "host_override": null,
+                  "maximum_iterations": 800,
+                  "measured_iterations": 400,
+                  "minimum_iterations": 400,
+                  "period_steps": 2,
+                  "reference_window_matches": true,
+                  "requested_steps": null,
+                  "version": "bounded-cycles-v2",
+                  "window_covers_period": true
+                }
+              },
+              "scores": {
+                "bf16_speedup": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "bf16_speedup",
+                  "value": 1.2355516920640777
+                },
+                "bf16_timing_mean": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "bf16_timing_mean",
+                  "value": 0.1241578086989466
+                },
+                "bf16_timing_spread": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "bf16_timing_spread",
+                  "value": 0.0011297753179652678
+                },
+                "efficiency_score": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "efficiency_score",
+                  "value": 1.34296015260304
+                },
+                "fp32_speedup": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "fp32_speedup",
+                  "value": 1.4597058003025631
+                },
+                "fp32_timing_mean": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "fp32_timing_mean",
+                  "value": 0.15917321805842222
+                },
+                "fp32_timing_spread": {
+                  "explanation": null,
+                  "metadata": {},
+                  "name": "fp32_timing_spread",
+                  "value": 0.0007336111217158404
+                }
+              }
+            },
+            "evidence_path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2",
+            "performance_eligible": true,
+            "status": "completed"
+          },
+          "sha": "a229445385bd9455da6c28cee5f88d36da4ebbb7"
+        }
+      ]
+    }
+  ],
+  "node_id": "N010",
+  "origin": {
+    "analysis_refs": {
+      "parent_engineering": "nodes/N009/engineering_analysis_v1.md",
+      "parent_research": "nodes/N009/research_analysis_v1.md"
+    },
+    "base_commit": "aacc67cbd70e8f8832c90cd1e145e91905b4b3f5",
+    "delta": "Retain N009 rank16 transformer ACP/continuous EF and rank64 vision; include lm_head matrices in the same alternating factor protocol at separate initial rank128. Keep embed_tokens and other named exclusions dense. No additional collective; head coefficients join existing packed reduction. This changes lossy coverage and method cost, rather than engineering equivalence or optimizer settings.",
+    "engineering_review": "Read Engineering Summary and N009 Engineering Analysis v1. Defer E1 Future/E2 overlap bundles to keep the selected Research transport and isolate coverage; their timing benefits do not prove head compression. Retain Research rounding/QR/state/collective order. Runtime compatibility patch already applies in reverse at parent SHA and will be explicitly verified/committed support if any portion is missing; it is not a contribution.",
+    "falsification_criteria": "Completed development loss/dense>1.05 rejects quality compatibility. No full-cycle timing reduction versus N009 weakens practical savings even if payload falls. Warm head basis no better than matched cold head basis on compensated-input reconstruction weakens retained-direction explanation. EF accounting or rank consistency failures reject implementation. Higher rank may repair capacity only within this fixed coverage hypothesis.",
+    "hypothesis": "The dense output-head exclusion is an avoidable communication floor: a higher-rank warm alternating projection with continuous local EF can retain useful head signal at substantially smaller payload; its saved communication can outweigh added factor and QR work.",
+    "initial_design_sha256": "45fb0cd7efe42cda7e556e9ffc1d4118a1c586ab8a4fa67cc9e91d4b9645c239",
+    "node_id": "N010",
+    "parent_commit": "aacc67cbd70e8f8832c90cd1e145e91905b4b3f5",
+    "parent_handover": {
+      "path": "nodes/N009/handover.json",
+      "sha256": "465a0c0c4c3a54d8361acdd60f9a15b4e1c73171de9b0539f944daf12f4f2765",
+      "snapshot": {
+        "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+        "evaluation_version": "81c644f43268da2b36ffbfc8781a32609489ed011a143d0d2b87b62760628686",
+        "evidence_refs": [
+          "spec.md",
+          "evaluation.md",
+          "notes/nodes/N009/research.json",
+          "code/82155be2b83757e54ccf867e752bcc7b7e083d73/method_policy.py",
+          "code/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/method_policy.py",
+          "code/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/comm_hooks/power_track_hook.py",
+          "code/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/optimizer/muon.py",
+          "eval_logs/82155be2b83757e54ccf867e752bcc7b7e083d73/n009-complete1/quality-result.json",
+          "eval_logs/82155be2b83757e54ccf867e752bcc7b7e083d73/n009-tracking1/records/n009-tracking1/results/tracking-probe.json",
+          "eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/n009-train2/quality-result.json",
+          "eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-f001eb12758832fc9eaad5dfd31defec/quality-result.json",
+          "eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-159530dccee2eefff2b3e65f2471c036/quality-result.json",
+          "eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-c84d2ff0d470d791e4ca569828f4f7ad/timing-result.json",
+          "eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-c84d2ff0d470d791e4ca569828f4f7ad/timing/evaluation_context.json",
+          "diagnostics/analysis-context-N009-research-v1/notes/nodes/N006/research_analysis_v1.json",
+          "diagnostics/N009-research-v1/records/89775938588f455fa378dbe9edfa9137/record.json",
+          "diagnostics/N009-research-v1/records/89775938588f455fa378dbe9edfa9137/results/n009-selected-mechanism.json",
+          "diagnostics/N009-research-v1/records/5856785cc65e4d1c82fd33eb3805572a/record.json",
+          "diagnostics/N009-research-v1/records/5856785cc65e4d1c82fd33eb3805572a/results/n009-reverse-fp32-probe.json"
+        ],
+        "follow_up_questions": [
+          {
+            "discriminator": "At an early and a late selected checkpoint, restore full state and original-stream position. Compare native, cold-opposite-factor and incoming-EF-suppressed controls over a bounded sequence of genuine consecutive minibatches at the original batch size, allowing each branch to evolve independently. Measure both phases with prespecified fresh FP32-loss probes, actual parameter increments and residual delivery. Persistent native advantages would support useful retained signal; disappearance or reversal outside saved examples would favor probe/history dependence.",
+            "id": "Q1",
+            "importance": "N009 now demonstrates local probe benefits despite worse dense-update proximity, but only on saved training examples. Resolving useful continuing signal versus probe/history dependence would change which mechanism should explain the quality-compatible one-factor protocol. Sources: diagnostics/N009-research-v1/records/5856785cc65e4d1c82fd33eb3805572a/results/n009-reverse-fp32-probe.json; evidence/diagnostics/analysis-context-N009-research-v1/notes/nodes/N006/research_analysis_v1.json.",
+            "question": "Do warm factors and retained EF improve subsequent learning on new minibatches, or mainly exploit directions associated with previously seen probe examples?"
+          }
+        ],
+        "legacy": false,
+        "mechanism_verdict": "partially_solved",
+        "new_information": [
+          "The one-factor protocol supplies a quality-compatible selected point, but the rank correction consumes the predicted incremental efficiency advantage over N006. Dense-relative speed remains supported within the recorded cross-topology comparison. Sources: evidence/notes/nodes/N009/research.json; evidence/eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/n009-train2/quality-result.json; evidence/eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/final-c84d2ff0d470d791e4ca569828f4f7ad/timing-result.json.",
+          "New selected-state interventions extend warm-factor coverage evidence to both language workloads and show immediate saved-probe benefits from warm factors and retained EF. AdamW simultaneously gives a concrete counterexample to dense-update proximity as a sufficient explanation of probe benefit. This narrows the tracking explanation without resolving inherited long-horizon recovery questions. Sources: diagnostics/N009-research-v1/records/89775938588f455fa378dbe9edfa9137/results/n009-selected-mechanism.json; diagnostics/N009-research-v1/records/5856785cc65e4d1c82fd33eb3805572a/results/n009-reverse-fp32-probe.json; evidence/diagnostics/analysis-context-N009-research-v1/notes/nodes/N006/research_analysis_v1.json.",
+          "The selected 130M shape mix and dense exclusions narrow the bandwidth explanation: modeled factor-element savings are 8.43%, but modeled total-message savings are only approximately 0.254%. Collective-stage reduction and byte reduction must therefore be judged separately. Sources: code/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/comm_hooks/power_track_hook.py; evidence/eval_logs/aacc67cbd70e8f8832c90cd1e145e91905b4b3f5/n009-train2/checkpoints/llama130m_muon/manifest.json; evidence/diagnostics/analysis-context-N009-research-v1/notes/nodes/N006/research_analysis_v1.json."
+        ],
+        "node_id": "N009",
+        "practical_verdict": "partially_solved",
+        "problem_ref": null,
+        "question": "Can alternating current-input left and right projections replace N006 two-stage range refresh plus cached-left reuse with one factor collective every step, retaining contracted quality and improving four-GPU full-cycle efficiency?",
+        "research_sha": "aacc67cbd70e8f8832c90cd1e145e91905b4b3f5",
+        "sources": {
+          "engineering_analysis": {
+            "document_sha256": "11daa5c311815c5dbd0a2fd5af6ceb24f5287e1ca2020e4bbbc50b4313a9793e",
+            "path": "nodes/N009/engineering_analysis_v1.md",
+            "record_path": "nodes/N009/engineering_analysis_v1.json",
+            "sha256": "77e228c4cc37e3bde761b448165b949cafd428f00aa3d62c9b351e5eb327da9e"
+          },
+          "research_analysis": {
+            "document_sha256": "0be1af460d64c953ee9c13d0718b592c9032deed816fb0c8f6a746a1e0f77688",
+            "path": "nodes/N009/research_analysis_v1.md",
+            "record_path": "nodes/N009/research_analysis_v1.json",
+            "sha256": "001befdb2854c93aca96d54d70cc9595d2a56d4d1de42d4066b182f778287dff"
+          },
+          "spec": {
+            "path": "nodes/N009/spec.md",
+            "sha256": "c524227e52595ff78a5785563e526d8adbf842a7b3bab6b4f5c2cf2d492dce6d"
+          }
+        },
+        "version": 1
+      }
+    },
+    "parent_node": "N009",
+    "parent_response": "Independent desired-property refinement motivated directly by N009 dense-exclusion accounting; no parent handover question directly asks about output-head coverage, hence problem_ref null. Does not claim to answer N009 Q1 fresh-data factor/EF continuation.",
+    "problem_ref": null,
+    "question": "Can extending the one-factor alternating projection to the previously dense language output head reduce complete-cycle cost while retaining the fixed quality gates?",
+    "research_mode": "REFINE",
+    "risk": "Head gradients may require higher rank, AdamW head updates may be sensitive, and the tall vocabulary-side QR every other step can erase network savings. N009 has limited quality margin. EF history and shape grouping change after the first compressed head update. Historical comparator, one seed, and timing/quality workload differences limit attribution.",
+    "selection_rationale": "N009 Research Analysis v1 identifies 49,171,200 dense elements per development update versus only 2,801,664 compressed factor elements per two-step cycle; rank correction to16 passes development loss3.663931 but consumes the incremental speed prediction. Choose eligible selected Research aacc67cbd70e8f8832c90cd1e145e91905b4b3f5 as the closest single-stage transport and test coverage rather than lowering transformer rank again. N008 offers a different EF channel question, and dictionary branches retain scoring/refresh costs."
+  },
+  "question": "Can extending the one-factor alternating projection to the previously dense language output head reduce complete-cycle cost while retaining the fixed quality gates?",
+  "selected_iteration": null,
+  "selection_rationale": "Neither completed candidate passes the fixed development quality gate: rank128 loss3.6811274345459206 (n010-complete1), rank256 loss3.6724590204467025 (n010-train2), both host quality_pass false. Rank256 improves loss0.008668414099218 but misses its >=0.012 rescue prediction and remains ineligible. Valid timing and local warm-head mechanism evidence do not replace quality. Stop under the registered two-trajectory plan; no justified mechanism refinement remains within this investigation beyond a rank sweep. All development executions are terminal, all failures/corrections retained, and exact selection/stopping/limitations/search accounting are in n010-stop2 decision. Nominate none; preserve both fixed SHAs/designs/policies and explicitly skip Final components for lack of a qualifying candidate. No Final feedback was used for development.",
+  "version": 3
+}

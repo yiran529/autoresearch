@@ -1,0 +1,62 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "c012ed48827d066eee5f2cdf9d513a489be11426603392960325f2bf34eb5f11",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N014/research.json",
+    "code/c793fababa404d56586bd956f06211e13db1128c/c4/table_v_timing.py",
+    "code/dff7f371a5cf093f70225968fa197df1eace98c0/comm_hooks/cyclic_hook.py",
+    "code/dff7f371a5cf093f70225968fa197df1eace98c0/method_policy.py",
+    "code/dff7f371a5cf093f70225968fa197df1eace98c0/c4/run_llama_pretraining.py",
+    "code/dff7f371a5cf093f70225968fa197df1eace98c0/optimizer/muon.py",
+    "eval_logs/c793fababa404d56586bd956f06211e13db1128c/n014-complete1/quality-result.json",
+    "eval_logs/c793fababa404d56586bd956f06211e13db1128c/n014-timing1/timing-result.json",
+    "eval_logs/c793fababa404d56586bd956f06211e13db1128c/n014-cuda-check2/records/n014-cuda-check2/results/cyclic-check.json",
+    "eval_logs/dff7f371a5cf093f70225968fa197df1eace98c0/n014-train2/quality-result.json",
+    "eval_logs/dff7f371a5cf093f70225968fa197df1eace98c0/n014-timing2/timing-result.json",
+    "eval_logs/dff7f371a5cf093f70225968fa197df1eace98c0/final-7684098a91d5d91299dad76b1de0d18e/timing-result.json",
+    "eval_logs/dff7f371a5cf093f70225968fa197df1eace98c0/final-7684098a91d5d91299dad76b1de0d18e/timing/evaluation_context.json",
+    "eval_logs/dff7f371a5cf093f70225968fa197df1eace98c0/final-88aa702b9dada59b367107f017edc140/quality-result.json",
+    "eval_logs/dff7f371a5cf093f70225968fa197df1eace98c0/final-0590a472ec72d13fd38ac5302baab4f9/quality-result.json",
+    "diagnostics/N014-research-v1/records/n014-analysis-pulse-01/record.json",
+    "diagnostics/N014-research-v1/records/n014-analysis-pulse-01/scripts/n014_pulse_replay.py",
+    "diagnostics/N014-research-v1/records/n014-analysis-pulse-01/results/n014-pulse-replay.json",
+    "diagnostics/analysis-context-N014-research-v1/notes/nodes/N000/research_analysis_v1.md",
+    "diagnostics/analysis-context-N014-research-v1/notes/nodes/N011/research_analysis_v1.md"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "At two saved training phases, restore identical model, optimizer, EF, bucket layout and RNG state. Generate one four-update message sequence on probe inputs, then compare native delivery with its equal-total uniform control from the same starting state. Measure actual increments and loss on a separate batch; use a diagnostic higher-precision replay to distinguish native arithmetic sensitivity from temporal moment effects. Treat the uniform branch as an idealized intervention, not a deployable method or a long-run quality result.",
+      "id": "Q1",
+      "importance": "The matched-total replay establishes a substantial update difference without clipping, but cannot connect it to the completed 60M loss failure. Resolving that link would distinguish a consequential temporal-delivery limitation from benign optimizer/precision sensitivity. Sources: diagnostics/N014-research-v1/records/n014-analysis-pulse-01/results/n014-pulse-replay.json; evidence/eval_logs/dff7f371a5cf093f70225968fa197df1eace98c0/final-88aa702b9dada59b367107f017edc140/quality-result.json.",
+      "question": "Does the isolated delivery-timing effect worsen independent task loss, or mainly alter updates with little learning consequence?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "Bounded four-update coverage and continuous FP32 local EF coexist with a completed Final language-gate failure, despite passing development and vision gates and faster standardized timing. This narrows practical applicability without invalidating the measured cost gain. Sources: evidence/notes/nodes/N014/research.json; evidence/eval_logs/dff7f371a5cf093f70225968fa197df1eace98c0/final-88aa702b9dada59b367107f017edc140/quality-result.json.",
+    "At identical real AdamW history, changing only the temporal distribution of exactly equal four-step message totals changes actual BF16 parameter increments by relative norm 0.452107. Clipping is inactive, separating this update-level effect from clipping and missing total message mass. Its task-loss relevance remains open. Source: diagnostics/N014-research-v1/records/n014-analysis-pulse-01/results/n014-pulse-replay.json.",
+    "Fourfold squared-input energy does not imply fourfold stored second moments in the tested late state: stored variance differs only 9.70e-6 relatively over the replay. This constrains explanations that assign the observed update difference solely to immediate variance inflation. Source: diagnostics/N014-research-v1/records/n014-analysis-pulse-01/results/n014-pulse-replay.json."
+  ],
+  "node_id": "N014",
+  "practical_verdict": "not_solved",
+  "problem_ref": null,
+  "question": "Can an index-free common cyclic coordinate sparsifier with bounded four-update delivery and FP32 error feedback preserve fixed-gate quality while reducing full-step cost?",
+  "research_sha": "dff7f371a5cf093f70225968fa197df1eace98c0",
+  "sources": {
+    "engineering_analysis": null,
+    "research_analysis": {
+      "document_sha256": "dc623264f2d5fc965e0646fcba5dff73f9cf641c4862a449a6b790fdfa857076",
+      "path": "nodes/N014/research_analysis_v1.md",
+      "record_path": "nodes/N014/research_analysis_v1.json",
+      "sha256": "6dee2b17578edd5b6af874676c605738eee0ad1d3c317c053566082d7f5f9b25"
+    },
+    "spec": {
+      "path": "nodes/N014/spec.md",
+      "sha256": "e2c1e8822891164b0f59e4f7f4d8debc5fa44b6c8f75e76640548c66baace43b"
+    }
+  },
+  "version": 1
+}

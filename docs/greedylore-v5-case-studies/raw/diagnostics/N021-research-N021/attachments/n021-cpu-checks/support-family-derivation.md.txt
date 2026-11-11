@@ -1,0 +1,15 @@
+# N021 planned support-family discriminator (before implementation)
+
+For one padded128-coordinate compensated block h, both policies retain its maximum absolute entry and use s=max|h|/7 with the same native FP32 tiny-scale fallback. Hence their block scales coincide on identical h, independently of which other31 slots are selected.
+
+In each aligned8-coordinate group, parent's one-per4 support belongs to the candidate's family of all two-per8 supports. Exact top2 maximizes retained squared magnitude over that family, so unquantized omission SSE is no greater, strictly smaller when the two largest useful entries lie in the same4-half and exceed the other half's maximum.
+
+For a fixed positive ideal scale s and symmetric nearest-even Q_s(x) in [-7s,7s], define a(x)=x^2-(x-Q_s(x))^2. On a rounding interval with |Q_s(x)|=ks, a is linear in |x| with derivative2ks>=0. At adjacent interval boundary (k+1/2)s, gains agree. Thus a is nondecreasing in |x|: largest magnitudes also maximize squared-error reduction at the common fixed scale. The candidate therefore has no worse ideal composed sparsity+quantization SSE on identical h. This does not say its selected-only quantization SSE is smaller: it may select more nonzero magnitudes and quantize more useful energy.
+
+Normal example: repeated [10,9,0,0,1,0,0,0] has parent retained unquantized energy101 and candidate181 per8group at the same2slots, with identical block maximum10. This is constructed, not a measurement on trained gradients.
+
+Boundaries: floating-point division/rounding/subnormal handling can invalidate unrestricted ideal-arithmetic inequalities; test actual finite CPU/CUDA byte-level operations. Local dominance does not order the error after four-worker aggregation, as local errors can cancel differently. Identical input geometry neither proves better Muon/AdamW updates nor better trajectories; histories and future h diverge immediately. Parent N019's full-H effects reverse by phase. Fixed formal from-scratch endpoints, native actual update checks and actual complete-step cost remain necessary.
+
+Network accounting:16groups*2positions*3bits=96bits=12supportbytes;32quantized4bit values=16bytes; FP32scale=4bytes; total32bytes per128 padded coordinates. Parent8+16+4=28bytes. Each rank allgathers independent packets; these are per-rank collective inputs, not full wire or optimizer traffic. Tail padding overhead depends on bucket lengths. No extra collective stage or decision statistic is required.
+
+Closest prior art checked: Qsparse-local-SGD already composes sparsification, quantization and error compensation (https://arxiv.org/abs/1906.02367, retrieved2026-10-29); Rethinking gradient sparsification treats top-k at a fixed per-iteration budget versus total training error (https://papers.neurips.cc/paper_files/paper/2021/hash/447b0408b80078338810051bb38b177f-Abstract.html, retrieved2026-10-29). The proposed nested local support-family/metadata experiment is a refinement of existing primitives, without an imported convergence theorem or new top-k claim.

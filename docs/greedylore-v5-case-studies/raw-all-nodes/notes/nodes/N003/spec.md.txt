@@ -1,0 +1,143 @@
+node_id: N003
+parent_node: N000
+parent_commit: 5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e
+base_commit: 5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e
+hypothesis: A dictionary containing four times the transmitted rank captures enough
+  useful refresh-gradient directions that greedy selection plus EF remains quality
+  compatible, while narrow randomized SVD and narrow scoring reduce complete-cycle
+  runtime at unchanged refresh cadence.
+selection_rationale: N000 Research Analysis reports passing quality but 0.778x dense
+  speed, full-basis restriction in vision, and no guarantee that better geometry improves
+  updates. N000/N001 Engineering analyses retain expensive SVD refresh and full-basis
+  scoring. Test an explicit representation/cost tradeoff rather than assume the full
+  dictionary is necessary. N000 is the clean matched algorithm Parent; N001 changes
+  lifetime and N002 changes scoring distribution.
+delta: Replace the full min(n,m)-direction SVD dictionary with k=min(min(n,m),4r)
+  approximate leading singular directions from Gaussian range finding, one stabilized
+  power iteration and projected SVD. Retain r, refresh cadence, dense refresh, raw-gradient
+  basis target, residual reset, original per-direction independent Gaussian scores
+  and optimizer placement. This applies established randomized SVD (Halko/Martinsson/Tropp,
+  https://arxiv.org/abs/0909.4061, Algorithms 4.4/5.1), not a new factorization primitive.
+risk: Truncation removes directions that become useful later and may amplify stale-basis/EF
+  mismatch. Approximate decomposition may differ across ranks or numerically; enforce
+  a shared rank-zero basis broadcast. Additional broadcast and randomized SVD work
+  may erase gains. Geometry need not predict Muon or AdamW quality.
+falsification_criteria: Completed development loss ratio above 1.05 rejects practical
+  compatibility for that dictionary width. No complete-cycle runtime reduction versus
+  matching published Root weakens efficiency. Significant loss of current-input energy
+  versus exact top-k SVD weakens range-finder accuracy; finite synthetic checks alone
+  do not establish task benefit.
+analysis_refs:
+  parent_research: nodes/N000/research_analysis_v1.md
+  parent_engineering: nodes/N000/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Under lock inspected Tree, N000/N001 Spec and published analyses,
+    and newly registered N002 Spec. N001 amortizes maintenance by lifetime; N002 uses
+    four shared preprojection probes but retains full SVD dictionary. N003 changes
+    dictionary width/construction at original lifetime and preserves independent direction
+    probes, a distinct bounded representation/cost question. No registered narrow
+    randomized dictionary found.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+research_intent:
+  problem_ref: null
+  question: Can a bounded randomized SVD dictionary replace GreedyLoRE's full basis
+    to reduce refresh and scoring cost while retaining the fixed quality gates?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N003/research.json:
+    iterations[0].design (sha256 e14faadf6683aad61063d62b7986d05a4f6427c35c956e296af452fca5db71cd)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N003/research.json: iterations[0].design (sha256 e14faadf6683aad61063d62b7986d05a4f6427c35c956e296af452fca5db71cd)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Independent desired efficiency property refining N000 stored-basis
+    GreedyLoRE. It intentionally accepts a smaller feasible family, trading representation
+    flexibility for construction/scoring cost; this is related to inherited Q1 but
+    does not implement its fresh-versus-stored causal discriminator, hence null problem_ref.
+    Q2 residual-retention changes are deferred to keep the comparison scoped.
+  engineering_review: Read N000/N001 Research and Engineering analyses and engineering_summary.md.
+    Reuse only removal of unused norm/error .item synchronization from N001 Research
+    (verified fixed-SHA diff); retain Root storage and device synchronization because
+    the withdrawn N001 bundle failed at update1003. Defer N001 Engineering buffer/overlap
+    changes and gap400 to avoid confounding. Apply required JSON checkpoint normalization
+    and Git-less archive runtime patch separately; these are runtime support, not
+    algorithm contributions.
+parent_handover:
+  path: nodes/N000/handover.json
+  sha256: 8a52b38b3f62940eddec24daf972cb285b92205588bd98a35710c48658c55475
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: be4b840fc7c8dde0213c4d6e34f39e85813e63d877fed7dd45d13ef25363fe58
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - eval_logs/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/f15900495f44424692e156e5789d9b0f/evaluation_context.json
+    - code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/comm_hooks/subspace_hook.py
+    - code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/method_policy.py
+    - code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/optimizer/muon.py
+    - diagnostics/N000-research-v1/records/n000-vision-geometry-01/record.json
+    - diagnostics/N000-research-v1/records/n000-vision-geometry-02/record.json
+    - diagnostics/N000-research-v1/records/n000-vision-geometry-03/record.json
+    - diagnostics/N000-research-v1/records/n000-vision-geometry-03/results/vision_probe_followup.json
+    follow_up_questions:
+    - discriminator: Restore identical model, optimizer, EF, batch and RNG state;
+        compare stored-basis and freshly generated raw-gradient-basis shadow updates
+        using exact energies in both, holding H fixed. Measure actual parameter increments
+        and loss on an independent development batch, retaining the native branch
+        as a reference. Repeat at one additional training phase before inferring a
+        training mechanism.
+      id: Q1
+      importance: 'Basis replacement substantially improves geometry, while exact
+        scoring fails to improve dense-update proximity. Resolving this determines
+        whether the representation gap is a useful training target. Source: diagnostics/N000-research-v1/records/n000-vision-geometry-03/results/vision_probe_followup.json.'
+      question: Does the measured basis mismatch affect task loss, or mainly reconstruction
+        components with limited optimization relevance?
+    - discriminator: From a saved pre-refresh state, measure local and averaged outgoing
+        residuals. On the same next batch and optimizer history, compare native raw-gradient
+        refresh with an idealized diagnostic branch including the outgoing residual
+        in the dense update. Evaluate independent after-step probe loss and subsequent
+        residual state; treat the intervention as a causal test without assuming deployment
+        cost or long-run benefit.
+      id: Q2
+      importance: 'Code establishes residual removal, but current measurements do
+        not show its effect at a boundary. Residual cancellation, useful accumulated
+        information and optimizer insensitivity remain competing explanations. Source:
+        code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/comm_hooks/subspace_hook.py.'
+      question: At an authentic refresh boundary, is the discarded residual consequential
+        for the next update and probe loss?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'The tested final vision state has ample rank-64 representation capacity, but
+      substantial stored-basis restriction. Rebuilding from current raw gradients
+      closes part, not all, of that restriction when EF-augmented inputs are held
+      fixed. Source: diagnostics/N000-research-v1/records/n000-vision-geometry-03/results/vision_probe_followup.json.'
+    - 'Exact directional energies improve reconstruction yet slightly worsen proximity
+      to a matched dense Muon update in this replay. Reconstruction quality alone
+      cannot select the better optimization intervention. Source: diagnostics/N000-research-v1/records/n000-vision-geometry-03/results/vision_probe_followup.json.'
+    - 'The submitted refresh operation combines basis replacement with uncompensated
+      residual discard, so those effects require separate causal tests. Source: code/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/comm_hooks/subspace_hook.py.'
+    node_id: N000
+    practical_verdict: partially_solved
+    problem_ref: null
+    question: Provided GreedyLoRE r32/EF14 baseline.
+    research_sha: 5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e
+    sources:
+      engineering_analysis:
+        document_sha256: db7a1d6972d9199d60cb7171eee5b1fea7246b1809c7d8e09c9bb353e6ff8b5f
+        path: nodes/N000/engineering_analysis_v1.md
+        record_path: nodes/N000/engineering_analysis_v1.json
+        sha256: d4e61220bd8d1f051cba9ecf2949e7482438ae82c1944a98f3da9a2142cb6b91
+      research_analysis:
+        document_sha256: fb052d831b282bf70c283ce80dfa0c1a13fc96b8d44c46d2a6d1a580aed052e8
+        path: nodes/N000/research_analysis_v1.md
+        record_path: nodes/N000/research_analysis_v1.json
+        sha256: 726c4430027633f93fa335be6d8622fbe25ad14bb0fd878620b749d3859db2dc
+      spec:
+        path: nodes/N000/spec.md
+        sha256: 7e0978efe1ec1b90efdcefeea3d152fb3c91f54dbb463e08654a955529b30dfb
+    version: 1

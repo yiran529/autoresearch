@@ -1,0 +1,27 @@
+{
+  "agent_id": "research-N019",
+  "commit_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "compare-prefix.log",
+      "sha256": "ed40e90eeebcb94deb51a07a47364984f4089eca7c8b6d0b298c74030537bba6",
+      "size_bytes": 477
+    },
+    {
+      "name": "compare-prefix.py",
+      "sha256": "c4efe9646a2a681d612fa5600e3388d4f96e0b75237b4630d218a2babe1b8bb1",
+      "size_bytes": 802
+    },
+    {
+      "name": "eval-1-sparse-q4-cuda.md",
+      "sha256": "670bd7d4f3a7079601bca676a5f2ffada60a5be88160fd43488eb5e35258c0e2",
+      "size_bytes": 7417
+    }
+  ],
+  "mode": "research",
+  "node_id": "N019",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n019-cuda-findings"
+}

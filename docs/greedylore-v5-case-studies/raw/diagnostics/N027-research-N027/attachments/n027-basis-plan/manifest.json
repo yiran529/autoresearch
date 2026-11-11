@@ -1,0 +1,27 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "basis_geometry.py",
+      "sha256": "89f67701375c42166cfd4aa546eadd0d2473ea0a1f18f9495e871beb8da4b64c",
+      "size_bytes": 5241
+    },
+    {
+      "name": "cpu-ddp.log",
+      "sha256": "d13a2d3bec58ba976b40497c08f070a5107db0b9379a5f6b6b3ea2d571cf8ae4",
+      "size_bytes": 5416
+    },
+    {
+      "name": "locked-plan.md",
+      "sha256": "e1babbe1b08e3dd3261b895f6886d3f71837ff6dd852bd8e648a93c3a188e53f",
+      "size_bytes": 1731
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-plan"
+}

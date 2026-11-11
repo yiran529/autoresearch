@@ -1,0 +1,21 @@
+# Evaluation N014
+
+Selected Research SHA: `dff7f371a5cf093f70225968fa197df1eace98c0`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | c793fababa404d56586bd956f06211e13db1128c | research:N014 | crashed | — | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | — | — | [attempts/c793fababa404d56586bd956f06211e13db1128c.json](../../../attempts/c793fababa404d56586bd956f06211e13db1128c.json) |
+| research | dff7f371a5cf093f70225968fa197df1eace98c0 | research:N014 | regressed | 0.0 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | — | [attempts/dff7f371a5cf093f70225968fa197df1eace98c0.json](../../../attempts/dff7f371a5cf093f70225968fa197df1eace98c0.json) |
+
+Hardware comparison warnings (cross_topology / 跨拓扑比较):
+
+- `dff7f371a5cf093f70225968fa197df1eace98c0`: topology_fingerprint differs from the baseline.
+- `dff7f371a5cf093f70225968fa197df1eace98c0`: numa_nodes differ from the baseline.
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| dff7f371a5cf093f70225968fa197df1eace98c0 | — | — | — | — | measured | fixed_root_reference_unavailable |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

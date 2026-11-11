@@ -1,0 +1,26 @@
+{
+  "rank": 0,
+  "checks": 144,
+  "ddp": [
+    [
+      "torch.bfloat16",
+      "SGD",
+      "exact"
+    ],
+    [
+      "torch.bfloat16",
+      "AdamW",
+      "exact"
+    ],
+    [
+      "torch.float32",
+      "SGD",
+      "exact"
+    ],
+    [
+      "torch.float32",
+      "AdamW",
+      "exact"
+    ]
+  ]
+}

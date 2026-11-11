@@ -1,0 +1,964 @@
+{
+  "conversion_input": 7.174648137343064e-43,
+  "native_then_explicit_conversion": [
+    0.0,
+    7.174648137343064e-43
+  ],
+  "cases": [
+    {
+      "dtype": "torch.float32",
+      "n": 1,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 1,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 1,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 3,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 3,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 3,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 4,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 4,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 4,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 5,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 5,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 5,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 127,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 127,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 127,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 128,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 128,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 128,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 129,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        0
+      ],
+      "original_modes": [
+        0,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 129,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        0
+      ],
+      "original_modes": [
+        1,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 129,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        0
+      ],
+      "original_modes": [
+        1,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 513,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "original_modes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 513,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "original_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 513,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "original_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 1,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 1,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 1,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 3,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 3,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 3,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 4,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 4,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 4,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 5,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        0
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 5,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 5,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 127,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 127,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 127,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 128,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        0
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 128,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 128,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1
+      ],
+      "original_modes": [
+        1
+      ],
+      "fixed_modes": [
+        1
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 129,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        0
+      ],
+      "original_modes": [
+        0,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 129,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        0
+      ],
+      "original_modes": [
+        1,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 129,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        0
+      ],
+      "original_modes": [
+        1,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 513,
+      "scale": 7.174648137343064e-43,
+      "original_packet_equal": false,
+      "fixed_packet_equal": true,
+      "original_ef_equal": false,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "original_modes": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 513,
+      "scale": 1e-20,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "original_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 513,
+      "scale": 1.0,
+      "original_packet_equal": true,
+      "fixed_packet_equal": true,
+      "original_ef_equal": true,
+      "fixed_ef_equal": true,
+      "expected_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "original_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "fixed_modes": [
+        1,
+        1,
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "scope": "Single GPU synthetic diagnostic-only kernel intervention, no candidate/optimizer/checkpoint writes. Does not validate all native inputs or new-candidate formal training."
+}

@@ -1,0 +1,58 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n024_update_probe.py",
+    "--checkpoint",
+    "/workspace/checkpoints/6780453c66242a554ab7e4a8",
+    "--output",
+    "results/update-onset.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/workspace",
+  "diagnostic_id": "N024-research-v1/n024-analyzer-update-onset-01",
+  "evidence_hash": "08f60e5eeabe59e261a46655a47bd9ea5450b126ea37537c202190bfa15ebf2b",
+  "exit_code": 0,
+  "finished_at": 1793345270.6243615,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N024",
+  "queue_seconds": 131.45497772702947,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/records/n024-analyzer-update-onset-01/record.json",
+  "record_ref": "diagnostics/N024-research-v1/records/n024-analyzer-update-onset-01/record.json",
+  "request_id": "n024-analyzer-update-onset-01",
+  "requested_at": 1793345070.9119573,
+  "research_sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/records/n024-analyzer-update-onset-01/results",
+  "runtime_seconds": 67.8792309849523,
+  "started": true,
+  "started_at": 1793345202.7436452,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/records/n024-analyzer-update-onset-01/stderr.log",
+  "stderr_tail": "rotocol.\n  else:decode_cuda(recv,delivered,dist.get_world_size())\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/workspace/experiments/n024_update_probe.py:106: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  else:decode_cuda(recv,delivered,dist.get_world_size())\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/workspace/experiments/n024_update_probe.py:106: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  else:decode_cuda(recv,delivered,dist.get_world_size())\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.\n  return fn(*args, **kwargs)\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.\n  return fn(*args, **kwargs)\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.\n  return fn(*args, **kwargs)\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.\n  return fn(*args, **kwargs)\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.\n  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.\n  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.\n  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.\n  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/diagnostics/N024-research-v1/records/n024-analyzer-update-onset-01/stdout.log",
+  "stdout_tail": "{\"status\": \"completed\", \"sha\": \"a8c72f04ac1e59d1a450123a99a46afef7997eb5\", \"checkpoint_step\": 1000, \"optimizer\": \"muon\", \"world_size\": 4, \"learning_rates\": [0.005, 0.0005, 0.0005], \"samples\": [{\"sample\": 0, \"document_start\": 310000, \"per_rank_update_examples\": 16, \"per_rank_probe_examples\": 16, \"baseline_probe_loss\": 4.2265625, \"branches\": {\"parent\": {\"probe_loss\": 4.2265625, \"probe_loss_change\": 0.0, \"local_composed_sse\": 5.164231512590527, \"incoming_ef_energy\": 0.0, \"raw_grad_energy\": 17.056813460536112, \"global_native_sse\": 0.36475841539857073, \"global_target_energy\": 1.3461859444959676, \"preclip_norm\": 0.9609375, \"clipping_active\": false}, \"candidate\": {\"probe_loss\": 4.2265625, \"probe_loss_change\": 0.0, \"local_composed_sse\": 4.706317533613669, \"incoming_ef_energy\": 0.0, \"raw_grad_energy\": 17.056813460536112, \"global_native_sse\": 0.33082343139935855, \"global_target_energy\": 1.3461859444959676, \"preclip_norm\": 0.98046875, \"clipping_active\": false}, \"full_h\": {\"probe_loss\": 4.2265625, \"probe_loss_change\": 0.0, \"local_composed_sse\": 0.0, \"incoming_ef_energy\": 0.0, \"raw_grad_energy\": 17.056813460536112, \"global_native_sse\": 3.7577245840264137e-06, \"global_target_energy\": 1.3461859444959676, \"preclip_norm\": 1.15625, \"clipping_active\": true}}, \"update_comparisons\": {\"parent_to_candidate\": {\"cosine\": 0.7875634686075531, \"norm_ratio\": 1.0017284399631796, \"relative_difference\": 0.6523882416710126, \"changed_parameter_fraction\": 0.38032946117943506}, \"parent_to_full_h\": {\"cosine\": 0.6082576680144499, \"norm_ratio\": 1.0101380961446915, \"relative_difference\": 0.889679991803665, \"changed_parameter_fraction\": 0.4842905520280041}}, \"candidate_minus_parent_probe_loss\": 0.0, \"local_sse_reduction\": 0.08867030416054211, \"global_sse_reduction\": 0.09303413592838294}, {\"sample\": 1, \"document_start\": 330000, \"per_rank_update_examples\": 16, \"per_rank_probe_examples\": 16, \"baseline_probe_loss\": 4.1171875, \"branches\": {\"parent\": {\"probe_loss\": 4.1171875, \"probe_loss_change\": 0.0, \"local_composed_sse\": 5.314379948029325, \"incoming_ef_energy\": 0.0, \"raw_grad_energy\": 17.5830259144787, \"global_native_sse\": 0.38299958163835457, \"global_target_energy\": 1.4298207509194871, \"preclip_norm\": 0.98828125, \"clipping_active\": false}, \"candidate\": {\"probe_loss\": 4.1171875, \"probe_loss_change\": 0.0, \"local_composed_sse\": 4.844040324181778, \"incoming_ef_energy\": 0.0, \"raw_grad_energy\": 17.5830259144787, \"global_native_sse\": 0.34710914677448135, \"global_target_energy\": 1.4298207509194871, \"preclip_norm\": 1.0078125, \"clipping_active\": true}, \"full_h\": {\"probe_loss\": 4.109375, \"probe_loss_change\": -0.0078125, \"local_composed_sse\": 0.0, \"incoming_ef_energy\": 0.0, \"raw_grad_energy\": 17.5830259144787, \"global_native_sse\": 4.001388170240177e-06, \"global_target_energy\": 1.4298207509194871, \"preclip_norm\": 1.1953125, \"clipping_active\": true}}, \"update_comparisons\": {\"parent_to_candidate\": {\"cosine\": 0.7872738225395346, \"norm_ratio\": 1.0009673261749708, \"relative_difference\": 0.6525832068326445, \"changed_parameter_fraction\": 0.3801623474045652}, \"parent_to_full_h\": {\"cosine\": 0.6094761692733682, \"norm_ratio\": 1.0056714114025316, \"relative_difference\": 0.8862897206747051, \"changed_parameter_fraction\": 0.48126785897509317}}, \"candidate_minus_parent_probe_loss\": 0.0, \"local_sse_reduction\": 0.08850319857577327, \"global_sse_reduction\": 0.093708809577141}], \"scope\": \"Constructed isolated updates on two predeclared C4 validation slices, not original-stream continuation. Same checkpoint model/optimizer/EF/bucket layout and RNG per arm; all actual optimizer states restored, scheduler held at saved rates for one step. Same-H two-of-eight archived native codec versus four-of-sixteen native codec. Full-H FP64 mean is a diagnostic intervention, not quality bound or cheap method. Model/optimizer differ together across endpoints. Probe documents separate from update documents; formal validation overlap unverified. No alternative EF/optimizer histories evolve.\"}\n",
+  "timeout": 600.0
+}

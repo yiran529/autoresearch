@@ -1,0 +1,15 @@
+{
+  "rank": 1,
+  "ddp": [
+    [
+      "torch.bfloat16",
+      "Muon",
+      "exact"
+    ],
+    [
+      "torch.float32",
+      "Muon",
+      "exact"
+    ]
+  ]
+}

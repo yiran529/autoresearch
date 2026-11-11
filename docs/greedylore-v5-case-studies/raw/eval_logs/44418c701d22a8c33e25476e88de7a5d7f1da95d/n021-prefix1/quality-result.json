@@ -1,0 +1,7 @@
+{
+  "checkpoint_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/runs/n021-prefix1/checkpoints/llama130m_muon/step-00001000",
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "status": "paused",
+  "update_step": 1000,
+  "world_size": 4
+}

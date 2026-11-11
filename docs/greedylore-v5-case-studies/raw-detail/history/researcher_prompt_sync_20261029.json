@@ -1,0 +1,91 @@
+{
+  "source_commit": "56f337422db8bf180a17eddb9fe71a283dd48b7d",
+  "synced_at": "2026-10-29T02:59:05.503956+00:00",
+  "backup": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/researcher-prompt-sync-20261029T025905Z",
+  "updated_files": [
+    {
+      "path": "coral-source/tasks/greedylore_autoresearch/roles/researcher.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N001.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N002.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N003.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N004.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N005.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N006.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N007.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N008.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N009.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N010.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N011.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N012.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N013.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    },
+    {
+      "path": "run/.coral/public/roles/research-N014.md",
+      "before": "39c229fe695d41d5563d5d3da8e3522fb4866b34526c514f214650aff64a8300",
+      "after": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228"
+    }
+  ],
+  "verified_public_roles": 14,
+  "verified_agent_views": [
+    "run/agents/research-N013/.codex/roles/research-N013.md",
+    "run/agents/research-N014/.codex/roles/research-N014.md"
+  ],
+  "source_sha256": "836919eeaf6a561f10210d9c3f77430e4b40489cbe24a2b53a5c2e3c7fd25228",
+  "processes_restarted": false,
+  "activation": "Task source and public role files updated; existing sessions see the new instructions when they read the role file again.",
+  "source_validation": "6 handoff asset tests passed; git diff --check passed"
+}

@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N024",
+  "commit_sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "synthetic_geometry.log",
+      "sha256": "28f3b3028322204040b2b1e03697a3fceede55debb66f252902c05f9be59627a",
+      "size_bytes": 546
+    },
+    {
+      "name": "synthetic_geometry.py",
+      "sha256": "c9ab6fc14bf934950a9d81966b7acd6da1da63f07358c8cc52c61f1476906147",
+      "size_bytes": 1494
+    }
+  ],
+  "mode": "research",
+  "node_id": "N024",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n024-synthetic-geometry"
+}

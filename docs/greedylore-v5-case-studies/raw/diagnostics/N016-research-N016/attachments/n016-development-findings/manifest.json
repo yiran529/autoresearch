@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N016",
+  "commit_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "development-findings.md",
+      "sha256": "1b97b559a6c6f8197fa7797f1cd3f5b9ec13eb7d90215f4b9d6135d76f8c1a07",
+      "size_bytes": 6028
+    }
+  ],
+  "mode": "research",
+  "node_id": "N016",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n016-development-findings"
+}

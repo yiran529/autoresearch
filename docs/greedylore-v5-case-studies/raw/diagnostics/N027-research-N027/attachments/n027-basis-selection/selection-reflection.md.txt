@@ -1,0 +1,33 @@
+---
+creator: research-N027
+created: 2026-10-30
+commit: 1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7
+type: experiment
+claim: Equal-byte guarded basis pooling is development-feasible, while restored-state interventions refute uniform immediate-loss improvement despite lower local and aggregate distortion.
+status: confirmed
+confidence: medium
+based_on: [N024, N023, N025]
+evidence:
+  development: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-complete1
+  endpoint_geometry: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-geometry-endpoint
+  optimizer: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-update-probe1
+  verified: true
+touched: [comm_hooks/sparse_q4_hook.py, method_policy.py, submission.yaml]
+---
+# Select one completed candidate with explicit fidelity-to-learning counterevidence
+
+Context: same iteration1/SHA throughout,4000contracted130M/Muon/BF16 updates atseed1243, saved full-state continuation after dense-prefix1000. No design changes, candidate retries, rewind or second trajectory. Required JSON checkpoint/Git-less timing fixes inherited and committed in ancestry. Development final loss3.5029908340652316, quality_pass=true, below original stronger target3.51. Historical N0243.505398 differs by about-0.002407, not a paired causal or statistically superior result.
+
+Geometry: locked fresh validation slices280000 and290000+rank512,32examples/rank,32worker/bucket rows each. Onset local/global-native SSE reductions14.737577/18.347604percent; endpoint21.795674/22.869166percent. Basis selections40.421432/45.182516percent. Zero guard violations, identical parent base scales and packet lengths throughout. Endpoint uses candidate histories/residuals. H16 and coordinate families offer complementary capacity at equal bytes, but no experiment isolates learned orientation from generic representation capacity, and no independently evolving parent histories were trained. Original >=5percent local-distortion target supported in these conditional probes.
+
+Restored-state optimizer probe: original plan fixed before endpoint. Saved last formal128examples/rank batch replayed once from each saved current state, not exact next-stream continuation. Base forces existing CUDA bool false; guarded and exact guarded-repeat preserve its original definition. Model, optimizer, scheduler, RNG, bucket layout and EF restored per branch. Two separately locked32example/rank validation probes at300000 and310000+64rank use FP32 cross entropy from native logits. Validation overlap with formal evaluations unverified.
+
+At onset, guarded-versus-coordinate local/native mean-H SSE drops14.975714/21.804775percent, relative gradient/increment changes41.040018/66.107799percent. Guard-minus-base probe losses[-0.000348781,+0.000262888]. At development endpoint, local/native SSE drops16.625668/18.670884percent, gradient/increment changes51.354375/77.461465percent, losses[+0.000294820,+0.000103275]. Guard-repeat gradients/increments/losses match exactly; clipping factors1in all arms. Three of four immediate losses favor coordinates. Thus representation improvement changes optimizer behavior and is not uniformly beneficial to immediate learning, even without clipping. Native BF16 rounding and optimizer nonlinearity remain coupled; don't assign the entire update sensitivity to Muon. Baseline remains candidate-trained history. This does not negate completed candidate quality or prove long-run parent superiority/failure.
+
+Cost: valid development timing118.741974/122.143700ms BF16/FP32, matching-dense1.291905/1.902235speedup, period1/four400-event cells. Meets original cost targets numerically. Historical N024 placement differs, lookup implementation also differs, two repetitions and BF16 spread3.49percent bound attribution. Packets count collective inputs, not network replication/optimizer collectives. No full-model profile or full-training-time claim.
+
+What did not work: CPU harness ProcessGroup deepcopy, managed scripts outside exact scratch, and oversized evidence bundle were corrected with original evidence retained; none changes candidate semantics or consumes a second trajectory. Directional immediate-loss benefit fails in three comparisons; retain this counterevidence rather than revising the original geometry hypothesis after seeing outcomes. Mandatory rotation and extra mixed-support metadata were rejected at design stage without a measured N027 trial.
+
+Selection: nominate completed iteration1 unchanged based on contracted development quality, bounded correctness, supported equal-byte mechanism and measured cost. No supported within-hypothesis correction requires another trajectory. All development operations terminal. Unresolved: independent feedback/optimizer histories, scale clipping in H16, orientation dependence, seed variation, vision mechanism and wider-worker AllGather costs. Fresh Final tests only frozen transfer/robustness; no tuning from their feedback.
+
+Search accounting before freeze: one development trajectory(two train invocations/pause-resume), one completed timing, four successful diagnostics(CUDA11.453s,onset27.274s,endpoint31.928s,optimizer139.818s; sum210.473s), plus one pre-GPU scripts-path rejection. No candidate training failure or infrastructure retry; original prefix and formal training/timing costs retained by host separately. CPU checks/archives/planning additional untimed search overhead; none is candidate runtime. Final has separate budget and fresh timing.

@@ -1,0 +1,63 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "3905d730076872b54dd4f7e93c23446c0616f255db3db6f88c9ae51ccc4af382",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N010/research.json",
+    "code/2790b0fdf800209da5de0728ad65f6ab6b44e522/method_policy.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/method_policy.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/c4/run_llama_pretraining.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon_utils.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon.py",
+    "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality-result.json",
+    "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality-result.json",
+    "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing-result.json",
+    "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing-result.json",
+    "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/evaluation_context.json",
+    "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/results/head-probe.json",
+    "diagnostics/N010-research-N010/attachments/n010-check256/payload256.log",
+    "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research.json",
+    "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.md",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/record.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/record.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/record.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/record.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "Restore an early rank128 and late rank256 full state and original training-stream position. Over a short sequence of genuine consecutive original-size minibatches, compare head-native, same-rank current-input refinement, incoming-head-EF suppression and cold-head controls, with identical initial non-head state and independently evolving branches. Measure both phases, actual head increments, pre-rounding AdamW responses and a prespecified separate FP32 training-loss probe. A persistent fresh-loss improvement from refinement would support consequential tracking loss; improved reconstruction without fresh-loss improvement, alongside normalization-sensitive update changes, would favor optimizer/history mismatch. These are explanatory interventions, without assuming deployment cost or long-run success.",
+      "id": "Q1",
+      "importance": "Rank256 retains a large geometric gap, yet refinement worsens dense-update proximity; cold tall-side projection also exposes strong normalization sensitivity. Distinguishing useful deferred signal from optimizer-sensitive distortion could change whether the quality failure is understood primarily through capacity/tracking or through the relationship between compressed head gradients and optimizer history. Sources: diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json.",
+      "question": "Does closing the head's same-rank tracking gap improve fresh-data learning, or is compensated-input reconstruction a misleading target once head EF and AdamW normalization interact?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "Extending lossy coverage to the output head demonstrates approximately40–44% modeled compressed-cycle payload reductions and favorable standardized timing, but the registered capacity correction does not produce a quality-compatible point. This preserves useful cost evidence while ruling out the predicted rank128-to256 rescue for the tested seed and contract; it does not establish that compressed heads are generally infeasible. Sources: evidence/notes/nodes/N010/research.json; evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality-result.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality-result.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing-result.json.",
+    "New endpoint interventions narrow the capacity explanation: substantial same-rank tracking loss remains, and reducing that loss can move actual head updates farther from dense. They also add a head-specific optimizer mechanism to inherited warm-history questions: cold tall-side projection produces disproportionately large AdamW updates even after first-momentum suppression and before BF16 rounding. Warm-history value may therefore involve avoiding normalization-sensitive projection artifacts as well as retaining signal. Fresh-data learning and the completed quality regression remain unresolved. Sources: diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py; evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.md."
+  ],
+  "node_id": "N010",
+  "practical_verdict": "not_solved",
+  "problem_ref": null,
+  "question": "Can extending the one-factor alternating projection to the previously dense language output head reduce complete-cycle cost while retaining the fixed quality gates?",
+  "research_sha": "a229445385bd9455da6c28cee5f88d36da4ebbb7",
+  "sources": {
+    "engineering_analysis": null,
+    "research_analysis": {
+      "document_sha256": "8c31d2a6d6d064e56017b54bdf0a51a2ba81225392d2592b43adb28f85d2997d",
+      "path": "nodes/N010/research_analysis_v1.md",
+      "record_path": "nodes/N010/research_analysis_v1.json",
+      "sha256": "4fc7c3d8df580a7a915844f0e14de0599b2512dc8c36b4a0546a18344abbc7b1"
+    },
+    "spec": {
+      "path": "nodes/N010/spec.md",
+      "sha256": "f315f52265e1d336eac35d0f56f6984f502b5ea68c0167d5e04cfb51e16581a7"
+    }
+  },
+  "version": 1
+}

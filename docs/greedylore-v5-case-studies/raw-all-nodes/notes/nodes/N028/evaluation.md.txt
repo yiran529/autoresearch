@@ -1,0 +1,24 @@
+# Evaluation N028
+
+Selected Research SHA: `846ca82072b4676947ba36a15f8e4d83078b53dd`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | 846ca82072b4676947ba36a15f8e4d83078b53dd | research:N028 | regressed | 1.5724719237537155 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | — | [attempts/846ca82072b4676947ba36a15f8e4d83078b53dd.json](../../../attempts/846ca82072b4676947ba36a15f8e4d83078b53dd.json) |
+| engineering | 6a31bba4e03a3194f113ecbe8678260628c08318 | engineering:N028 | improved | 1.59058176687239 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | d8b3fc34ad9f4a86bf998b32f60a1fbd:improved | [attempts/6a31bba4e03a3194f113ecbe8678260628c08318.json](../../../attempts/6a31bba4e03a3194f113ecbe8678260628c08318.json); [eval_logs/6a31bba4e03a3194f113ecbe8678260628c08318/d8b3fc34ad9f4a86bf998b32f60a1fbd](../../../eval_logs/6a31bba4e03a3194f113ecbe8678260628c08318/d8b3fc34ad9f4a86bf998b32f60a1fbd) |
+
+Hardware comparison warnings (cross_topology / 跨拓扑比较):
+
+- `846ca82072b4676947ba36a15f8e4d83078b53dd`: topology_fingerprint differs from the baseline.
+- `846ca82072b4676947ba36a15f8e4d83078b53dd`: numa_nodes differ from the baseline.
+- `6a31bba4e03a3194f113ecbe8678260628c08318`: topology_fingerprint differs from the baseline.
+- `6a31bba4e03a3194f113ecbe8678260628c08318`: numa_nodes differ from the baseline.
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| 846ca82072b4676947ba36a15f8e4d83078b53dd | — | — | — | — | measured | fixed_root_reference_unavailable |
+| 6a31bba4e03a3194f113ecbe8678260628c08318 | 2.098563405758609 | 1.8972745021236852 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

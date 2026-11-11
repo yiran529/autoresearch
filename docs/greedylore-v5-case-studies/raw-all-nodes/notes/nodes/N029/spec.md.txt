@@ -1,0 +1,193 @@
+node_id: N029
+parent_node: N028
+parent_commit: 846ca82072b4676947ba36a15f8e4d83078b53dd
+base_commit: 846ca82072b4676947ba36a15f8e4d83078b53dd
+hypothesis: The max/7 scale is chosen before the winning lattice/half-scale codes
+  and exactly anchors one outlier for the integer family. Once these codes are fixed,
+  their packet-wide least-squares scale generally differs from max/7. Refitting the
+  one transmitted scale and guarding actual FP32 decoded SSE can improve conditional
+  fidelity at no byte cost; continuous composed EF may preserve quality, independently
+  of local fidelity ordering.
+selection_rationale: Eligible N028 Research846ca820 has published Research and completed
+  Engineering. nodes/N028/research_analysis_v1.md measures 11.98/17.35percent coefficient
+  gains but only0.159/0.396percent total gains, and independent probes show maximum-containing
+  groups penalize forced half-offset coding82/68/100percent. Scale anchoring remains
+  a specific representation restriction. Test it directly rather than repeat lattice
+  union, support pooling or uninformative magnitude-equivalent joint selection. Quality
+  and speed are separate empirical questions.
+delta: Starting exactly N028 selected Research SHA, preserve top4of16 supports, subgroup
+  flags, codes, lattice-family choice and32byte packet. Derive coefficients a=(code-offset)*2^-flag,
+  compute deterministic FP64 warp-tree sums dot(h,a)/dot(a,a), round scale to FP32,
+  and accept only positive finite scale with strictly lower actual decoded FP32 residual
+  SSE in parent ordered group/packet sums. Otherwise parent scale. No rerounding,
+  extra metadata/collective, history or optimizer change. This constrained packet-level
+  transfer of least-squares calibration is the contribution, not invention of quantizer-scale
+  fitting.
+risk: Omission dominates; fixed-code least squares may offer tiny gains. FP32 half-scale
+  rounding means the real-arithmetic optimum needs a decoded-error guard. Aggregate
+  cancellation, nonlinear optimizer and BF16 rounding can reverse local ordering.
+  Extra warp reductions/FP64 work may exceed benefit. Single-seed historical differences
+  and cross-topology timing cannot establish superiority.
+falsification_criteria: Reject implementation errors, support/code/flag/mode/packet-size
+  changes, incorrect EF or rank mean, and computed SSE increases. Predict >=3percent
+  selected-SSE reduction on locked representative onset/endpoint language probes;
+  <1percent weakens relevance. Development must pass1.05dense gate, stronger prediction<=3.51.
+  Predict Final timing faster than dense in both precisions and within10percent historical
+  N028 Research118.569/121.572ms, with topology caveats. No prediction of uniform
+  immediate loss improvement.
+analysis_refs:
+  parent_research: nodes/N028/research_analysis_v1.md
+  parent_engineering: nodes/N028/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Acquired planning lock and inspected Tree plus all N000-N028 Spec
+    deltas, including active N027. N019 sparseQ4; N021/N024 quota expansion; N025
+    subgroup half scales; N028 lattice union; N023/N027 basis choices; N022 predictor
+    guard; lowrank branches and N026 sketches. No registered branch refits the transmitted
+    scale conditional on fixed codes/flags/family. Scale fitting itself is established
+    (CVPR2021); distinguish composition and mechanism test, no primitive novelty claim.
+    Initial support-by-decoded-gain idea abandoned before registration because symmetric
+    monotone nearest quantization gives magnitude ordering.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+  - nodes/N012/spec.md
+  - nodes/N013/spec.md
+  - nodes/N014/spec.md
+  - nodes/N015/spec.md
+  - nodes/N016/spec.md
+  - nodes/N017/spec.md
+  - nodes/N018/spec.md
+  - nodes/N019/spec.md
+  - nodes/N020/spec.md
+  - nodes/N021/spec.md
+  - nodes/N022/spec.md
+  - nodes/N023/spec.md
+  - nodes/N024/spec.md
+  - nodes/N025/spec.md
+  - nodes/N026/spec.md
+  - nodes/N027/spec.md
+  - nodes/N028/spec.md
+research_intent:
+  problem_ref: null
+  question: Can guarded fixed-code scale refitting remove the maximum-anchor restriction
+    in N028 at equal bytes and state, improving coefficient fidelity while preserving
+    useful fixed-gate quality and complete-step cost?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N029/research.json:
+    iterations[0].design (sha256 6a78f2129988e604cec45bfff5ab0aa7b8e81b55e7bab7f51c955e62fd1cfda6)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N029/research.json: iterations[0].design (sha256 6a78f2129988e604cec45bfff5ab0aa7b8e81b55e7bab7f51c955e62fd1cfda6)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Property-based refinement motivated by N028 maximum-anchor evidence,
+    not a direct answer to its Q1 on independently evolving lattice histories; problem_ref
+    null. Preserve that question as unresolved. Separate maximum-group versus other-group
+    error to test whether refitting releases the observed anchor constraint.
+  engineering_review: Read nodes/N028/engineering_analysis_v1.md, N025 Engineering
+    and engineering_summary.md. Reuse vector decoder stores and reciprocal hoist already
+    present in N028 Research. Defer N028 exact-square Engineering because local savings0.5-0.7percent
+    and mixed/cross-topology full-step results do not warrant an extra code dependency.
+    Retain IEEE arithmetic. Both requested runtime fixes are already in parent; reverse
+    patch check passes. Runtime support gets no algorithmic credit.
+parent_handover:
+  path: nodes/N028/handover.json
+  sha256: c24accf920a8e9b3ed1c31262c192f7bec34da27f6713eaed112a07068c9a805
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 1a594a2be87fb4ceb91fd8f66e49afdc8fd7c65d79c352c0ff984bf7ed7c508a
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N028/research.json
+    - code/846ca82072b4676947ba36a15f8e4d83078b53dd/comm_hooks/sparse_q4_hook.py
+    - code/846ca82072b4676947ba36a15f8e4d83078b53dd/method_policy.py
+    - code/846ca82072b4676947ba36a15f8e4d83078b53dd/c4/run_llama_pretraining.py
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-onset/records/n028-geometry-onset/results/geometry-0.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-onset/records/n028-geometry-onset/results/geometry-1.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-onset/records/n028-geometry-onset/results/geometry-2.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-onset/records/n028-geometry-onset/results/geometry-3.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-endpoint/records/n028-geometry-endpoint/results/geometry-0.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-endpoint/records/n028-geometry-endpoint/results/geometry-1.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-endpoint/records/n028-geometry-endpoint/results/geometry-2.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-endpoint/records/n028-geometry-endpoint/results/geometry-3.json
+    - diagnostics/N028-research-N028/attachments/n028-prior-art/synthetic-controls.json
+    - diagnostics/N028-research-N028/attachments/n028-maximum-strata/synthetic-maximum.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-complete1/quality-result.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/final-53a7bb773a5ab46175672caddc67634e/quality-result.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/final-7211770c8785c1f88cc8bf73892fa209/quality-result.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/final-a2cd519a8f60b8614b82d0a2cea919d8/timing-result.json
+    - eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/final-a2cd519a8f60b8614b82d0a2cea919d8/timing/evaluation_context.json
+    - notes/nodes/N025/research_analysis_v1.json
+    - diagnostics/N028-research-v1/records/89510611d2d148f496563281eee91ca3/record.json
+    - diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/record.json
+    - diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/results/n028-update-probe.json
+    follow_up_questions:
+    - discriminator: 'From the shared step-1000 checkpoint, compare a short prespecified
+        continuation of the existing union and forced-parent operations on the authentic
+        subsequent stream at the formal batch size. Restore model, optimizer, scheduler,
+        RNG, EF, and bucket layout; let histories evolve independently. Include an
+        identical-rule repeat and locked separate loss probes at early and later boundaries,
+        alongside reconstruction and residual divergence. Sources: code/846ca82072b4676947ba36a15f8e4d83078b53dd/diagnostic_checkpoint.py;
+        evidence/eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-prefix1/checkpoints/llama130m_muon/step-00001000/manifest.json.'
+      id: Q1
+      importance: 'The union improves reconstruction but changes actual updates substantially,
+        and its immediate-loss advantage reverses at the transfer endpoint. Resolving
+        whether it improves learning or mainly redistributes updates could change
+        the value assigned to further coefficient-fidelity refinements. Source: diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/results/n028-update-probe.json.'
+      question: Does guarded lattice-family choice produce a sustained learning advantage
+        over forced-parent coding when their EF and optimizer histories evolve independently?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'N028 adds a feasible equal-byte lattice-family refinement beyond subgroup scale
+      adaptation, while narrowing its explanation to guarded complementarity. The
+      registered sparse-conditioning contrast fails, and omission limits the measured
+      total-error benefit. Sources: evidence/notes/nodes/N028/research.json; evidence/diagnostics/N028-research-N028/attachments/n028-prior-art/synthetic-controls.json;
+      evidence/diagnostics/N028-research-N028/attachments/n028-development-reflection/endpoint-summary.json.'
+    - 'Independent real-gradient evidence extends the synthetic maximum-anchor explanation
+      across onset, development endpoint, and transfer endpoint. Maximum-containing
+      groups penalize forced alternate coding sufficiently that it loses overall at
+      all three states, despite gains elsewhere; the union preserves conditional improvements.
+      Source: diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/results/n028-update-probe.json.'
+    - "Independent full-batch interventions show that lattice-family choice changes\
+      \ actual increments by 15.20\u201327.73%, with exact repeat controls and inactive\
+      \ clipping. Immediate losses favor the union at both Muon states and the parent\
+      \ at the AdamW endpoint. This separates representation improvement from immediate\
+      \ learning benefit, without resolving sustained family-choice effects or the\
+      \ inherited subgroup-scale-history question. Sources: diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/results/n028-update-probe.json;\
+      \ evidence/notes/nodes/N025/research_analysis_v1.json."
+    node_id: N028
+    practical_verdict: solved
+    problem_ref: null
+    question: Can a packet-level, sign-tagged union of zero-containing and zero-free
+      coefficient lattices reduce selected-value error beyond subgroup scale adaptation
+      at unchanged sparse support, bytes and persistent state, while retaining useful
+      quality and cost?
+    research_sha: 846ca82072b4676947ba36a15f8e4d83078b53dd
+    sources:
+      engineering_analysis:
+        document_sha256: 034711729e88519ffe11725ec10d2645f4205c7f0864950654504677e57cc199
+        path: nodes/N028/engineering_analysis_v1.md
+        record_path: nodes/N028/engineering_analysis_v1.json
+        sha256: 2e6022dcbf6285a2d2fbb22fb97c7b7df435a0523f99a4c7862076468b3c0c77
+      research_analysis:
+        document_sha256: 2cf5a6aefa91dadd3790722389e2ea666a6015a02ab682c4b8c8e405be293714
+        path: nodes/N028/research_analysis_v1.md
+        record_path: nodes/N028/research_analysis_v1.json
+        sha256: 861467dba68f61a3102d8a6dcab0a751f27cd180fa9ced0304e8c4bcd8e72627
+      spec:
+        path: nodes/N028/spec.md
+        sha256: f65fba5ad88ddbb0186411eb700578707f5ca60dd7b487f64117d695395e2d00
+    version: 1

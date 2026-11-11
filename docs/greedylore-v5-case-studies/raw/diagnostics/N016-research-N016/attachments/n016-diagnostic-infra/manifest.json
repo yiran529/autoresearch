@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N016",
+  "commit_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "diagnostic-infra.md",
+      "sha256": "e07b57a5ac3e789d5f8be9fe462967ff04404072501c5c08e1d8e1bc7e5a4a7b",
+      "size_bytes": 3018
+    }
+  ],
+  "mode": "research",
+  "node_id": "N016",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n016-diagnostic-infra"
+}

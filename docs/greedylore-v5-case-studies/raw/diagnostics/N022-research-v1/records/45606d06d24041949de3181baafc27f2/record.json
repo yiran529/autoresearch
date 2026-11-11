@@ -1,0 +1,57 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n022_analyzer_probe.py",
+    "--output",
+    "results/n022_analyzer_probe.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/workspace",
+  "diagnostic_id": "N022-research-v1/45606d06d24041949de3181baafc27f2",
+  "evidence_hash": "1a319934dc1c23ace33cc66b283da61bf981989b5644efd4730b3a5c26a496fe",
+  "exit_code": 1,
+  "finished_at": 1793337998.6436703,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N022",
+  "queue_seconds": 1.4633313030935824,
+  "reason": "============================================================",
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/records/45606d06d24041949de3181baafc27f2/record.json",
+  "record_ref": "diagnostics/N022-research-v1/records/45606d06d24041949de3181baafc27f2/record.json",
+  "request_id": "45606d06d24041949de3181baafc27f2",
+  "requested_at": 1793337968.374843,
+  "research_sha": "efa276e33a9488a7215391dac5be600c2c3a2379",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/records/45606d06d24041949de3181baafc27f2/results",
+  "runtime_seconds": 28.44159628683701,
+  "started": true,
+  "started_at": 1793337970.2001498,
+  "status": "failed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/records/45606d06d24041949de3181baafc27f2/stderr.log",
+  "stderr_tail": "ption_lm, persimmon, phi, phi3, phi4_multimodal, phimoe, pix2struct, pixtral, plbart, poolformer, pop2piano, prompt_depth_anything, prophetnet, pvt, pvt_v2, qdqbert, qwen2, qwen2_5_omni, qwen2_5_vl, qwen2_5_vl_text, qwen2_audio, qwen2_audio_encoder, qwen2_moe, qwen2_vl, qwen2_vl_text, qwen3, qwen3_moe, qwen3_next, qwen3_omni_moe, qwen3_vl, qwen3_vl_moe, qwen3_vl_moe_text, qwen3_vl_text, rag, realm, recurrent_gemma, reformer, regnet, rembert, resnet, retribert, roberta, roberta-prelayernorm, roc_bert, roformer, rt_detr, rt_detr_resnet, rt_detr_v2, rwkv, sam, sam2, sam2_hiera_det_model, sam2_video, sam2_vision_model, sam_hq, sam_hq_vision_model, sam_vision_model, seamless_m4t, seamless_m4t_v2, seed_oss, segformer, seggpt, sew, sew-d, shieldgemma2, siglip, siglip2, siglip2_vision_model, siglip_vision_model, smollm3, smolvlm, smolvlm_vision, speech-encoder-decoder, speech_to_text, speech_to_text_2, speecht5, splinter, squeezebert, stablelm, starcoder2, superglue, superpoint, swiftformer, swin, swin2sr, swinv2, switch_transformers, t5, t5gemma, table-transformer, tapas, textnet, time_series_transformer, timesfm, timesformer, timm_backbone, timm_wrapper, trajectory_transformer, transfo-xl, trocr, tvlt, tvp, udop, umt5, unispeech, unispeech-sat, univnet, upernet, van, vaultgemma, video_llava, videomae, vilt, vipllava, vision-encoder-decoder, vision-text-dual-encoder, visual_bert, vit, vit_hybrid, vit_mae, vit_msn, vitdet, vitmatte, vitpose, vitpose_backbone, vits, vivit, vjepa2, voxtral, voxtral_encoder, wav2vec2, wav2vec2-bert, wav2vec2-conformer, wavlm, whisper, xclip, xcodec, xglm, xlm, xlm-prophetnet, xlm-roberta, xlm-roberta-xl, xlnet, xlstm, xmod, yolos, yoso, zamba, zamba2, zoedepth\nW1030 05:26:37.718000 23082562938688 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 68 closing signal SIGTERM\nW1030 05:26:37.718000 23082562938688 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 69 closing signal SIGTERM\nW1030 05:26:37.718000 23082562938688 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 70 closing signal SIGTERM\nE1030 05:26:38.083000 23082562938688 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 0 (pid: 67) of binary: /home/wyr/greedy_lore/.venv/bin/python\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 905, in <module>\n    main()\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 348, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 901, in main\n    run(args)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 892, in run\n    elastic_launch(\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 133, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 264, in launch_agent\n    raise ChildFailedError(\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\nexperiments/n022_analyzer_probe.py FAILED\n------------------------------------------------------------\nFailures:\n  <NO_OTHER_FAILURES>\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-10-30_05:26:37\n  host      : wqd10nba10g5\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 67)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/records/45606d06d24041949de3181baafc27f2/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

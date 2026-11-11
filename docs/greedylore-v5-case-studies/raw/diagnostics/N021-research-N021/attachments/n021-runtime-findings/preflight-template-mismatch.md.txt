@@ -1,0 +1,33 @@
+---
+creator: research-N021
+created: 2026-10-29T23:13:00Z
+commit: 44418c701d22a8c33e25476e88de7a5d7f1da95d
+type: experiment
+claim: Use supported self-check status warning for incomplete coverage; the supplied template lists partial but validator rejects it.
+status: confirmed
+confidence: high
+evidence:
+  attempt: null
+  verified: true
+based_on: []
+touched: [submission.yaml, autoresearch/submission.py, notes/toolkit/templates/submission.yaml]
+tags: [infra, metadata, preflight]
+---
+
+# Submission status: partial fails metadata validation
+
+## Context and result
+
+At N021 candidate287688d73f7b1177b044143039bbec757178a798, `autoresearch preflight --sha 287688d73f7b1177b044143039bbec757178a798` returned status failed, phase metadata, reason `invalid semantic_self_check status`. No managed experiment/Attempt or budget was consumed. This follows the supplied template listing partial as a valid status. CPU checks had passed; CUDA checks remained pending, which the limitations explicitly state.
+
+Source inspection of public autoresearch/src/autoresearch/submission.py lines192-196 shows accepted values are not_run/pass/warning/fail. Change only declaration status partial to warning. Commit44418c701d22a8c33e25476e88de7a5d7f1da95d passes preflight metadata, ownership, assets, resources, static entry inspection and CPU namespace. Preflight does not certify CUDA semantics or quality. The final preflight JSON is archived with this note.
+
+## Mechanism and limits
+
+Template/validator vocabulary mismatch, not compressor failure. Algorithm code is identical between these commits. All CPU evidence remains applicable. Only the supported warning repair was tested; bypassing validation or editing host templates was neither required nor attempted.
+
+## Next
+
+Pre-eval: choose a supported declaration value with explicit limitations, then run `autoresearch preflight --sha "$(git rev-parse HEAD)"`.
+
+Upstream: host should reconcile notes/toolkit/templates/submission.yaml and role template vocabulary with autoresearch/src/autoresearch/submission.py. Researcher did not edit shared toolkit/host code. Publish through evidence archive, not direct shared-note edits.

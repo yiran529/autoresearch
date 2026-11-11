@@ -1,0 +1,58 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/paired.py"
+  ],
+  "candidate_sha": "1658b5fe6e6306cc9498ed46da585517fb797a2f",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/code/1658b5fe6e6306cc9498ed46da585517fb797a2f",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace",
+  "diagnostic_id": "N019-engineer-E0017/n019-e-large-cost",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793311620.79739,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N019",
+  "owner_agent_id": "engineer-E0017",
+  "queue_seconds": 32.29269016906619,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-large-cost/record.json",
+  "record_ref": "diagnostics/N019-engineer-E0017/records/n019-e-large-cost/record.json",
+  "request_id": "n019-e-large-cost",
+  "requested_at": 1793311578.563154,
+  "research_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-large-cost/results",
+  "runtime_seconds": 9.636824478860945,
+  "scripts_dir": "/tmp/coral-engineer/45acebbdd66a167077cf302cb5f0f9b6/engineer-E0017/diagnostics",
+  "started": true,
+  "started_at": 1793311611.1574779,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-large-cost/stderr.log",
+  "stderr_tail": "ent variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n*****************************************\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/paired.py:10: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  n=350000000; g=torch.randn(n,device='cuda',dtype=dtype); e=torch.zeros(n,device='cuda'); p=q.encode_cuda(g,e); recv=torch.empty(p.numel()*4,device='cuda',dtype=torch.uint8)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/paired.py:10: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  n=350000000; g=torch.randn(n,device='cuda',dtype=dtype); e=torch.zeros(n,device='cuda'); p=q.encode_cuda(g,e); recv=torch.empty(p.numel()*4,device='cuda',dtype=torch.uint8)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/paired.py:10: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  n=350000000; g=torch.randn(n,device='cuda',dtype=dtype); e=torch.zeros(n,device='cuda'); p=q.encode_cuda(g,e); recv=torch.empty(p.numel()*4,device='cuda',dtype=torch.uint8)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/paired.py:10: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  n=350000000; g=torch.randn(n,device='cuda',dtype=dtype); e=torch.zeros(n,device='cuda'); p=q.encode_cuda(g,e); recv=torch.empty(p.numel()*4,device='cuda',dtype=torch.uint8)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/paired.py:17: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  for label,f in [('anchor_encode',lambda:anchor.encode_cuda(g,e)),('candidate_encode',lambda:q.encode_cuda(g,e)),('gather',lambda:dist.all_gather_into_tensor(recv,p)),('decode',lambda:q.decode_cuda(recv,g,4))]:\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/paired.py:17: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  for label,f in [('anchor_encode',lambda:anchor.encode_cuda(g,e)),('candidate_encode',lambda:q.encode_cuda(g,e)),('gather',lambda:dist.all_gather_into_tensor(recv,p)),('decode',lambda:q.decode_cuda(recv,g,4))]:\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/paired.py:17: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  for label,f in [('anchor_encode',lambda:anchor.encode_cuda(g,e)),('candidate_encode',lambda:q.encode_cuda(g,e)),('gather',lambda:dist.all_gather_into_tensor(recv,p)),('decode',lambda:q.decode_cuda(recv,g,4))]:\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/paired.py:17: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  for label,f in [('anchor_encode',lambda:anchor.encode_cuda(g,e)),('candidate_encode',lambda:q.encode_cuda(g,e)),('gather',lambda:dist.all_gather_into_tensor(recv,p)),('decode',lambda:q.decode_cuda(recv,g,4))]:\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-large-cost/stdout.log",
+  "stdout_tail": "000, 'label': 'anchor_encode', 'median_ms': 4.704767942428589, 'times_ms': [4.918272018432617, 4.91315221786499, 4.697152137756348, 4.704256057739258, 4.702208042144775, 4.70527982711792, 4.7032318115234375, 4.704256057739258, 4.70527982711792, 4.70630407333374, 4.710400104522705, 4.704256057739258]}, {'dtype': 'torch.float32', 'n': 350000000, 'label': 'candidate_encode', 'median_ms': 4.7226881980896, 'times_ms': [4.728831768035889, 4.7226881980896, 4.721663951873779, 4.730879783630371, 4.7226881980896, 4.720640182495117, 4.720640182495117, 4.721663951873779, 4.721663951873779, 4.724736213684082, 4.725759983062744, 4.7267842292785645]}, {'dtype': 'torch.float32', 'n': 350000000, 'label': 'gather', 'median_ms': 47.25609588623047, 'times_ms': [47.868927001953125, 47.03948974609375, 47.24127960205078, 46.880767822265625, 47.91193771362305, 47.560577392578125, 47.10297775268555, 47.270912170410156, 47.215614318847656, 47.42668914794922, 47.40915298461914, 46.58483123779297]}, {'dtype': 'torch.float32', 'n': 350000000, 'label': 'decode', 'median_ms': 2.839471936225891, 'times_ms': [2.846911907196045, 2.8393919467926025, 2.841599941253662, 2.8382720947265625, 2.837536096572876, 2.8385279178619385, 2.8538880348205566, 2.8385279178619385, 2.841599941253662, 2.8395519256591797, 2.8385279178619385, 2.8477439880371094]}]\n3 [{'dtype': 'torch.bfloat16', 'n': 350000000, 'label': 'anchor_encode', 'median_ms': 3.9992319345474243, 'times_ms': [4.462592124938965, 4.005887985229492, 4.005887985229492, 4.014080047607422, 4.007936000823975, 3.9925758838653564, 3.9914560317993164, 4.018176078796387, 3.9915521144866943, 3.989504098892212, 3.990528106689453, 3.9884800910949707]}, {'dtype': 'torch.bfloat16', 'n': 350000000, 'label': 'candidate_encode', 'median_ms': 3.9992319345474243, 'times_ms': [4.000736236572266, 4.005023956298828, 3.999743938446045, 4.000768184661865, 3.9987199306488037, 3.999743938446045, 3.9966719150543213, 4.002816200256348, 3.9976959228515625, 3.9925758838653564, 3.9925758838653564, 3.9906880855560303]}, {'dtype': 'torch.bfloat16', 'n': 350000000, 'label': 'gather', 'median_ms': 46.94425582885742, 'times_ms': [46.722049713134766, 47.13267135620117, 46.60736083984375, 47.446014404296875, 47.062015533447266, 46.74662399291992, 47.20127868652344, 46.943233489990234, 46.70876693725586, 46.94527816772461, 47.16022491455078, 46.80815887451172]}, {'dtype': 'torch.bfloat16', 'n': 350000000, 'label': 'decode', 'median_ms': 1.523568034172058, 'times_ms': [1.5480639934539795, 1.5257600545883179, 1.524448037147522, 1.5226880311965942, 1.5301120281219482, 1.524672031402588, 1.5206400156021118, 1.5206400156021118, 1.5226880311965942, 1.5196160078048706, 1.5267839431762695, 1.5206400156021118]}, {'dtype': 'torch.float32', 'n': 350000000, 'label': 'anchor_encode', 'median_ms': 4.70527982711792, 'times_ms': [4.921343803405762, 4.917247772216797, 4.744287967681885, 4.704256057739258, 4.704256057739258, 4.706912040710449, 4.70527982711792, 4.704256057739258, 4.70630407333374, 4.704256057739258, 4.704256057739258, 4.70527982711792]}, {'dtype': 'torch.float32', 'n': 350000000, 'label': 'candidate_encode', 'median_ms': 4.725759983062744, 'times_ms': [4.731904029846191, 4.721663951873779, 4.725759983062744, 4.725759983062744, 4.728831768035889, 4.724736213684082, 4.725759983062744, 4.723711967468262, 4.724768161773682, 4.725855827331543, 4.725664138793945, 4.729856014251709]}, {'dtype': 'torch.float32', 'n': 350000000, 'label': 'gather', 'median_ms': 47.06252861022949, 'times_ms': [47.69990539550781, 46.88713455200195, 47.09785461425781, 46.73535919189453, 47.06304168701172, 47.41120147705078, 46.95756912231445, 47.120384216308594, 47.062015533447266, 47.00364685058594, 47.23990249633789, 46.47526550292969]}, {'dtype': 'torch.float32', 'n': 350000000, 'label': 'decode', 'median_ms': 2.8256640434265137, 'times_ms': [2.8385279178619385, 2.826240062713623, 2.8261120319366455, 2.826240062713623, 2.8231680393218994, 2.826240062713623, 2.825216054916382, 2.825216054916382, 2.821120023727417, 2.8251841068267822, 2.825216054916382, 2.8264000415802]}]\n",
+  "timeout": 600.0
+}

@@ -1,0 +1,57 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n027_orientation.py",
+    "--output",
+    "results/n027-orientation.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/workspace",
+  "diagnostic_id": "N027-research-v1/14c3e92f295745a7aa834189b83306ad",
+  "evidence_hash": "ea8f7482259d27a110846c738840d8627c92597e16b7cf1f6aae5fd7aee7ebcc",
+  "exit_code": 1,
+  "finished_at": 1793362405.4421105,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N027",
+  "queue_seconds": 1.3988222517073154,
+  "reason": "============================================================",
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/records/14c3e92f295745a7aa834189b83306ad/record.json",
+  "record_ref": "diagnostics/N027-research-v1/records/14c3e92f295745a7aa834189b83306ad/record.json",
+  "request_id": "14c3e92f295745a7aa834189b83306ad",
+  "requested_at": 1793362389.9116058,
+  "research_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/records/14c3e92f295745a7aa834189b83306ad/results",
+  "runtime_seconds": 13.695470619015396,
+  "started": true,
+  "started_at": 1793362391.7454767,
+  "status": "failed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/records/14c3e92f295745a7aa834189b83306ad/stderr.log",
+  "stderr_tail": " \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/workspace/experiments/n027_orientation.py\", line 54, in main\n[rank3]:     g=torch.cat([params[name].grad.detach().reshape(-1) for name,shape in entries]).float()\n[rank3]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank3]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/workspace/experiments/n027_orientation.py\", line 54, in <listcomp>\n[rank3]:     g=torch.cat([params[name].grad.detach().reshape(-1) for name,shape in entries]).float()\n[rank3]:                  ~~~~~~^^^^^^\n[rank3]: KeyError: 'module.lm_head.weight'\n[rank2]: Traceback (most recent call last):\n[rank2]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/workspace/experiments/n027_orientation.py\", line 84, in <module>\n[rank2]:     if __name__=='__main__':main()\n[rank2]:                             ^^^^^^\n[rank2]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/workspace/experiments/n027_orientation.py\", line 54, in main\n[rank2]:     g=torch.cat([params[name].grad.detach().reshape(-1) for name,shape in entries]).float()\n[rank2]:                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank2]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/workspace/experiments/n027_orientation.py\", line 54, in <listcomp>\n[rank2]:     g=torch.cat([params[name].grad.detach().reshape(-1) for name,shape in entries]).float()\n[rank2]:                  ~~~~~~^^^^^^\n[rank2]: KeyError: 'module.lm_head.weight'\nW1030 12:13:24.194000 23041795364672 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 68 closing signal SIGTERM\nW1030 12:13:24.194000 23041795364672 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 69 closing signal SIGTERM\nW1030 12:13:24.195000 23041795364672 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 70 closing signal SIGTERM\nE1030 12:13:24.723000 23041795364672 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 0 (pid: 67) of binary: /home/wyr/greedy_lore/.venv/bin/python\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 905, in <module>\n    main()\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 348, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 901, in main\n    run(args)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 892, in run\n    elastic_launch(\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 133, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 264, in launch_agent\n    raise ChildFailedError(\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\nexperiments/n027_orientation.py FAILED\n------------------------------------------------------------\nFailures:\n  <NO_OTHER_FAILURES>\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-10-30_12:13:24\n  host      : wqd10nba10g5\n  rank      : 0 (local_rank: 0)\n  exitcode  : 1 (pid: 67)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N027/diagnostics/N027-research-v1/records/14c3e92f295745a7aa834189b83306ad/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

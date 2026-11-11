@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "scratch-boundary.md",
+      "sha256": "03012ec05657e4e2936266930bdb6741b7ab4fd5e568a47c03a6f4496803c3cd",
+      "size_bytes": 1318
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-runtime-note"
+}

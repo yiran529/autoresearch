@@ -1,0 +1,44 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "experiments/codec.py"
+  ],
+  "candidate_sha": "1658b5fe6e6306cc9498ed46da585517fb797a2f",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/code/1658b5fe6e6306cc9498ed46da585517fb797a2f",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace",
+  "diagnostic_id": "N019-engineer-E0017/n019-e-warp-cost",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793310514.9699535,
+  "gpu_device_minors": [
+    3
+  ],
+  "gpu_indices": [
+    0
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a"
+  ],
+  "gpus": 1,
+  "mode": "engineering",
+  "node_id": "N019",
+  "owner_agent_id": "engineer-E0017",
+  "queue_seconds": 1.5850999299436808,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-warp-cost/record.json",
+  "record_ref": "diagnostics/N019-engineer-E0017/records/n019-e-warp-cost/record.json",
+  "request_id": "n019-e-warp-cost",
+  "requested_at": 1793310509.0223074,
+  "research_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-warp-cost/results",
+  "runtime_seconds": 4.041251210961491,
+  "scripts_dir": "/tmp/coral-engineer/45acebbdd66a167077cf302cb5f0f9b6/engineer-E0017/diagnostics",
+  "started": true,
+  "started_at": 1793310510.9263937,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-warp-cost/stderr.log",
+  "stderr_tail": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/codec.py:10: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  g=torch.randn(n,device='cuda',dtype=dtype); e=torch.zeros(n,device='cuda'); p=q.encode_cuda(g,e); r=p.repeat(4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/codec.py:17: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  rows.append(dict(dtype=str(dtype),n=n,encode_ms=measure(lambda:q.encode_cuda(g,e)),decode_ms=measure(lambda:q.decode_cuda(r,g,4))))\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-warp-cost/stdout.log",
+  "stdout_tail": "[{'dtype': 'torch.bfloat16', 'n': 65536, 'encode_ms': 0.14131200313568115, 'decode_ms': 0.10751999914646149}, {'dtype': 'torch.bfloat16', 'n': 33554432, 'encode_ms': 0.489424005150795, 'decode_ms': 0.2385919988155365}, {'dtype': 'torch.float32', 'n': 65536, 'encode_ms': 0.13414399325847626, 'decode_ms': 0.09932799637317657}, {'dtype': 'torch.float32', 'n': 33554432, 'encode_ms': 0.5529119968414307, 'decode_ms': 0.3676159977912903}]\n",
+  "timeout": 600.0
+}

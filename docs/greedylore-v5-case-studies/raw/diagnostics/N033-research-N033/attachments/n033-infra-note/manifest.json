@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "a14aeb5bce87326fe6f47419415640c964b916f8",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "recovery-without-checkpoint.md",
+      "sha256": "2c1a634370801db8da4c81b7a9e733db13c9bc4c232e2e76a39ed17c055a5db3",
+      "size_bytes": 4536
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-infra-note"
+}

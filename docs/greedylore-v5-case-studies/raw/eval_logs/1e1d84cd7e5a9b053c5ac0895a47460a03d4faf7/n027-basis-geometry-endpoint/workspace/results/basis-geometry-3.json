@@ -1,0 +1,235 @@
+{
+  "status": "passed",
+  "rank": 3,
+  "world": 4,
+  "checkpoint_step": 4000,
+  "slice_start": 290000,
+  "parent_source_sha256": "d567d6cb7f7c2199e3bee3da9c222702f8a54ff408e1f87e06d9a67da2b1670f",
+  "rows": [
+    {
+      "coordinate_parent": {
+        "n": 24576000,
+        "h2": 0.10442159346577676,
+        "incoming_ef2": 0.007302526535127467,
+        "local_error2": 0.023631023018102514,
+        "global_target2": 0.02826045868733863,
+        "global_native_error2": 0.006287312088648842,
+        "packet_bytes": 6144000,
+        "transformed_groups": 0,
+        "total_groups": 1536000
+      },
+      "basis_candidate": {
+        "n": 24576000,
+        "h2": 0.10442159346577676,
+        "incoming_ef2": 0.007302526535127467,
+        "local_error2": 0.020606243314539308,
+        "global_target2": 0.02826045868733863,
+        "global_native_error2": 0.005494835481320649,
+        "packet_bytes": 6144000,
+        "transformed_groups": 646731,
+        "total_groups": 1536000
+      },
+      "guard_violations": 0,
+      "scale_and_packet_match": true,
+      "bucket": 0,
+      "rank": 3
+    },
+    {
+      "coordinate_parent": {
+        "n": 13569024,
+        "h2": 0.04465006271466801,
+        "incoming_ef2": 0.0034744801039536906,
+        "local_error2": 0.010391951616705837,
+        "global_target2": 0.01373275570560034,
+        "global_native_error2": 0.0028019635062248366,
+        "packet_bytes": 3392256,
+        "transformed_groups": 0,
+        "total_groups": 848064
+      },
+      "basis_candidate": {
+        "n": 13569024,
+        "h2": 0.04465006271466801,
+        "incoming_ef2": 0.0034744801039536906,
+        "local_error2": 0.009039684945641762,
+        "global_target2": 0.01373275570560034,
+        "global_native_error2": 0.0024356255456184266,
+        "packet_bytes": 3392256,
+        "transformed_groups": 396222,
+        "total_groups": 848064
+      },
+      "guard_violations": 0,
+      "scale_and_packet_match": true,
+      "bucket": 1,
+      "rank": 3
+    },
+    {
+      "coordinate_parent": {
+        "n": 13569024,
+        "h2": 0.03175420453444239,
+        "incoming_ef2": 0.0025563459717023044,
+        "local_error2": 0.008965983738184765,
+        "global_target2": 0.008705812278860471,
+        "global_native_error2": 0.002391097566234037,
+        "packet_bytes": 3392256,
+        "transformed_groups": 0,
+        "total_groups": 848064
+      },
+      "basis_candidate": {
+        "n": 13569024,
+        "h2": 0.03175420453444239,
+        "incoming_ef2": 0.0025563459717023044,
+        "local_error2": 0.007402302426843491,
+        "global_target2": 0.008705812278860471,
+        "global_native_error2": 0.0019593941998510356,
+        "packet_bytes": 3392256,
+        "transformed_groups": 411608,
+        "total_groups": 848064
+      },
+      "guard_violations": 0,
+      "scale_and_packet_match": true,
+      "bucket": 2,
+      "rank": 3
+    },
+    {
+      "coordinate_parent": {
+        "n": 13569024,
+        "h2": 0.037609005370442136,
+        "incoming_ef2": 0.0026790639179637248,
+        "local_error2": 0.010047063070544137,
+        "global_target2": 0.010101716985122864,
+        "global_native_error2": 0.0026218509835246244,
+        "packet_bytes": 3392256,
+        "transformed_groups": 0,
+        "total_groups": 848064
+      },
+      "basis_candidate": {
+        "n": 13569024,
+        "h2": 0.037609005370442136,
+        "incoming_ef2": 0.0026790639179637248,
+        "local_error2": 0.00795475934469022,
+        "global_target2": 0.010101716985122864,
+        "global_native_error2": 0.002045104231939539,
+        "packet_bytes": 3392256,
+        "transformed_groups": 410739,
+        "total_groups": 848064
+      },
+      "guard_violations": 0,
+      "scale_and_packet_match": true,
+      "bucket": 3,
+      "rank": 3
+    },
+    {
+      "coordinate_parent": {
+        "n": 13568256,
+        "h2": 0.050541866077350034,
+        "incoming_ef2": 0.002917359852932901,
+        "local_error2": 0.012291254312303839,
+        "global_target2": 0.015004047394668993,
+        "global_native_error2": 0.00334124312426919,
+        "packet_bytes": 3392064,
+        "transformed_groups": 0,
+        "total_groups": 848016
+      },
+      "basis_candidate": {
+        "n": 13568256,
+        "h2": 0.050541866077350034,
+        "incoming_ef2": 0.002917359852932901,
+        "local_error2": 0.008403169037642981,
+        "global_target2": 0.015004047394668993,
+        "global_native_error2": 0.002144166659153522,
+        "packet_bytes": 3392064,
+        "transformed_groups": 410038,
+        "total_groups": 848016
+      },
+      "guard_violations": 0,
+      "scale_and_packet_match": true,
+      "bucket": 4,
+      "rank": 3
+    },
+    {
+      "coordinate_parent": {
+        "n": 14158848,
+        "h2": 0.05678102223327357,
+        "incoming_ef2": 0.0024982695991184415,
+        "local_error2": 0.013145207539146856,
+        "global_target2": 0.01664417336330854,
+        "global_native_error2": 0.0035723236436082345,
+        "packet_bytes": 3539712,
+        "transformed_groups": 0,
+        "total_groups": 884928
+      },
+      "basis_candidate": {
+        "n": 14158848,
+        "h2": 0.05678102223327357,
+        "incoming_ef2": 0.0024982695991184415,
+        "local_error2": 0.0073631906762304,
+        "global_target2": 0.01664417336330854,
+        "global_native_error2": 0.0018372786739893007,
+        "packet_bytes": 3539712,
+        "transformed_groups": 429267,
+        "total_groups": 884928
+      },
+      "guard_violations": 0,
+      "scale_and_packet_match": true,
+      "bucket": 5,
+      "rank": 3
+    },
+    {
+      "coordinate_parent": {
+        "n": 14158848,
+        "h2": 0.06243805684991114,
+        "incoming_ef2": 0.00424031817818861,
+        "local_error2": 0.01678919650931711,
+        "global_target2": 0.017239122980856593,
+        "global_native_error2": 0.004571230216445698,
+        "packet_bytes": 3539712,
+        "transformed_groups": 0,
+        "total_groups": 884928
+      },
+      "basis_candidate": {
+        "n": 14158848,
+        "h2": 0.06243805684991114,
+        "incoming_ef2": 0.00424031817818861,
+        "local_error2": 0.01198158658268253,
+        "global_target2": 0.017239122980856593,
+        "global_native_error2": 0.0032088187584152143,
+        "packet_bytes": 3539712,
+        "transformed_groups": 418893,
+        "total_groups": 884928
+      },
+      "guard_violations": 0,
+      "scale_and_packet_match": true,
+      "bucket": 6,
+      "rank": 3
+    },
+    {
+      "coordinate_parent": {
+        "n": 26936832,
+        "h2": 0.0716296655151584,
+        "incoming_ef2": 0.007000715615756279,
+        "local_error2": 0.024416434163229132,
+        "global_target2": 0.019837728811606174,
+        "global_native_error2": 0.00648415777048042,
+        "packet_bytes": 6734208,
+        "transformed_groups": 0,
+        "total_groups": 1683552
+      },
+      "basis_candidate": {
+        "n": 26936832,
+        "h2": 0.0716296655151584,
+        "incoming_ef2": 0.007000715615756279,
+        "local_error2": 0.02116609039006394,
+        "global_target2": 0.019837728811606174,
+        "global_native_error2": 0.005611544339635419,
+        "packet_bytes": 6734208,
+        "transformed_groups": 640427,
+        "total_groups": 1683552
+      },
+      "guard_violations": 0,
+      "scale_and_packet_match": true,
+      "bucket": 7,
+      "rank": 3
+    }
+  ],
+  "scope": "Locked32examples/rank validation slice; campaign validation overlap unknown. Identical H and authentic candidate EF at saved checkpoint, zero onset EF. No optimizer updates, original-stream advance, independent histories or held-out quality claims. Actual CUDA encoded packets, local reference decode and native rank-order global means. FP64 dense target only diagnostic oracle. Global metrics repeat across ranks; count each bucket once."
+}

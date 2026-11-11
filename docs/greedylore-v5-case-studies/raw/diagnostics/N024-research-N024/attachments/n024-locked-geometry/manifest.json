@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N024",
+  "commit_sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "geometry_probe.py",
+      "sha256": "2777246dad593d42ce6f9fda86e64c97689100a81eea176b14d985fd1cfc6ab9",
+      "size_bytes": 9925
+    },
+    {
+      "name": "support-budget.txt",
+      "sha256": "b8d2b2e17fbc41ab0db2497d374de9530952f304be3063e82f6876fa4175f4a7",
+      "size_bytes": 3229
+    }
+  ],
+  "mode": "research",
+  "node_id": "N024",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n024-locked-geometry"
+}

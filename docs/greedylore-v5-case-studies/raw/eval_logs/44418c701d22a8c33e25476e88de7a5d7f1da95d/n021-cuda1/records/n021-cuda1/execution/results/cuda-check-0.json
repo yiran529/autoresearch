@@ -1,0 +1,8 @@
+{
+  "rank": 0,
+  "world": 4,
+  "checks": 366,
+  "status": "pass",
+  "code": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/code/44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "scope": "synthetic BF16/FP32 codec, four-rank aggregation, recurrent state, small Conv2d+Linear AdamW; not full real-data training"
+}

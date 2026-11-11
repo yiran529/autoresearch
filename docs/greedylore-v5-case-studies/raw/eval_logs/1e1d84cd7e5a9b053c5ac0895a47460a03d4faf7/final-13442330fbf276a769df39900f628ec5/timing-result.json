@@ -1,0 +1,5 @@
+{
+  "evidence_path": "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-13442330fbf276a769df39900f628ec5",
+  "reason": "InfraFailure: research GPU lease is not ready",
+  "status": "infra_failed"
+}

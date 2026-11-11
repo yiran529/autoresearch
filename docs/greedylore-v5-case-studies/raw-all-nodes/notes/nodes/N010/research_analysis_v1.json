@@ -1,0 +1,1846 @@
+{
+  "engineering_attempts": [],
+  "evaluation_snapshot": "# Evaluation N010\n\nSelected Research SHA: `a229445385bd9455da6c28cee5f88d36da4ebbb7`\n\n| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |\n| --- | --- | --- | --- | ---: | --- | --- | --- | --- |\n| research | 2790b0fdf800209da5de0728ad65f6ab6b44e522 | research:N010 | crashed | — | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | — | — | [attempts/2790b0fdf800209da5de0728ad65f6ab6b44e522.json](../../../attempts/2790b0fdf800209da5de0728ad65f6ab6b44e522.json) |\n| research | a229445385bd9455da6c28cee5f88d36da4ebbb7 | research:N010 | crashed | — | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | — | — | [attempts/a229445385bd9455da6c28cee5f88d36da4ebbb7.json](../../../attempts/a229445385bd9455da6c28cee5f88d36da4ebbb7.json) |\n\nEvidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.\n",
+  "evaluation_version": "3905d730076872b54dd4f7e93c23446c0616f255db3db6f88c9ae51ccc4af382",
+  "evidence_manifest": {
+    "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+    "engineering_attempts": [],
+    "evaluation_version": "3905d730076872b54dd4f7e93c23446c0616f255db3db6f88c9ae51ccc4af382",
+    "evidence_paths": [
+      "code/2790b0fdf800209da5de0728ad65f6ab6b44e522/method_policy.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/c4/run_llama_pretraining.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/method_policy.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon_utils.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/record.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/scripts/n010_head_state.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/stderr.log",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/stdout.log",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/record.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/results/n010-head-state-v2-r128_s1600.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/results/n010-head-state-v2.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/scripts/n010_head_state.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/scripts/n010_head_state_v2.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/stderr.log",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/stdout.log",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/record.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v2-r128_s1600.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v2.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r128_s1600.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r128_s4000.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r256_s4000.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state_v2.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state_v3.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/stderr.log",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/stdout.log",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/record.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v2-r128_s1600.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v2.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r128_s1600.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r128_s4000.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r256_s4000.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r128_s1600.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r128_s4000.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r256_s4000.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v2.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v3.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/stderr.log",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/stdout.log",
+      "evidence/diagnostics/N010-research-N010/attachments/n010-check256",
+      "evidence/diagnostics/N010-research-N010/attachments/n010-check256-failure",
+      "evidence/diagnostics/N010-research-N010/attachments/n010-diag-infra",
+      "evidence/diagnostics/N010-research-N010/attachments/n010-rpc-oversize",
+      "evidence/diagnostics/N010-research-N010/attachments/n010-selfcheck1",
+      "evidence/diagnostics/analysis-context-N010-research-v1/context.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/engineering_summary.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/README.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/engineering_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/engineering_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/evaluation.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.json",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/spec.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/research_summary.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/tree.md",
+      "evidence/diagnostics/analysis-context-N010-research-v1/notes/wisdom.md",
+      "evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1",
+      "evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1",
+      "evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1",
+      "evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1",
+      "evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2",
+      "evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2",
+      "evidence/evaluation.md",
+      "evidence/notes/nodes/N009/engineering_analysis_v1.json",
+      "evidence/notes/nodes/N009/engineering_analysis_v1.md",
+      "evidence/notes/nodes/N009/research_analysis_v1.json",
+      "evidence/notes/nodes/N009/research_analysis_v1.md",
+      "evidence/notes/nodes/N010/research.json",
+      "evidence/spec.md"
+    ],
+    "evidence_records": [
+      {
+        "path": "code/2790b0fdf800209da5de0728ad65f6ab6b44e522/method_policy.py",
+        "sha256": "7374fdc9effbee490cda8d8ddf1258c622261b767938dbda8fad6a4f9ba2fe0e",
+        "status": "present"
+      },
+      {
+        "path": "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/c4/run_llama_pretraining.py",
+        "sha256": "def6f2400f2d6c1101e1d0808482cf2cd9fb63010bd319deae1619a92333be5f",
+        "status": "present"
+      },
+      {
+        "path": "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py",
+        "sha256": "5e5e2cfd28ffd1d1cbe6886bc250aaad60007b31c5ed07430d8e069a51e1b34e",
+        "status": "present"
+      },
+      {
+        "path": "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/method_policy.py",
+        "sha256": "a163deb4dc71a9aee3d87f65af23fd1dcaf7b226260c5208e5db6e5ded3e77df",
+        "status": "present"
+      },
+      {
+        "path": "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon.py",
+        "sha256": "59fb1f15ab38a07cd46f37a54e58c8822d089eac44cd6bc48c3ea64ea211b4df",
+        "status": "present"
+      },
+      {
+        "path": "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon_utils.py",
+        "sha256": "205ea1bd218503d126189335c5f640bc77e6912f47be90e903431a0a722eef5f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256-failure/manifest.json",
+        "sha256": "b173dd38e9cd420c0f9cd43096406915c13430d532c23485e87e84a838c599e5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256-failure/selfcheck256-initial-failure.log",
+        "sha256": "0f73877dbd938c08fa63dc71420ce6d22c8a0806c9a72aa70cf13bdaffc02ab3",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256-failure/selfcheck256-initial.py",
+        "sha256": "a71571aa5258466a7a837f0a15f3ae45c6571e440636b92419eccf604232a4db",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/check256-receipt.txt",
+        "sha256": "5cba3ff1eca7eab408bcb4aaa5f1a4e0cfbff04f3f6ec678c88d2b26c3536cad",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/manifest.json",
+        "sha256": "993ae0ad4d429b537dbdc0b98d67c5d3ce6f96c70658a8f999c973f33975cce6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/payload256.log",
+        "sha256": "b54546a90c350a5e33e2ed86db6c2144bcf862444caa7a3aa0fbf9295f14dadf",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/payload256.py",
+        "sha256": "10c0f45a8ca7b95eb118ef454410169250e8a5a7e513d4d9b71f56ff0b3c2681",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/rounding_reference.log",
+        "sha256": "3726a323f6b3b8ebb3b73f7da3ae07f8f12ce49eb80b298b7efec35f3116ac5e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/rounding_reference.py",
+        "sha256": "83aac6622f63d8eaf958bece21924c802889595bac1095db6bfe13e6047d5566",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/selfcheck256.log",
+        "sha256": "dc665db3ae05f0bf70fa4b756d463af3da919942ebf16c7ba217054f9c9d6ec8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/selfcheck256.py",
+        "sha256": "63d3b612abe021f5d4d08c3c65601c07fab40b4bf8cc744e0678303144e09e2d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-check256/unit256.log",
+        "sha256": "0017cfa147a09df7cbd8576e2a973f4fc3ef8118a98d3c579b5882e36c60ae17",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-diag-infra/diagnostic-publication-infra.md",
+        "sha256": "9ab15e3eb8d18fbf2506a489c756e8442dea4f4c1a8835f93c9bb1216897255b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-diag-infra/manifest.json",
+        "sha256": "3ea0f0bb2307bd3ff213d14afc8d56ac5d9bd84c5dff95af25745f7d7296d119",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-rpc-oversize/manifest.json",
+        "sha256": "92b32ae984ecadc48bcaa50a491f87e32fb4b0c5a3ad08e30993952b8f14fa12",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-rpc-oversize/rpc-oversize-after-commit.md",
+        "sha256": "7c5182293b516f983ca1380029e8b3288760e86e1a4e299e3931834036c642da",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-rpc-oversize/stop-publication.json",
+        "sha256": "93d1a615d8987d1885dab091dfacec4e1786f4213531e42576bd8759203ee5fb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-rpc-oversize/verify_stop_publication.py",
+        "sha256": "5c62318d9073e94a0209da9bb1f6c5268eefe344aab7c129214dcfd08560a2dc",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-selfcheck1/manifest.json",
+        "sha256": "abefc3362ed298cecb1ad5263d8162513a34ab741a4006e5becbf1a2880fc2e8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-selfcheck1/payload.log",
+        "sha256": "200aaac1df8b687731d1d6a1a991974af204b0cf916c54e830502f303d3a6f74",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-selfcheck1/payload.py",
+        "sha256": "0ca5cc1ba72b8def465a5a585ed9edaf7d5ba5250df78bc0c444d965f62963bd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-selfcheck1/runtimecheck.log",
+        "sha256": "47ec0750eefc503777abb2a17ef189ad8707f5df10e5772d8405c0bc76088897",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-selfcheck1/runtimecheck.py",
+        "sha256": "0117feb59f1cc588ac85011b67b4d65563341188e1b277d1dc716f26953a5194",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-selfcheck1/selfcheck.log",
+        "sha256": "ea3f278d269303f7396a78ceca23173a03ab0e779e206151942d462e51d1b87b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-selfcheck1/selfcheck.py",
+        "sha256": "f0c613177b8277196ac81400786a395482c2eb5e7d0ea012ebc85f192dcfc4b9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-N010/attachments/n010-selfcheck1/unit.log",
+        "sha256": "e4239d4027670f7e8ca87b86c324fdb32f5ec5bbf9edb8b6fc10e7186561d144",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/record.json",
+        "sha256": "6e5ccd76ab67ec6dc2dfdfd606eafd8400ff94c07ff56ee49746f75202becfb2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/scripts/n010_head_state.py",
+        "sha256": "d304dd4b1fd219d4456940c659a0107045c6ca8cce5629c186e355f47ab5daf5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/stderr.log",
+        "sha256": "58bfe21111d6932bbfd9afd4db1bb55dbaf83806ffc757fc40799f0855cf7017",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/record.json",
+        "sha256": "a933216b51ea3ed4c790b2ea0f73f50c22d005f811f874942e991ff51ea8bdbe",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/results/n010-head-state-v2-r128_s1600.json",
+        "sha256": "ee7bef5ce2f2998d5137622b852ccf9ab38943b763f889b8ff8e48315559eb65",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/results/n010-head-state-v2.json",
+        "sha256": "d96592b5d00074dbee7e25852d05b8d823bba4263f0b14efe6b2ea7de3ec20bf",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/scripts/n010_head_state.py",
+        "sha256": "d304dd4b1fd219d4456940c659a0107045c6ca8cce5629c186e355f47ab5daf5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/scripts/n010_head_state_v2.py",
+        "sha256": "3042a58ddad11c32763fe28f907092879531dfc1e8bfcb85df981e4d909c3774",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/stderr.log",
+        "sha256": "47016baa625be456fd99d79f1ff42464755f5ad9bb04989c1640d5070942d800",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/stdout.log",
+        "sha256": "ff740d90c903d0a9f2423d1d52e85e18ce3758f5e716beb4d631e6b5726499e5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/record.json",
+        "sha256": "5c571d8aacf318f4781d052c0c319da80de87b606b6a47ee0d49216d76da234e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v2-r128_s1600.json",
+        "sha256": "ee7bef5ce2f2998d5137622b852ccf9ab38943b763f889b8ff8e48315559eb65",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v2.json",
+        "sha256": "d96592b5d00074dbee7e25852d05b8d823bba4263f0b14efe6b2ea7de3ec20bf",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r128_s1600.json",
+        "sha256": "820f8ac9fa52007b1779ffb5c06c847372b4587e6cc1af1afac9f2778d05be12",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r128_s4000.json",
+        "sha256": "458227eb61f697800450e3d7f50bf10ba37a474a951cc9a7a7cd4d95fb2b5feb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r256_s4000.json",
+        "sha256": "33595f1757e018185991abbabc3b85a1adaee288ceafa3f2f6b9a7b5566a62ec",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3.json",
+        "sha256": "4d39e077e9e347bc6872384a9912f39c5086966d4a312bcaf1a1fd14691c805c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state.py",
+        "sha256": "d304dd4b1fd219d4456940c659a0107045c6ca8cce5629c186e355f47ab5daf5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state_v2.py",
+        "sha256": "3042a58ddad11c32763fe28f907092879531dfc1e8bfcb85df981e4d909c3774",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state_v3.py",
+        "sha256": "fa3c0278d0b4cfe5c2e563b2aa425f50777dac01aa937f8a5f64065462b0d09b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/stderr.log",
+        "sha256": "e10a9b675e4db3fe732097ca0a694879fd636d7bc8ca5a5eba4eddbcd8a395ec",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/stdout.log",
+        "sha256": "b0e53d0b08252afcc2aac086a19f68083310a5221c66d8637b93010bde6bd02e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/record.json",
+        "sha256": "1c163c5ad1898cbbf24031b0d329cd6da5e29ccbeef5d397513f652b86265ff3",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v2-r128_s1600.json",
+        "sha256": "ee7bef5ce2f2998d5137622b852ccf9ab38943b763f889b8ff8e48315559eb65",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v2.json",
+        "sha256": "d96592b5d00074dbee7e25852d05b8d823bba4263f0b14efe6b2ea7de3ec20bf",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r128_s1600.json",
+        "sha256": "820f8ac9fa52007b1779ffb5c06c847372b4587e6cc1af1afac9f2778d05be12",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r128_s4000.json",
+        "sha256": "458227eb61f697800450e3d7f50bf10ba37a474a951cc9a7a7cd4d95fb2b5feb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r256_s4000.json",
+        "sha256": "33595f1757e018185991abbabc3b85a1adaee288ceafa3f2f6b9a7b5566a62ec",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3.json",
+        "sha256": "4d39e077e9e347bc6872384a9912f39c5086966d4a312bcaf1a1fd14691c805c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r128_s1600.json",
+        "sha256": "60f10d0a05c11cf81707f7828bf8c5f9080a4e32db03cfc9a630dcd196f11007",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r128_s4000.json",
+        "sha256": "68f9448a69e4a00e5be9ce6c98c01044527feccfd9cbe4e361b1e94ed81ee2d4",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r256_s4000.json",
+        "sha256": "04e0d4c6c5d6f3732e445a63780cd783ceb47780ec95edb621313e75c623b42d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json",
+        "sha256": "34d43981832604b3634ebbbdc20d42f18038ade9194429bafb6272511a22e5b9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state.py",
+        "sha256": "d304dd4b1fd219d4456940c659a0107045c6ca8cce5629c186e355f47ab5daf5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v2.py",
+        "sha256": "3042a58ddad11c32763fe28f907092879531dfc1e8bfcb85df981e4d909c3774",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v3.py",
+        "sha256": "fa3c0278d0b4cfe5c2e563b2aa425f50777dac01aa937f8a5f64065462b0d09b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py",
+        "sha256": "61b77ea1bf63a6ab5b0df415e522ccd4b3419263c3798b478f0554a77e0428ae",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/stderr.log",
+        "sha256": "b9d828688212fa9013dbca4d03cea427cc63debc478e648df45557f8ce774024",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/stdout.log",
+        "sha256": "b0e53d0b08252afcc2aac086a19f68083310a5221c66d8637b93010bde6bd02e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/context.json",
+        "sha256": "94879e159331ec809c2149dbca51d6c46300bf2f08ea7b89603bbb61d3f8b040",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/engineering_summary.md",
+        "sha256": "c6a8dc4c432ef16ca5b676f505357c5284b32362d6ab6031b6a1059db58f5373",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/README.md",
+        "sha256": "cf3711895d8093dd1e7e6008ee350bbc46fe65bc6f374a7347e68e7cf2ae2a75",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/engineering_analysis_v1.json",
+        "sha256": "d7594060c3c5b94852714487a2e446d06afbb4bef05de42ce2dac93027705322",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/engineering_analysis_v1.md",
+        "sha256": "d4e61220bd8d1f051cba9ecf2949e7482438ae82c1944a98f3da9a2142cb6b91",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/evaluation.md",
+        "sha256": "7c8104e7c3e4f0d703c0a64fc2f9473a5c1bd61c27e4cbde75b8cdae2a6a3e54",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/research_analysis_v1.json",
+        "sha256": "58f38e7cf63e38a04aa402405f25e7631349a0599a8d721631dd6ffb019532eb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/research_analysis_v1.md",
+        "sha256": "726c4430027633f93fa335be6d8622fbe25ad14bb0fd878620b749d3859db2dc",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/spec.md",
+        "sha256": "7e0978efe1ec1b90efdcefeea3d152fb3c91f54dbb463e08654a955529b30dfb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/README.md",
+        "sha256": "dd9d88a34615f08c8cb4c5c27355622bfeb42453350db24606a1dd9357a65e53",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/engineering_analysis_v1.json",
+        "sha256": "2eab1322914bf929f0a805dcf8735956a1f1e46f02627a2ea1862e84dac860ba",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/engineering_analysis_v1.md",
+        "sha256": "96ebc5b50b8e1fee3ac7a388c354a08e94ff7428f81328dc99062d6cf674825f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/evaluation.md",
+        "sha256": "2c5944e47cc6931f2207b551d615cb6eda052e428881e388e18f50715e5e4196",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research.json",
+        "sha256": "f9934c6bbb5aece18ff24e702a13cdc155ad96bed1a192908b72ee90507f2b32",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research_analysis_v1.json",
+        "sha256": "c63521f2146c491e950cb5b35886739908d3bd0c4827eaf30a5c3ebebf27ad99",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research_analysis_v1.md",
+        "sha256": "f3b071d5e9f4d250f4f2f6c0f82f5423b47b357c2dfa6acc80fbfd51e4e8e199",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/spec.md",
+        "sha256": "72b9a5934cb3bb899ac93aae7c3e545b151e774f01e74b1cb971dd8f87130c91",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/README.md",
+        "sha256": "3c49bc098b58fc96b483d01e088e3dc1ef31d0abb869babfef8a1919d5f2b8c6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/engineering_analysis_v1.json",
+        "sha256": "c28183c51f580a3a5b86d2c7fdb9a7d6a86283f6babbb64fecaa2a6d220fd170",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/engineering_analysis_v1.md",
+        "sha256": "cce43fc5378c32cbda07c7633e485ba83adf3ecb4b494b51c38d991446678ea9",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/evaluation.md",
+        "sha256": "1d0ea21b2e20e451634c0259c0ff9da1df7ff6880a1713ed7963de700d0aee9a",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research.json",
+        "sha256": "b57c0ea0bfcf96cd10f4a7313a9a1b3091b254b74b5cc38759283042cb54d33e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research_analysis_v1.json",
+        "sha256": "9a5088fa234670289c8e784cc4d9a65ae541a05442ddb1c8aed5f8dc9cd432bd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research_analysis_v1.md",
+        "sha256": "7a481b14b02661b35c5bc777c413a7fb9c76f2f64313ae1574fb8b38c2f114d1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/spec.md",
+        "sha256": "31993c0fc9587546660dabd7e9b7cbbba7ff88e301a500023399d3659541ee5f",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/README.md",
+        "sha256": "9263b2553ff03442520785fbfd9d714a463a6260fba2bdf4adb083db886624bd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/engineering_analysis_v1.json",
+        "sha256": "f6ce425eb9f5dd42ca33137ce90864f811ef86bc4ec393eb8a3f5ce1df20d89c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/engineering_analysis_v1.md",
+        "sha256": "46534f6f4a3906947e21b08dd13097fd466fc8379c92fbee701bb457a44a15fd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/evaluation.md",
+        "sha256": "e468e1e2ae0671c1fb7b6ad2c639883dc7565141149f1a9a5b21b4ef42f26f66",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research.json",
+        "sha256": "d4c559c1a5d25855af15f32afdd63b7abfe46220dc234c991aa5cc78d912712b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research_analysis_v1.json",
+        "sha256": "4757ce31034c3c98d0304fc4597488e20ce5944659cd9bbf35e69ca633fd3299",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research_analysis_v1.md",
+        "sha256": "d57a454e8e131a17301e4ab965b7d63038a3df2aec70d1cd09c0fb23a3e04ade",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/spec.md",
+        "sha256": "eec54ac4f9dbbc7ee90ecf44fcc5459ea2e68d59fa81ca3512fa21dbb9518ef4",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/README.md",
+        "sha256": "e20d0939b1945a5067ab61dd00cd990891d5a8ba1e48af02c6cad2be1806708d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/engineering_analysis_v1.json",
+        "sha256": "1e770b3137ec518b5f2eabec3f35304532d694e596bcc8daaa2ff298ac96a6af",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/engineering_analysis_v1.md",
+        "sha256": "e9557a044781e3a76ba49015af339e753df2ef8c40521b97c2d4c283c7569b88",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/evaluation.md",
+        "sha256": "73cab638b339dbd712ef324f4abf7250147fe2ea9396dd18a554546586535f6c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research.json",
+        "sha256": "13dfe2876ce11daa30e15d0796132812dedc5ac5275e07aad3b667961948e04e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research_analysis_v1.json",
+        "sha256": "9870e87e0a91a43d88158b41c69d8858e7903b31251e979c0415dc70b8c8b0dd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research_analysis_v1.md",
+        "sha256": "788da660c806d8895217278cfe368872616f6ea06df642105482a20d41d02d4d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/spec.md",
+        "sha256": "bcb5e28c26beaf97c609e799db30abb014b6e59e1a7d6acac530ab1361504b87",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/README.md",
+        "sha256": "2f1f1b338e02a76a39e39ffe5137027d2a46c69745ba4b9a75a30a6228ac40a6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/engineering_analysis_v1.json",
+        "sha256": "7cd0846ee5f0177c6095119961853418027c461b0ed72425b535cda1210bf085",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/engineering_analysis_v1.md",
+        "sha256": "4c4bcaf7aeeab4920f66ebdad4442a7eab46b94986fca499c6abf0295fa73946",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/evaluation.md",
+        "sha256": "b2d7ee8fffa983540d0801d51761614f227547a6a897150cb81833e6e159be90",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research.json",
+        "sha256": "3919bc92758f033da6408b24986515e750853537fb53b6ad4371726c67433cbb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research_analysis_v1.json",
+        "sha256": "61874b260233f66c51f4bf256f4e895a7b7134b607b3de632f8621bf3121e0c2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research_analysis_v1.md",
+        "sha256": "7c8f74f967f2e668d34d72fe4e24475aef6d8523ec4f9da7b660ecbb1c4af7fc",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/spec.md",
+        "sha256": "93af6668c1cf1c90f4c7b705a017734ea95cb908f256d0376d990e4efc507070",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/README.md",
+        "sha256": "cfbf155278065647779067d720e02aac9cbfcdee009b2f8f23411fc586ef2207",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/engineering_analysis_v1.json",
+        "sha256": "b7abd8d740eb6fe26e767d4bd37fd920ed2bba7d5a8305f167194282c4125deb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/engineering_analysis_v1.md",
+        "sha256": "406d3fac8103ebf978858345eea625e4c0f846f0374deff7c1f215732e8c35e1",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/evaluation.md",
+        "sha256": "316a326c5ef921436fbfc0012e26798569f99fbfb7e762280795f4f75ecc3b67",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research.json",
+        "sha256": "e19dfee6dc8366d81f489d619ee5477f414805032083c9a197aca70bc6fe1b35",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research_analysis_v1.json",
+        "sha256": "a284ce4dbdcac77468ac4eabc453b0f7dbcc36861f35d38a63348bf4601759fc",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research_analysis_v1.md",
+        "sha256": "d29a772a504bcb7f3f4c8fbabe36d380dbd8ad51046d7d25bade052446b66235",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/spec.md",
+        "sha256": "78601955de054ba8bf7eed3170362bc95e479a8685eb75e103c8ee1eb3ab1ec6",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/README.md",
+        "sha256": "d21223a43eb77c976921b853dcdd5bcae9edec93b986fc1307636b0d5fb4c6fc",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/evaluation.md",
+        "sha256": "d73e340125fe9eac7e19bef3c54bcd2bbd018e80c144978907dae9b04e87dd08",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/research.json",
+        "sha256": "1bc645bfc7e68a7377ef3b5928c270810672a32687922e125c21a65b429c1c32",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/spec.md",
+        "sha256": "59bb8266b17765ede5bb15bc2eaa40e510f890ff467293326f49fa0611ecb6d4",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/README.md",
+        "sha256": "11f58765042f2abd89e10eb7dc7d56f06ee76eb074330acfc53833335f65f93b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/engineering_analysis_v1.json",
+        "sha256": "9bf8c227076710fd7fde3ba1a31bffadc8436f01856c72e52bf0a925fdca6947",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/engineering_analysis_v1.md",
+        "sha256": "824e9c51452066e88f90e52fa80bc12f506acf23bdb44163a3f0e06bbdbc6c33",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/evaluation.md",
+        "sha256": "bb8610628560c4c69320ecf58cb76e0ad473dc2cfcf2f20f23000b9d86eab2c8",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research.json",
+        "sha256": "6cae5dfb32dd09abbdd167af29d554d7eff64179846d364d60dd1281eb21ef2c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research_analysis_v1.json",
+        "sha256": "fc204090604ef2aa5197ac45e702614a0431f8b63e6734916eb4c91f79b0d81d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research_analysis_v1.md",
+        "sha256": "3ce2afe7f6d327666ddf95698e4d059c688f7f98d524c914b78b76268480f797",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/spec.md",
+        "sha256": "da9bbf5cd760f89ea9fa1cca30659ee5b33335f7ddffddd088bc3cd3a9956a1c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/README.md",
+        "sha256": "bc487ae0a96324bd4886d2e0c7ae1ee61862e75c1a998c2f3ec20e245c919591",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/engineering_analysis_v1.json",
+        "sha256": "6af8dae53e1fac1751578aeab7bd57ee7ce71dec9c6d1427fa9523fa5fd60e6b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/engineering_analysis_v1.md",
+        "sha256": "77e228c4cc37e3bde761b448165b949cafd428f00aa3d62c9b351e5eb327da9e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/evaluation.md",
+        "sha256": "0b10b7b0998b3956d8acf85a15d1305aed38ec5f59aca7fbac9dc7d27a7c0be0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research.json",
+        "sha256": "af8175d2a9619b8cffa400ef6723c4acb933b0e1a8351675c297bdc6b80563eb",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.json",
+        "sha256": "e6fbab60bb401d90b2f80d491d2ed36e0d15dea220e415fc48441992247319ae",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.md",
+        "sha256": "001befdb2854c93aca96d54d70cc9595d2a56d4d1de42d4066b182f778287dff",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/spec.md",
+        "sha256": "c524227e52595ff78a5785563e526d8adbf842a7b3bab6b4f5c2cf2d492dce6d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/research_summary.md",
+        "sha256": "468e59109cf313f74afce860ff6cf4bc09392fa51f956725895f94c37509d19a",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/tree.md",
+        "sha256": "1e90bcd9d8d52b0e98f0779c8a861acd54806b72ebdf66f3bae8d2229ae7bc5b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/analysis-context-N010-research-v1/notes/wisdom.md",
+        "sha256": "62dec56570ace7db603924ac1c07ad49f4e9c3244aa77db4c809b9f4823770e2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/artifact_inventory.json",
+        "sha256": "384e21f609a6d06b69225dcf70be19270157bdd199daab9e3e1ff35419db97d1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/checkpoints/llama130m_muon/manifest.json",
+        "sha256": "9c7dbec2f6222d7d748b8a555630e6e589283b8a8fa71b72e840a9553a0357da",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/checkpoints/llama130m_muon/step-00002000/manifest.json",
+        "sha256": "da015bdfe1a4d1d3c67e30ca13b64a53800dc33579575f162580eb4c9db29f65",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/checkpoints/llama130m_muon/step-00003000/manifest.json",
+        "sha256": "8be4f054de9d89bcce3cfdb5cbcabdc7d99ebc92b54865e229a86b12e71c9fd5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/checkpoints/llama130m_muon/step-00004000/manifest.json",
+        "sha256": "9c7dbec2f6222d7d748b8a555630e6e589283b8a8fa71b72e840a9553a0357da",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/environment-command.json",
+        "sha256": "3b727d8da1877bcf10a7463d517cf6b2662c2a617e0a8979c53a5cd9ccb00d4a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/process.json",
+        "sha256": "48e00651c11a57dab41222aeaa1b05f04b20d695b00b3720b973529ace6d5ca6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality-result.json",
+        "sha256": "11b9dada60dedf734b9c64c1adb11f7767294146eb2fcc3b9cb918b99a25fcc7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality/llama130m_muon.process/a390da8dd3594af9a705deda2c0f49d2.stderr.log",
+        "sha256": "e40937457495209c3c29724bf024efd779c77a5ab271c3aafb99912d7dae8bc4",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality/llama130m_muon.process/a390da8dd3594af9a705deda2c0f49d2.stdout.log",
+        "sha256": "21933cb97b915b60c52d1325146735a1267c10b78ee177c9977ece4c682e06dd",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality/llama130m_muon/all_results.json",
+        "sha256": "da3d6c5ea90c18556e3eb6a3cbd509b1829826eb6553487c9d0cf13448a7888f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/runtime-preflight.process/a56156c23a334cba9d1c015cfaca5332.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/runtime-preflight.process/a56156c23a334cba9d1c015cfaca5332.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/training_metrics.jsonl",
+        "sha256": "b2fa214b706dc3352f11da95c77f4fc22b1888b7c123ffb69e6a21442f57b819",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/artifact_inventory.json",
+        "sha256": "5f25a0429fc34e2f49c568d2b6e576929c9584a437b7c489e8c35ccb8455544b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/diagnostic-result.json",
+        "sha256": "f5faa459cc4bf5ced9ef69ed5cbba8f3a6b33d99f5be55775c31cdaebf530724",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/execution/experiments/head_probe.py",
+        "sha256": "f78963549ecf43dc025c5cc3b79fe6624c442a5bfcc5f2b1e7156c69e006b8ec",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/execution/results/head-probe.json",
+        "sha256": "c841c69efdacc4d31686ff58a179bc7bafd41ddc7d0ceccf88fb1a202bf4880f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/results/head-probe.json",
+        "sha256": "c841c69efdacc4d31686ff58a179bc7bafd41ddc7d0ceccf88fb1a202bf4880f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/scripts/head_probe.py",
+        "sha256": "f78963549ecf43dc025c5cc3b79fe6624c442a5bfcc5f2b1e7156c69e006b8ec",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/stderr.log",
+        "sha256": "7ecd9802c626da27972957c3384a874c5f667a3950bf9fbfc8663b3efbf50102",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/stdout.log",
+        "sha256": "1e544844e7fcd67c33d62243578814864e0643df080bca656f312d8118f90155",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/workspace/experiments/head_probe.py",
+        "sha256": "f78963549ecf43dc025c5cc3b79fe6624c442a5bfcc5f2b1e7156c69e006b8ec",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/workspace/results/head-probe.json",
+        "sha256": "c841c69efdacc4d31686ff58a179bc7bafd41ddc7d0ceccf88fb1a202bf4880f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/artifact_inventory.json",
+        "sha256": "dcc377d006539684d983a4b6984526c22f9be5decc1ddd084e14f9cb7f85ed81",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/environment-command.json",
+        "sha256": "3b727d8da1877bcf10a7463d517cf6b2662c2a617e0a8979c53a5cd9ccb00d4a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/environment.stderr.log",
+        "sha256": "371e5d0c3f26b1d8fb7692368b03590e33147725567a5d91b998966447efd209",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/runtime-preflight.process/41a12a4b61454e2ba3d72adb9c3dfd8e.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/runtime-preflight.process/41a12a4b61454e2ba3d72adb9c3dfd8e.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing-result.json",
+        "sha256": "1bccf783bc4e96033964002ca3bce5114030b03a2400d07d28c46a19c25156ca",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_bf16.process/22c301fed5fb406dbcecc0d1b0dfa294.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_bf16.process/22c301fed5fb406dbcecc0d1b0dfa294.stdout.log",
+        "sha256": "9196ce54f76e98b532a36fce6994b9b9e1753706683ab840bffa2dd84c625b73",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "171dce8fab7b86de65dfb48ae7c71075118fa706e7d330708728541f2058629d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "2b65ca62b80b043e5998671eca714e5d639321a4c62460b61d1207aa4b8fd929",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "9fb6624245580c70ca268d8e3b8206cd741c8b0efb986ad21825e39de84b82da",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_fp32.process/318986437f9c49e4915f09ab28997b21.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_fp32.process/318986437f9c49e4915f09ab28997b21.stdout.log",
+        "sha256": "3e3768a8322837210b2c116bef388d6d265179a75b534638e9be7e790d190c2b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "5143f65db9de4d17c2c2f3137442dc985e603cb209df511a4dce5593a4e79356",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "d9dbe9984f5a49859bfc3025f0a1d222dae6be853796b6ac822fd9733000609d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "9f637056802eeae3d803d78ffd579fb5a20dd81a94e2d265ae48973c36fd6453",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_bf16.process/4c25c19666434f008ad303368d79e1ec.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_bf16.process/4c25c19666434f008ad303368d79e1ec.stdout.log",
+        "sha256": "8537e31e7082b013ca5d1fc085ad3f658ca575326d847002e3f539e065ff1926",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "139cea4f22aff5ab8f80e47a605045979df7d1006db03e02b3d538bfa6a6843e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "73aab8d5d15e82ddce27d2b79fcff07289e36107123433c21337d6c3dc3dbc9c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "e112a913be2a61c179520ec428506d9044ef0c12b1f5e63062c714eafcc78bb7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_fp32.process/a3e397c3ec8445aeadeb663c74569e2d.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_fp32.process/a3e397c3ec8445aeadeb663c74569e2d.stdout.log",
+        "sha256": "4b5bc8a5b9f745416d939a91e1e0cde710092a3c3bb17f1c45f48b429aec5242",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "9e1c9de50a299ca1eddcb9ecd24d3297dc1207f94a6068d334fe3f7a76032992",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "05533a73b226f19f8fda26c8a532141976097207d1d4a8bb9c82cccde3e66161",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "59e5a19a70f0b6cd18e09e380c975f4b410e7aeed89e16b5b2dcf86352606391",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/evaluation_context.json",
+        "sha256": "c483507a2e0a6023b2061fecdb06af43e3fd3869c74c6645569ac7433b50a189",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/gpu_resources.json",
+        "sha256": "90c07ee80d4d8044d5d4140fcdda9ce11c22927e29b3b77d8c46fea2dd1ae2a8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/gpu_resources.jsonl",
+        "sha256": "4063e45479f38e7f466efcd2009908dbbbfd2e64595a742787999372ca797402",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/source_identity.json",
+        "sha256": "692efddca7cd0cce48b1b4745b0c8fbf31fa805c96bf7cd9d193aa3916616346",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/artifact_inventory.json",
+        "sha256": "c2a643f301d1356da74fa2651ca5f967a210d1057d5355c4e2d2710c2ef44321",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/checkpoints/llama130m_muon/manifest.json",
+        "sha256": "bd6efaf061fd6467d51841ffc80b537524fab4af7f986be21f96b2a2a27b0a6c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/checkpoints/llama130m_muon/step-00001000/manifest.json",
+        "sha256": "4b09e612fdb20bf8cb93e4810b6aeb6092ac3cf066110a8e02db728f6c6e6130",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/checkpoints/llama130m_muon/step-00001600/manifest.json",
+        "sha256": "bd6efaf061fd6467d51841ffc80b537524fab4af7f986be21f96b2a2a27b0a6c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/environment-command.json",
+        "sha256": "3b727d8da1877bcf10a7463d517cf6b2662c2a617e0a8979c53a5cd9ccb00d4a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/process.json",
+        "sha256": "2a64a9092e540eba8a63b47b8d44d9d1d5a3ec49012ba1b6158642babbe6497f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/quality-result.json",
+        "sha256": "bcc4b5a1cb2e771a2304160ef8549f1d89cb536b5664e007a191954756e2c817",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/quality/llama130m_muon.process/e00c0739db494f4485ea13d998374042.stderr.log",
+        "sha256": "ad21aaa74b58633c4670f0718ad1f125d9bcf4df0d97d5717bfcc4e19bbeda48",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/quality/llama130m_muon.process/e00c0739db494f4485ea13d998374042.stdout.log",
+        "sha256": "8223aff7b2f943580028b60bc6bb275f8b27c5b53b8e6d101b470cce2d229f9b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/quality/llama130m_muon/all_results.json",
+        "sha256": "ff9b475c05aec251e0ef8668a28d287a26f060b176029d920de4e9e33d39fb08",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/runtime-preflight.process/ba4099810d3741d193cca6a8aca1368c.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/runtime-preflight.process/ba4099810d3741d193cca6a8aca1368c.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/training_metrics.jsonl",
+        "sha256": "27ba5344e7b33c603d57b0768018ece23f300648c94fc5d4f77b0ffff44f0ead",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/artifact_inventory.json",
+        "sha256": "74840d81050a1f037f87e60eeac05fed5ef75b603bbad0f78d93e0c945259ec9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/environment-command.json",
+        "sha256": "71047eb41d16fd724e91496447a310561d3a1a1e51bdda5de50ec129ba7fe79b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/environment.stderr.log",
+        "sha256": "95164a44fb533f1de0761463f59c0c7cc03ac9f019e5f700aea3b8fd20923a76",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/runtime-preflight.process/31d8cdcb59ff48d68fd2c68b436cb01b.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/runtime-preflight.process/31d8cdcb59ff48d68fd2c68b436cb01b.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing-result.json",
+        "sha256": "91b86a8f49058bc32267b5226b2e3e5431a5c6a9b16d517a66aa881a58432fa7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_bf16.process/12555342db814b01863c31121ea751b0.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_bf16.process/12555342db814b01863c31121ea751b0.stdout.log",
+        "sha256": "b2eba255ffad5a493349089be22270926e9dc4039bb0624102d2139efe91e98c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "3c7b6d4b276995235bc6cfe4def729e96c08aa6b61a915a9b7aebbd473380409",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "d5026739ddcc2c88d8d0965db86e8b00856b89547c35c4eb70b18f486633e3c0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "30dc1b9ed3a64e86cedeb4414c11f1a039588e7bd943b82d98fe099fb343d5f7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_fp32.process/80437fc7c42c4fea8b255162be4219f0.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_fp32.process/80437fc7c42c4fea8b255162be4219f0.stdout.log",
+        "sha256": "05d825ca9303ad864b324f0610fad3a81533ac02c0c5aa5adcb5a27f4ae254c3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "307d32f26453c2658e1bccd270bed74d15196236b669ac02185a4d3ee3cb77dd",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "a0a521399542e7b6b46522a8918132a79b24cedfabbf10fe25a90ae644961105",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "7eff0f525f85636e50535ac2a1894e6750425b87196c4fe6d4f885d199f0a0f0",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_bf16.process/575b6675c9b54e4db1f8aab32d6755c3.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_bf16.process/575b6675c9b54e4db1f8aab32d6755c3.stdout.log",
+        "sha256": "806d3eb2b8ea8032c1ca7857e3472285f37721cae2cc730110b41b028f660f63",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "57e68fd23b8e8baf6b969765c744aef35d3db2a66ed3281e934b48e0bb8763b8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "8be4c099456b5b9615d60c0ff5072b33feba28401b156fdd3214be08de6e4e43",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "da184bd1f49ae661d8bc0c563f0f7479f9553f580329e6ab409415c631bdd8c3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_fp32.process/fc11ebe54bb9458eba96ced58bc507d6.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_fp32.process/fc11ebe54bb9458eba96ced58bc507d6.stdout.log",
+        "sha256": "b9cbf2a3e5a9464113c99bff1cf23e937028d6c8ca9efda059ab7931e4015821",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "7d6c2058aed777e835cee2b9f75d711d2f227ee6dbd9b297cb58860aaf75ce94",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "2a4fffb46f7287ca95865ab33a0b77e52f1acb667451a7aa7d54c4ef8baec889",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "ea7eb3cc9e4e3e4679e290513d123890654e79b7c16b57ec5aa5b7fb4ac036dd",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/evaluation_context.json",
+        "sha256": "8ffe7326838090a90b7b8b29aff219cb519e9b5c6fe84ffe7fa5dd728da7da2e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/gpu_resources.json",
+        "sha256": "9e6550888f63ec6339d8f55f321d3fdff8ea86db15c76db499d3b892920d85c4",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/gpu_resources.jsonl",
+        "sha256": "c4db92e6cdf220ad415803fbb92aa358e9059e135d656ca06c11840a2b35a8aa",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/source_identity.json",
+        "sha256": "2f0325e094817dfe5e326b3254c2362745c7294cb357eb34c9cc73197ffab61b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/artifact_inventory.json",
+        "sha256": "24f28dff5e3b095d0cd47b51714d1a39b3be71d6580de7003de10fc046c4a99a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/checkpoints/llama130m_muon/manifest.json",
+        "sha256": "958b2c69f40e9d283d67a0e031440ec90b8300ec036aa38908322cbb1634685c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/checkpoints/llama130m_muon/step-00001000/manifest.json",
+        "sha256": "8f80ee882c0be21b0f2684ef62eb7e93336e94fcb8c868bd7d00a6c8c25489d7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/checkpoints/llama130m_muon/step-00002000/manifest.json",
+        "sha256": "a36d6700802b2f8195f5053abc8137d957d6c5be54c77fb48f2a3c20234a868c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/checkpoints/llama130m_muon/step-00003000/manifest.json",
+        "sha256": "d16b33c1dea71a104269a07ba5bf6820dab430fdfb4b8faff778eebae2ab9ca9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/checkpoints/llama130m_muon/step-00004000/manifest.json",
+        "sha256": "958b2c69f40e9d283d67a0e031440ec90b8300ec036aa38908322cbb1634685c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/environment-command.json",
+        "sha256": "71047eb41d16fd724e91496447a310561d3a1a1e51bdda5de50ec129ba7fe79b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/process.json",
+        "sha256": "e73ddded2e438b7a89da6d28bf583d83ff3997c7910dd38d5ddcfcac5d044810",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality-result.json",
+        "sha256": "02b7b888980b6905c33a0d8e3ab72b942130c8e1446b331de967da848c045cdf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality/llama130m_muon.process/3a6b4030ab5f46cc8024d62d85fd7e7b.stderr.log",
+        "sha256": "a173d29425c5a32d688b99eae5ef117566c2bb9e1eb4bfe2dbb0c3fcb6c153ee",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality/llama130m_muon.process/3a6b4030ab5f46cc8024d62d85fd7e7b.stdout.log",
+        "sha256": "ef72d9a320f73c249fd54ef7c83cd80d1a3b709a4428b5915eb8b415021e3d21",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality/llama130m_muon/all_results.json",
+        "sha256": "88ce1d8e8996b02fa74aaba5abc515a29b3840dc0e8d165f846fcf78b058d541",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/runtime-preflight.process/6620661cd7ad47e7aa2919743d408b87.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/runtime-preflight.process/6620661cd7ad47e7aa2919743d408b87.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/training_metrics.jsonl",
+        "sha256": "e496952be6a457b3912a4df82694b3682d51b62709f0e8d7630c52b1dd820b75",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N009/engineering_analysis_v1.json",
+        "sha256": "6af8dae53e1fac1751578aeab7bd57ee7ce71dec9c6d1427fa9523fa5fd60e6b",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N009/engineering_analysis_v1.md",
+        "sha256": "77e228c4cc37e3bde761b448165b949cafd428f00aa3d62c9b351e5eb327da9e",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N009/research_analysis_v1.json",
+        "sha256": "e6fbab60bb401d90b2f80d491d2ed36e0d15dea220e415fc48441992247319ae",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N009/research_analysis_v1.md",
+        "sha256": "001befdb2854c93aca96d54d70cc9595d2a56d4d1de42d4066b182f778287dff",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N010/research.json",
+        "sha256": "e3bd6b5990fb3eee203c6bb4c373ee9984bb05411926be96dbdc9fc7981f8220",
+        "status": "present"
+      }
+    ],
+    "mode": "research",
+    "node_id": "N010",
+    "research_attempts": [
+      {
+        "archived": false,
+        "budget_class": "real",
+        "commit_sha": "2790b0fdf800209da5de0728ad65f6ab6b44e522",
+        "comparability": "—",
+        "eval_refs": [
+          "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1",
+          "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1",
+          "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1",
+          "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1",
+          "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2",
+          "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2"
+        ],
+        "run_ids": [],
+        "score": null,
+        "status": "crashed",
+        "timestamp": "2026-10-28T17:39:22.031737+00:00"
+      },
+      {
+        "archived": false,
+        "budget_class": "real",
+        "commit_sha": "a229445385bd9455da6c28cee5f88d36da4ebbb7",
+        "comparability": "—",
+        "eval_refs": [
+          "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1",
+          "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1",
+          "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1",
+          "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1",
+          "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2",
+          "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2"
+        ],
+        "run_ids": [],
+        "score": null,
+        "status": "crashed",
+        "timestamp": "2026-10-28T17:39:22.032834+00:00"
+      }
+    ],
+    "research_sha": "a229445385bd9455da6c28cee5f88d36da4ebbb7",
+    "spec_sha256": "f315f52265e1d336eac35d0f56f6984f502b5ea68c0167d5e04cfb51e16581a7"
+  },
+  "evidence_manifest_hash": "9fa5a58609e431e7b91560815b550ece8a8de931bc8b0c564a5ac4d95eebc0ff",
+  "evidence_paths": [
+    "code/2790b0fdf800209da5de0728ad65f6ab6b44e522/method_policy.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/c4/run_llama_pretraining.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/method_policy.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon.py",
+    "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon_utils.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/record.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/scripts/n010_head_state.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/stderr.log",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/stdout.log",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/record.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/results/n010-head-state-v2-r128_s1600.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/results/n010-head-state-v2.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/scripts/n010_head_state.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/scripts/n010_head_state_v2.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/stderr.log",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/stdout.log",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/record.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v2-r128_s1600.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v2.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r128_s1600.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r128_s4000.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3-r256_s4000.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/results/n010-head-state-v3.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state_v2.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/scripts/n010_head_state_v3.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/stderr.log",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/stdout.log",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/record.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v2-r128_s1600.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v2.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r128_s1600.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r128_s4000.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3-r256_s4000.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v3.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r128_s1600.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r128_s4000.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4-r256_s4000.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v2.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v3.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/stderr.log",
+    "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/stdout.log",
+    "evidence/diagnostics/N010-research-N010/attachments/n010-check256",
+    "evidence/diagnostics/N010-research-N010/attachments/n010-check256-failure",
+    "evidence/diagnostics/N010-research-N010/attachments/n010-diag-infra",
+    "evidence/diagnostics/N010-research-N010/attachments/n010-rpc-oversize",
+    "evidence/diagnostics/N010-research-N010/attachments/n010-selfcheck1",
+    "evidence/diagnostics/analysis-context-N010-research-v1/context.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/engineering_summary.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N001/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N002/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N003/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N004/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N005/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N006/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N007/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N008/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/README.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/engineering_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/engineering_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/evaluation.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.json",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/spec.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/research_summary.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/tree.md",
+    "evidence/diagnostics/analysis-context-N010-research-v1/notes/wisdom.md",
+    "evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1",
+    "evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1",
+    "evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1",
+    "evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1",
+    "evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2",
+    "evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2",
+    "evidence/evaluation.md",
+    "evidence/notes/nodes/N009/engineering_analysis_v1.json",
+    "evidence/notes/nodes/N009/engineering_analysis_v1.md",
+    "evidence/notes/nodes/N009/research_analysis_v1.json",
+    "evidence/notes/nodes/N009/research_analysis_v1.md",
+    "evidence/notes/nodes/N010/research.json",
+    "evidence/spec.md"
+  ],
+  "findings": [
+    "[SUPPORTED] The communicated object is the current local gradient plus local EF, before clipping and optimization. In exact arithmetic, phase0 returns mean(H_i Q)Qᵀ and phase1 returns P mean(H_iᵀP)ᵀ, using the previously averaged opposite factor as the QR input. Each compressed bucket performs one packed reduction containing dense gradients and projected coefficients; residuals retain the difference between each local H_i and its local reconstruction. This is continuous gradient-level EF, not conservation of optimizer parameter increments. The newly compressed language head uses the optimizer's AdamW fallback, including FP32 moments, even in the workload named llama130m_muon; transformer matrices retain Muon updates and optimizer collectives. Sources: code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/utils.py; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/c4/run_llama_pretraining.py; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon_utils.py; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon.py.",
+    "[REFUTED] Both tested quality predictions fail at completed contracted endpoints. Rank128 loss 3.6811274345459206 is 1.052737291× dense; rank256 loss 3.6724590204467025 is 1.050258278× dense. The exact 1.05 gate is 3.6715558937128505, so rank256 misses by 0.000903127 and must not be rounded into a pass. Rank128 satisfies the weaker historical-parent-plus-0.02 prediction, but that does not satisfy the gate. Rank256 improves loss by 0.008668414, below its predicted minimum 0.012 rescue. These are two seed1243 trajectories: the rank128 pause at1600 and continuation to4000 form one trajectory, and rank256 supplies the other. Their first1000 logged dense-prefix losses match exactly, and learning-rate and logged token-count fields match throughout. The catalog's crashed labels do not negate the exit-zero, finite completed training results. Sources: evidence/notes/nodes/N010/research.json; evidence/evaluation.md; evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-train1/process.json; evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/process.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/process.json; the corresponding training_metrics.jsonl files and completed quality-result.json files; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/evaluation_context.json.",
+    "[SUPPORTED] Head coverage substantially reduces the modeled communication floor without adding a packed collective. For the 130M gradient layout, parent phase payloads are 50,694,912/50,449,152 elements; rank128 gives 30,214,912/25,971,456 and rank256 gives 34,310,912/26,069,760. The resulting cycle reductions, 44.449169% and 40.302308%, exceed both designs' 30% prediction. These are compressed-cycle collective-input calculations, excluding dense warmup, optimizer communication, DDP buffers and network replication. The corrected calculation excludes384 rotary-buffer elements per step; the earlier archived calculation included them. The remaining embedding stays dense. Sources: code/2790b0fdf800209da5de0728ad65f6ab6b44e522/method_policy.py; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/method_policy.py; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py; evidence/diagnostics/N010-research-N010/attachments/n010-check256/payload256.py; evidence/diagnostics/N010-research-N010/attachments/n010-check256/payload256.log; evidence/notes/nodes/N010/research.json.",
+    "[OBSERVED] Existing full-cycle timing supports cheaper standardized steps, with qualified incremental comparisons. Rank128 measures127.065/157.335 ms BF16/FP32 and 1.335240× aggregate dense speed on matching dense hardware. Against the originally specified historical N009 Final means, its reductions are1.887%/4.507%; therefore the original 3%-in-both-precisions prediction fails in BF16. Rank256 measures124.158/159.173 ms and 1.342960× dense across different topology, numerically satisfying its 10% cost bound and 1.20 aggregate prediction. Both timing executions have two repetitions per precision,400 measured updates, confirmed period2 coverage and400 orthogonalization events per rank. Rank256 is5.741%/4.648% below the embedded N009 development timing report on matching recorded GPU UUIDs/topology, although that historical comparison is not randomized and the parent report has appreciable spread. Rank128-versus-rank256 timing changes GPU cohort, so it cannot establish that increasing rank caused the BF16 reduction. Sources: evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing-result.json; evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing/evaluation_context.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing-result.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/evaluation_context.json; evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research.json.",
+    "[SUPPORTED] Warm-head coverage survives beyond the original paused checkpoint, but unavoidable rank capacity does not explain all measured reconstruction loss. New four-rank replays restore full model, optimizer, scheduler, compressor, RNG and guarded bucket layout at rank128 steps1600/4000 and rank256 step4000. They reproduce the original step1600 warm errors0.483899/0.644286. At the endpoints, native compensated-input squared errors are0.474129/0.669726 for rank128 and0.230193/0.465223 for rank256, versus cold0.829618/0.996028 and0.656580/0.992039 respectively. On the identical rank256 inputs, optimal rank256 residuals are0.124752/0.156149; an idealized same-rank current-input refinement reaches0.165025/0.230277. Thus a substantial representation gap remains beyond the rank constraint, especially in the observed tall-side phase. The inputs differ between candidates and phases, so these values do not isolate rank's causal training effect or establish an intrinsic phase penalty. The refinement is a diagnostic operation, not a certified cheap implementation. Sources: evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/results/head-probe.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/record.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json.",
+    "[OBSERVED] Better compensated-input reconstruction does not imply a closer actual head update to dense raw-gradient optimization. At rank256 step4000, refinement lowers H-reconstruction error from0.230193 to0.165026 in phase0 and from0.465223 to0.230279 in phase1, while increasing squared dense-update discrepancy from0.633805 to0.662624 and from0.355044 to0.374931. Suppressing incoming head EF instead gives discrepancies0.207246/0.215947, closer to dense despite worse reconstruction of native H. All shadows preserve the same head weights, scheduled learning rate and optimizer history; native shadow increments match the full optimizer's actual BF16 increments exactly. All tested whole-model gradient norms remain below clipping threshold1. Head mean EF norms0.097–0.171 are also materially smaller than RMS local EF norms0.204–0.335, distinguishing local accumulation from globally coherent residual. These observations establish optimizer-sensitive tradeoffs, without demonstrating a loss benefit or explaining the endpoint ordering. Sources: diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon.py.",
+    "[SUPPORTED] Cold tall-side projection can create a large AdamW head update despite a small gradient norm; inherited first momentum and BF16 rounding do not explain the effect alone. In rank256 phase1, cold gradient norm is0.015561 versus native0.127593, but actual update norms are2.098580 versus1.016391. With incoming first momentum deliberately zeroed and original second moments/count/LR retained, cold still produces update norm1.934322 versus native0.450705. The corresponding pre-rounding FP32 update norms are1.929724/0.454080, establishing that the reversal already arises through coordinatewise AdamW normalization. Rank128 phase1 shows the same qualitative behavior at both checkpoints. Warm factors therefore avoid an optimizer-sensitive cold-projection artifact in these replays, in addition to capturing more H energy. This does not show that native training experiences the cold artifact or that it caused the quality failure. Sources: diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/record.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon.py.",
+    "[OBSERVED] Post-freeze timing, language-transfer and vision components were explicitly skipped because neither development candidate qualified; final_evaluation is empty. Development timing must not be presented as Final timing. Moreover, the native eligibility condition2r(n+m)<nm rejects the32000×256 60M head at both proposed capacities, so that workload would use dense-head fallback and could not validate compressed-head transfer. Vision retains the inherited rank64 policy and native exclusions. No N010 transfer or vision quality result is established, and the two candidates' shared inventory links are not additional evaluations of either SHA. Sources: evidence/notes/nodes/N010/research.json; evidence/evaluation.md; code/2790b0fdf800209da5de0728ad65f6ab6b44e522/method_policy.py; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/method_policy.py; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/evaluation_context.json."
+  ],
+  "handover": {
+    "evidence_refs": [
+      "spec.md",
+      "evaluation.md",
+      "notes/nodes/N010/research.json",
+      "code/2790b0fdf800209da5de0728ad65f6ab6b44e522/method_policy.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/method_policy.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/c4/run_llama_pretraining.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon_utils.py",
+      "code/a229445385bd9455da6c28cee5f88d36da4ebbb7/optimizer/muon.py",
+      "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality-result.json",
+      "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality-result.json",
+      "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-timing1/timing-result.json",
+      "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing-result.json",
+      "eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/evaluation_context.json",
+      "eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/records/n010-head-probe1/results/head-probe.json",
+      "diagnostics/N010-research-N010/attachments/n010-check256/payload256.log",
+      "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research.json",
+      "diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.md",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/record.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/record.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/record.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/record.json",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py",
+      "diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json"
+    ],
+    "follow_up_questions": [
+      {
+        "discriminator": "Restore an early rank128 and late rank256 full state and original training-stream position. Over a short sequence of genuine consecutive original-size minibatches, compare head-native, same-rank current-input refinement, incoming-head-EF suppression and cold-head controls, with identical initial non-head state and independently evolving branches. Measure both phases, actual head increments, pre-rounding AdamW responses and a prespecified separate FP32 training-loss probe. A persistent fresh-loss improvement from refinement would support consequential tracking loss; improved reconstruction without fresh-loss improvement, alongside normalization-sensitive update changes, would favor optimizer/history mismatch. These are explanatory interventions, without assuming deployment cost or long-run success.",
+        "id": "Q1",
+        "importance": "Rank256 retains a large geometric gap, yet refinement worsens dense-update proximity; cold tall-side projection also exposes strong normalization sensitivity. Distinguishing useful deferred signal from optimizer-sensitive distortion could change whether the quality failure is understood primarily through capacity/tracking or through the relationship between compressed head gradients and optimizer history. Sources: diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json.",
+        "question": "Does closing the head's same-rank tracking gap improve fresh-data learning, or is compensated-input reconstruction a misleading target once head EF and AdamW normalization interact?"
+      }
+    ],
+    "mechanism_verdict": "partially_solved",
+    "new_information": [
+      "Extending lossy coverage to the output head demonstrates approximately40–44% modeled compressed-cycle payload reductions and favorable standardized timing, but the registered capacity correction does not produce a quality-compatible point. This preserves useful cost evidence while ruling out the predicted rank128-to256 rescue for the tested seed and contract; it does not establish that compressed heads are generally infeasible. Sources: evidence/notes/nodes/N010/research.json; evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality-result.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality-result.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing-result.json.",
+      "New endpoint interventions narrow the capacity explanation: substantial same-rank tracking loss remains, and reducing that loss can move actual head updates farther from dense. They also add a head-specific optimizer mechanism to inherited warm-history questions: cold tall-side projection produces disproportionately large AdamW updates even after first-momentum suppression and before BF16 rounding. Warm-history value may therefore involve avoiding normalization-sensitive projection artifacts as well as retaining signal. Fresh-data learning and the completed quality regression remain unresolved. Sources: diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py; evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research_analysis_v1.md."
+    ],
+    "practical_verdict": "not_solved"
+  },
+  "limitations": [
+    "There is one training seed per design and no matched parent trajectory. Adding the head group or changing its rank changes initialization draw consumption for subsequent factor groups, followed by divergent compressor and optimizer histories. Matching dense prefixes therefore does not isolate head capacity from transformer-factor initialization effects. The bounded rank256 improvement cannot establish a general rank-response relationship or prove that head compression itself caused the gate failure. Sources: evidence/notes/nodes/N010/research.json; code/a229445385bd9455da6c28cee5f88d36da4ebbb7/comm_hooks/power_track_hook.py; the three supplied development training_metrics.jsonl files.",
+    "All new mechanism experiments are constructed replays of previously trained saved batches at the original128 examples per rank. Phase1 follows one native update on the same repeated batch; original-stream position is not resumed. Cold controls use one fixed Gaussian seed. No independent after-update task-loss probe or closed-loop intervention quality result was measured. Same-rank refinement and moment suppression are idealized diagnostic interventions. Consequently, neither improved geometry, dense-update proximity nor cold-update amplification establishes fresh-data learning benefit or explains completed quality. Sources: diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json.",
+    "Four Analyzer executions were retained. n010-analyzer-head-state-v1 failed its shadow/full-step equality assertion. The exit-zero v2 investigation identified invalid zero-learning-rate shadow statistics caused by retaining a parameter-group dictionary from before checkpoint loading; those optimizer statistics are excluded. v3 and v4 resolve the restored group and verify exact native shadow/full-step agreement in all six cases. v4 supplies the reported optimizer-control results and correct before-step metadata. These repeated replays are not independent experimental replications. Sources: diagnostics/N010-research-v1/records/n010-analyzer-head-state-v1/record.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v2/results/n010-head-state-v2-r128_s1600.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v3/record.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/scripts/n010_head_state_v4.py; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json.",
+    "Standardized timing uses350M/AdamW, global batch4 and a different checkpointing setting from130M quality, which uses the Muon/AdamW mixed optimizer and global batch512. Model, optimizer and workload changes cannot be attributed separately, and the timing gains do not establish training speed or time to quality. Rank256 versus dense and rank128 versus rank256 also cross GPU cohort/topology. Historical N009 comparisons are supplied public records rather than independently inspected parent code/raw logs; reused historical Final feedback is not independent campaign-level held-out evidence. Sources: evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/evaluation_context.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/checkpoints/llama130m_muon/manifest.json; evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N009/research.json; evidence/diagnostics/analysis-context-N010-research-v1/context.json.",
+    "Only the two N010 candidate code snapshots are supplied. Root source S0 0880b44815a3e4574ea387f4fdcb7b7b8c842f26 is distinct from evaluated Root A0 5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e; neither Root snapshot nor parent aacc67cbd70e8f8832c90cd1e145e91905b4b3f5 is inspected here. Dense references are embedded contract results, without their original raw runs/code. Full Attempt JSONs explaining aggregate crashed labels are absent, so their cause remains unresolved. Sources: evidence/spec.md; evidence/evaluation.md; evidence/diagnostics/analysis-context-N010-research-v1/notes/nodes/N000/engineering_analysis_v1.md; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing/evaluation_context.json.",
+    "Researcher's CPU self-check attachments are content-authenticated but explicitly execution-unverified. The original rank256 FP32 four-epsilon EF-identity heuristic failed near4.97e-7; the revised rank-aware tolerance is a numerical heuristic, while the focused independent oracle reproduces that discrepancy within4.68e-10. This supports a rounding explanation for those synthetic cases, not universal correctness. The original GPU head probe does have a canonical completed exit-zero record despite its outer publication failure, and the new step1600 replay reproduces its geometry. Sources: evidence/diagnostics/N010-research-N010/attachments/n010-check256/manifest.json; evidence/diagnostics/N010-research-N010/attachments/n010-check256-failure/selfcheck256-initial-failure.log; evidence/diagnostics/N010-research-N010/attachments/n010-check256/rounding_reference.log; evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-head-probe1/diagnostic-result.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json."
+  ],
+  "mode": "research",
+  "node_id": "N010",
+  "research_sha": "a229445385bd9455da6c28cee5f88d36da4ebbb7",
+  "summary": "The tested output-head extensions reduce modeled communication and show useful warm-factor geometry, but neither retains the fixed development quality gate. Retain analysis anchor a229445385bd9455da6c28cee5f88d36da4ebbb7, while preserving Researcher's decision to nominate no candidate. Rank128 finishes at loss 3.681127; rank256 improves to 3.672459 but remains above the 3.671556 threshold and misses its predicted 0.012 improvement. Rank256 timing is 124.158/159.173 ms for BF16/FP32, with a cross-topology aggregate dense-relative speedup of 1.342960. New controlled replays confirm warm-head coverage at both endpoints, identify remaining same-rank tracking losses, and demonstrate strong AdamW sensitivity to cold tall-side projections. These mechanisms do not establish the cause of completed quality failure. Mechanism is partially solved; practical success is not established. Sources: evidence/notes/nodes/N010/research.json; evidence/eval_logs/2790b0fdf800209da5de0728ad65f6ab6b44e522/n010-complete1/quality-result.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-train2/quality-result.json; evidence/eval_logs/a229445385bd9455da6c28cee5f88d36da4ebbb7/n010-timing2/timing-result.json; diagnostics/N010-research-v1/records/n010-analyzer-head-state-v4/results/n010-head-state-v4.json."
+}

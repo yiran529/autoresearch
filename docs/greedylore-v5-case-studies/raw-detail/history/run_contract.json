@@ -1,0 +1,275 @@
+{
+  "checkpoint_interval_steps": 1000,
+  "child_nodes_imported": false,
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "copied_checkpoints": [
+    "eval_logs/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/f15900495f44424692e156e5789d9b0f/checkpoints/llama130m_muon/manifest.json",
+    "eval_logs/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/f15900495f44424692e156e5789d9b0f/checkpoints/llama60m_adamw/manifest.json",
+    "eval_logs/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e/f15900495f44424692e156e5789d9b0f/checkpoints/resnet18_cifar100_muon/manifest.json"
+  ],
+  "copied_evidence": [
+    "private/root_bootstrap.json",
+    "public/notes/nodes/N000/spec.md",
+    "public/attempts/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e.json",
+    "public/eval_logs/5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e"
+  ],
+  "dense_reused": true,
+  "diagnostic_limits": {
+    "successful": 10,
+    "total": 20
+  },
+  "dynamic_artifact_root": "/dev/shm/wyr_tmp",
+  "engineering_run_limits": {
+    "successful": 4,
+    "total": 10
+  },
+  "initial_max_active_nodes": 1,
+  "initial_source_commit": "e2e6516a2878f748a246ce6b13595dae095d89be",
+  "max_active_nodes_after_pilot": 2,
+  "memory_reused": false,
+  "models": {
+    "analyzer": "gpt-6.1-sol",
+    "producer": "gpt-6.1-sol"
+  },
+  "operator_max_active_nodes": 2,
+  "operator_restarts": [
+    {
+      "launcher_fix": "Allow status time_limit override without duplicate keyword failure",
+      "max_active_nodes": 2,
+      "max_engineers": 2,
+      "max_researchers": 2,
+      "reason": "User requested stop and restart with two parallel Nodes",
+      "requested_at": "2026-10-27T16:10:18.808453+00:00",
+      "resume_existing_run": true
+    },
+    {
+      "at": "2026-10-28T16:01:43.777820+00:00",
+      "reason": "User requested two active Nodes and continuation of previously cancelled N007",
+      "manager_pid_before": 941145,
+      "manager_pid_after": 2150524,
+      "max_active_nodes": 2,
+      "active_nodes": [
+        "N007",
+        "N010"
+      ],
+      "source_commit": "2d89fc244f6c324c82bb9b2b4b9314d38a774f11",
+      "verification_record": "operator_restart_2nodes_20261028.json"
+    }
+  ],
+  "root_analysis_reused": false,
+  "root_engineering_reused": false,
+  "root_research_measurements_reused": true,
+  "root_sha": "5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e",
+  "runtime_configuration_updates": [
+    {
+      "active_nodes_preserved": [
+        "N002",
+        "N003"
+      ],
+      "at": "2026-10-27T16:14:52.239680+00:00",
+      "memory_activation": "next newly loaded Memory worker",
+      "memory_model": "gpt-6.1-sol",
+      "memory_reasoning_effort": "medium",
+      "researcher_activation": "next manager config load; running manager caches prior medium setting",
+      "researcher_reasoning_effort": "high",
+      "source_files_sha256": {
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis.py": "99b834d9952cd92d99d3711a53f5a78270467da82c7a0cd1cd9dbb8bfd84ec0f",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/memory.py": "15330798d3007c503f2938d5592f2bfca7c3b30707b2c7c619149dcd05d06675",
+        "tasks/greedylore_autoresearch/tests/test_analysis_cli.py": "eea05a8dc25b213e2666040f3ff4ba3f9497c58c4417396cc60f176578d53042"
+      },
+      "tests": "32 passed: test_analysis_cli.py, test_memory.py"
+    },
+    {
+      "at": "2026-10-28T01:51:26.497707+00:00",
+      "checks": "Real Codex sessions accepted; missing session rejected; existing Claude path supported",
+      "reason": "Preserve original Codex sessions across manager restart",
+      "source_files_sha256": {
+        "coral/agent/manager.py": "ee49368d1ded1c560ad23b1c3bdf17bb29c46e9357a96485a9e2687382c7cec4"
+      }
+    },
+    {
+      "at": "2026-10-28T04:25:56.366028+00:00",
+      "automatic_scale_up": false,
+      "max_active_nodes": 1,
+      "reason": "User requested cancel N007, drain N006, restart with one active Node"
+    },
+    {
+      "at": "2026-10-28T15:58:54.129972+00:00",
+      "experiment_contract_changed": false,
+      "max_active_nodes": 2,
+      "preserved_active_node": "N010",
+      "reason": "User requested restart with two active Nodes and restore N007 to continue normally",
+      "research_budget_reset": false,
+      "restored_node": "N007"
+    }
+  ],
+  "search_time_limit": null,
+  "sessions_reused": false,
+  "source_commit": "f31b115227fc9c1d9828914d2aebe72e8bc33edc",
+  "source_run": "/home/wyr/coral-experiments/greedylore-v4-restart-20261027/run",
+  "source_updates": [
+    {
+      "previous_commit": "e2e6516a2878f748a246ce6b13595dae095d89be",
+      "reason": "User-authorized Analyzer applicability principle; applies to subsequent prompt construction.",
+      "scope": [
+        "tasks/greedylore_autoresearch/prompts/research_analysis.md"
+      ],
+      "source_commit": "ba46f62907baf69e37a033005a1a4bba92f685e9",
+      "updated_at": "2026-10-27T13:59:56.800428+00:00"
+    },
+    {
+      "commits": [
+        "7d8baa6aa99acc8de24f01f891bf594781cb10d3",
+        "a9059f5c847e2dbcd9de905f073f1ac8828aae02"
+      ],
+      "previous_commit": "ba46f62907baf69e37a033005a1a4bba92f685e9",
+      "reason": "User-authorized live budget update: diagnostic10/20 for all roles; Engineering formal4/10; prompts and read-only budget responses synchronized.",
+      "scope": [
+        "coral/agent/dynamic.py",
+        "tasks/greedylore_autoresearch/README.md",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/diagnostics.py",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/staged_research.py",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/state.py",
+        "tasks/greedylore_autoresearch/prompts/research_analysis.md",
+        "tasks/greedylore_autoresearch/references/engineer_runtime.md",
+        "tasks/greedylore_autoresearch/references/research_commands.md",
+        "tasks/greedylore_autoresearch/roles/engineer.md",
+        "tasks/greedylore_autoresearch/roles/researcher.md",
+        "tasks/greedylore_autoresearch/roles/workflow_rules.md",
+        "tasks/greedylore_autoresearch/tests/staged_simulation_support.py",
+        "tasks/greedylore_autoresearch/tests/test_analysis_recovery.py",
+        "tasks/greedylore_autoresearch/tests/test_diagnostics.py",
+        "tasks/greedylore_autoresearch/tests/test_engineer_diagnostics.py",
+        "tasks/greedylore_autoresearch/tests/test_staged_research.py",
+        "tasks/greedylore_autoresearch/tests/test_workflow_simulation.py",
+        "tasks/greedylore_autoresearch/tests/test_workflow_state.py"
+      ],
+      "source_commit": "a9059f5c847e2dbcd9de905f073f1ac8828aae02",
+      "updated_at": "2026-10-27T14:19:50.722167+00:00"
+    },
+    {
+      "live_startup_cache": "Existing manager retains compiled startup wording until restart; no process interrupted.",
+      "previous_commit": "a9059f5c847e2dbcd9de905f073f1ac8828aae02",
+      "reason": "Delete prescribed method_policy/shared-hook implementation sentences without replacement guidance.",
+      "scope": [
+        "coral/agent/dynamic.py",
+        "tasks/greedylore_autoresearch/README.md",
+        "tasks/greedylore_autoresearch/references/evaluation_tasks.md",
+        "tasks/greedylore_autoresearch/roles/researcher.md",
+        "tasks/greedylore_autoresearch/roles/workflow_rules.md"
+      ],
+      "source_commit": "432b9c4a16e773e6811286eb91dfbbf3fa2f1598",
+      "updated_at": "2026-10-27T15:18:22.272580+00:00"
+    },
+    {
+      "previous_commit": "432b9c4a16e773e6811286eb91dfbbf3fa2f1598",
+      "reason": "Correct scope per user: restore all other wording; retain only the one-sentence deletion in roles/researcher.md.",
+      "source_commit": "f0d3db727088200df44fba92d1bd4892cf19ec3f",
+      "updated_at": "2026-10-27T15:19:01.196930+00:00"
+    },
+    {
+      "commits": [
+        "1965bf9b6ba794aedd8c3776d3cddb2a9a9e0c83",
+        "47f82601c6a4fff2adca8d6ff662370ef644ba29"
+      ],
+      "live_startup_cache": "Running manager retains compiled startup functions; active sessions retain existing context.",
+      "previous_commit": "f0d3db727088200df44fba92d1bd4892cf19ec3f",
+      "reason": "User-authorized English prompt rewrite and frozen public Analyzer context.",
+      "scope": [
+        "coral/agent/dynamic.py",
+        "coral/template/coral_md.py",
+        "docs/prompt-rewrite-20261028/README.md",
+        "docs/prompt-rewrite-20261028/astra-analyzer-context-design.md",
+        "docs/prompt-rewrite-20261028/astra-analyzer-context-review.md",
+        "docs/prompt-rewrite-20261028/astra-english-fidelity-review.md",
+        "docs/prompt-rewrite-20261028/astra-requirements.md",
+        "docs/prompt-rewrite-20261028/astra-review-final.md",
+        "docs/prompt-rewrite-20261028/astra-review-round1.md",
+        "docs/prompt-rewrite-20261028/drafts/prompts/global_memory_manager.md",
+        "docs/prompt-rewrite-20261028/drafts/prompts/research_analysis.md",
+        "docs/prompt-rewrite-20261028/drafts/roles/engineer.md",
+        "docs/prompt-rewrite-20261028/drafts/roles/researcher.md",
+        "docs/prompt-rewrite-20261028/drafts/roles/workflow_rules.md",
+        "docs/prompt-rewrite-20261028/drafts/startup.md",
+        "docs/prompt-rewrite-20261028/implementation-verification.md",
+        "docs/prompt-rewrite-20261028/originals/coral/agent/dynamic.py",
+        "docs/prompt-rewrite-20261028/originals/coral/template/coral_md.py",
+        "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/prompts/global_memory_manager.md",
+        "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/prompts/research_analysis.md",
+        "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/roles/engineer.md",
+        "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/roles/researcher.md",
+        "docs/prompt-rewrite-20261028/originals/tasks/greedylore_autoresearch/roles/workflow_rules.md",
+        "docs/prompt-rewrite-20261028/revision-notes.md",
+        "docs/prompt-rewrite-20261028/source-manifest.json",
+        "docs/prompt-rewrite-20261028/translation-structure.json",
+        "docs/prompt-rewrite-20261028/verification.json",
+        "docs/prompt-rewrite-20261028/writing-rules.md",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis.py",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis_context.py",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis_sources.py",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/memory.py",
+        "tasks/greedylore_autoresearch/prompts/global_memory_manager.md",
+        "tasks/greedylore_autoresearch/prompts/research_analysis.md",
+        "tasks/greedylore_autoresearch/roles/engineer.md",
+        "tasks/greedylore_autoresearch/roles/researcher.md",
+        "tasks/greedylore_autoresearch/roles/workflow_rules.md",
+        "tasks/greedylore_autoresearch/tests/staged_simulation_support.py",
+        "tasks/greedylore_autoresearch/tests/test_analysis_recovery.py",
+        "tasks/greedylore_autoresearch/tests/test_analyzer_public_context.py",
+        "tasks/greedylore_autoresearch/tests/test_handoff_assets.py",
+        "tasks/greedylore_autoresearch/tests/test_handover_evidence.py",
+        "tasks/greedylore_autoresearch/tests/test_origin_registration.py",
+        "tests/test_dynamic_agents.py"
+      ],
+      "source_commit": "47f82601c6a4fff2adca8d6ff662370ef644ba29",
+      "updated_at": "2026-10-28T09:57:47.294159+00:00"
+    },
+    {
+      "commits": [
+        "421c49a2f34369f5db5503ed216e91d56a7235ee",
+        "2d89fc244f6c324c82bb9b2b4b9314d38a774f11"
+      ],
+      "live_startup_cache": "Running manager retains compiled startup functions; active sessions retain existing context.",
+      "previous_commit": "47f82601c6a4fff2adca8d6ff662370ef644ba29",
+      "reason": "User-authorized workflow split, 1800-second waits, resource table and shared research goal sync.",
+      "scope": [
+        "coral/agent/dynamic.py",
+        "coral/agent/manager.py",
+        "coral/template/coral_md.py",
+        "coral/template/shared_research_goal.py",
+        "docs/prompt-rewrite-20261028/sol-high-workflow-split-review.md",
+        "tasks/greedylore_autoresearch/README.md",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis.py",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/memory.py",
+        "tasks/greedylore_autoresearch/autoresearch/src/autoresearch/state.py",
+        "tasks/greedylore_autoresearch/prompts/global_memory_manager.md",
+        "tasks/greedylore_autoresearch/prompts/research_analysis.md",
+        "tasks/greedylore_autoresearch/prompts/shared_research_goal.md",
+        "tasks/greedylore_autoresearch/references/engineer_runtime.md",
+        "tasks/greedylore_autoresearch/references/research_commands.md",
+        "tasks/greedylore_autoresearch/roles/engineer.md",
+        "tasks/greedylore_autoresearch/roles/researcher.md",
+        "tasks/greedylore_autoresearch/roles/workflow_research.md",
+        "tasks/greedylore_autoresearch/roles/workflow_rules.md",
+        "tasks/greedylore_autoresearch/tests/prompt_audit_support.py",
+        "tasks/greedylore_autoresearch/tests/staged_simulation_support.py",
+        "tasks/greedylore_autoresearch/tests/test_analysis_recovery.py",
+        "tasks/greedylore_autoresearch/tests/test_handoff_assets.py",
+        "tasks/greedylore_autoresearch/tests/test_memory.py",
+        "tasks/greedylore_autoresearch/tests/test_origin_registration.py",
+        "tests/test_dynamic_agents.py"
+      ],
+      "source_commit": "2d89fc244f6c324c82bb9b2b4b9314d38a774f11",
+      "updated_at": "2026-10-28T15:35:23.957488+00:00"
+    },
+    {
+      "at": "2026-10-28T16:44:32.778900+00:00",
+      "from": "2d89fc244f6c324c82bb9b2b4b9314d38a774f11",
+      "to": "6c474e3292fda6c97359575510a69274dfba01d9",
+      "reason": "Fix per-Node staged dispatch, nonblocking locks and independent recovery",
+      "activation": "new trusted validator and staged worker processes; manager unchanged",
+      "backup": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/scheduler-sync-20261028T164432Z",
+      "tests": "202 passed in clean tracked source snapshot"
+    }
+  ]
+}

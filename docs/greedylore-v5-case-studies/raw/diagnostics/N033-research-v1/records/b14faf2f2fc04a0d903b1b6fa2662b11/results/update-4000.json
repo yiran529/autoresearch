@@ -1,0 +1,154 @@
+{
+  "checkpoint_step": 4000,
+  "checkpoint_alias": "/workspace/checkpoints/3dd89ac68693b81fc6982245",
+  "model": "llama130m",
+  "optimizer": "muon",
+  "world": 4,
+  "samples": [
+    {
+      "train_offset": 120000,
+      "probe_validation_offset": 160000,
+      "update_examples_per_rank": 128,
+      "probe_examples_per_rank": 32,
+      "initial_probe_loss": 3.526503699628523,
+      "arms": {
+        "top4": {
+          "local_sse": 0.15125057821675342,
+          "aggregate_native_sse": 0.010119276500119637,
+          "top5_fraction": 0.0,
+          "grad_norm_before_clip": 0.1923828125,
+          "clip_active": false,
+          "probe_loss": 3.5269353965618184,
+          "stored_update_l2": 3.269828010719168,
+          "lr": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ]
+        },
+        "guard": {
+          "local_sse": 0.13001760249500358,
+          "aggregate_native_sse": 0.00859431726413501,
+          "top5_fraction": 0.7867270464311417,
+          "grad_norm_before_clip": 0.2001953125,
+          "clip_active": false,
+          "probe_loss": 3.5268934413611404,
+          "stored_update_l2": 3.2754926273151534,
+          "lr": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "stored_update_difference_vs_top4_l2": 1.8663137973207187,
+          "probe_loss_minus_top4": -4.195520067806768e-05
+        },
+        "top5": {
+          "local_sse": 0.14555547902775545,
+          "aggregate_native_sse": 0.009616722209455215,
+          "top5_fraction": 1.0,
+          "grad_norm_before_clip": 0.2021484375,
+          "clip_active": false,
+          "probe_loss": 3.5270894951748364,
+          "stored_update_l2": 3.2753754057535085,
+          "lr": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "stored_update_difference_vs_top4_l2": 2.174291283860923,
+          "probe_loss_minus_top4": 0.00015409861301796113
+        },
+        "guard_repeat": {
+          "local_sse": 0.13001760249500358,
+          "aggregate_native_sse": 0.00859431726413501,
+          "top5_fraction": 0.7867270464311417,
+          "grad_norm_before_clip": 0.2001953125,
+          "clip_active": false,
+          "probe_loss": 3.5268934413611404,
+          "stored_update_l2": 3.2754926273151534,
+          "lr": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "stored_update_difference_vs_top4_l2": 1.8663137973207187,
+          "probe_loss_minus_top4": -4.195520067806768e-05,
+          "repeat_parameters_exact": true
+        }
+      }
+    },
+    {
+      "train_offset": 140000,
+      "probe_validation_offset": 180000,
+      "update_examples_per_rank": 128,
+      "probe_examples_per_rank": 32,
+      "initial_probe_loss": 3.460163047038784,
+      "arms": {
+        "top4": {
+          "local_sse": 0.1532360425030928,
+          "aggregate_native_sse": 0.01035555306959753,
+          "top5_fraction": 0.0,
+          "grad_norm_before_clip": 0.1982421875,
+          "clip_active": false,
+          "probe_loss": 3.461747985455975,
+          "stored_update_l2": 3.271473028053483,
+          "lr": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ]
+        },
+        "guard": {
+          "local_sse": 0.131734109418137,
+          "aggregate_native_sse": 0.008778672325735823,
+          "top5_fraction": 0.7869112591175735,
+          "grad_norm_before_clip": 0.205078125,
+          "clip_active": false,
+          "probe_loss": 3.4612334578092243,
+          "stored_update_l2": 3.2776698264791597,
+          "lr": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "stored_update_difference_vs_top4_l2": 1.866373774008097,
+          "probe_loss_minus_top4": -0.0005145276467506399
+        },
+        "top5": {
+          "local_sse": 0.14773913462821658,
+          "aggregate_native_sse": 0.009859847993020412,
+          "top5_fraction": 1.0,
+          "grad_norm_before_clip": 0.20703125,
+          "clip_active": false,
+          "probe_loss": 3.4614137840670858,
+          "stored_update_l2": 3.2775494156923473,
+          "lr": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "stored_update_difference_vs_top4_l2": 2.1786300054351075,
+          "probe_loss_minus_top4": -0.00033420138888917705
+        },
+        "guard_repeat": {
+          "local_sse": 0.131734109418137,
+          "aggregate_native_sse": 0.008778672325735823,
+          "top5_fraction": 0.7869112591175735,
+          "grad_norm_before_clip": 0.205078125,
+          "clip_active": false,
+          "probe_loss": 3.4612334578092243,
+          "stored_update_l2": 3.2776698264791597,
+          "lr": [
+            0.009728616793536588,
+            0.0009728616793536587,
+            0.0009728616793536587
+          ],
+          "stored_update_difference_vs_top4_l2": 1.866373774008097,
+          "probe_loss_minus_top4": -0.0005145276467506399,
+          "repeat_parameters_exact": true
+        }
+      }
+    }
+  ],
+  "scope": "Isolated one-update constructed probes, not original-stream continuation. Fixed training offsets120000/140000, separate validation offsets160000/180000, formal update batch128/rank. Restore model, Muon optimizer including native moments and saved learning rates, FP32 EF, RNG, exact DDP bucket layout. Scheduler held at saved pre-step LR for one optimizer update; original data-stream position deliberately replaced. Forced modes intervene only on the existing selection expression; native encoding, rank-order FP32 aggregation/cast, clipping and optimizer unchanged. No independently evolved histories; validation overlap with formal evaluation unverified. FP32 token-weighted cross entropy from native BF16 logits. Exact guard repeats test deterministic stored parameters and loss."
+}

@@ -1,0 +1,58 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/check.py"
+  ],
+  "candidate_sha": "ed5bdeee90f74fc1f0c3c86f14b47698d93d0210",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/code/ed5bdeee90f74fc1f0c3c86f14b47698d93d0210",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace",
+  "diagnostic_id": "N019-engineer-E0017/n019-e-warp-check",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793310491.865469,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N019",
+  "owner_agent_id": "engineer-E0017",
+  "queue_seconds": 1.5567679218947887,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-warp-check/record.json",
+  "record_ref": "diagnostics/N019-engineer-E0017/records/n019-e-warp-check/record.json",
+  "request_id": "n019-e-warp-check",
+  "requested_at": 1793310481.001454,
+  "research_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-warp-check/results",
+  "runtime_seconds": 8.993923859670758,
+  "scripts_dir": "/tmp/coral-engineer/45acebbdd66a167077cf302cb5f0f9b6/engineer-E0017/diagnostics",
+  "started": true,
+  "started_at": 1793310482.869537,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-warp-check/stderr.log",
+  "stderr_tail": "cb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:19: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(recv,x,4); q.decode_cuda(recv,y,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:19: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(recv,x,4); q.decode_cuda(recv,y,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:19: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(recv,x,4); q.decode_cuda(recv,y,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:19: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(recv,x,4); q.decode_cuda(recv,y,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:14: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  a=anchor.encode_cuda(g,e); b=q.encode_cuda(g,f)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:19: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(recv,x,4); q.decode_cuda(recv,y,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:14: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  a=anchor.encode_cuda(g,e); b=q.encode_cuda(g,f)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:14: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  a=anchor.encode_cuda(g,e); b=q.encode_cuda(g,f)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:19: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(recv,x,4); q.decode_cuda(recv,y,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:19: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(recv,x,4); q.decode_cuda(recv,y,4)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:14: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  a=anchor.encode_cuda(g,e); b=q.encode_cuda(g,f)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/workspace/experiments/check.py:19: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(recv,x,4); q.decode_cuda(recv,y,4)\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-engineer-E0017/records/n019-e-warp-check/stdout.log",
+  "stdout_tail": "1 108 PASS\n0 108 PASS\n3 108 PASS\n2 108 PASS\n",
+  "timeout": 600.0
+}

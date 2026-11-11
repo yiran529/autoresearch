@@ -1,0 +1,1373 @@
+{
+  "status": "pass",
+  "checkpoint_step": 4000,
+  "rank": 0,
+  "world": 4,
+  "rows": [
+    {
+      "parent_one_of_four": {
+        "n": 24576000,
+        "h2": 0.045587277691813435,
+        "selected2": 0.029539757087109632,
+        "omitted2": 0.016047520604703804,
+        "quantization2": 0.0006557027355093088,
+        "composed2": 0.016703223340213114,
+        "incoming_ef2": 0.009632829292921481,
+        "selected_slots": 6144000,
+        "packet_bytes": 5376000,
+        "categories": {
+          "head": {
+            "n": 24576000,
+            "h2": 0.045587277691813435,
+            "selected2": 0.029539757087109632,
+            "omitted2": 0.016047520604703804,
+            "quantization2": 0.0006557027355093088,
+            "composed2": 0.016703223340213114,
+            "incoming_ef2": 0.009632829292921481
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.012901435475276158,
+          "global_native_error2": 0.004524653611291164,
+          "selected_worker_count_histogram": [
+            8798759,
+            9183016,
+            4753655,
+            1476606,
+            363964
+          ],
+          "selected_support_union": 15777241,
+          "selected_support_intersection": 363964,
+          "nonzero_native_mean_coordinates": 14999353,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 24576000,
+        "h2": 0.045587277691813435,
+        "selected2": 0.03104701396667786,
+        "omitted2": 0.01454026372513558,
+        "quantization2": 0.0006526506641589885,
+        "composed2": 0.015192914389294567,
+        "incoming_ef2": 0.009632829292921481,
+        "selected_slots": 6144000,
+        "packet_bytes": 6144000,
+        "categories": {
+          "head": {
+            "n": 24576000,
+            "h2": 0.045587277691813435,
+            "selected2": 0.03104701396667786,
+            "omitted2": 0.01454026372513558,
+            "quantization2": 0.0006526506641589885,
+            "composed2": 0.015192914389294567,
+            "incoming_ef2": 0.009632829292921481
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.012901435475276158,
+          "global_native_error2": 0.004092506966646307,
+          "selected_worker_count_histogram": [
+            8746157,
+            9293192,
+            4706038,
+            1451720,
+            378893
+          ],
+          "selected_support_union": 15829843,
+          "selected_support_intersection": 378893,
+          "nonzero_native_mean_coordinates": 15229468,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 4820886,
+      "omission_relative_reduction": 0.09392459537496534,
+      "composed_relative_reduction": 0.09042020933064276,
+      "input": "saved_last_training_batch",
+      "bucket": 0,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 13569024,
+        "h2": 0.01972965314364443,
+        "selected2": 0.012548187369290194,
+        "omitted2": 0.007181465774354232,
+        "quantization2": 0.00023897256873619106,
+        "composed2": 0.007420438343090424,
+        "incoming_ef2": 0.004394185587424217,
+        "selected_slots": 3392256,
+        "packet_bytes": 2968224,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.019729653143644423,
+            "selected2": 0.012548187369290194,
+            "omitted2": 0.007181465774354233,
+            "quantization2": 0.00023897256873619104,
+            "composed2": 0.007420438343090424,
+            "incoming_ef2": 0.004394185587424218
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.005480595203303258,
+          "global_native_error2": 0.0019960414681433063,
+          "selected_worker_count_histogram": [
+            4474990,
+            5507598,
+            2787933,
+            708452,
+            90051
+          ],
+          "selected_support_union": 9094034,
+          "selected_support_intersection": 90051,
+          "nonzero_native_mean_coordinates": 9050306,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 13569024,
+        "h2": 0.01972965314364443,
+        "selected2": 0.01324534407994576,
+        "omitted2": 0.0064843090636986685,
+        "quantization2": 0.0002443153993034118,
+        "composed2": 0.00672862446300208,
+        "incoming_ef2": 0.004394185587424217,
+        "selected_slots": 3392256,
+        "packet_bytes": 3392256,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.019729653143644423,
+            "selected2": 0.01324534407994576,
+            "omitted2": 0.0064843090636986685,
+            "quantization2": 0.00024431539930341173,
+            "composed2": 0.00672862446300208,
+            "incoming_ef2": 0.004394185587424218
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.005480595203303258,
+          "global_native_error2": 0.0018075335587805746,
+          "selected_worker_count_histogram": [
+            4469729,
+            5522046,
+            2777990,
+            706038,
+            93221
+          ],
+          "selected_support_union": 9099295,
+          "selected_support_intersection": 93221,
+          "nonzero_native_mean_coordinates": 9073254,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2664804,
+      "omission_relative_reduction": 0.09707721690259719,
+      "composed_relative_reduction": 0.09323086428344618,
+      "input": "saved_last_training_batch",
+      "bucket": 1,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 13569024,
+        "h2": 0.014670095385611386,
+        "selected2": 0.008563786983116665,
+        "omitted2": 0.006106308402494721,
+        "quantization2": 5.3476747324159994e-05,
+        "composed2": 0.0061597851498188805,
+        "incoming_ef2": 0.003491728520083639,
+        "selected_slots": 3392256,
+        "packet_bytes": 2968224,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.014670095385611384,
+            "selected2": 0.008563786983116665,
+            "omitted2": 0.00610630840249472,
+            "quantization2": 5.347674732416e-05,
+            "composed2": 0.00615978514981888,
+            "incoming_ef2": 0.0034917285200836384
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.0041104504315289305,
+          "global_native_error2": 0.0016488586716682076,
+          "selected_worker_count_histogram": [
+            4605090,
+            5361961,
+            2720362,
+            760105,
+            121506
+          ],
+          "selected_support_union": 8963934,
+          "selected_support_intersection": 121506,
+          "nonzero_native_mean_coordinates": 8958245,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 13569024,
+        "h2": 0.014670095385611386,
+        "selected2": 0.009159143769970849,
+        "omitted2": 0.005510951615640536,
+        "quantization2": 5.356917775445019e-05,
+        "composed2": 0.005564520793394987,
+        "incoming_ef2": 0.003491728520083639,
+        "selected_slots": 3392256,
+        "packet_bytes": 3392256,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.014670095385611384,
+            "selected2": 0.009159143769970849,
+            "omitted2": 0.005510951615640534,
+            "quantization2": 5.356917775445019e-05,
+            "composed2": 0.005564520793394986,
+            "incoming_ef2": 0.0034917285200836384
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.0041104504315289305,
+          "global_native_error2": 0.0014843013425078376,
+          "selected_worker_count_histogram": [
+            4603520,
+            5383406,
+            2692467,
+            757840,
+            131791
+          ],
+          "selected_support_union": 8965504,
+          "selected_support_intersection": 131791,
+          "nonzero_native_mean_coordinates": 8964891,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2663578,
+      "omission_relative_reduction": 0.09749864363400862,
+      "composed_relative_reduction": 0.09663719463354925,
+      "input": "saved_last_training_batch",
+      "bucket": 2,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 13569024,
+        "h2": 0.016099318355511906,
+        "selected2": 0.009763365772622733,
+        "omitted2": 0.006335952582889176,
+        "quantization2": 6.888553055053127e-05,
+        "composed2": 0.006404838113439707,
+        "incoming_ef2": 0.00370662392271492,
+        "selected_slots": 3392256,
+        "packet_bytes": 2968224,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.016099318355511906,
+            "selected2": 0.009763365772622733,
+            "omitted2": 0.006335952582889174,
+            "quantization2": 6.888553055053126e-05,
+            "composed2": 0.006404838113439706,
+            "incoming_ef2": 0.0037066239227149206
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.004518501601103578,
+          "global_native_error2": 0.0016983091315706524,
+          "selected_worker_count_histogram": [
+            4736038,
+            5226884,
+            2640566,
+            801136,
+            164400
+          ],
+          "selected_support_union": 8832986,
+          "selected_support_intersection": 164400,
+          "nonzero_native_mean_coordinates": 8824284,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 13569024,
+        "h2": 0.016099318355511906,
+        "selected2": 0.010427208319987039,
+        "omitted2": 0.005672110035524869,
+        "quantization2": 6.869917588058833e-05,
+        "composed2": 0.005740809211405457,
+        "incoming_ef2": 0.00370662392271492,
+        "selected_slots": 3392256,
+        "packet_bytes": 3392256,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.016099318355511906,
+            "selected2": 0.010427208319987039,
+            "omitted2": 0.005672110035524869,
+            "quantization2": 6.869917588058835e-05,
+            "composed2": 0.005740809211405458,
+            "incoming_ef2": 0.0037066239227149206
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.004518501601103578,
+          "global_native_error2": 0.0015111321138446,
+          "selected_worker_count_histogram": [
+            4730176,
+            5266434,
+            2596179,
+            794708,
+            181527
+          ],
+          "selected_support_union": 8838848,
+          "selected_support_intersection": 181527,
+          "nonzero_native_mean_coordinates": 8837275,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2660005,
+      "omission_relative_reduction": 0.10477391342180731,
+      "composed_relative_reduction": 0.10367614142204051,
+      "input": "saved_last_training_batch",
+      "bucket": 3,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 13568256,
+        "h2": 0.019154768132691527,
+        "selected2": 0.012585104784661192,
+        "omitted2": 0.006569663348030339,
+        "quantization2": 0.00010788897753944327,
+        "composed2": 0.006677552325569781,
+        "incoming_ef2": 0.003968444294583318,
+        "selected_slots": 3392064,
+        "packet_bytes": 2968056,
+        "categories": {
+          "body": {
+            "n": 13568256,
+            "h2": 0.01915476813269153,
+            "selected2": 0.012585104784661192,
+            "omitted2": 0.006569663348030338,
+            "quantization2": 0.00010788897753944325,
+            "composed2": 0.006677552325569782,
+            "incoming_ef2": 0.003968444294583318
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.005450046909843154,
+          "global_native_error2": 0.001728921965748213,
+          "selected_worker_count_histogram": [
+            4920860,
+            5038821,
+            2527392,
+            850081,
+            231102
+          ],
+          "selected_support_union": 8647396,
+          "selected_support_intersection": 231102,
+          "nonzero_native_mean_coordinates": 8625541,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 13568256,
+        "h2": 0.019154768132691527,
+        "selected2": 0.013409583238431638,
+        "omitted2": 0.005745184894259891,
+        "quantization2": 0.00010700537236169803,
+        "composed2": 0.0058521902666215896,
+        "incoming_ef2": 0.003968444294583318,
+        "selected_slots": 3392064,
+        "packet_bytes": 3392064,
+        "categories": {
+          "body": {
+            "n": 13568256,
+            "h2": 0.01915476813269153,
+            "selected2": 0.013409583238431638,
+            "omitted2": 0.005745184894259892,
+            "quantization2": 0.00010700537236169804,
+            "composed2": 0.0058521902666215896,
+            "incoming_ef2": 0.003968444294583318
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.005450046909843154,
+          "global_native_error2": 0.0014933673538271887,
+          "selected_worker_count_histogram": [
+            4914625,
+            5096529,
+            2457057,
+            842567,
+            257478
+          ],
+          "selected_support_union": 8653631,
+          "selected_support_intersection": 257478,
+          "nonzero_native_mean_coordinates": 8647772,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2652467,
+      "omission_relative_reduction": 0.1254978238751968,
+      "composed_relative_reduction": 0.12360248466907597,
+      "input": "saved_last_training_batch",
+      "bucket": 4,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 14158848,
+        "h2": 0.02004720308892039,
+        "selected2": 0.014086752699134293,
+        "omitted2": 0.0059604503897860974,
+        "quantization2": 0.00012160134076567181,
+        "composed2": 0.006082051730551769,
+        "incoming_ef2": 0.0035855692643845753,
+        "selected_slots": 3539712,
+        "packet_bytes": 3097248,
+        "categories": {
+          "body": {
+            "n": 14158848,
+            "h2": 0.02004720308892039,
+            "selected2": 0.014086752699134295,
+            "omitted2": 0.0059604503897860974,
+            "quantization2": 0.00012160134076567181,
+            "composed2": 0.006082051730551768,
+            "incoming_ef2": 0.0035855692643845753
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.005569790044618067,
+          "global_native_error2": 0.001557661319492511,
+          "selected_worker_count_histogram": [
+            5272958,
+            5118346,
+            2560241,
+            909192,
+            298111
+          ],
+          "selected_support_union": 8885890,
+          "selected_support_intersection": 298111,
+          "nonzero_native_mean_coordinates": 8856525,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 14158848,
+        "h2": 0.02004720308892039,
+        "selected2": 0.014983994812052122,
+        "omitted2": 0.00506320827686827,
+        "quantization2": 0.00011891353089618115,
+        "composed2": 0.005182121807764451,
+        "incoming_ef2": 0.0035855692643845753,
+        "selected_slots": 3539712,
+        "packet_bytes": 3539712,
+        "categories": {
+          "body": {
+            "n": 14158848,
+            "h2": 0.02004720308892039,
+            "selected2": 0.014983994812052122,
+            "omitted2": 0.005063208276868269,
+            "quantization2": 0.00011891353089618113,
+            "composed2": 0.00518212180776445,
+            "incoming_ef2": 0.0035855692643845753
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.005569790044618067,
+          "global_native_error2": 0.0013070710784745733,
+          "selected_worker_count_histogram": [
+            5269735,
+            5186322,
+            2468968,
+            900702,
+            333121
+          ],
+          "selected_support_union": 8889113,
+          "selected_support_intersection": 333121,
+          "nonzero_native_mean_coordinates": 8884038,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2767153,
+      "omission_relative_reduction": 0.15053260311592442,
+      "composed_relative_reduction": 0.14796485834981143,
+      "input": "saved_last_training_batch",
+      "bucket": 5,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 14158848,
+        "h2": 0.02509156938968353,
+        "selected2": 0.015869344631449192,
+        "omitted2": 0.009222224758234338,
+        "quantization2": 0.0001249636912970968,
+        "composed2": 0.009347188449531436,
+        "incoming_ef2": 0.006038662701102954,
+        "selected_slots": 3539712,
+        "packet_bytes": 3097248,
+        "categories": {
+          "body": {
+            "n": 14158848,
+            "h2": 0.02509156938968353,
+            "selected2": 0.015869344631449196,
+            "omitted2": 0.009222224758234338,
+            "quantization2": 0.00012496369129709684,
+            "composed2": 0.009347188449531436,
+            "incoming_ef2": 0.006038662701102954
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.007530946516266443,
+          "global_native_error2": 0.0025252263659471426,
+          "selected_worker_count_histogram": [
+            5399584,
+            4958028,
+            2523591,
+            956942,
+            320703
+          ],
+          "selected_support_union": 8759264,
+          "selected_support_intersection": 320703,
+          "nonzero_native_mean_coordinates": 8735003,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 14158848,
+        "h2": 0.02509156938968353,
+        "selected2": 0.016823135831555116,
+        "omitted2": 0.008268433558128415,
+        "quantization2": 0.0001233998776147284,
+        "composed2": 0.008391833435743144,
+        "incoming_ef2": 0.006038662701102954,
+        "selected_slots": 3539712,
+        "packet_bytes": 3539712,
+        "categories": {
+          "body": {
+            "n": 14158848,
+            "h2": 0.02509156938968353,
+            "selected2": 0.016823135831555116,
+            "omitted2": 0.008268433558128415,
+            "quantization2": 0.00012339987761472837,
+            "composed2": 0.008391833435743144,
+            "incoming_ef2": 0.006038662701102954
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.007530946516266443,
+          "global_native_error2": 0.002234057493979789,
+          "selected_worker_count_histogram": [
+            5386657,
+            5023593,
+            2457690,
+            943757,
+            347151
+          ],
+          "selected_support_union": 8772191,
+          "selected_support_intersection": 347151,
+          "nonzero_native_mean_coordinates": 8767900,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2777937,
+      "omission_relative_reduction": 0.1034231137399142,
+      "composed_relative_reduction": 0.10220774074969918,
+      "input": "saved_last_training_batch",
+      "bucket": 6,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 26936832,
+        "h2": 0.037283838164245804,
+        "selected2": 0.019807839603953048,
+        "omitted2": 0.017475998560292753,
+        "quantization2": 0.00012190669763958435,
+        "composed2": 0.017597905257932336,
+        "incoming_ef2": 0.010958560742819503,
+        "selected_slots": 6734208,
+        "packet_bytes": 5892432,
+        "categories": {
+          "body": {
+            "n": 2360832,
+            "h2": 0.02261045977859526,
+            "selected2": 0.011683764557134138,
+            "omitted2": 0.010926695221461126,
+            "quantization2": 8.07526527871138e-05,
+            "composed2": 0.011007447874248238,
+            "incoming_ef2": 0.007227368894828493
+          },
+          "embedding": {
+            "n": 24576000,
+            "h2": 0.014673378385650538,
+            "selected2": 0.008124075046818911,
+            "omitted2": 0.006549303338831627,
+            "quantization2": 4.115404485247057e-05,
+            "composed2": 0.006590457383684098,
+            "incoming_ef2": 0.003731191847991009
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.009524842557160877,
+          "global_native_error2": 0.004375860743505132,
+          "selected_worker_count_histogram": [
+            10886055,
+            9049110,
+            4454812,
+            1209322,
+            1337533
+          ],
+          "selected_support_union": 16050777,
+          "selected_support_intersection": 1337533,
+          "nonzero_native_mean_coordinates": 14335698,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 26936832,
+        "h2": 0.037283838164245804,
+        "selected2": 0.021148191647568957,
+        "omitted2": 0.016135646516676844,
+        "quantization2": 0.0001214316547335359,
+        "composed2": 0.01625707817141038,
+        "incoming_ef2": 0.010958560742819503,
+        "selected_slots": 6734208,
+        "packet_bytes": 6734208,
+        "categories": {
+          "body": {
+            "n": 2360832,
+            "h2": 0.02261045977859526,
+            "selected2": 0.012465620344755445,
+            "omitted2": 0.01014483943383982,
+            "quantization2": 8.05280641268594e-05,
+            "composed2": 0.010225367497966677,
+            "incoming_ef2": 0.007227368894828493
+          },
+          "embedding": {
+            "n": 24576000,
+            "h2": 0.014673378385650538,
+            "selected2": 0.00868257130281351,
+            "omitted2": 0.005990807082837028,
+            "quantization2": 4.090359060667647e-05,
+            "composed2": 0.0060317106734437045,
+            "incoming_ef2": 0.003731191847991009
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.009524842557160877,
+          "global_native_error2": 0.004038532365414935,
+          "selected_worker_count_histogram": [
+            10880725,
+            9050470,
+            4462335,
+            1211516,
+            1331786
+          ],
+          "selected_support_union": 16056107,
+          "selected_support_intersection": 1331786,
+          "nonzero_native_mean_coordinates": 14447953,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 4871086,
+      "omission_relative_reduction": 0.0766967357539915,
+      "composed_relative_reduction": 0.07619242556824035,
+      "input": "saved_last_training_batch",
+      "bucket": 7,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 24576000,
+        "h2": 0.11780731581409902,
+        "selected2": 0.08739778554913506,
+        "omitted2": 0.03040953026496396,
+        "quantization2": 0.0026358689572951724,
+        "composed2": 0.03304539922225913,
+        "incoming_ef2": 0.009632829292921481,
+        "selected_slots": 6144000,
+        "packet_bytes": 5376000,
+        "categories": {
+          "head": {
+            "n": 24576000,
+            "h2": 0.11780731581409902,
+            "selected2": 0.08739778554913506,
+            "omitted2": 0.03040953026496396,
+            "quantization2": 0.0026358689572951724,
+            "composed2": 0.03304539922225913,
+            "incoming_ef2": 0.009632829292921481
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.028700402997179443,
+          "global_native_error2": 0.008065239048610739,
+          "selected_worker_count_histogram": [
+            8593585,
+            9407048,
+            4853344,
+            1425828,
+            296195
+          ],
+          "selected_support_union": 15982415,
+          "selected_support_intersection": 296195,
+          "nonzero_native_mean_coordinates": 15213644,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 24576000,
+        "h2": 0.11780731581409902,
+        "selected2": 0.09145130698314195,
+        "omitted2": 0.02635600883095708,
+        "quantization2": 0.0027646484814812227,
+        "composed2": 0.029120657312438302,
+        "incoming_ef2": 0.009632829292921481,
+        "selected_slots": 6144000,
+        "packet_bytes": 6144000,
+        "categories": {
+          "head": {
+            "n": 24576000,
+            "h2": 0.11780731581409902,
+            "selected2": 0.09145130698314195,
+            "omitted2": 0.02635600883095708,
+            "quantization2": 0.0027646484814812227,
+            "composed2": 0.029120657312438302,
+            "incoming_ef2": 0.009632829292921481
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.028700402997179443,
+          "global_native_error2": 0.007080005372698953,
+          "selected_worker_count_histogram": [
+            8568405,
+            9464798,
+            4821561,
+            1416864,
+            304372
+          ],
+          "selected_support_union": 16007595,
+          "selected_support_intersection": 304372,
+          "nonzero_native_mean_coordinates": 15402006,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 4824042,
+      "omission_relative_reduction": 0.13329773260842193,
+      "composed_relative_reduction": 0.11876817960114561,
+      "input": "predefined_validation_240000_rankstride512_batch32",
+      "bucket": 0,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 13569024,
+        "h2": 0.05174552008915295,
+        "selected2": 0.037655897287706006,
+        "omitted2": 0.014089622801446955,
+        "quantization2": 0.0008349772738015549,
+        "composed2": 0.014924600075248508,
+        "incoming_ef2": 0.004394185587424217,
+        "selected_slots": 3392256,
+        "packet_bytes": 2968224,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.05174552008915295,
+            "selected2": 0.037655897287706,
+            "omitted2": 0.014089622801446954,
+            "quantization2": 0.000834977273801555,
+            "composed2": 0.014924600075248508,
+            "incoming_ef2": 0.004394185587424218
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.011885065580942161,
+          "global_native_error2": 0.003474152891164177,
+          "selected_worker_count_histogram": [
+            4570305,
+            5393916,
+            2750725,
+            742654,
+            111424
+          ],
+          "selected_support_union": 8998719,
+          "selected_support_intersection": 111424,
+          "nonzero_native_mean_coordinates": 8891398,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 13569024,
+        "h2": 0.05174552008915295,
+        "selected2": 0.03952887815966885,
+        "omitted2": 0.012216641929484108,
+        "quantization2": 0.0008666488996821502,
+        "composed2": 0.013083290829166257,
+        "incoming_ef2": 0.004394185587424217,
+        "selected_slots": 3392256,
+        "packet_bytes": 3392256,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.05174552008915295,
+            "selected2": 0.03952887815966885,
+            "omitted2": 0.01221664192948411,
+            "quantization2": 0.0008666488996821501,
+            "composed2": 0.013083290829166257,
+            "incoming_ef2": 0.004394185587424218
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.011885065580942161,
+          "global_native_error2": 0.003044384758002559,
+          "selected_worker_count_histogram": [
+            4568982,
+            5406569,
+            2733582,
+            744273,
+            115618
+          ],
+          "selected_support_union": 9000042,
+          "selected_support_intersection": 115618,
+          "nonzero_native_mean_coordinates": 8928933,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2666073,
+      "omission_relative_reduction": 0.1329333580009323,
+      "composed_relative_reduction": 0.12337410964438134,
+      "input": "predefined_validation_240000_rankstride512_batch32",
+      "bucket": 1,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 13569024,
+        "h2": 0.0369872650904312,
+        "selected2": 0.024667145858338842,
+        "omitted2": 0.012320119232092364,
+        "quantization2": 0.0002021631948301106,
+        "composed2": 0.012522282426922476,
+        "incoming_ef2": 0.003491728520083639,
+        "selected_slots": 3392256,
+        "packet_bytes": 2968224,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.03698726509043121,
+            "selected2": 0.024667145858338846,
+            "omitted2": 0.012320119232092365,
+            "quantization2": 0.0002021631948301106,
+            "composed2": 0.012522282426922477,
+            "incoming_ef2": 0.0034917285200836384
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.008543164154112187,
+          "global_native_error2": 0.002872127154522039,
+          "selected_worker_count_histogram": [
+            4762259,
+            5189152,
+            2638028,
+            814524,
+            165061
+          ],
+          "selected_support_union": 8806765,
+          "selected_support_intersection": 165061,
+          "nonzero_native_mean_coordinates": 8785345,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 13569024,
+        "h2": 0.0369872650904312,
+        "selected2": 0.026370319359295583,
+        "omitted2": 0.010616945731135627,
+        "quantization2": 0.00020132796937122818,
+        "composed2": 0.010818273700506855,
+        "incoming_ef2": 0.003491728520083639,
+        "selected_slots": 3392256,
+        "packet_bytes": 3392256,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.03698726509043121,
+            "selected2": 0.026370319359295583,
+            "omitted2": 0.010616945731135629,
+            "quantization2": 0.0002013279693712282,
+            "composed2": 0.010818273700506855,
+            "incoming_ef2": 0.0034917285200836384
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.008543164154112187,
+          "global_native_error2": 0.00247980920987239,
+          "selected_worker_count_histogram": [
+            4761005,
+            5214368,
+            2604286,
+            811376,
+            177989
+          ],
+          "selected_support_union": 8808019,
+          "selected_support_intersection": 177989,
+          "nonzero_native_mean_coordinates": 8805175,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2660949,
+      "omission_relative_reduction": 0.138243264441807,
+      "composed_relative_reduction": 0.13607812604130864,
+      "input": "predefined_validation_240000_rankstride512_batch32",
+      "bucket": 2,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 13569024,
+        "h2": 0.042063757984626464,
+        "selected2": 0.029401795097560843,
+        "omitted2": 0.012661962887065621,
+        "quantization2": 0.00028462423252360473,
+        "composed2": 0.012946587119589226,
+        "incoming_ef2": 0.00370662392271492,
+        "selected_slots": 3392256,
+        "packet_bytes": 2968224,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.042063757984626464,
+            "selected2": 0.029401795097560843,
+            "omitted2": 0.012661962887065621,
+            "quantization2": 0.0002846242325236047,
+            "composed2": 0.012946587119589225,
+            "incoming_ef2": 0.0037066239227149206
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.01015263227390405,
+          "global_native_error2": 0.0030478480797209015,
+          "selected_worker_count_histogram": [
+            4925184,
+            5026518,
+            2535992,
+            854798,
+            226532
+          ],
+          "selected_support_union": 8643840,
+          "selected_support_intersection": 226532,
+          "nonzero_native_mean_coordinates": 8610071,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 13569024,
+        "h2": 0.042063757984626464,
+        "selected2": 0.03133929713498302,
+        "omitted2": 0.010724460849643442,
+        "quantization2": 0.00028334356358532915,
+        "composed2": 0.011007804413228772,
+        "incoming_ef2": 0.00370662392271492,
+        "selected_slots": 3392256,
+        "packet_bytes": 3392256,
+        "categories": {
+          "body": {
+            "n": 13569024,
+            "h2": 0.042063757984626464,
+            "selected2": 0.03133929713498302,
+            "omitted2": 0.010724460849643442,
+            "quantization2": 0.00028334356358532915,
+            "composed2": 0.01100780441322877,
+            "incoming_ef2": 0.0037066239227149206
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.01015263227390405,
+          "global_native_error2": 0.0025779326352621946,
+          "selected_worker_count_histogram": [
+            4923291,
+            5069968,
+            2477356,
+            849292,
+            249117
+          ],
+          "selected_support_union": 8645733,
+          "selected_support_intersection": 249117,
+          "nonzero_native_mean_coordinates": 8638621,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2654465,
+      "omission_relative_reduction": 0.15301751037363764,
+      "composed_relative_reduction": 0.14975241648255855,
+      "input": "predefined_validation_240000_rankstride512_batch32",
+      "bucket": 3,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 13568256,
+        "h2": 0.05420305774187212,
+        "selected2": 0.04085418680531814,
+        "omitted2": 0.01334887093655399,
+        "quantization2": 0.00045831749656758655,
+        "composed2": 0.013807188433121575,
+        "incoming_ef2": 0.003968444294583318,
+        "selected_slots": 3392064,
+        "packet_bytes": 2968056,
+        "categories": {
+          "body": {
+            "n": 13568256,
+            "h2": 0.05420305774187213,
+            "selected2": 0.04085418680531813,
+            "omitted2": 0.013348870936553986,
+            "quantization2": 0.0004583174965675866,
+            "composed2": 0.013807188433121577,
+            "incoming_ef2": 0.003968444294583318
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.014425530644425555,
+          "global_native_error2": 0.0034772399159496282,
+          "selected_worker_count_histogram": [
+            5159381,
+            4789769,
+            2401253,
+            895431,
+            322422
+          ],
+          "selected_support_union": 8408875,
+          "selected_support_intersection": 322422,
+          "nonzero_native_mean_coordinates": 8328620,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 13568256,
+        "h2": 0.05420305774187212,
+        "selected2": 0.043505377449168645,
+        "omitted2": 0.01069768029270348,
+        "quantization2": 0.0004486191013294724,
+        "composed2": 0.011146299394032954,
+        "incoming_ef2": 0.003968444294583318,
+        "selected_slots": 3392064,
+        "packet_bytes": 3392064,
+        "categories": {
+          "body": {
+            "n": 13568256,
+            "h2": 0.05420305774187213,
+            "selected2": 0.043505377449168645,
+            "omitted2": 0.01069768029270348,
+            "quantization2": 0.00044861910132947246,
+            "composed2": 0.011146299394032954,
+            "incoming_ef2": 0.003968444294583318
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.014425530644425555,
+          "global_native_error2": 0.002766869618712021,
+          "selected_worker_count_histogram": [
+            5173944,
+            4838651,
+            2300512,
+            892015,
+            363134
+          ],
+          "selected_support_union": 8394312,
+          "selected_support_intersection": 363134,
+          "nonzero_native_mean_coordinates": 8370164,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2641641,
+      "omission_relative_reduction": 0.19860785653343904,
+      "composed_relative_reduction": 0.19271765949869335,
+      "input": "predefined_validation_240000_rankstride512_batch32",
+      "bucket": 4,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 14158848,
+        "h2": 0.057636708580827506,
+        "selected2": 0.04553856989075347,
+        "omitted2": 0.012098138690074037,
+        "quantization2": 0.0004839821350270459,
+        "composed2": 0.012582120825101083,
+        "incoming_ef2": 0.0035855692643845753,
+        "selected_slots": 3539712,
+        "packet_bytes": 3097248,
+        "categories": {
+          "body": {
+            "n": 14158848,
+            "h2": 0.05763670858082752,
+            "selected2": 0.04553856989075347,
+            "omitted2": 0.012098138690074037,
+            "quantization2": 0.00048398213502704596,
+            "composed2": 0.012582120825101085,
+            "incoming_ef2": 0.0035855692643845753
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.017243815008635345,
+          "global_native_error2": 0.0032769718341785995,
+          "selected_worker_count_histogram": [
+            5542290,
+            4841965,
+            2414844,
+            951801,
+            407948
+          ],
+          "selected_support_union": 8616558,
+          "selected_support_intersection": 407948,
+          "nonzero_native_mean_coordinates": 8498018,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 14158848,
+        "h2": 0.057636708580827506,
+        "selected2": 0.04852760355728203,
+        "omitted2": 0.009109105023545477,
+        "quantization2": 0.000453793794580486,
+        "composed2": 0.009562898818125965,
+        "incoming_ef2": 0.0035855692643845753,
+        "selected_slots": 3539712,
+        "packet_bytes": 3539712,
+        "categories": {
+          "body": {
+            "n": 14158848,
+            "h2": 0.05763670858082752,
+            "selected2": 0.04852760355728203,
+            "omitted2": 0.009109105023545479,
+            "quantization2": 0.00045379379458048607,
+            "composed2": 0.009562898818125965,
+            "incoming_ef2": 0.0035855692643845753
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.017243815008635345,
+          "global_native_error2": 0.002364529265663717,
+          "selected_worker_count_histogram": [
+            5578582,
+            4877928,
+            2287854,
+            952724,
+            461760
+          ],
+          "selected_support_union": 8580266,
+          "selected_support_intersection": 461760,
+          "nonzero_native_mean_coordinates": 8551339,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2755079,
+      "omission_relative_reduction": 0.2470655811691863,
+      "composed_relative_reduction": 0.23996129499502417,
+      "input": "predefined_validation_240000_rankstride512_batch32",
+      "bucket": 5,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 14158848,
+        "h2": 0.06547089073493105,
+        "selected2": 0.0481307115678192,
+        "omitted2": 0.017340179167111842,
+        "quantization2": 0.0004755294912000699,
+        "composed2": 0.01781570865831191,
+        "incoming_ef2": 0.006038662701102954,
+        "selected_slots": 3539712,
+        "packet_bytes": 3097248,
+        "categories": {
+          "body": {
+            "n": 14158848,
+            "h2": 0.06547089073493105,
+            "selected2": 0.0481307115678192,
+            "omitted2": 0.017340179167111846,
+            "quantization2": 0.00047552949120007,
+            "composed2": 0.017815708658311915,
+            "incoming_ef2": 0.006038662701102954
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.017167109507187535,
+          "global_native_error2": 0.004570957983802301,
+          "selected_worker_count_histogram": [
+            5765217,
+            4575808,
+            2328700,
+            1030852,
+            458271
+          ],
+          "selected_support_union": 8393631,
+          "selected_support_intersection": 458271,
+          "nonzero_native_mean_coordinates": 8297324,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 14158848,
+        "h2": 0.06547089073493105,
+        "selected2": 0.05099494916091505,
+        "omitted2": 0.014475941574015994,
+        "quantization2": 0.0004573476623857608,
+        "composed2": 0.014933289236401755,
+        "incoming_ef2": 0.006038662701102954,
+        "selected_slots": 3539712,
+        "packet_bytes": 3539712,
+        "categories": {
+          "body": {
+            "n": 14158848,
+            "h2": 0.06547089073493105,
+            "selected2": 0.05099494916091505,
+            "omitted2": 0.014475941574015994,
+            "quantization2": 0.0004573476623857608,
+            "composed2": 0.014933289236401751,
+            "incoming_ef2": 0.006038662701102954
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.017167109507187535,
+          "global_native_error2": 0.0038199248533617156,
+          "selected_worker_count_histogram": [
+            5791558,
+            4601671,
+            2238055,
+            1029189,
+            498375
+          ],
+          "selected_support_union": 8367290,
+          "selected_support_intersection": 498375,
+          "nonzero_native_mean_coordinates": 8344385,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 2774036,
+      "omission_relative_reduction": 0.16517923866255602,
+      "composed_relative_reduction": 0.16179089348575337,
+      "input": "predefined_validation_240000_rankstride512_batch32",
+      "bucket": 6,
+      "rank": 0
+    },
+    {
+      "parent_one_of_four": {
+        "n": 26936832,
+        "h2": 0.07512911293674657,
+        "selected2": 0.04359649943166802,
+        "omitted2": 0.03153261350507854,
+        "quantization2": 0.00026413272627340083,
+        "composed2": 0.031796746231351945,
+        "incoming_ef2": 0.010958560742819503,
+        "selected_slots": 6734208,
+        "packet_bytes": 5892432,
+        "categories": {
+          "body": {
+            "n": 2360832,
+            "h2": 0.042872959062074875,
+            "selected2": 0.023605303630094165,
+            "omitted2": 0.01926765543198071,
+            "quantization2": 0.0001542014641697456,
+            "composed2": 0.019421856896150457,
+            "incoming_ef2": 0.007227368894828493
+          },
+          "embedding": {
+            "n": 24576000,
+            "h2": 0.032256153874671685,
+            "selected2": 0.019991195801573856,
+            "omitted2": 0.012264958073097833,
+            "quantization2": 0.0001099312621036552,
+            "composed2": 0.012374889335201488,
+            "incoming_ef2": 0.003731191847991009
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.019318838800748285,
+          "global_native_error2": 0.008017553972938046,
+          "selected_worker_count_histogram": [
+            10893443,
+            9037953,
+            4454962,
+            1212941,
+            1337533
+          ],
+          "selected_support_union": 16043389,
+          "selected_support_intersection": 1337533,
+          "nonzero_native_mean_coordinates": 14329405,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "candidate_two_of_eight": {
+        "n": 26936832,
+        "h2": 0.07512911293674657,
+        "selected2": 0.04685821554079721,
+        "omitted2": 0.02827089739594936,
+        "quantization2": 0.0002630300933802711,
+        "composed2": 0.028533927489329633,
+        "incoming_ef2": 0.010958560742819503,
+        "selected_slots": 6734208,
+        "packet_bytes": 6734208,
+        "categories": {
+          "body": {
+            "n": 2360832,
+            "h2": 0.042872959062074875,
+            "selected2": 0.025288386283953322,
+            "omitted2": 0.017584572778121553,
+            "quantization2": 0.00015357311659855227,
+            "composed2": 0.017738145894720107,
+            "incoming_ef2": 0.007227368894828493
+          },
+          "embedding": {
+            "n": 24576000,
+            "h2": 0.032256153874671685,
+            "selected2": 0.021569829256843878,
+            "omitted2": 0.010686324617827812,
+            "quantization2": 0.00010945697678171883,
+            "composed2": 0.010795781594609529,
+            "incoming_ef2": 0.003731191847991009
+          }
+        },
+        "global_geometry": {
+          "global_compensated_target2": 0.019318838800748285,
+          "global_native_error2": 0.007215017495126644,
+          "selected_worker_count_histogram": [
+            10887683,
+            9040935,
+            4460967,
+            1215025,
+            1332222
+          ],
+          "selected_support_union": 16049149,
+          "selected_support_intersection": 1332222,
+          "nonzero_native_mean_coordinates": 14442678,
+          "scope": "Same-H actual rank-order native-dtype packet decoding. FP64 dense target and support AllGathers are diagnostic oracles, not candidate communication/cost. Selected slots include zero-quantized values. Global metrics identical across ranks; aggregate each bucket once."
+        }
+      },
+      "same_scale_bytes": true,
+      "support_intersection": 4870882,
+      "omission_relative_reduction": 0.1034394471807375,
+      "composed_relative_reduction": 0.10261486248568219,
+      "input": "predefined_validation_240000_rankstride512_batch32",
+      "bucket": 7,
+      "rank": 0
+    }
+  ],
+  "scope": "Same-H nested-support geometry at candidate-trained restored endpoint. Common128-coordinate scale,25percent slots, differing support metadata. Primary probe predefined validation240000 rankstride512 batch32; secondary saved-last training batch. Formal train/validation overlap unverified; no held-out quality/optimizer/evolving-history or causal attribution. Secondary actual native global reconstruction and selected-support coverage are measured conditionally with costly diagnostic oracles. No optimizer updates or formal stream advance. Actual fused CUDA packets, exact scale-byte and local residual checks,1e-7 relative normal SSE slack."
+}

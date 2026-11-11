@@ -1,0 +1,241 @@
+{
+  "bundle": {
+    "aggregated": 1.5571729689397844,
+    "feedback": "Warning [cross_topology]: topology_fingerprint differs from the baseline. numa_nodes differ from the baseline.",
+    "is_public": true,
+    "metadata": {
+      "comparability": "cross_topology",
+      "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+      "evaluation_policy": {
+        "max_relative_eval_loss": 1.05,
+        "version": "quality-gated-efficiency-v2",
+        "workload_policies": {
+          "llama130m_muon": {
+            "comparison": "candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss",
+            "max_relative_eval_loss": 1.05,
+            "metric": "final_eval_loss"
+          },
+          "llama60m_adamw": {
+            "comparison": "candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss",
+            "max_relative_eval_loss": 1.05,
+            "metric": "final_eval_loss"
+          },
+          "resnet18_cifar100_muon": {
+            "comparison": "dense final_validation_accuracy - candidate final_validation_accuracy <= max_accuracy_drop_pp",
+            "max_accuracy_drop_pp": 1.0,
+            "metric": "final_validation_accuracy",
+            "selection": "final_epoch",
+            "split_seed": 1243,
+            "validation_examples": 5000
+          }
+        }
+      },
+      "evidence_paths": [
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/efficiency/r1-350m_adamw_bf16",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/efficiency/r1-350m_adamw_bf16.process",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/efficiency/r1-350m_adamw_fp32",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/efficiency/r1-350m_adamw_fp32.process",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/efficiency/r2-350m_adamw_fp32",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/efficiency/r2-350m_adamw_fp32.process",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/efficiency/r2-350m_adamw_bf16",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/efficiency/r2-350m_adamw_bf16.process",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/gpu_resources.jsonl",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/gpu_resources.json",
+        "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-timing1/timing/evaluation_context.json"
+      ],
+      "failure_class": null,
+      "hardware_comparison": {
+        "allowed": true,
+        "baseline": {
+          "gpu_names": [
+            "NVIDIA GeForce RTX 4090",
+            "NVIDIA GeForce RTX 4090",
+            "NVIDIA GeForce RTX 4090",
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "gpu_uuids": [
+            "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+            "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+            "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+            "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+          ],
+          "nccl_env": {
+            "NCCL_DEBUG": "INFO",
+            "NCCL_P2P_DISABLE": "1",
+            "NCCL_SHM_DISABLE": "0"
+          },
+          "numa_nodes": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "topology_fingerprint": "16c8c8d8545d0950931908de357d479caef5bb4f76ab35fd3e4cf3eefdc6f416"
+        },
+        "candidate": {
+          "gpu_names": [
+            "NVIDIA GeForce RTX 4090",
+            "NVIDIA GeForce RTX 4090",
+            "NVIDIA GeForce RTX 4090",
+            "NVIDIA GeForce RTX 4090"
+          ],
+          "gpu_uuids": [
+            "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+            "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+            "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+            "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+          ],
+          "nccl_env": {
+            "NCCL_DEBUG": "INFO",
+            "NCCL_P2P_DISABLE": "1",
+            "NCCL_SHM_DISABLE": "0"
+          },
+          "numa_nodes": [
+            7,
+            6,
+            5,
+            4
+          ],
+          "topology_fingerprint": "a0ae6f8a24ae5dbf02bbb5266cbca732042c0869a4560618612a9e07eb37d328"
+        },
+        "differences": {
+          "gpu_uuids": {
+            "baseline": [
+              "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+              "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+              "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+              "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+            ],
+            "candidate": [
+              "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+              "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+              "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+              "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+            ]
+          },
+          "numa_nodes": {
+            "baseline": [
+              3,
+              2,
+              1,
+              0
+            ],
+            "candidate": [
+              7,
+              6,
+              5,
+              4
+            ]
+          },
+          "topology_fingerprint": {
+            "baseline": "16c8c8d8545d0950931908de357d479caef5bb4f76ab35fd3e4cf3eefdc6f416",
+            "candidate": "a0ae6f8a24ae5dbf02bbb5266cbca732042c0869a4560618612a9e07eb37d328"
+          }
+        },
+        "reason": null,
+        "status": "cross_topology",
+        "warnings": [
+          "topology_fingerprint differs from the baseline.",
+          "numa_nodes differ from the baseline."
+        ]
+      },
+      "ineligibility_reasons": [],
+      "measurement_kind": "research_timing",
+      "performance_eligible": true,
+      "quality_source": "not_measured",
+      "source_commit": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+      "timing_protocol": {
+        "cycle_evidence": [
+          {
+            "cell": "350m_adamw_bf16",
+            "confirmed": true,
+            "coverage_scope": "declared_periods",
+            "event_count_per_rank": 400,
+            "reason": null,
+            "repetition": 0
+          },
+          {
+            "cell": "350m_adamw_fp32",
+            "confirmed": true,
+            "coverage_scope": "declared_periods",
+            "event_count_per_rank": 400,
+            "reason": null,
+            "repetition": 0
+          },
+          {
+            "cell": "350m_adamw_fp32",
+            "confirmed": true,
+            "coverage_scope": "declared_periods",
+            "event_count_per_rank": 400,
+            "reason": null,
+            "repetition": 1
+          },
+          {
+            "cell": "350m_adamw_bf16",
+            "confirmed": true,
+            "coverage_scope": "declared_periods",
+            "event_count_per_rank": 400,
+            "reason": null,
+            "repetition": 1
+          }
+        ],
+        "host_override": null,
+        "maximum_iterations": 800,
+        "measured_iterations": 400,
+        "minimum_iterations": 400,
+        "period_steps": 1,
+        "reference_window_matches": true,
+        "requested_steps": null,
+        "version": "bounded-cycles-v2",
+        "window_covers_period": true
+      }
+    },
+    "scores": {
+      "bf16_speedup": {
+        "explanation": null,
+        "metadata": {},
+        "name": "bf16_speedup",
+        "value": 1.2798037113447875
+      },
+      "bf16_timing_mean": {
+        "explanation": null,
+        "metadata": {},
+        "name": "bf16_timing_mean",
+        "value": 0.11986478024802637
+      },
+      "bf16_timing_spread": {
+        "explanation": null,
+        "metadata": {},
+        "name": "bf16_timing_spread",
+        "value": 0.08058575663911641
+      },
+      "efficiency_score": {
+        "explanation": null,
+        "metadata": {},
+        "name": "efficiency_score",
+        "value": 1.5571729689397844
+      },
+      "fp32_speedup": {
+        "explanation": null,
+        "metadata": {},
+        "name": "fp32_speedup",
+        "value": 1.8946559020748839
+      },
+      "fp32_timing_mean": {
+        "explanation": null,
+        "metadata": {},
+        "name": "fp32_timing_mean",
+        "value": 0.12263233096746262
+      },
+      "fp32_timing_spread": {
+        "explanation": null,
+        "metadata": {},
+        "name": "fp32_timing_spread",
+        "value": 0.00045832966899651877
+      }
+    }
+  },
+  "evidence_path": "eval_logs/a8c72f04ac1e59d1a450123a99a46afef7997eb5/n024-timing1",
+  "performance_eligible": true,
+  "status": "completed"
+}

@@ -1,0 +1,80 @@
+---
+creator: research-N019
+created: 2026-10-29T19:14:33+00:00
+commit: 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c
+type: experiment
+claim: "SparseQ4 preserves near-parent fixed-seed development quality while added endpoint quantization error remains below omission; native floating-point scale rounding limits the ideal bound."
+status: confirmed
+confidence: medium
+evidence:
+  attempt: 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c
+  score_delta: development-loss-minus-parent=-0.0002304110488827
+  verified: true
+based_on: [872743cf2dfb575b9f117daa6ab6268142113966]
+touched: [comm_hooks/sparse_q4_hook.py, comm_hooks/utils.py, method_policy.py, c4/table_v_timing.py, pytorch-cifar/train_ddp.py, submission.yaml]
+tags: [sparsification, quantization, error-feedback, quality, numerical-boundary]
+---
+
+# SparseQ4 selected-value precision: loss3.509574 and marginal endpoint error
+
+## Context
+N019 REFINE retains N016's worker-local top1-of4 supports, continuous local FP32 EF, AllGather and rank-order FP32 mean. It changes native selected values to symmetric4bit with a FP32 scale per32 selected values, packing128 input coordinates into28bytes. N011 supports investigating lower precision; N016 Engineering identifies transport as an isolated cost opportunity. Composition of sparsity, quantization and EF is established prior art (Qsparse-local-SGD); this contribution is a scale-locality/precision refinement and a controlled marginal-error test, not a new primitive or a Muon/AdamW convergence theorem. Legacy rank/quantization_bits fields in the generic run config are inactive for this compressor; actual selected-value width is fixed4bit in the codec and verified by packet bytes. Runtime fixes2028831 are inherited and reverse-patch verified, with no algorithmic credit. No active local focus note exists.
+
+## Result
+All values below are measured unless marked derived. [Development summary](../n019-development-analysis/development-summary.json) and [geometry summary](../n019-development-analysis/geometry-summary.json) preserve calculations and sources.
+
+| Metric | Comparator | SparseQ4 | Difference |
+|---|---:|---:|---:|
+| Completed130M/Muon loss | historical N0163.5098040078572263 | 3.5095735968083437 | −0.0002304110488827 |
+| Logged optimizer updates | fixed4000 | 1000+3000 contiguous | no extra/recomputed logged updates |
+| Saved-training-input local squared error / H energy | same-H native-value counterfactual0.3745580514 | 0.3823987826 | +0.0078407312 |
+| Predefined-validation-input local squared error / H energy | same-H native-value counterfactual0.2855223483 | 0.2963171880 | +0.0107948397 |
+
+Host `n019-complete1` reports `quality_pass:true`; the fixed development quality gate passes. The registered within0.02-parent loss target passes. This is one fixed-seed trajectory, not a statistically established improvement over N016. Parent quality/timing are historical context, not a freshly retrained matched arm. The checkpoint is complete with exact stream metadata. The projection's `eligible:false` is not promoted into a claim about overall formal eligibility; that remains a host Final/Attempt judgment.
+
+Standardized development timing `n019-timing1` completes with `performance_eligible:true`, no ineligibility reason, matching contract/hardware and all cycles confirmed. [Timing summary](dev-timing-summary.json), [repetitions](dev-timing-repetitions.json), [calculation script](summarize-timing.py).
+
+| Complete-step cost | Historical N016 Research | SparseQ4 development | Reduction |
+|---|---:|---:|---:|
+| BF16 mean | 141.449634 ms | 111.701515 ms | 21.0309% |
+| FP32 mean | 182.163346 ms | 123.493447 ms | 32.2073% |
+| Geometric dense-relative speed | 1.176126× | 1.607436× | +0.431310× |
+
+The original at-least5% reduction prediction passes in both precisions. Same four GPU UUIDs, NUMA3/2/1/0, topology and recorded NCCL environment as Parent/dense; no recorded hardware field differs. Each precision has two repetitions,101warmups and400measured updates102–501, with400compressed events per rank. BF16 repetitions111.535703/111.867328ms (relative spread0.296885%); FP32123.052326/123.934569ms (spread0.714405%). These are full-loop max-rank continuous-window means, including data fetch/H2D/forward/backward/hook/clipping/optimizer/scheduler/zero_grad. Two repetitions do not establish scaling, all-workload training speed or packet-size causality. Final timing must be freshly run after freeze; development score is not Final evidence.
+
+## Mechanism
+- Derived packet size is28ceil(n/128) bytes:8support+16value+4scale bytes per128 input coordinates. Aligned parent messages use72BF16/136FP32bytes. At four workers the ring-model gradient traffic is21.875%BF16/10.9375%FP32 of dense AllReduce, excluding prefixes/padding/optimizer communication. These are byte calculations, not timing attribution.
+- At the completed4000 state, one saved training batch128/rank and a predefined validation batch32/rank produce64 bucket/rank rows across four ranks. Support equality and composed EF identity pass exactly in the script; no optimizer updates or original-next-stream continuation occur. The validation slice was fixed before observing results; text deduplication and overlap with formally scored validation are unverified.
+- Pooling SSEs before ratios, omitted-coordinate error is37.4557%/28.5521% of H energy for saved-training/validation inputs. Added quantization error is0.7842%/1.0797%, or2.0937%/3.7813% of omitted error. No bucket row has quantization error above omission; maximum ratio is9.4125%. This supports the local precision-slack prediction, not a causal explanation of completed learning or a statement about global-error cancellation.
+- Head quantization error is1.3973%/2.2755% of head H energy, body0.6085%/0.7730%, embedding0.3294%/0.3448%. Pooled error hides this nonuniformity, as N011 cautioned. Quantization zeroes2.0007%/2.3794% of otherwise nonzero selected values; encoded positions/density remain unchanged, effective nonzero delivery need not.
+- The native-value counterfactual includes the Parent's BF16 selected-value cast remainder. It uses identical candidate H/supports, not the Parent's independent model/EF history. Our full trajectory demonstrates compatibility within this contract; it does not establish that small local SSE causes compatibility.
+- The original32/196 selected-energy and155/196 H-energy bounds are ideal exact-scale calculations. A CPU reference counterexample refutes extending them to all native FP32 inputs: with u=2^-149, one four-coordinate group contains11u ties and31 groups contain u ties. Stored scale rounds to2u; selected quantization SSE32/152=0.210526 exceeds32/196=0.163265, and composed SSE488/608=0.802632 exceeds155/196=0.790816. All values remain finite and EF identity is exact. The same pattern scaled by2^100 gives0.066595/0.766649 and satisfies the ideal inequalities. See [script](native-bound-counterexample.py) and [CPU result](native-bound-counterexample.json). This does not violate the specified codec; it limits the proof's arithmetic scope. This exact counterexample was not separately run on CUDA; broader CUDA subnormal cases passed. The trained-state bound checks pass with declared1e-5 relative FP32 slack.
+
+## What did not work
+1. Initial CPU real-DDP testing assumed a reversed parameter order for Conv2d; it failed at the first compressed step. Recording actual bucket parameter names fixes the harness with no candidate change or tolerance relaxation. Original failure and corrected checks remain in [CPU attachment](../n019-cpu-checks/manifest.json).
+2. Extending the ideal exact-scale bound to every native FP32 input is false, as the retained underflow counterexample demonstrates. Do not replace this failure with the normal-data endpoint success. No code change was made to force a theorem to pass: arithmetic follows the registered method and residual recurrence.
+3. Synthetic hook reductions54.47%/70.17%/70.59% are not full-step speedups. Those tests include input copying, use diagnostic deterministic controls that can fill empty allocations, and exclude the real model/data/optimizer path. Keep [the original CUDA reflection](../n019-cuda-findings/eval-1-sparse-q4-cuda.md) and actual standardized timing separate.
+4. One early timing-summary read found no public file while inner result.status was completed but outer job.status was running. Waiting for outer completion/publication resolved it without a new execution. After a disconnected wait use the original request ID with research wait; do not resubmit to obtain missing publication.
+5. Only one candidate/design/trajectory was tested; no alternative bitwidth or block-size sweep was run. The registered practical target survived development quality and the geometry prediction survived this endpoint, so no evidence-supported revision was needed before cost measurement. A one-step optimizer/loss probe was not run; the record makes no local learning-benefit claim.
+
+## Surprises / open questions
+The near-parent endpoint despite larger same-H local error is consistent with the hypothesis but does not explain learning. Native rounding invalidates a stronger bound even while recurrence is correct. Both measured development quality/cost predictions pass, but the learning explanation remains unconfirmed. N016 Q1 remains unresolved; N019 selected a new precision property with `problem_ref:null` rather than claiming to answer that handover.
+
+Original predictions are retained in [frozen research.json](../../../../notes/nodes/N019/research.json). Packet accounting/finite correctness, near-parent development quality and trained-H marginal-error predictions are supported in the stated scope. The stronger all-native-FP32 bound extension is refuted. Timing prediction status is filled above from the fixed protocol, without selecting the fastest repeat.
+
+Operational change in `n019-continue1`: move the proposed1600 pause/geometry to the completed4000 trajectory to avoid another pause/replay/publication cycle. No algorithm/SHA/seed/optimizer/data/schedule change. Search consumed one4000-update trajectory in two requests, two successful diagnostics (16.204742+30.454251=46.658993 host runtime seconds), one development timing, no design revision and no infrastructure retry. Initial failed CPU harness work remains evidence. Logged update-time sums446.116045+1439.664862 seconds omit other portions of setup/fetch/replay/checkpoint/evaluation/wait; they are not total search wall time or standardized step cost. Final evaluation is a separate future budget, not reused development evidence.
+
+## Next
+1. Nominate iteration1: fixed quality, near-parent loss, endpoint marginal-error prediction and full-step cost target pass. No evidence-supported revision remains for this Node; stop development rather than spend remaining budget on a bitwidth sweep. Nomination is subject to host validity/resource checks.
+2. If nominated, freeze this SHA/policy and run mandatory fresh Final timing,60M/AdamW and ResNet18/CIFAR100. Do not tune from Final feedback; anticipated benefit is transfer evidence, with unknown effect size and workload risk.
+3. Engineering should measure the critical path and preserve packet bytes, FP32 EF, ties, rank-order means and completion. Further gain is unmeasured. Retain explicit IEEE arithmetic and the numerical boundary in finite checks.
+4. Future authorized research can test minimum useful precision and paired evolving histories. Learning effects, Parent Q1 and native-arithmetic contraction remain open.
+
+## References
+- [N019 Spec](../../../../notes/nodes/N019/spec.md), [immutable initial origin/design and decisions](../../../../notes/nodes/N019/research.json).
+- [N016 Research](../../../../notes/nodes/N016/research_analysis_v1.md), [N016 Engineering](../../../../notes/nodes/N016/engineering_analysis_v1.md).
+- [N011 quantization](../../../../notes/nodes/N011/research_analysis_v1.md), [N017 projection/fidelity evidence](../../../../notes/nodes/N017/research_analysis_v1.md).
+- [Development quality source](../../../../eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/n019-complete1/quality-result.json).
+- [Geometry rank0](../../../../eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/n019-geometry1/records/n019-geometry1/results/geometry-0.json); ranks1–3 are adjacent.
+- [Published calculation scripts and summaries](../n019-development-analysis/manifest.json), [backfilled CUDA reflection](eval-1-sparse-q4-cuda.md).
+- [Qsparse-local-SGD](https://arxiv.org/abs/1906.02367).

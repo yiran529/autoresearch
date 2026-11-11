@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "basis-research.md",
+      "sha256": "e80d672df152853f79306ef750ea88e3d2720954244e6a664a7e223e9d30b446",
+      "size_bytes": 3919
+    },
+    {
+      "name": "raw-literature.json",
+      "sha256": "4d9aa40da76c7422aad0db93f42a3c61e6d4c365ead966aeb9244dfeba82bea8",
+      "size_bytes": 11098
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-literature-source"
+}

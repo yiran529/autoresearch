@@ -1,0 +1,22 @@
+# Evaluation N015
+
+Selected Research SHA: `78e46f77e7f75937675fb273795b090cffaab948`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | 78e46f77e7f75937675fb273795b090cffaab948 | research:N015 | regressed | 1.3650318639639847 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | — | [attempts/78e46f77e7f75937675fb273795b090cffaab948.json](../../../attempts/78e46f77e7f75937675fb273795b090cffaab948.json) |
+| engineering | 3698d82f747bd98b8848ce097a061daf75ff32f0 | engineering:N015 | improved | 1.4232441158045084 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | 5a5dc595076344a9bdad9d17a7a66afb:improved | [attempts/3698d82f747bd98b8848ce097a061daf75ff32f0.json](../../../attempts/3698d82f747bd98b8848ce097a061daf75ff32f0.json); [eval_logs/3698d82f747bd98b8848ce097a061daf75ff32f0/5a5dc595076344a9bdad9d17a7a66afb](../../../eval_logs/3698d82f747bd98b8848ce097a061daf75ff32f0/5a5dc595076344a9bdad9d17a7a66afb) |
+
+Hardware comparison warnings (cross_topology / 跨拓扑比较):
+
+- `3698d82f747bd98b8848ce097a061daf75ff32f0`: topology_fingerprint differs from the baseline.
+- `3698d82f747bd98b8848ce097a061daf75ff32f0`: numa_nodes differ from the baseline.
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| 78e46f77e7f75937675fb273795b090cffaab948 | — | — | — | — | measured | fixed_root_reference_unavailable |
+| 3698d82f747bd98b8848ce097a061daf75ff32f0 | 1.6504355351772484 | 1.6976711461512073 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

@@ -1,0 +1,93 @@
+---
+creator: research-N033
+created: '2026-10-31T02:50:40.922733+00:00'
+commit: 2410afc4f56b989b4040e0b9930011dfbf428102
+type: experiment
+claim: At unchanged32byte packets, the guarded density/precision codec reduces conditional
+  local and aggregate error at onset and endpoint and passes fixed development quality.
+status: confirmed
+confidence: medium
+evidence:
+  attempt: n033-complete3
+  verified: true
+  score_delta: Development timing1.529239 versus historical parent1.591773, unpaired;
+    no speedup attribution.
+based_on:
+- a8c72f04ac1e59d1a450123a99a46afef7997eb5
+- a14aeb5bce87326fe6f47419415640c964b916f8
+touched:
+- comm_hooks/sparse_q4_hook.py
+- method_policy.py
+- submission.yaml
+tags:
+- sparsification
+- quantization
+- fixed-wire
+- error-feedback
+---
+
+# Density versus precision: 14–17% local error reductions, development loss3.502507
+
+## Context
+
+N033 REFINE of eligible N024 Research a8c72f04. The contribution is a guarded choice between top4of16 Q4 and top5of16 Q3 at identical real32byte/128-coordinate packets. Eight13bit support ranks +forty3bit values +oneFP32 scale use256bits. Scale sign tags format. FP32 composed EF, rank-order worker mean, native cast, dense prefixes, optimizer, seeds, data and recipes remain as declared. Joint sparsification/quantization and EF are established, including Qsparse-local-SGD and JointSQ; this is a bounded packet construction/integration and mechanism investigation, not a new primitive claim. See the archived research context for primary-source access limits.
+
+Task publication rules require this scratch reflection to be archived through a task command, automatically indexed in the Node README. It does not directly edit protected shared notes or historical records.
+
+## Result and original prediction audit
+
+| Checkpoint/slice | Local SSE reduction vs N024 | Native aggregate SSE reduction | Top5 packets |
+| --- | ---: | ---: | ---: |
+| onset/20000 | 17.3561% | 22.7324% | 81.0436% |
+| onset/40000 | 17.3789% | 22.7539% | 81.0647% |
+| endpoint/20000 | 14.0073% | 15.1924% | 78.7563% |
+| endpoint/40000 | 13.9516% | 14.9785% | 78.6551% |
+
+The original >=2% local and >=1% aggregate predictions pass at both predeclared endpoints/slices. Both modes occur, packet size remains32bytes, exact candidate repeats match and outputs are finite. Initial quantization loss rises as predicted; reduced omission more than offsets it. At onset, parent local SSE1.008454/1.015634 becomes0.833426/0.839128; rounding rises0.022586/0.022490 to0.085315/0.085769 while omission falls0.985868/0.993144 to0.748111/0.753359. These are matched inputs on the candidate history, not evolved parent histories.
+
+Fixed development4000-update loss is3.502507457896164, quality_pass=true, meeting the1.05dense gate and stronger <=3.51 target by0.00749254. Historical parent3.505398 differs by-0.00289054; this tiny unpaired, single-seed difference does not establish causal parent quality superiority. Final transfer/vision were pending when this note was written.
+
+Development timing n033-timing3 is performance_eligible, period1,400events/rank/cell, two repetitions/dtype. BF16 mean122.518616ms, FP32 mean124.399136ms; dense-relative speedups1.252082/1.867747; efficiency1.529239. Relative spreads5.8932%/1.7609%. Historical parent115.259377/122.048254ms implies approximately+6.30%/+1.93% observed cost, within the registered20% allowance; historical comparison is not paired. Host cross_topology warning versus dense baseline is retained. Recorded warmup is101 per cell, not the source-script default1000. Both dtype repeats fit the target: BF16 118.908488/126.128744ms, FP32 125.494409/123.303863ms. Fresh Final timing is mandatory and separate.
+
+## Mechanism and rival
+
+- The useful change is exchanging coefficient precision for additional represented coordinates at fixed transport. Selection count increases25% on top5 packets, with no additional collective or persistent predictor.
+- The guard is useful beyond always choosing the denser option. The additional post-onset investigation was locked on fresh validation slices60000/80000 before endpoint outcomes. Against forced-top5: offset60000: local 10.9964%, aggregate 10.9408%; offset80000: local 10.5695%, aggregate 10.8612%. Both exceed the prespecified1% substantial-guard-value threshold and weaken the <=0.1% rival that nearly all gain comes from fixed top5. Candidate repeats match. This is conditional fidelity evidence, not a fixed-top5 learning comparison.
+- Constructed integer-grid and five-equal examples independently show each format can beat the other. Actual-H tests establish nontrivial guard value in the tested states.
+- Better reconstruction does not prove better Muon/AdamW updates or loss. The full from-scratch candidate establishes development feasibility, not a causal learning ordering versus either counterfactual history.
+- The scored union inherits the computed parent-error option. No universal exact-real SSE, arbitrary-input finite-precision or nonlinear-optimizer convergence theorem is claimed. A conservative ideal-real contraction derivation in the context archive is explicitly bounded.
+
+## What did not work and consequential revisions
+
+1. Original trajectory a14aeb5 lost its assignment/GPU lease after666 logged updates, before a1000 checkpoint. Same-iteration recovery was host-refused because no complete checkpoint remained. The failed requests remain published. Design2 changed execution staging only and charged a new trajectory with pause256 at the same SHA; no empty commit or budget reset.
+2. Managed CUDA validation of iteration2 found subnormal implicit conversion changing guard selection. Conversion-only intervention fixed mode/EF but unary scale negation flushed the transmitted magnitude to negative zero. Both failures are retained. Explicit PTX conversion and integer sign-bit tagging correct the declared method, committed2410afc.
+3. The exceptional third charged trajectory was justified before execution by that actual implementation error. Corrected intervention and committed-source validation each pass94checks/rank/world4 with BF16/FP32, tails/ties/zeros/outliers/subnormals, packet/EF/mean,8step hook and actual Conv2d+Linear DDP. CPU independent scalar oracle96checks plus6188 support ranks, CPU worlds4, and full small disk model/AdamW/scheduler/EF/RNG restoration pass within scope. No fourth trajectory is allowed.
+4. A precommit3bit byte-spanning bug was caught and fixed by the scalar oracle before managed execution. No trajectory was consumed by that correction. CPU-only checks did not establish native conversion/negation semantics.
+
+## Candidate cost versus search cost
+
+The candidate has4000 development updates in three exact continuation segments256/1000/4000. Total logged development updates are666 discarded +256 stopped +4000 completed =4922;922 logged updates are search overhead, not candidate runtime. The rejected recovery produced no continued trajectory. Preserve any potentially interrupted/unlogged partial work as unavailable, not exact recovered progress. There are three charged trajectories/designs, one completed optional timing execution, seven managed diagnostics (five successful, two failed), plus CPU checks and setup. Timing has4cells*(101warmup+400measured)=2004timing updates on a different workload; do not combine those into quality-training throughput. Mandatory Final work is separate. All records remain public.
+
+## Limits and next
+
+Nominate completed iteration3/2410afc based on passing development quality/resource evidence and a supported conditional representation tradeoff. Do not change candidate from Final feedback. No claim of paired parent speedup or statistically superior quality frontier; BF16 variability and hardware differences remain material.
+
+Independent histories of guarded versus forced-top5 are a valuable future Research discriminator: does the conditional guard advantage matter to learning enough to justify score cost? Parent N024 Q1 about independently evolving top2/top4 histories remains unanswered.
+
+Engineering can screen leader-only ordered FP64 score accumulation while preserving full-warp shuffles and the exact16-coordinate/8-group order. Current code duplicates group sums across four lanes and packet sums across the warp. This is an unmeasured implementation opportunity, not an inherent lower bound or credited future gain. Preserve subnormal conversion/sign, ties, packet/EF and optimizer behavior in tests. Full-model profiling is still needed for causal cost attribution.
+
+## References
+
+- [Registration, designs, decisions](notes/nodes/N033/research.json)
+- [Parent Research](notes/nodes/N024/research_analysis_v1.md), [Parent Engineering](notes/nodes/N024/engineering_analysis_v1.md)
+- [Research context and bounded prior art](diagnostics/N033-research-N033/attachments/n033-research-context/research-context.txt)
+- [Infrastructure finding](diagnostics/N033-research-N033/attachments/n033-infra-note/recovery-without-checkpoint.md)
+- [Subnormal interventions](diagnostics/N033-research-N033/attachments/n033-subnormal-note/subnormal-guard-scale.md)
+- [CPU evidence](diagnostics/N033-research-N033/attachments/n033-cpu-checks/manifest.json), [checkpoint roundtrip](diagnostics/N033-research-N033/attachments/n033-checkpoint-check/manifest.json)
+- [Guard plan](diagnostics/N033-research-N033/attachments/n033-guard-plan/guard-plan.txt), [constructed complementarity](diagnostics/N033-research-N033/attachments/n033-complementarity/complementarity.json)
+- `eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-cuda-check3/` (immutable task execution; diagnostic outputs under `records/n033-cuda-check3/results/`)
+- `eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-onset3/` (immutable task execution; diagnostic outputs under `records/n033-geometry-onset3/results/`)
+- `eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-endpoint3/` (immutable task execution; diagnostic outputs under `records/n033-geometry-endpoint3/results/`)
+- `eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-guard-endpoint3/` (immutable task execution; diagnostic outputs under `records/n033-guard-endpoint3/results/`)
+- `eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-timing3/` (immutable task execution; diagnostic outputs under `records/n033-timing3/results/`)
+- `eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-complete3/` (immutable task execution; diagnostic outputs under `records/n033-complete3/results/`)

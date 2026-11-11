@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "queue_seconds": 0.013217320200055838,
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/records/n033-cuda-check3/results",
+  "runtime_seconds": 11.783876176923513,
+  "started": true,
+  "started_at": 1793412244.2958133,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/records/n033-cuda-check3/stderr.log",
+  "stderr_tail": "62/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:41: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  packet=m.encode_cuda(g,refe);received=[torch.empty_like(packet) for _ in range(world)];dist.all_gather(received,packet)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:41: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  packet=m.encode_cuda(g,refe);received=[torch.empty_like(packet) for _ in range(world)];dist.all_gather(received,packet)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:41: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  packet=m.encode_cuda(g,refe);received=[torch.empty_like(packet) for _ in range(world)];dist.all_gather(received,packet)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:42: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  expected=torch.empty_like(g);m.decode_cuda(torch.cat(received),expected,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:42: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  expected=torch.empty_like(g);m.decode_cuda(torch.cat(received),expected,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:42: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  expected=torch.empty_like(g);m.decode_cuda(torch.cat(received),expected,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:42: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  expected=torch.empty_like(g);m.decode_cuda(torch.cat(received),expected,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:72: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  begin.record();packet=module.encode_cuda(g,e);end.record();end.synchronize()\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:72: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  begin.record();packet=module.encode_cuda(g,e);end.record();end.synchronize()\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:72: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  begin.record();packet=module.encode_cuda(g,e);end.record();end.synchronize()\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/workspace/experiments/cuda_check.py:72: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  begin.record();packet=module.encode_cuda(g,e);end.record();end.synchronize()\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-cuda-check3/records/n033-cuda-check3/stdout.log",
+  "stdout_tail": ""
+}

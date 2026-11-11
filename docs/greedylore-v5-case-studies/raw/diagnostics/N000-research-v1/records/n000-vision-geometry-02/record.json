@@ -1,0 +1,51 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "experiments/vision_probe.py",
+    "--output",
+    "results/vision_probe.json"
+  ],
+  "cwd": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/workspace",
+  "diagnostic_id": "N000-research-v1/n000-vision-geometry-02",
+  "evidence_hash": "b62ca0ba42096918834de4a36cee2ae89fc1e97e41d75eea297b42daf184429a",
+  "exit_code": 0,
+  "finished_at": 1793105433.2131534,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N000",
+  "queue_seconds": 132.41785705368966,
+  "record_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-02/record.json",
+  "record_ref": "diagnostics/N000-research-v1/records/n000-vision-geometry-02/record.json",
+  "request_id": "n000-vision-geometry-02",
+  "requested_at": 1793105289.4549806,
+  "research_sha": "5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e",
+  "results_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-02/results",
+  "runtime_seconds": 11.295923777855933,
+  "started": true,
+  "started_at": 1793105421.9132833,
+  "status": "completed",
+  "stderr_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-02/stderr.log",
+  "stderr_tail": "WARNING:__main__:\n*****************************************\nSetting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n*****************************************\n",
+  "stdout_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-02/stdout.log",
+  "stdout_tail": "checkpoint_step\": 14080,\n  \"scope\": \"Constructed replay of the saved final training batch at final model/state; no original-stream continuation; rank 0 reports replicated global geometry and updates\",\n  \"world_size\": 4,\n  \"geometry_energy_weighted\": {\n    \"E_svd\": 0.0657571094751241,\n    \"E_basis\": 0.6111649025156318,\n    \"E_selected\": 0.7305168232784199\n  },\n  \"branches\": {\n    \"original\": {\n      \"batch_loss\": 0.006203236058354378,\n      \"saved_learning_rates\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"shadow_learning_rates\": [\n        3.082666266872036e-05,\n        7.70666566718009e-07,\n        7.70666566718009e-07\n      ],\n      \"hook_iter_before\": 14080,\n      \"hook_iter_after\": 14081\n    },\n    \"exact_scores\": {\n      \"batch_loss\": 0.006203236058354378,\n      \"saved_learning_rates\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"shadow_learning_rates\": [\n        3.082666266872036e-05,\n        7.70666566718009e-07,\n        7.70666566718009e-07\n      ],\n      \"hook_iter_before\": 14080,\n      \"hook_iter_after\": 14081\n    },\n    \"dense\": {\n      \"batch_loss\": 0.006203236058354378,\n      \"saved_learning_rates\": [\n        0.0,\n        0.0,\n        0.0\n      ],\n      \"shadow_learning_rates\": [\n        3.082666266872036e-05,\n        7.70666566718009e-07,\n        7.70666566718009e-07\n      ],\n      \"hook_iter_before\": 14080,\n      \"hook_iter_after\": 14080\n    }\n  },\n  \"gradient_comparisons\": {\n    \"original_vs_dense\": {\n      \"a_norm\": 0.1590410822081497,\n      \"b_norm\": 0.14313245852181558,\n      \"cosine\": 0.6024052534414225,\n      \"norm_ratio_a_over_b\": 1.1111461638445161,\n      \"relative_difference_to_b\": 0.9465332704493394\n    },\n    \"exact_scores_vs_dense\": {\n      \"a_norm\": 0.18071076470907782,\n      \"b_norm\": 0.14313245852181558,\n      \"cosine\": 0.5922224109969163,\n      \"norm_ratio_a_over_b\": 1.2625421695075179,\n      \"relative_difference_to_b\": 1.0481417825622261\n    },\n    \"exact_scores_vs_original\": {\n      \"a_norm\": 0.18071076470907782,\n      \"b_norm\": 0.1590410822081497,\n      \"cosine\": 0.6568089756139445,\n      \"norm_ratio_a_over_b\": 1.136252106688807,\n      \"relative_difference_to_b\": 0.8935701882260613\n    }\n  },\n  \"update_comparisons\": {\n    \"original_vs_dense\": {\n      \"a_norm\": 0.0012000451147561562,\n      \"b_norm\": 0.0012002500626250496,\n      \"cosine\": 0.9183441914599114,\n      \"norm_ratio_a_over_b\": 0.999829245691981,\n      \"relative_difference_to_b\": 0.4040839236650007\n    },\n    \"exact_scores_vs_dense\": {\n      \"a_norm\": 0.0011992864373816478,\n      \"b_norm\": 0.0012002500626250496,\n      \"cosine\": 0.9138874759936997,\n      \"norm_ratio_a_over_b\": 0.9991971462669252,\n      \"relative_difference_to_b\": 0.4148342630489963\n    },\n    \"exact_scores_vs_original\": {\n      \"a_norm\": 0.0011992864373816478,\n      \"b_norm\": 0.0012000451147561562,\n      \"cosine\": 0.9265566735829692,\n      \"norm_ratio_a_over_b\": 0.9993677926228111,\n      \"relative_difference_to_b\": 0.3831373161418069\n    }\n  },\n  \"ef_cancellation\": [\n    {\n      \"bucket\": 0,\n      \"mean_local_norm_squared\": 0.00788191519677639,\n      \"global_mean_norm_squared\": 0.0019731521606445312,\n      \"cancellation_ratio\": 0.25033918023109436\n    },\n    {\n      \"bucket\": 1,\n      \"mean_local_norm_squared\": 0.09688767790794373,\n      \"global_mean_norm_squared\": 0.02435518056154251,\n      \"cancellation_ratio\": 0.2513754069805145\n    },\n    {\n      \"bucket\": 2,\n      \"mean_local_norm_squared\": 0.016656138002872467,\n      \"global_mean_norm_squared\": 0.004153129644691944,\n      \"cancellation_ratio\": 0.24934528768062592\n    }\n  ],\n  \"layout_validation\": \"Stable DDP reducer; bucket lengths and every saved grouped basis shape checked; vision checkpoint has no saved parameter-order guard\",\n  \"limitations\": [\n    \"Saved final training batch reused; no fresh held-out task-loss probe\",\n    \"Only one checkpoint, ordinary phase 480 of gap 1200\",\n    \"Matched LR intervention uses final training epoch positive rates, because saved post-scheduler rates are zero\",\n    \"FP32 exact geometry is an offline comparator, not an implementable cheap policy\"\n  ]\n}\n",
+  "timeout": 600.0
+}

@@ -1,0 +1,18 @@
+---
+creator: research-N027
+created: 2026-10-30
+type: infra
+claim: Managed diagnostic scripts must use the exact agent scratch subtree or Worktree.
+status: confirmed
+confidence: medium
+evidence:
+  failure: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-cuda-check1
+  recovery: eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/n027-basis-cuda-check2
+based_on: [N027]
+touched: []
+---
+# Use exact agent scratch for managed scripts
+
+First managed request used scripts_dir=/tmp/research-N027-basis/cuda-checks. Host rejected it before GPU use with PermissionError: diagnostic scripts must belong to this Worktree or agent scratch. A sibling path with agent prefix is insufficient. Copying the unchanged script and comparator to /tmp/research-N027/basis-20261030/cuda-checks allowed a fresh diagnostic request. It completed four-rank881checks/rank in11.45seconds, covering exact CUDA packet/EF/decode, synthetic hook+AdamW and Conv2d+Linear DDP. Candidate SHA unchanged; this is a path correction, not algorithm recovery or a new training trajectory. Original failure retained.
+
+Also split literature source/synthesis and detailed review into separate evidence archives after combined payload exceeded32KiB; source/synthesis and review each archived successfully. No truncation or discarded counterevidence.

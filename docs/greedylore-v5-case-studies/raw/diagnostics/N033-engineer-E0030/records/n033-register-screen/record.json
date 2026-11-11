@@ -1,0 +1,44 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "experiments/registers.py"
+  ],
+  "candidate_sha": "9e0844ab3f32e55cc85206082baf1a3dcef722ed",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/workspace/code/9e0844ab3f32e55cc85206082baf1a3dcef722ed",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/workspace",
+  "diagnostic_id": "N033-engineer-E0030/n033-register-screen",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793418643.8665853,
+  "gpu_device_minors": [
+    3
+  ],
+  "gpu_indices": [
+    0
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a"
+  ],
+  "gpus": 1,
+  "mode": "engineering",
+  "node_id": "N033",
+  "owner_agent_id": "engineer-E0030",
+  "queue_seconds": 280.3791846795939,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/records/n033-register-screen/record.json",
+  "record_ref": "diagnostics/N033-engineer-E0030/records/n033-register-screen/record.json",
+  "request_id": "n033-register-screen",
+  "requested_at": 1793418349.327897,
+  "research_sha": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/records/n033-register-screen/results",
+  "runtime_seconds": 13.511816702317446,
+  "scripts_dir": "/tmp/coral-engineer/f6f1f4dd436268a07cd14195c5166dd4/engineer-E0030/diagnostics",
+  "started": true,
+  "started_at": 1793418630.3523054,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/records/n033-register-screen/stderr.log",
+  "stderr_tail": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/workspace/experiments/registers.py:8: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  baseline_p=c.encode_cuda(g,orig); baseline_e=orig.clone()\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/records/n033-register-screen/stdout.log",
+  "stdout_tail": "    0.9654208183288574,\n        0.9653247833251953,\n        0.9647104263305664\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 33554432,\n      \"cap\": 96,\n      \"attributes\": {\n        \"max_threads_per_block\": 896,\n        \"shared_size_bytes\": 0,\n        \"const_size_bytes\": 0,\n        \"local_size_bytes\": 128,\n        \"num_regs\": 65,\n        \"ptx_version\": 89,\n        \"binary_version\": 89,\n        \"cache_mode_ca\": 0,\n        \"max_dynamic_shared_size_bytes\": 49152,\n        \"preferred_shared_memory_carveout\": -1\n      },\n      \"ms\": [\n        0.9639936447143554,\n        0.9651200294494628,\n        0.9648256301879883,\n        0.9657343864440918,\n        0.9661439895629883,\n        0.9657440185546875,\n        0.9657343864440918\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 33554432,\n      \"cap\": 128,\n      \"attributes\": {\n        \"max_threads_per_block\": 896,\n        \"shared_size_bytes\": 0,\n        \"const_size_bytes\": 0,\n        \"local_size_bytes\": 128,\n        \"num_regs\": 72,\n        \"ptx_version\": 89,\n        \"binary_version\": 89,\n        \"cache_mode_ca\": 0,\n        \"max_dynamic_shared_size_bytes\": 49152,\n        \"preferred_shared_memory_carveout\": -1\n      },\n      \"ms\": [\n        0.9670495986938477,\n        0.9690112113952637,\n        0.9690112113952637,\n        0.9691136360168457,\n        0.9680895805358887,\n        0.9686016082763672,\n        0.9688063621520996\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 350000000,\n      \"cap\": 0,\n      \"attributes\": {\n        \"max_threads_per_block\": 1024,\n        \"shared_size_bytes\": 0,\n        \"const_size_bytes\": 0,\n        \"local_size_bytes\": 128,\n        \"num_regs\": 63,\n        \"ptx_version\": 89,\n        \"binary_version\": 89,\n        \"cache_mode_ca\": 0,\n        \"max_dynamic_shared_size_bytes\": 49152,\n        \"preferred_shared_memory_carveout\": -1\n      },\n      \"ms\": [\n        9.989427185058593,\n        9.99219207763672,\n        9.991986846923828,\n        9.99393310546875,\n        9.992704010009765,\n        9.992294311523438,\n        9.99208984375\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 350000000,\n      \"cap\": 64,\n      \"attributes\": {\n        \"max_threads_per_block\": 1024,\n        \"shared_size_bytes\": 0,\n        \"const_size_bytes\": 0,\n        \"local_size_bytes\": 128,\n        \"num_regs\": 52,\n        \"ptx_version\": 89,\n        \"binary_version\": 89,\n        \"cache_mode_ca\": 0,\n        \"max_dynamic_shared_size_bytes\": 49152,\n        \"preferred_shared_memory_carveout\": -1\n      },\n      \"ms\": [\n        9.99024658203125,\n        9.992396545410156,\n        9.992499542236327,\n        10.00241928100586,\n        9.992294311523438,\n        9.996800231933594,\n        9.991986846923828\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 350000000,\n      \"cap\": 96,\n      \"attributes\": {\n        \"max_threads_per_block\": 896,\n        \"shared_size_bytes\": 0,\n        \"const_size_bytes\": 0,\n        \"local_size_bytes\": 128,\n        \"num_regs\": 65,\n        \"ptx_version\": 89,\n        \"binary_version\": 89,\n        \"cache_mode_ca\": 0,\n        \"max_dynamic_shared_size_bytes\": 49152,\n        \"preferred_shared_memory_carveout\": -1\n      },\n      \"ms\": [\n        9.99219207763672,\n        9.994355010986329,\n        9.99557113647461,\n        9.995366668701172,\n        9.996288299560547,\n        9.995878601074219,\n        9.995468902587891\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 350000000,\n      \"cap\": 128,\n      \"attributes\": {\n        \"max_threads_per_block\": 896,\n        \"shared_size_bytes\": 0,\n        \"const_size_bytes\": 0,\n        \"local_size_bytes\": 128,\n        \"num_regs\": 72,\n        \"ptx_version\": 89,\n        \"binary_version\": 89,\n        \"cache_mode_ca\": 0,\n        \"max_dynamic_shared_size_bytes\": 49152,\n        \"preferred_shared_memory_carveout\": -1\n      },\n      \"ms\": [\n        10.017689514160157,\n        10.020454406738281,\n        10.021171569824219,\n        10.033971405029297,\n        10.020454406738281,\n        10.020966339111329,\n        10.021376037597657\n      ]\n    }\n  ]\n}\n",
+  "timeout": 600.0
+}

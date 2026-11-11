@@ -1,0 +1,54 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "experiments/probe.py"
+  ],
+  "candidate_sha": "9f3fc140a7c96b4df24a7d0894ae8db9f6b22a21",
+  "code_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/workspace/code/9f3fc140a7c96b4df24a7d0894ae8db9f6b22a21",
+  "cwd": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/workspace",
+  "diagnostic_id": "N000-engineer-E0001/packed-differential",
+  "evidence_hash": null,
+  "exit_code": 1,
+  "finished_at": 1793105262.8509371,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N000",
+  "owner_agent_id": "engineer-E0001",
+  "queue_seconds": 111.37400117330253,
+  "reason": "Greatest relative difference: 0.0008861320093274117 at index (142899,)",
+  "record_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/records/packed-differential/record.json",
+  "record_ref": "diagnostics/N000-engineer-E0001/records/packed-differential/record.json",
+  "request_id": "packed-differential",
+  "requested_at": 1793105143.2590826,
+  "research_sha": "5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e",
+  "results_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/records/packed-differential/results",
+  "runtime_seconds": 8.175784152001143,
+  "scripts_dir": "/tmp/engineer-E0001/experiments",
+  "started": true,
+  "started_at": 1793105254.665204,
+  "status": "failed",
+  "stderr_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/records/packed-differential/stderr.log",
+  "stderr_tail": "[rank0]:[W1027 12:47:41.997433643 ProcessGroupNCCL.cpp:1168] Warning: WARNING: process group has NOT been destroyed before we destruct ProcessGroupNCCL. On normal program exit, the application should call destroy_process_group to ensure that any pending NCCL operations have finished in this process. In rare cases this process can exit before this point and block the progress of another member of the process group. This constraint has always been present,  but this warning has only been added since PyTorch 2.4 (function operator())\nW1027 12:47:42.047000 22666430379840 torch/multiprocessing/spawn.py:146] Terminating process 67 via signal SIGTERM\nW1027 12:47:42.048000 22666430379840 torch/multiprocessing/spawn.py:146] Terminating process 69 via signal SIGTERM\nW1027 12:47:42.048000 22666430379840 torch/multiprocessing/spawn.py:146] Terminating process 70 via signal SIGTERM\nTraceback (most recent call last):\n  File \"/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/workspace/experiments/probe.py\", line 67, in <module>\n    world=int(os.environ.get('WORLD_SIZE','4')); mp.spawn(worker,args=(world,29671,'all'),nprocs=world,join=True)\n                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/multiprocessing/spawn.py\", line 282, in spawn\n    return start_processes(fn, args, nprocs, join, daemon, start_method=\"spawn\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/multiprocessing/spawn.py\", line 238, in start_processes\n    while not context.join():\n              ^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/multiprocessing/spawn.py\", line 189, in join\n    raise ProcessRaisedException(msg, error_index, failed_process.pid)\ntorch.multiprocessing.spawn.ProcessRaisedException: \n\n-- Process 1 terminated with the following error:\nTraceback (most recent call last):\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/multiprocessing/spawn.py\", line 76, in _wrap\n    fn(i, *args)\n  File \"/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/workspace/experiments/probe.py\", line 44, in worker\n    torch.testing.assert_close(outputs[0],outputs[1],rtol=0,atol=0)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/testing/_comparison.py\", line 1524, in assert_close\n    raise error_metas[0].to_error(msg)\nAssertionError: Tensor-likes are not equal!\n\nMismatched elements: 26053 / 529152 (4.9%)\nGreatest absolute difference: 5.960464477539063e-08 at index (159748,)\nGreatest relative difference: 0.0008861320093274117 at index (142899,)\n\n",
+  "stdout_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/records/packed-differential/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

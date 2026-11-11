@@ -1,0 +1,2 @@
+f31b115 2026-10-29 22:14:26 +0800 docs: add academic novelty to shared research goal
+421c49a 2026-10-28 22:57:34 +0800 feat(prompts): integrate shared research goal across agent roles

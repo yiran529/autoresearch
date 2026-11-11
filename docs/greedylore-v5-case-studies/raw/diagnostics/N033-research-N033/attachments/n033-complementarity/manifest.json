@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "complementarity.json",
+      "sha256": "9b9f2ba4eeffab5f1ab6e1b3e198a15fd12a62cd2701a00503585f48f71330a5",
+      "size_bytes": 831
+    },
+    {
+      "name": "complementarity_probe.py",
+      "sha256": "79999b287a7878de3f0463168895c12ca2491c5855b08ba24e7ae094c099aa3a",
+      "size_bytes": 1199
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-complementarity"
+}

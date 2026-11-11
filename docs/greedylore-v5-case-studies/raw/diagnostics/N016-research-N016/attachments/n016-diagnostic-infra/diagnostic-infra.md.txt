@@ -1,0 +1,31 @@
+---
+creator: research-N016
+created: 2026-10-29
+commit: 872743cf2dfb575b9f117daa6ab6268142113966
+type: experiment
+claim: Explicit loopback rendezvous avoids managed diagnostic localhost resolution failure in the tested N016 retry; outer publication must be distinguished from preserved execution records.
+status: confirmed
+confidence: medium
+based_on: [n016-gpu-preflight]
+evidence:
+  attempt: n016-gpu-preflight
+  verified: true
+touched: [research_diagnostics, research diagnostic launcher]
+tags: [infra, diagnostics, rendezvous]
+---
+
+# Managed diagnostic: localhost rendezvous fails before kernel execution
+
+Context: N016 iteration1 paused at update1001; run n016-gpu-preflight requested four-GPU synthetic encoder/EF/global-mean checks, not extra training. Code872743c.
+
+Result: outer host returns infra_failed with NotADirectoryError at public/research_diagnostics/N016/n016-gpu-preflight. The public research_diagnostics mount appears as a character device. Do not modify it or host records. Crucially, persistent eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/n016-gpu-preflight/diagnostic-result.json preserves a started worker with exit_code1 and runtime120.19837050605565 seconds (measured by host); stderr shows C10d TCPStore attempts to localhost:0 and resolution/timeouts before gpu_check.py runs. No CUDA evidence was produced.
+
+Mechanism: torchrun --standalone selected elastic rendezvous localhost:0, which fails in this runtime. Outer evidence publication then failed independently. This does not test compressor semantics.
+
+What did not work: original --standalone launcher; research recover --node N016 returned the same terminal failed job rather than a rerun. No shared runtime path was changed. A candidate-independent corrected diagnostic uses explicit static --master-addr=127.0.0.1 --master-port=29516 with a new request ID; its worker completes exit0 in8.720169303007424 seconds with110 cases/rank and20 hook updates/rank passing. Outer publication still fails.
+
+The successful preserved record is eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/n016-gpu-loopback/diagnostic-result.json and records/n016-gpu-loopback/results/gpu-check-rank{0..3}.json. This verifies the launcher workaround once, not the publication path.
+
+Next: before managed diagnostic use the explicit loopback launcher and inspect the existing immutable eval_logs record even when outer publication reports infra_failed. Upstream host should fix localhost resolution/launcher defaults and avoid publishing to the protected research_diagnostics mount; exact host source is unavailable to Researcher. Do not retry completed GPU work solely to repair publication. Publish this note through evidence archive per workflow_rules; shared notes/index are host-owned and are not edited directly.
+
+References: notes/toolkit/workflow_rules.md; notes/toolkit/references/research_commands.md; eval_logs/872743cf2dfb575b9f117daa6ab6268142113966/n016-gpu-preflight/diagnostic-result.json and records/n016-gpu-preflight/stderr.log.

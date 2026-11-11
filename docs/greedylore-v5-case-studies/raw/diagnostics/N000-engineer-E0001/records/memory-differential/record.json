@@ -1,0 +1,53 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "experiments/probe.py"
+  ],
+  "candidate_sha": "319e7cd7b733383f9dc48ffcf7512a41353036d2",
+  "code_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/workspace/code/319e7cd7b733383f9dc48ffcf7512a41353036d2",
+  "cwd": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/workspace",
+  "diagnostic_id": "N000-engineer-E0001/memory-differential",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793105446.871418,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N000",
+  "owner_agent_id": "engineer-E0001",
+  "queue_seconds": 1.577047002967447,
+  "record_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/records/memory-differential/record.json",
+  "record_ref": "diagnostics/N000-engineer-E0001/records/memory-differential/record.json",
+  "request_id": "memory-differential",
+  "requested_at": 1793105435.2318442,
+  "research_sha": "5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e",
+  "results_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/records/memory-differential/results",
+  "runtime_seconds": 9.994650018867105,
+  "scripts_dir": "/tmp/engineer-E0001/experiments",
+  "started": true,
+  "started_at": 1793105436.848511,
+  "status": "completed",
+  "stderr_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/records/memory-differential/stderr.log",
+  "stderr_tail": "",
+  "stdout_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-engineer-E0001/records/memory-differential/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

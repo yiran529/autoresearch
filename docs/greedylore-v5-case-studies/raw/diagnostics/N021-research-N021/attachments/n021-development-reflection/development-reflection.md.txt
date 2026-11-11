@@ -1,0 +1,70 @@
+---
+creator: research-N021
+created: 2026-10-30T02:36:00Z
+commit: 44418c701d22a8c33e25476e88de7a5d7f1da95d
+type: experiment
+claim: At the restored N021 endpoint, pooling sparse quotas lowers same-input omission and native global reconstruction error, with a small historical quality gain and measured step-cost premium.
+status: confirmed
+confidence: medium
+evidence:
+  attempt: n021-complete1
+  verified: true
+based_on: [N019, n021-prefix1, n021-cuda1, n021-timing1, n021-geometry1]
+touched: [comm_hooks/sparse_q4_hook.py, method_policy.py, submission.yaml]
+tags: [sparsification, quantization, error-feedback, quota-pooling]
+---
+
+# Pooling sparse quotas: conditional error gain at higher step cost
+
+## Context
+
+REFINE N019 Research SHA46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c. One proposed method and one development trajectory: top2-of8 replaces top1-of4 on H=float32(g)+e, retaining25% nominal selected slots, the same128-coordinate max/7 FP32 scale, signed nearest4bit values, rank-order FP32 packet mean/native cast and continuous local composed FP32EF. Support metadata grows8 to12bytes; total packet28 to32bytes per128 padded coordinates. Both runtime compatibility fixes are inherited from committed2028831; reverse-patch checks passed, without algorithmic contribution credit.
+
+## Original predictions and observed results
+
+| Prediction fixed before results | Observed | Judgment |
+| --- | --- | --- |
+| Primary pooled local omission reduction >=5% on predefined validation240000+rank512,batch32/rank | 15.093516% | Met at this checkpoint/input |
+| Development loss <=3.506574, i.e. >=0.003 below historical N0193.509574 | 3.506375204330183; difference -0.003198795670 | Numerically met by only0.0001988; not a replicated superiority claim |
+| BF16 and FP32 full-step means within7% of parent111.549/121.400ms | 115.664381/128.007471ms; +3.6893%/+5.4427% | Met; both slower than Parent |
+
+Development quality_pass=true at4000; no Final conclusion yet. n021-timing1 is completed/performance_eligible/comparable, geometric dense-relative speed1.551556753x. Two repetitions/precision,400 measured updates and400compressed events per rank/cell, period1. Candidate relative spreads0.9735% BF16/0.5117% FP32. Direct Parent timing JSON comparison confirms identical GPU UUIDs, topology fingerprint, NUMA and NCCL environment; this remains a historical cohort, not a newly paired timing control. Packet bytes increase14.285714%; no transport critical-path attribution is claimed.
+
+## Mechanism and coverage
+
+- n021-geometry1 passes exact source-identity, common-scale-byte and local residual checks for all eight buckets, both inputs, all four ranks. Primary local errors are energy-pooled across32rank/bucket rows, rather than selecting a favorable row. Composed local SSE falls14.469328% on the primary input. The saved-last-batch secondary shows10.165120% omission and9.975632% composed reductions.
+- Actual native packet decoding versus a diagnostic dense FP64 mean(H) target reduces global SSE14.818771% on the primary and10.406260% on the saved batch. Primary normalized global SSE falls0.2887875440 to0.2459927784. Global metrics are identical across ranks and counted once per bucket, verified by the aggregation script.
+- Primary selected-support union fraction changes0.6255818687 to0.6252702790, a slight decrease despite lower error. Nonzero native mean coverage changes0.6036561520 to0.6076043465. Selected slots include zero-quantized values. These observations narrow a simple coordinate-count explanation; they do not isolate optimizer response or lasting learning benefit.
+- Native correctness: n021-cuda1 passes366checks/rank in world4, BF16/FP32, tails/ties/zeros/subnormals including minimum units, alternate streams, virtual world1/2/3/4/8 decoding,12-step state and9 Conv2d+Linear AdamW updates/dtype. CPU world2/4 each192checks/rank, disk checkpoint restoration/next update, vision/timing dispatch and120normal geometry cases also pass. Full real-data Muon continuation completes from1000 to4000 with exact saved stream state.
+
+## What did not work and scope limits
+
+Only one algorithmic candidate was attempted; original predictions were met sufficiently to stop development, rather than perform a group-size sweep. The method does not improve Parent step time. Its small observed quality improvement cannot establish statistical superiority, time to quality or universal efficiency.
+
+The initial submission used the template's partial self-check status; preflight rejected it before any managed execution. Metadata-only commit44418c7 changes this to supported warning, preserving the algorithm of287688d. Its limits remain explicit. See n021-runtime-findings.
+
+Geometry uses candidate-trained histories and a predefined32/rank probe, smaller than formal128/rank. Formal train/validation overlap is unverified. The saved-batch gradient is recomputed at post-update endpoint weights. There is no optimizer step, after-update probe loss, independent history adaptation or causal explanation of the completed trajectory. Local dominance is an ideal-arithmetic argument with finite native tests, not an unrestricted FP32 theorem. Global target and coverage collectives are expensive diagnostic oracles, not candidate operations or candidate cost.
+
+## Surprises and unresolved questions
+
+The sizable representation improvement accompanies only a narrow0.003199 historical development gain. Support counts change little, so representation quality should not be equated with support union or learning. Persistence under independently evolving alternative support histories remains open, as does transfer to AdamW/vision. Compact pair metadata may offer future implementation headroom; no unmeasured Engineering gain funds this selection.
+
+## Next and search cost
+
+Nominate completed iteration1 without changing SHA/design/policy, then await fresh mandatory Final timing, language transfer and vision, with no tuning from Final feedback. Independent Analysis should keep measured point value separate from causal learning attribution and population generalization.
+
+Search to date: one4000-update trajectory (one1000 pause and3000 exact continuation), one completed development timing, two successful diagnostics with runtimes10.735151+32.432821=43.167972seconds. No algorithm revision or GPU retry. Host workflow queue delays are separate from these execution runtimes and from candidate step cost. CPU metadata rejection and one corrected offline-summary syntax typo did not consume GPU executions.
+
+## References
+
+- notes/nodes/N019/research_analysis_v1.md and engineering_analysis_v1.md; N019 Final timing raw result at eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/final-96357bcb24259db6ac92d108284c8931/timing-result.json.
+- notes/nodes/N021/spec.md and research.json: original predictions, code binding and continue judgment.
+- diagnostics/N021-research-N021/attachments/n021-cpu-checks and n021-runtime-findings.
+- diagnostics/N021-research-N021/attachments/n021-probe-plan and n021-global-probe-plan: pre-outcome primary/secondary plans.
+- eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-complete1/quality-result.json.
+- eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-timing1/timing-result.json.
+- eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-cuda1/records/n021-cuda1/results/.
+- eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-geometry1/records/n021-geometry1/results/.
+- geometry-summary.json and summarize_geometry.py in this same evidence bundle provide exact pooled arithmetic and source paths.
+
+This supporting reflection is published through the task evidence command; no shared notes or index were edited directly.

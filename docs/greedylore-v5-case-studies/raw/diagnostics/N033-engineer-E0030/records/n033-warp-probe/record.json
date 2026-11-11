@@ -1,0 +1,44 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "experiments/probe.py"
+  ],
+  "candidate_sha": "44982d1d80cffd4673914f1d02bbd20e71dbb6de",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/workspace/code/44982d1d80cffd4673914f1d02bbd20e71dbb6de",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/workspace",
+  "diagnostic_id": "N033-engineer-E0030/n033-warp-probe",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793418175.2739916,
+  "gpu_device_minors": [
+    3
+  ],
+  "gpu_indices": [
+    0
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a"
+  ],
+  "gpus": 1,
+  "mode": "engineering",
+  "node_id": "N033",
+  "owner_agent_id": "engineer-E0030",
+  "queue_seconds": 1.6706985486671329,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/records/n033-warp-probe/record.json",
+  "record_ref": "diagnostics/N033-engineer-E0030/records/n033-warp-probe/record.json",
+  "request_id": "n033-warp-probe",
+  "requested_at": 1793418166.089153,
+  "research_sha": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/records/n033-warp-probe/results",
+  "runtime_seconds": 6.955911424010992,
+  "scripts_dir": "/tmp/coral-engineer/f6f1f4dd436268a07cd14195c5166dd4/engineer-E0030/diagnostics",
+  "started": true,
+  "started_at": 1793418168.3169434,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/records/n033-warp-probe/stderr.log",
+  "stderr_tail": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/workspace/experiments/probe.py:23: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  ps={w:enc(g,es[w],w) for w in kernels}\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/workspace/experiments/probe.py:33: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  for _ in range(5): enc(g,e,w)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/workspace/experiments/probe.py:38: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  for _ in range(10): p=enc(g,e,w)\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/diagnostics/N033-engineer-E0030/records/n033-warp-probe/stdout.log",
+  "stdout_tail": "39999389648\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 65536,\n      \"warps\": 1,\n      \"encode_ms\": [\n        0.12286720275878907,\n        0.12104320526123047,\n        0.12288000583648681,\n        0.12257280349731445,\n        0.13024319410324098\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 65536,\n      \"warps\": 2,\n      \"encode_ms\": [\n        0.1190943956375122,\n        0.11949119567871094,\n        0.12053120136260986,\n        0.11919360160827637,\n        0.11960320472717285\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 65536,\n      \"warps\": 4,\n      \"encode_ms\": [\n        0.12022080421447753,\n        0.1218559980392456,\n        0.12503039836883545,\n        0.12144639492034912,\n        0.12349439859390259\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 65536,\n      \"warps\": 8,\n      \"encode_ms\": [\n        0.11970560550689698,\n        0.12544000148773193,\n        0.12031999826431275,\n        0.12431360483169555,\n        0.1210368037223816\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 1048576,\n      \"warps\": 1,\n      \"encode_ms\": [\n        0.12061120271682739,\n        0.12113920450210572,\n        0.1223680019378662,\n        0.12083200216293336,\n        0.1210368037223816\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 1048576,\n      \"warps\": 2,\n      \"encode_ms\": [\n        0.12175999879837036,\n        0.12175359725952148,\n        0.12595200538635254,\n        0.12687360048294066,\n        0.12175359725952148\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 1048576,\n      \"warps\": 4,\n      \"encode_ms\": [\n        0.12718080282211303,\n        0.12206399440765381,\n        0.1218559980392456,\n        0.12247040271759033,\n        0.12687360048294066\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 1048576,\n      \"warps\": 8,\n      \"encode_ms\": [\n        0.12031999826431275,\n        0.121343994140625,\n        0.12216320037841796,\n        0.12124160528182984,\n        0.12513279914855957\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 8388608,\n      \"warps\": 1,\n      \"encode_ms\": [\n        0.2447360038757324,\n        0.2590719938278198,\n        0.25661439895629884,\n        0.25671679973602296,\n        0.2619391918182373\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 8388608,\n      \"warps\": 2,\n      \"encode_ms\": [\n        0.24657919406890869,\n        0.25804800987243653,\n        0.260096001625061,\n        0.2582528114318848,\n        0.2579551935195923\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 8388608,\n      \"warps\": 4,\n      \"encode_ms\": [\n        0.24741439819335936,\n        0.25978879928588866,\n        0.25886719226837157,\n        0.25917439460754393,\n        0.259171199798584\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 8388608,\n      \"warps\": 8,\n      \"encode_ms\": [\n        0.25425920486450193,\n        0.2662400007247925,\n        0.2664448022842407,\n        0.26716160774230957,\n        0.2664448022842407\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 33554432,\n      \"warps\": 1,\n      \"encode_ms\": [\n        0.961740779876709,\n        0.9742431640625,\n        0.9749504089355469,\n        0.9757696151733398,\n        0.9738240242004395\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 33554432,\n      \"warps\": 2,\n      \"encode_ms\": [\n        0.9659392356872558,\n        0.9775103569030762,\n        0.9774080276489258,\n        0.9782272338867187,\n        0.9777152061462402\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 33554432,\n      \"warps\": 4,\n      \"encode_ms\": [\n        0.9684864044189453,\n        0.9800704002380372,\n        0.9803775787353516,\n        0.9805695533752441,\n        0.9803903579711915\n      ]\n    },\n    {\n      \"dtype\": \"torch.bfloat16\",\n      \"n\": 33554432,\n      \"warps\": 8,\n      \"encode_ms\": [\n        0.9876480102539062,\n        0.9999360084533692,\n        0.9999360084533692,\n        1.0010623931884766,\n        0.9998335838317871\n      ]\n    }\n  ]\n}\n",
+  "timeout": 600.0
+}

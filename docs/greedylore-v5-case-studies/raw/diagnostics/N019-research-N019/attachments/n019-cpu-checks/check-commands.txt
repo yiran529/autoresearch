@@ -1,0 +1,9 @@
+At candidate committed after these CPU checks:
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m torch.distributed.run --standalone --nproc-per-node=2 /tmp/research-N019/selfcheck.py
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m torch.distributed.run --standalone --nproc-per-node=4 /tmp/research-N019/selfcheck.py
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python /tmp/research-N019/integration_check.py
+OMP_NUM_THREADS=1 CUDA_VISIBLE_DEVICES='' PYTHONPATH=. .venv/bin/python -m unittest tests.test_subspace_table_iv tests.test_table_v_timing tests.test_cifar_ddp -q
+git apply --reverse --check .codex/notes/toolkit/references/reused_root_runtime_compatibility.patch
+git diff --check
+All pass, outputs archived. First selfcheck-initial.py fails at step2 real-DDP parameter equality: assumed reverse parameter order differs for Conv2d. Corrected selfcheck.py reads actual bucket.parameters() order by parameter names, preserving strict exact comparison and all candidate bytes. No production code correction was required.
+Runtime support already present in selected Parent ancestry at2028831; both checkpoint normalization and Git-less identity patch reverse-check pass. This is not algorithmic credit.

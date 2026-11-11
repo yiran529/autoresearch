@@ -1,0 +1,46 @@
+[
+  {
+    "dtype": "torch.float32",
+    "optimizer": "sgd",
+    "steps": 13,
+    "status": "bitwise_pass",
+    "refresh": [
+      2,
+      7,
+      12
+    ]
+  },
+  {
+    "dtype": "torch.float32",
+    "optimizer": "adamw",
+    "steps": 13,
+    "status": "bitwise_pass",
+    "refresh": [
+      2,
+      7,
+      12
+    ]
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "optimizer": "sgd",
+    "steps": 13,
+    "status": "bitwise_pass",
+    "refresh": [
+      2,
+      7,
+      12
+    ]
+  },
+  {
+    "dtype": "torch.bfloat16",
+    "optimizer": "adamw",
+    "steps": 13,
+    "status": "bitwise_pass",
+    "refresh": [
+      2,
+      7,
+      12
+    ]
+  }
+]

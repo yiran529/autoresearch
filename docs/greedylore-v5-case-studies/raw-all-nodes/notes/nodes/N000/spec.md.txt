@@ -1,0 +1,13 @@
+node_id: N000
+node_type: seed
+parent_node: null
+parent_commit: null
+base_commit: 0880b44815a3e4574ea387f4fdcb7b7b8c842f26
+hypothesis: Provided GreedyLoRE r32/EF14 baseline.
+selection_rationale: Use the provided implementation as the fixed Root.
+delta: None; Root records the provided implementation.
+risk: The baseline may not satisfy every quality or efficiency target.
+falsification_criteria: Formal Root evaluation defines the baseline evidence.
+analysis_refs:
+  parent_research: null
+  parent_engineering: null

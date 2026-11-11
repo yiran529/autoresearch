@@ -1,0 +1,49 @@
+N024 support-budget derivation, recorded before managed compressed observations
+Parent: N021 Research44418c701d22a8c33e25476e88de7a5d7f1da95d.
+Candidate: a8c72f04ac1e59d1a450123a99a46afef7997eb5.
+
+For each16 inputs, parent selects2 positions from each half of8. Its feasible
+unordered family has C(8,2)^2=784 supports. Candidate allows any C(16,4)=1820.
+The parent family is a subset of candidate's. Both use32 values per128 inputs,
+the same included maximum and therefore same FP32 block max/7 scale.
+
+Coordinate ordering removes coefficient permutations from support transmission:
+r=C(p0,1)+C(p1,2)+C(p2,3)+C(p3,4) is a colexicographic rank0..1819.
+Eleven bits suffice (2^10<1820<2^11), whereas two parent ordered pairs cost12.
+Eight ranks occupy88bits=11bytes. One zero pad keeps scale aligned at offset28:
+11support+1pad+16values+4scale=32bytes, unchanged from parent. This is per-worker
+AllGather input, not an assertion about total NCCL wire traffic or optimizer
+collectives. Both store4bytes/input residual. No new persistent tensor or collective.
+
+In ideal real arithmetic with fixed s and nearest quantization, saving relative
+to dropping coordinate x is x^2-(x-Qs(x))^2=2*x*Qs(x)-Qs(x)^2. For x>=0, within
+one quantization cell this is nondecreasing; at nearest-cell boundaries it is
+continuous. Sign symmetry gives nondecreasing saving in |x|. Parent and candidate
+share s, candidate contains its support family, so local ideal omission and
+composed squared error cannot increase. This is NOT a native FP32 theorem:
+subnormal scale/ratio rounding can violate ideal properties (N019 Analysis).
+Nor is worker-local ordering a guarantee on global cancellation, optimizer
+increments, after-update loss or completed quality.
+
+Locked planned mechanism probes: validation documents260000+rank*512,32 perrank,
+sequence256, fixed candidate checkpoint; no optimizer updates or formal data
+stream advancement. Compare both actual fused CUDA encoders on identical g/e;
+local omission/quantization/composed SSE, exact scale bytes and packet length;
+actual rank-ordered native aggregate vs dense FP64 diagnostic target, support
+union/intersection histograms. Onset e=0 and endpoint authentic candidate e;
+not independently evolving parent histories, no causal completed-quality claim.
+Conditional prediction >=5percent local composed SSE reduction; below2percent
+weakens practical omission claim. Report native dominance exceptions.
+
+Closest checked primary sources:
+https://arxiv.org/abs/1906.02367 (Qsparse-local-SGD: established sparsity+
+quantization+error compensation; not originality of composition here).
+https://proceedings.neurips.cc/paper/2021/hash/447b0408b80078338810051bb38b177f-Abstract.html
+(total-error objective cautions against treating fixed-step TopK optimality as
+whole-trajectory optimality). Enumerative coding/combinadic is established;
+new tested mechanism is metadata-budget co-design for this pooled quota family,
+not a new primitive or imported optimizer convergence theorem.
+
+Runtime requirement: selected Parent inherits committed2028831 checkpoint JSON
+normalization and Git-less timing identity. Reverse-patch check succeeded.
+These receive no algorithmic credit; seeds/recipes/optimizer unchanged.

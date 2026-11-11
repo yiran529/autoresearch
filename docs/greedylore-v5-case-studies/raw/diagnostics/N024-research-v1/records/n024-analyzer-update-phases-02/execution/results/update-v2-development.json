@@ -1,0 +1,167 @@
+{
+  "status": "completed",
+  "sha": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "checkpoint_step": 4000,
+  "optimizer": "muon",
+  "world_size": 4,
+  "learning_rates": [
+    0.009728616793536588,
+    0.0009728616793536587,
+    0.0009728616793536587
+  ],
+  "samples": [
+    {
+      "sample": 0,
+      "document_start": 310000,
+      "per_rank_update_examples": 16,
+      "per_rank_probe_examples": 16,
+      "baseline_probe_loss": 3.537302877317034,
+      "branches": {
+        "parent": {
+          "probe_loss": 3.539616478407638,
+          "probe_loss_change": 0.0023136010906039672,
+          "local_composed_sse": 0.9791628075039016,
+          "incoming_ef_energy": 0.16221190151088022,
+          "raw_grad_energy": 3.7572944430156774,
+          "global_native_sse": 0.062422386907189945,
+          "global_target_energy": 0.2565454412013242,
+          "preclip_norm": 0.4453125,
+          "clipping_active": false
+        },
+        "candidate": {
+          "probe_loss": 3.5397484188988093,
+          "probe_loss_change": 0.0024455415817752346,
+          "local_composed_sse": 0.8772000944694761,
+          "incoming_ef_energy": 0.16221190151088022,
+          "raw_grad_energy": 3.7572944430156774,
+          "global_native_sse": 0.055741187030591624,
+          "global_target_energy": 0.2565454412013242,
+          "preclip_norm": 0.453125,
+          "clipping_active": false
+        },
+        "full_h": {
+          "probe_loss": 3.539049547828779,
+          "probe_loss_change": 0.001746670511745041,
+          "local_composed_sse": 0.0,
+          "incoming_ef_energy": 0.16221190151088022,
+          "raw_grad_energy": 3.7572944430156774,
+          "global_native_sse": 7.074457920969054e-07,
+          "global_target_energy": 0.2565454412013242,
+          "preclip_norm": 0.5078125,
+          "clipping_active": false
+        },
+        "parent_repeat": {
+          "probe_loss": 3.539616478407638,
+          "probe_loss_change": 0.0023136010906039672,
+          "local_composed_sse": 0.9791628075039016,
+          "incoming_ef_energy": 0.16221190151088022,
+          "raw_grad_energy": 3.7572944430156774,
+          "global_native_sse": 0.062422386907189945,
+          "global_target_energy": 0.2565454412013242,
+          "preclip_norm": 0.4453125,
+          "clipping_active": false
+        }
+      },
+      "update_comparisons": {
+        "parent_to_candidate": {
+          "cosine": 0.7479630951839259,
+          "norm_ratio": 1.0022121537466095,
+          "relative_difference": 0.7107698586904859,
+          "changed_parameter_fraction": 0.3350076998654201
+        },
+        "parent_to_full_h": {
+          "cosine": 0.5692052353062662,
+          "norm_ratio": 1.0296017571313225,
+          "relative_difference": 0.9423217907957685,
+          "changed_parameter_fraction": 0.4572139969027541
+        },
+        "parent_to_parent_repeat": {
+          "cosine": 1.0,
+          "norm_ratio": 1.0,
+          "relative_difference": 0.0,
+          "changed_parameter_fraction": 0.0
+        }
+      },
+      "candidate_minus_parent_probe_loss": 0.00013194049117126738,
+      "local_sse_reduction": 0.10413254287542906,
+      "global_sse_reduction": 0.1070321115168501
+    },
+    {
+      "sample": 1,
+      "document_start": 330000,
+      "per_rank_update_examples": 16,
+      "per_rank_probe_examples": 16,
+      "baseline_probe_loss": 3.3962959492876177,
+      "branches": {
+        "parent": {
+          "probe_loss": 3.398562903597786,
+          "probe_loss_change": 0.002266954310168323,
+          "local_composed_sse": 0.9337301131465058,
+          "incoming_ef_energy": 0.16221190151088022,
+          "raw_grad_energy": 3.5678307893956758,
+          "global_native_sse": 0.058810951408959394,
+          "global_target_energy": 0.24169396624382988,
+          "preclip_norm": 0.43359375,
+          "clipping_active": false
+        },
+        "candidate": {
+          "probe_loss": 3.3980547227347273,
+          "probe_loss_change": 0.0017587734471096184,
+          "local_composed_sse": 0.8369609840983405,
+          "incoming_ef_energy": 0.16221190151088022,
+          "raw_grad_energy": 3.5678307893956758,
+          "global_native_sse": 0.052653985817351354,
+          "global_target_energy": 0.24169396624382988,
+          "preclip_norm": 0.44140625,
+          "clipping_active": false
+        },
+        "full_h": {
+          "probe_loss": 3.398005474195367,
+          "probe_loss_change": 0.001709524907749227,
+          "local_composed_sse": 0.0,
+          "incoming_ef_energy": 0.16221190151088022,
+          "raw_grad_energy": 3.5678307893956758,
+          "global_native_sse": 6.63427830870122e-07,
+          "global_target_energy": 0.24169396624382988,
+          "preclip_norm": 0.4921875,
+          "clipping_active": false
+        },
+        "parent_repeat": {
+          "probe_loss": 3.398562903597786,
+          "probe_loss_change": 0.002266954310168323,
+          "local_composed_sse": 0.9337301131465058,
+          "incoming_ef_energy": 0.16221190151088022,
+          "raw_grad_energy": 3.5678307893956758,
+          "global_native_sse": 0.058810951408959394,
+          "global_target_energy": 0.24169396624382988,
+          "preclip_norm": 0.43359375,
+          "clipping_active": false
+        }
+      },
+      "update_comparisons": {
+        "parent_to_candidate": {
+          "cosine": 0.7472820002883488,
+          "norm_ratio": 1.0020579102124982,
+          "relative_difference": 0.7116743471017648,
+          "changed_parameter_fraction": 0.3345679067581046
+        },
+        "parent_to_full_h": {
+          "cosine": 0.5680417649591981,
+          "norm_ratio": 1.0262073466617663,
+          "relative_difference": 0.9419364381522222,
+          "changed_parameter_fraction": 0.45545898535370166
+        },
+        "parent_to_parent_repeat": {
+          "cosine": 1.0,
+          "norm_ratio": 1.0,
+          "relative_difference": 0.0,
+          "changed_parameter_fraction": 0.0
+        }
+      },
+      "candidate_minus_parent_probe_loss": -0.0005081808630587048,
+      "local_sse_reduction": 0.10363715134137674,
+      "global_sse_reduction": 0.10469080067747505
+    }
+  ],
+  "scope": "Constructed isolated updates on two predeclared C4 validation slices, not original-stream continuation. Same checkpoint model/optimizer/EF/bucket layout and RNG per arm; all actual optimizer states restored, scheduler held at saved rates for one step. Same-H two-of-eight archived native codec versus four-of-sixteen native codec. Full-H FP64 mean is a diagnostic intervention, not quality bound or cheap method. Model/optimizer differ together across endpoints. Probe documents separate from update documents; formal validation overlap unverified. Probe loss recomputed with FP32 cross entropy from native BF16 logits and pooled valid-token weighting; training backward still uses original model loss. Parent repeated exactly to check branch resets. No alternative EF/optimizer histories evolve."
+}

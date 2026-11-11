@@ -1,0 +1,66 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "5988226300ea7806f25383753fcf4a18eefcb40b486d421cb9851cfe415b105e",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N030/research.json",
+    "code/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/comm_hooks/sparse_q4_hook.py",
+    "code/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/method_policy.py",
+    "diagnostics/N030-research-N030/attachments/n030-onset-reflection/onset-summary.json",
+    "diagnostics/N030-research-N030/attachments/n030-development-reflection/endpoint-summary.json",
+    "eval_logs/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/n030-complete1/quality-result.json",
+    "eval_logs/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/final-d717907e008536f19f0ec93f6d2ece63/final-result.json",
+    "eval_logs/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/final-e85f508fd920ff53f1a81eed4d55e348/final-result.json",
+    "eval_logs/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/final-6f4b056020ca98841a543a55e13c0b75/timing-result.json",
+    "eval_logs/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/final-6f4b056020ca98841a543a55e13c0b75/timing/evaluation_context.json",
+    "notes/nodes/N024/research_analysis_v1.md",
+    "diagnostics/N030-research-v1/records/35f9caca146742e090387faf86765e4a/record.json",
+    "diagnostics/N030-research-v1/records/35f9caca146742e090387faf86765e4a/results/update-onset.json",
+    "diagnostics/N030-research-v1/records/6510c9e3836e47c8a3e2b1e727d0125a/record.json",
+    "diagnostics/N030-research-v1/records/6510c9e3836e47c8a3e2b1e727d0125a/results/update-development.json",
+    "diagnostics/N030-research-v1/records/4a089e16c3484127ba46952520c46af9/record.json",
+    "diagnostics/N030-research-v1/records/4a089e16c3484127ba46952520c46af9/results/update-transfer.json",
+    "diagnostics/N030-research-v1/records/c29e3ea5f0cb471ca2bac5940d46f2e3/record.json",
+    "diagnostics/N030-research-v1/records/c29e3ea5f0cb471ca2bac5940d46f2e3/results/synthetic-audit.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "Branch the two existing layout rules from the shared step-1000 checkpoint for a short prespecified continuation on the exact subsequent training stream and formal batch size. Restore matching model, optimizer, scheduler, RNG and bucket layout; retain each branch's own EF and optimizer history. Compare early and terminal losses on locked separate probes, alongside EF divergence, with an identical-rule repeat control. Sources: code/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/diagnostic_checkpoint.py; evidence/eval_logs/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3/n030-prefix1/checkpoints/llama130m_muon/step-00001000/manifest.json.",
+      "id": "Q1",
+      "importance": "The modest fidelity gain coexists with mixed immediate-loss effects and small historical endpoint differences. A sustained advantage would establish learning relevance for the extra partition selection; disappearance or reversal would favor a conditional redistribution explanation. Sources: evidence/notes/nodes/N030/research.json; diagnostics/N030-research-v1/records/35f9caca146742e090387faf86765e4a/results/update-onset.json; diagnostics/N030-research-v1/records/4a089e16c3484127ba46952520c46af9/results/update-transfer.json.",
+      "question": "Does guarded partition choice produce a sustained quality advantage over fixed contiguous quotas when their EF and optimizer histories evolve independently? Sources: evidence/notes/nodes/N030/research.json; diagnostics/N030-research-v1/records/6510c9e3836e47c8a3e2b1e727d0125a/results/update-development.json; diagnostics/N030-research-v1/records/4a089e16c3484127ba46952520c46af9/results/update-transfer.json."
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N030 extends equal-byte quota-family refinement to a guarded choice of coordinate partitions, establishing approximately 3% conditional fidelity gains while retaining the registered quality/cost envelope. This supports another feasible representation tradeoff, without establishing parent-superior learning or resolving N024's independent-history quota question. Sources: evidence/spec.md; evidence/notes/nodes/N030/research.json; evidence/diagnostics/N030-research-N030/attachments/n030-development-reflection/endpoint-summary.json; evidence/notes/nodes/N024/research_analysis_v1.md.",
+    "Independent formal-batch-sized updates narrow the learning explanation: geometry improves in all six comparisons, but immediate probe loss favors the guarded rule only three times. Development favors it twice; transfer favors contiguous layout twice. Exact repeats and inactive clipping preserve this conditional distinction without attributing it specifically to optimizer choice. Sources: diagnostics/N030-research-v1/records/35f9caca146742e090387faf86765e4a/results/update-onset.json; diagnostics/N030-research-v1/records/6510c9e3836e47c8a3e2b1e727d0125a/results/update-development.json; diagnostics/N030-research-v1/records/4a089e16c3484127ba46952520c46af9/results/update-transfer.json.",
+    "Independent synthetic reproduction supplies missing raw support for the IID-control explanation and demonstrates its aggregation boundary: ordinary random quota imbalance produces gains, while approximately one third of individual aggregate packets worsen despite local guarding. Specialized gradient clustering and packetwise global dominance are therefore unnecessary explanations for the observed total gains. Source: diagnostics/N030-research-v1/records/c29e3ea5f0cb471ca2bac5940d46f2e3/results/synthetic-audit.json."
+  ],
+  "node_id": "N030",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can a one-bit choice between contiguous and interleaved quota partitions reduce sparse omission at the same packet size, while retaining quality and practical complete-step efficiency?",
+  "research_sha": "b776e2291e6fe89a93bffdeab2a74b72f05fd4e3",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "9d201b967737b977c05db922d4a09a6e700788e437c81b9310d9692896919228",
+      "path": "nodes/N030/engineering_analysis_v1.md",
+      "record_path": "nodes/N030/engineering_analysis_v1.json",
+      "sha256": "de85f6417a2dd83c860ac0971414f4a66d4a0e79f574feaa85ac8b5c766ff1a4"
+    },
+    "research_analysis": {
+      "document_sha256": "31ca28356dd387a0f77a8e80a0b68cf4acb4eb484cdde6f9972fb8dc7735d92d",
+      "path": "nodes/N030/research_analysis_v1.md",
+      "record_path": "nodes/N030/research_analysis_v1.json",
+      "sha256": "8634baed6304d8bd2f02c51df67cc9e9354e600ef971e47f1656d77b2c626da5"
+    },
+    "spec": {
+      "path": "nodes/N030/spec.md",
+      "sha256": "1dff3c24eac2131c81e0f5b96a9293c08893f3d94cbaed8130414cfc44dcdf9d"
+    }
+  },
+  "version": 1
+}

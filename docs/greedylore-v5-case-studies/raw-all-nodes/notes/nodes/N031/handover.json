@@ -1,0 +1,66 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "dd0e97a8560aa9aa2f8b0d68ccfd4b8437394c97ed78942326bdf308f96b3d6a",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N031/research.json",
+    "code/9c4bc15ded28a85afd3799708f287f0596204b0c/comm_hooks/sparse_q4_hook.py",
+    "code/9c4bc15ded28a85afd3799708f287f0596204b0c/method_policy.py",
+    "diagnostics/N031-research-N031/attachments/n031-support-budget-clarified/support-budget-clarified.txt",
+    "diagnostics/N031-research-N031/attachments/n031-recovery-onset-reflection/recovery-onset-summary.json",
+    "diagnostics/N031-research-N031/attachments/n031-recovery-development-reflection/recovery-endpoint-summary.json",
+    "diagnostics/N031-research-N031/attachments/n031-recovery-stage-reflection/recovery-alignment-onset-summary.json",
+    "diagnostics/N031-research-N031/attachments/n031-recovery-development-reflection/recovery-alignment-endpoint-summary.json",
+    "eval_logs/9c4bc15ded28a85afd3799708f287f0596204b0c/n031-recovery-native/records/n031-recovery-native/stdout.log",
+    "eval_logs/9c4bc15ded28a85afd3799708f287f0596204b0c/n031-recovery-complete/quality-result.json",
+    "eval_logs/9c4bc15ded28a85afd3799708f287f0596204b0c/final-06f6c98acf2a28408a382d58a12b165b/quality-result.json",
+    "eval_logs/9c4bc15ded28a85afd3799708f287f0596204b0c/final-16a18072d200a8b074e0c6f025dd4b76/quality-result.json",
+    "eval_logs/9c4bc15ded28a85afd3799708f287f0596204b0c/final-8fb7839d5e09f89f30c7c252a6ca4e99/timing-result.json",
+    "notes/nodes/N024/research_analysis_v1.md",
+    "diagnostics/N031-research-v2/records/n031-analyzer-updates-01/record.json",
+    "diagnostics/N031-research-v2/records/n031-analyzer-updates-02/record.json",
+    "diagnostics/N031-research-v2/records/n031-analyzer-updates-02/results/n031-update-onset-0.json",
+    "diagnostics/N031-research-v2/records/n031-analyzer-updates-02/results/n031-update-development-0.json",
+    "diagnostics/N031-research-v2/records/n031-analyzer-updates-02/results/n031-update-transfer-0.json",
+    "diagnostics/N031-research-v2/records/n031-analyzer-boundary-03/results/n031-boundary.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "Branch the two existing rules from the shared step-1000 checkpoint for a short, prespecified continuation on the exact subsequent stream at the formal batch size. Restore model, optimizer, scheduler, RNG and bucket layout; retain separate EF histories. Compare early and later loss on locked disjoint probes using a sufficiently resolved objective, with an identical-rule repeat control. Sources: code/9c4bc15ded28a85afd3799708f287f0596204b0c/diagnostic_checkpoint.py; evidence/eval_logs/9c4bc15ded28a85afd3799708f287f0596204b0c/n031-recovery-prefix/checkpoints/llama130m_muon/step-00001000/manifest.json.",
+      "id": "Q1",
+      "importance": "Representation and numerical feasibility are established, but historical quality differences are small and immediate controlled effects are mixed. A persistent advantage would support quota relaxation as a learning-relevant principle; disappearance or reversal would confine demonstrated value to conditional fidelity and feasibility. Sources: evidence/notes/nodes/N031/research.json; diagnostics/N031-research-v2/records/n031-analyzer-updates-02/results/n031-update-onset-0.json; diagnostics/N031-research-v2/records/n031-analyzer-updates-02/results/n031-update-transfer-0.json.",
+      "question": "Does eight-of-thirty-two pooling produce a sustained quality advantage over four-of-sixteen when EF and optimizer histories evolve independently?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "solved",
+  "new_information": [
+    "N031 extends quota pooling to the remaining support-byte boundary: unchanged packets meet the registered omission-gain predictions with feasible arithmetic decoding and completed numerical quality gates. This adds a bounded representation tradeoff without establishing parent-frontier superiority. Sources: evidence/spec.md; evidence/diagnostics/N031-research-N031/attachments/n031-recovery-onset-reflection/recovery-onset-summary.json; evidence/diagnostics/N031-research-N031/attachments/n031-recovery-development-reflection/recovery-endpoint-summary.json; evidence/eval_logs/9c4bc15ded28a85afd3799708f287f0596204b0c/final-8fb7839d5e09f89f30c7c252a6ca4e99/timing-result.json.",
+    "Independent interventions narrow the learning explanation: consistent fidelity gains cause substantial stored-update changes, yet immediate loss ordering reverses across predefined probes with clipping inactive. An exact construction separately establishes that local dominance cannot certify aggregate dominance. The inherited question about independently evolving learning histories remains open. Sources: diagnostics/N031-research-v2/records/n031-analyzer-updates-02/results/n031-update-onset-0.json; diagnostics/N031-research-v2/records/n031-analyzer-updates-02/results/n031-update-development-0.json; diagnostics/N031-research-v2/records/n031-analyzer-updates-02/results/n031-update-transfer-0.json; diagnostics/N031-research-v2/records/n031-analyzer-boundary-03/results/n031-boundary.json."
+  ],
+  "node_id": "N031",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can spending the last support-padding byte on exact eight-of-thirty-two quota pooling reduce omission at equal wire size without making combinatorial decoding impractical?",
+  "research_sha": "9c4bc15ded28a85afd3799708f287f0596204b0c",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "9c5f13108b020fec8e855a433e79050f0453339b145b40e5f189fba087a946fd",
+      "path": "nodes/N031/engineering_analysis_v1.md",
+      "record_path": "nodes/N031/engineering_analysis_v1.json",
+      "sha256": "d2cfff7238c79bf253abe0cc01908a4526856640713d6356c56304c4839389b2"
+    },
+    "research_analysis": {
+      "document_sha256": "9ec732d8dfed5b6aade6c5bdbd8402f4f7ac4fd2e3d21d9f60ff5d982a62fda2",
+      "path": "nodes/N031/research_analysis_v2.md",
+      "record_path": "nodes/N031/research_analysis_v2.json",
+      "sha256": "424cca0df614fe2bda98231d0f61b60952f59faf13c9b78b8f34435a9b1c41f5"
+    },
+    "spec": {
+      "path": "nodes/N031/spec.md",
+      "sha256": "26971c96ca5223c0a4731807eae63b2ff16be12a40b1f1e8f8e06d8d6b1c90f4"
+    }
+  },
+  "version": 1
+}

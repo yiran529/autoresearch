@@ -1,0 +1,57 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n022_analyzer_probe.py",
+    "--output",
+    "results/n022_analyzer_probe.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/workspace",
+  "diagnostic_id": "N022-research-v1/7971ef17fa1548c9977d070cc74a7340",
+  "evidence_hash": "1a319934dc1c23ace33cc66b283da61bf981989b5644efd4730b3a5c26a496fe",
+  "exit_code": 1,
+  "finished_at": 1793337929.6480057,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N022",
+  "queue_seconds": 308.62730543501675,
+  "reason": "============================================================",
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/records/7971ef17fa1548c9977d070cc74a7340/record.json",
+  "record_ref": "diagnostics/N022-research-v1/records/7971ef17fa1548c9977d070cc74a7340/record.json",
+  "request_id": "7971ef17fa1548c9977d070cc74a7340",
+  "requested_at": 1793337608.8946774,
+  "research_sha": "efa276e33a9488a7215391dac5be600c2c3a2379",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/records/7971ef17fa1548c9977d070cc74a7340/results",
+  "runtime_seconds": 11.784247322008014,
+  "started": true,
+  "started_at": 1793337917.8622587,
+  "status": "failed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/records/7971ef17fa1548c9977d070cc74a7340/stderr.log",
+  "stderr_tail": "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank1]:   File \"/workspace/code/efa276e33a9488a7215391dac5be600c2c3a2379/diagnostic_checkpoint.py\", line 252, in load_checkpoint\n[rank1]:     raise ValueError('checkpoint code/config mismatch fields: ' + detail)\n[rank1]: ValueError: checkpoint code/config mismatch fields: model.attn_implementation\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\n[rank0]: Traceback (most recent call last):\n[rank0]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/workspace/experiments/n022_analyzer_probe.py\", line 182, in <module>\n[rank0]:     if __name__=='__main__':main()\n[rank0]:                             ^^^^^^\n[rank0]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/workspace/experiments/n022_analyzer_probe.py\", line 141, in main\n[rank0]:     loaded=load_checkpoint(root,model,opt,hook_state=hook,expected_config=cfg,restore_rng=True)\n[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]:   File \"/workspace/code/efa276e33a9488a7215391dac5be600c2c3a2379/diagnostic_checkpoint.py\", line 252, in load_checkpoint\n[rank0]:     raise ValueError('checkpoint code/config mismatch fields: ' + detail)\n[rank0]: ValueError: checkpoint code/config mismatch fields: model.attn_implementation\nW1030 05:25:28.095000 23115453310784 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 67 closing signal SIGTERM\nW1030 05:25:28.095000 23115453310784 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 68 closing signal SIGTERM\nW1030 05:25:28.096000 23115453310784 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 70 closing signal SIGTERM\nE1030 05:25:28.424000 23115453310784 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 2 (pid: 69) of binary: /home/wyr/greedy_lore/.venv/bin/python\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 905, in <module>\n    main()\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 348, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 901, in main\n    run(args)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 892, in run\n    elastic_launch(\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 133, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 264, in launch_agent\n    raise ChildFailedError(\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\nexperiments/n022_analyzer_probe.py FAILED\n------------------------------------------------------------\nFailures:\n  <NO_OTHER_FAILURES>\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-10-30_05:25:28\n  host      : wqd10nba10g5\n  rank      : 2 (local_rank: 2)\n  exitcode  : 1 (pid: 69)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/diagnostics/N022-research-v1/records/7971ef17fa1548c9977d070cc74a7340/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

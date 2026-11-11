@@ -1,0 +1,1 @@
+{"rank": 2, "bitwise_decoder_cases": 1120, "packet_sources": "first1/2/3/4 packets from four-rank AllGather", "output_offsets": [0, 1]}

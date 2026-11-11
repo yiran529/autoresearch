@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "queue_seconds": 0.012049935758113861,
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/runs/n022-subnormal-probe/records/n022-subnormal-probe/results",
+  "runtime_seconds": 5.281027092132717,
+  "started": true,
+  "started_at": 1793324878.6184924,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/runs/n022-subnormal-probe/records/n022-subnormal-probe/stderr.log",
+  "stderr_tail": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/runs/n022-subnormal-probe/workspace/experiments/probe.py:25: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  actual_e=e.cuda();original=encode_cuda(g.cuda(),actual_e,p.cuda())\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/runs/n022-subnormal-probe/records/n022-subnormal-probe/stdout.log",
+  "stdout_tail": "modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 4, \"scale\": 1.0, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [1], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 5, \"scale\": 7.174648137343064e-43, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [0], \"original_modes\": [0], \"fixed_modes\": [0]}, {\"dtype\": \"torch.bfloat16\", \"n\": 5, \"scale\": 1e-20, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [1], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 5, \"scale\": 1.0, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [1], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 127, \"scale\": 7.174648137343064e-43, \"original_packet_equal\": false, \"fixed_packet_equal\": true, \"original_ef_equal\": false, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [0], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 127, \"scale\": 1e-20, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [1], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 127, \"scale\": 1.0, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [1], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 128, \"scale\": 7.174648137343064e-43, \"original_packet_equal\": false, \"fixed_packet_equal\": true, \"original_ef_equal\": false, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [0], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 128, \"scale\": 1e-20, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [1], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 128, \"scale\": 1.0, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1], \"original_modes\": [1], \"fixed_modes\": [1]}, {\"dtype\": \"torch.bfloat16\", \"n\": 129, \"scale\": 7.174648137343064e-43, \"original_packet_equal\": false, \"fixed_packet_equal\": true, \"original_ef_equal\": false, \"fixed_ef_equal\": true, \"expected_modes\": [1, 0], \"original_modes\": [0, 0], \"fixed_modes\": [1, 0]}, {\"dtype\": \"torch.bfloat16\", \"n\": 129, \"scale\": 1e-20, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1, 0], \"original_modes\": [1, 0], \"fixed_modes\": [1, 0]}, {\"dtype\": \"torch.bfloat16\", \"n\": 129, \"scale\": 1.0, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1, 0], \"original_modes\": [1, 0], \"fixed_modes\": [1, 0]}, {\"dtype\": \"torch.bfloat16\", \"n\": 513, \"scale\": 7.174648137343064e-43, \"original_packet_equal\": false, \"fixed_packet_equal\": true, \"original_ef_equal\": false, \"fixed_ef_equal\": true, \"expected_modes\": [1, 1, 1, 1, 0], \"original_modes\": [0, 0, 0, 0, 0], \"fixed_modes\": [1, 1, 1, 1, 0]}, {\"dtype\": \"torch.bfloat16\", \"n\": 513, \"scale\": 1e-20, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1, 1, 1, 1, 0], \"original_modes\": [1, 1, 1, 1, 0], \"fixed_modes\": [1, 1, 1, 1, 0]}, {\"dtype\": \"torch.bfloat16\", \"n\": 513, \"scale\": 1.0, \"original_packet_equal\": true, \"fixed_packet_equal\": true, \"original_ef_equal\": true, \"fixed_ef_equal\": true, \"expected_modes\": [1, 1, 1, 1, 0], \"original_modes\": [1, 1, 1, 1, 0], \"fixed_modes\": [1, 1, 1, 1, 0]}], \"scope\": \"Single GPU synthetic diagnostic-only kernel intervention, no candidate/optimizer/checkpoint writes. Does not validate all native inputs or new-candidate formal training.\"}\n"
+}

@@ -1,0 +1,20 @@
+# Evaluation N018
+
+Selected Research SHA: `d2e2e8681b0d253772f3f11a6d16c434c2e40602`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | d2e2e8681b0d253772f3f11a6d16c434c2e40602 | research:N018 | regressed | 0.0 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | — | [attempts/d2e2e8681b0d253772f3f11a6d16c434c2e40602.json](../../../attempts/d2e2e8681b0d253772f3f11a6d16c434c2e40602.json) |
+
+Hardware comparison warnings (cross_topology / 跨拓扑比较):
+
+- `d2e2e8681b0d253772f3f11a6d16c434c2e40602`: topology_fingerprint differs from the baseline.
+- `d2e2e8681b0d253772f3f11a6d16c434c2e40602`: numa_nodes differ from the baseline.
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| d2e2e8681b0d253772f3f11a6d16c434c2e40602 | — | — | — | — | measured | fixed_root_reference_unavailable |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

@@ -1,0 +1,58 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n021_update_probe.py",
+    "--checkpoint",
+    "/workspace/checkpoints/6d5f99b8e50b977485d51a01",
+    "--output",
+    "results/development-update.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-research-v1/workspace",
+  "diagnostic_id": "N021-research-v1/n021-analyzer-update-03",
+  "evidence_hash": "2a053588268f97fdbcc09e2709e667bd8a50c4876f1ebe28349e41a172aedcd7",
+  "exit_code": 0,
+  "finished_at": 1793336063.850329,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N021",
+  "queue_seconds": 13.003913084976375,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-research-v1/records/n021-analyzer-update-03/record.json",
+  "record_ref": "diagnostics/N021-research-v1/records/n021-analyzer-update-03/record.json",
+  "request_id": "n021-analyzer-update-03",
+  "requested_at": 1793335963.7001488,
+  "research_sha": "44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-research-v1/records/n021-analyzer-update-03/results",
+  "runtime_seconds": 86.81172880390659,
+  "started": true,
+  "started_at": 1793335977.03645,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-research-v1/records/n021-analyzer-update-03/stderr.log",
+  "stderr_tail": "the CUDA stream protocol.\n  else:decode_cuda(recv,mean,dist.get_world_size())\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-research-v1/workspace/experiments/n021_update_probe.py:91: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  else:decode_cuda(recv,mean,dist.get_world_size())\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-research-v1/workspace/experiments/n021_update_probe.py:91: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  else:decode_cuda(recv,mean,dist.get_world_size())\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.\n  return fn(*args, **kwargs)\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.\n  return fn(*args, **kwargs)\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.\n  return fn(*args, **kwargs)\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.\n  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.\n  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/_dynamo/eval_frame.py:600: UserWarning: torch.utils.checkpoint: the use_reentrant parameter should be passed explicitly. In version 2.4 we will raise an exception if use_reentrant is not passed. use_reentrant=False is recommended, but if you need to preserve the current default behavior, you can pass use_reentrant=True. Refer to docs for more details on the differences between the two variants.\n  return fn(*args, **kwargs)\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.\n  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]\n/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/utils/checkpoint.py:295: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.\n  with torch.enable_grad(), device_autocast_ctx, torch.cpu.amp.autocast(**ctx.cpu_autocast_kwargs):  # type: ignore[attr-defined]\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-research-v1/records/n021-analyzer-update-03/stdout.log",
+  "stdout_tail": "{\"input\": \"saved_halves\", \"update_local_batch\": 64, \"probe_local_batch\": 64, \"before_loss\": 3.4536440624547056, \"geometry\": {\"parent\": {\"local_h2\": 1.1600669579491387, \"local_residual2\": 0.40083533700944496, \"global_h2\": 0.07840093014196141, \"global_error2\": 0.025926180876696035, \"raw_mean_error2\": 0.022003471066466527}, \"candidate\": {\"local_h2\": 1.1600669579491387, \"local_residual2\": 0.35371471614693517, \"global_h2\": 0.07840093014196141, \"global_error2\": 0.02277877212413949, \"raw_mean_error2\": 0.020362032678432843}}, \"arms\": {\"parent\": {\"probe_loss\": 3.412075253345734, \"preclip_norm\": 0.2294921875, \"increment2\": 11.051382570875871}, \"candidate\": {\"probe_loss\": 3.411987623162564, \"preclip_norm\": 0.236328125, \"increment2\": 11.091631762102223}, \"candidate_repeat\": {\"probe_loss\": 3.411987623162564, \"preclip_norm\": 0.236328125, \"increment2\": 11.091631762102223}, \"full_H\": {\"probe_loss\": 3.398216044235856, \"preclip_norm\": 0.279296875, \"increment2\": 11.544329271492314}}, \"comparison\": {\"candidate_minus_parent_loss\": -8.763018316981785e-05, \"repeat_minus_candidate_loss\": 0.0, \"candidate_parent_increment_difference2\": 5.646899319809921, \"repeat_candidate_increment_difference2\": 0.0, \"candidate_fullH_increment_difference2\": 8.522006258781207, \"parent_fullH_increment_difference2\": 8.910744505091207, \"candidate_parent_gradient_relative_l2\": 0.4351828453619257, \"candidate_parent_increment_relative_l2\": 0.7148200337240348}, \"bucket_count\": 8, \"residual_buckets\": 8}\n{\"input\": \"predefined_validation_260000_update_270000_probe_rankstride512_batch16\", \"update_local_batch\": 16, \"probe_local_batch\": 16, \"before_loss\": 3.5328745862959616, \"geometry\": {\"parent\": {\"local_h2\": 3.53934306547263, \"local_residual2\": 1.0261572017365403, \"global_h2\": 0.23175257297568755, \"global_error2\": 0.06557865621491062, \"raw_mean_error2\": 0.06717893541577225}, \"candidate\": {\"local_h2\": 3.53934306547263, \"local_residual2\": 0.8747843905909751, \"global_h2\": 0.23175257297568755, \"global_error2\": 0.05579649734405956, \"raw_mean_error2\": 0.058450606521583945}}, \"arms\": {\"parent\": {\"probe_loss\": 3.5348028138626453, \"preclip_norm\": 0.412109375, \"increment2\": 11.352841146144415}, \"candidate\": {\"probe_loss\": 3.5345297860769564, \"preclip_norm\": 0.423828125, \"increment2\": 11.431947766231215}, \"candidate_repeat\": {\"probe_loss\": 3.5345297860769564, \"preclip_norm\": 0.423828125, \"increment2\": 11.431947766231215}, \"full_H\": {\"probe_loss\": 3.533860470947419, \"preclip_norm\": 0.482421875, \"increment2\": 12.061455880743594}}, \"comparison\": {\"candidate_minus_parent_loss\": -0.00027302778568882857, \"repeat_minus_candidate_loss\": 0.0, \"candidate_parent_increment_difference2\": 6.663398938638421, \"repeat_candidate_increment_difference2\": 0.0, \"candidate_fullH_increment_difference2\": 10.068568853558222, \"parent_fullH_increment_difference2\": 10.547684892351743, \"candidate_parent_gradient_relative_l2\": 0.4003512140127559, \"candidate_parent_increment_relative_l2\": 0.7661179310042691}, \"bucket_count\": 8, \"residual_buckets\": 8}\n",
+  "timeout": 600.0
+}

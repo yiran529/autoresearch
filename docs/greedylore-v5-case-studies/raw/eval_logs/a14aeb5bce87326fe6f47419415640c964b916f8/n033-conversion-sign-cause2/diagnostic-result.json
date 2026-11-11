@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "queue_seconds": 0.01334077212959528,
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-conversion-sign-cause2/records/n033-conversion-sign-cause2/results",
+  "runtime_seconds": 11.87028572941199,
+  "started": true,
+  "started_at": 1793411871.4048116,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-conversion-sign-cause2/records/n033-conversion-sign-cause2/stderr.log",
+  "stderr_tail": "IPv4 rendezvous: 127.0.0.1:39267. If the port is taken, retry with a new managed diagnostic request or a host-managed --port.\nWARNING:__main__:\n*****************************************\nSetting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \n*****************************************\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-conversion-sign-cause2/workspace/experiments/subnormal_cause.py:20: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  residual=e.cuda();packet=module.encode_cuda(g.cuda(),residual);torch.cuda.synchronize()\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-conversion-sign-cause2/workspace/experiments/subnormal_cause.py:20: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  residual=e.cuda();packet=module.encode_cuda(g.cuda(),residual);torch.cuda.synchronize()\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-conversion-sign-cause2/workspace/experiments/subnormal_cause.py:20: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  residual=e.cuda();packet=module.encode_cuda(g.cuda(),residual);torch.cuda.synchronize()\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-conversion-sign-cause2/workspace/experiments/subnormal_cause.py:20: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  residual=e.cuda();packet=module.encode_cuda(g.cuda(),residual);torch.cuda.synchronize()\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/runs/n033-conversion-sign-cause2/records/n033-conversion-sign-cause2/stdout.log",
+  "stdout_tail": ""
+}

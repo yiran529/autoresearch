@@ -1,0 +1,629 @@
+{
+  "checks": 48,
+  "rows": [
+    {
+      "dtype": "torch.float32",
+      "n": 65536,
+      "cap": 0,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 63,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.009625600278377533,
+        0.017817600071430205,
+        0.008601599931716919,
+        0.00809599980711937,
+        0.007987199723720551,
+        0.007987199723720551,
+        0.0077855996787548065
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 65536,
+      "cap": 64,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 52,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.008089599758386612,
+        0.007884799689054488,
+        0.007680000364780426,
+        0.007686399668455124,
+        0.007987199723720551,
+        0.008700799942016602,
+        0.007782399654388428
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 65536,
+      "cap": 96,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 65,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.007987199723720551,
+        0.007782399654388428,
+        0.007692799717187881,
+        0.007670400291681289,
+        0.007987199723720551,
+        0.007692799717187881,
+        0.007680000364780426
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 65536,
+      "cap": 128,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 72,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.008089599758386612,
+        0.007884799689054488,
+        0.008191999793052674,
+        0.007782399654388428,
+        0.007680000364780426,
+        0.008089599758386612,
+        0.00777600035071373
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 33554432,
+      "cap": 0,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 63,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        1.046835231781006,
+        1.0481663703918458,
+        1.0483712196350097,
+        1.0481568336486817,
+        1.0486783981323242,
+        1.0478591918945312,
+        1.0477696418762208
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 33554432,
+      "cap": 64,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 52,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        1.0467328071594237,
+        1.0476544380187989,
+        1.0477567672729493,
+        1.0371071815490722,
+        0.9611328125,
+        0.9607168197631836,
+        0.9607168197631836
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 33554432,
+      "cap": 96,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 65,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.960204792022705,
+        0.9614336013793945,
+        0.961023998260498,
+        0.9611264228820801,
+        0.9614336013793945,
+        0.9613311767578125,
+        0.9613344192504882
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 33554432,
+      "cap": 128,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 72,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.9669631958007813,
+        0.9678879737854004,
+        0.9681920051574707,
+        0.9678848266601563,
+        0.9678848266601563,
+        0.9678784370422363,
+        0.9678848266601563
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 350000000,
+      "cap": 0,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 63,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        9.978582763671875,
+        9.980732727050782,
+        9.980723571777343,
+        9.980928039550781,
+        9.980518341064453,
+        9.980723571777343,
+        9.995676422119141
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 350000000,
+      "cap": 64,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 52,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        10.021785736083984,
+        10.04769287109375,
+        10.093363189697266,
+        10.098687744140625,
+        10.090290832519532,
+        10.041446685791016,
+        10.042880249023437
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 350000000,
+      "cap": 96,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 65,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        10.002124786376953,
+        10.004684448242188,
+        10.00447998046875,
+        10.00417251586914,
+        10.00458221435547,
+        10.004377746582032,
+        10.041855621337891
+      ]
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 350000000,
+      "cap": 128,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 72,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        10.034687805175782,
+        10.03683853149414,
+        10.035814666748047,
+        10.035814666748047,
+        10.036224365234375,
+        10.03663330078125,
+        10.036736297607423
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 65536,
+      "cap": 0,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 63,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.00777600035071373,
+        0.007680000364780426,
+        0.007680000364780426,
+        0.007475200295448303,
+        0.008499199897050858,
+        0.007680000364780426,
+        0.007782399654388428
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 65536,
+      "cap": 64,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 52,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.007782399654388428,
+        0.007782399654388428,
+        0.007884799689054488,
+        0.007680000364780426,
+        0.007680000364780426,
+        0.008089599758386612,
+        0.007782399654388428
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 65536,
+      "cap": 96,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 65,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.007577600330114365,
+        0.007884799689054488,
+        0.007884799689054488,
+        0.007680000364780426,
+        0.007782399654388428,
+        0.007782399654388428,
+        0.009113600105047226
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 65536,
+      "cap": 128,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 72,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.007996799796819687,
+        0.007884799689054488,
+        0.007782399654388428,
+        0.007683199644088745,
+        0.007683199644088745,
+        0.007577600330114365,
+        0.007577600330114365
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 33554432,
+      "cap": 0,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 63,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.9639936447143554,
+        0.9649151802062989,
+        0.9648096084594726,
+        0.9650176048278809,
+        0.9650176048278809,
+        0.9647071838378907,
+        0.9645024299621582
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 33554432,
+      "cap": 64,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 52,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.9637887954711915,
+        0.9647104263305664,
+        0.9649056434631348,
+        0.9649151802062989,
+        0.9654208183288574,
+        0.9653247833251953,
+        0.9647104263305664
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 33554432,
+      "cap": 96,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 65,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.9639936447143554,
+        0.9651200294494628,
+        0.9648256301879883,
+        0.9657343864440918,
+        0.9661439895629883,
+        0.9657440185546875,
+        0.9657343864440918
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 33554432,
+      "cap": 128,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 72,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        0.9670495986938477,
+        0.9690112113952637,
+        0.9690112113952637,
+        0.9691136360168457,
+        0.9680895805358887,
+        0.9686016082763672,
+        0.9688063621520996
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 350000000,
+      "cap": 0,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 63,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        9.989427185058593,
+        9.99219207763672,
+        9.991986846923828,
+        9.99393310546875,
+        9.992704010009765,
+        9.992294311523438,
+        9.99208984375
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 350000000,
+      "cap": 64,
+      "attributes": {
+        "max_threads_per_block": 1024,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 52,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        9.99024658203125,
+        9.992396545410156,
+        9.992499542236327,
+        10.00241928100586,
+        9.992294311523438,
+        9.996800231933594,
+        9.991986846923828
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 350000000,
+      "cap": 96,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 65,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        9.99219207763672,
+        9.994355010986329,
+        9.99557113647461,
+        9.995366668701172,
+        9.996288299560547,
+        9.995878601074219,
+        9.995468902587891
+      ]
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 350000000,
+      "cap": 128,
+      "attributes": {
+        "max_threads_per_block": 896,
+        "shared_size_bytes": 0,
+        "const_size_bytes": 0,
+        "local_size_bytes": 128,
+        "num_regs": 72,
+        "ptx_version": 89,
+        "binary_version": 89,
+        "cache_mode_ca": 0,
+        "max_dynamic_shared_size_bytes": 49152,
+        "preferred_shared_memory_carveout": -1
+      },
+      "ms": [
+        10.017689514160157,
+        10.020454406738281,
+        10.021171569824219,
+        10.033971405029297,
+        10.020454406738281,
+        10.020966339111329,
+        10.021376037597657
+      ]
+    }
+  ]
+}

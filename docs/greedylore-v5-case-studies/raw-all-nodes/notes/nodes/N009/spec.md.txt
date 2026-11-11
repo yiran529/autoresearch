@@ -1,0 +1,167 @@
+node_id: N009
+parent_node: N006
+parent_commit: 0d9f3fb5b821825c20446427ccbd9f137a18c27a
+base_commit: 0d9f3fb5b821825c20446427ccbd9f137a18c27a
+hypothesis: Using the latest averaged opposite factor as a shared basis and alternating
+  its orientation can keep useful two-sided tracking across updates while eliminating
+  the within-step dependency of N006 refresh; continuous local projection EF compensates
+  omitted components sufficiently for the fixed quality gate.
+selection_rationale: Eligible N006 selected Research 0d9f3fb5b821825c20446427ccbd9f137a18c27a
+  passes all numeric quality gates and achieves 1.288566x dense timing, but its Analysis
+  establishes a non-negligible reuse lag and mean1.5 factor collectives per step.
+  It offers the closest two-step shared-state comparator. The desired property is
+  one factor collective at every compressed step, not an assumed absence of lag. Read
+  nodes/N006/research_analysis_v1.md and evaluation.md; parent development loss3.64149428964,
+  BF16/FP32 timing127.932405/167.793989ms.
+delta: Replace N006 phase0 two-factor PowerSGD and phase1 cached-left projection by
+  alternating right-basis and left-basis single-factor projections. This transfers
+  the established ACP-SGD idea (Zhang et al., ICDCS2023, arxiv.org/abs/2306.08881;
+  github.com/lzhangbv/acpsgd) into the task shared hook with continuous local projection
+  residuals and Muon/AdamW workloads. No primitive novelty claim. Initially retain
+  rank12 language/timing and64 vision, prefixes, eligibility, optimizer and seed.
+risk: A half-iteration per update can track input drift less accurately than parent
+  refresh; asymmetric shapes make phase payload unequal, finite BF16 QR is approximate,
+  and continuous EF can grow. Muon nonlinear updates may amplify errors. A rank correction
+  changes payload and cannot isolate tracking. One-seed historical-parent comparisons
+  and different timing/quality workloads limit attribution.
+falsification_criteria: Quality ratio above1.05 rejects practical compatibility. Failure
+  to reduce full-cycle cost versus matching N006 Research weakens the systems hypothesis.
+  Warm factors no better than cold/frozen controls on actual same-state inputs weakens
+  useful cross-step tracking. Algebraic accounting and fewer stages alone do not establish
+  training benefit.
+analysis_refs:
+  parent_research: nodes/N006/research_analysis_v1.md
+  parent_engineering: nodes/N006/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Under planning lock reread Tree and registered origins/designs N001-N008
+    incl cancelled N007. N001 changes lifetime, N002 score sketches, N003 dictionary
+    width, N005/N007 refresh release/dictionary target. N004 uses every-step two-stage
+    PowerSGD, N006 alternates two-stage construction and cached-left projection, N008
+    weights EF in range input but retains two stages every step. N009 alternates projection
+    orientation with a single current-input factor reduction on every step; no registered
+    design does so. This is ACP-SGD transfer/refinement, not a new compressor invention.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+research_intent:
+  problem_ref: null
+  question: Can alternating current-input left and right projections replace N006
+    two-stage range refresh plus cached-left reuse with one factor collective every
+    step, retaining contracted quality and improving four-GPU full-cycle efficiency?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N009/research.json:
+    iterations[0].design (sha256 dfb818bc370f401ee8c28f55782653802b3ffc86a0696dfed20aabe0566470fa)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N009/research.json: iterations[0].design (sha256 dfb818bc370f401ee8c28f55782653802b3ffc86a0696dfed20aabe0566470fa)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Refines N006 shared low-rank tracking protocol to reduce its
+    remaining two-stage refresh dependency. Parent Q1 asks whether EF causes next-refresh
+    catch-up; the proposed deployment is not that causal channel experiment, hence
+    problem_ref null. Measurable parent lag motivates testing rather than assuming
+    the remaining projection can simply be dropped.
+  engineering_review: Read engineering_summary.md and nodes/N006/engineering_analysis_v1.md.
+    Retained E2 overlap/Future completion saves5.33/5.99percent but quality is inherited.
+    Defer these implementation changes to keep conservative parent storage/barrier
+    and isolate protocol change; removing dependent work is algorithmic, not attributed
+    to those optimizations. Reject previously regressing storage/foreach variants.
+    Required runtime compatibility fixes already inherited from Parent; reverse-patch
+    check passes and will remain committed unchanged.
+parent_handover:
+  path: nodes/N006/handover.json
+  sha256: 6948e07aff5d1b7b347248bf3f1887343450d95c3708941d73849b4364d772fc
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: aad0dc02c88abae59ff583dff7eb4b42b98c5d924eee41b5d1f39074bf47a163
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N006/research.json
+    - notes/nodes/N004/research_analysis_v1.json
+    - notes/nodes/N004/engineering_analysis_v1.json
+    - code/46cbac9206d8e513c2b07c1edf4e77af71ed5662/method_policy.py
+    - code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/method_policy.py
+    - code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/comm_hooks/power_track_hook.py
+    - code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/diagnostic_checkpoint.py
+    - code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/optimizer/muon.py
+    - eval_logs/46cbac9206d8e513c2b07c1edf4e77af71ed5662/n006-reuse-probe1/records/n006-reuse-probe1/results/reuse-probe.json
+    - eval_logs/46cbac9206d8e513c2b07c1edf4e77af71ed5662/n006-complete1/process.json
+    - eval_logs/46cbac9206d8e513c2b07c1edf4e77af71ed5662/n006-complete1-recover2/process.json
+    - eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/n006-train2/quality-result.json
+    - eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/n006-timing2/timing-result.json
+    - eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-b8a03e156b27093093fe393a46967c3d/timing-result.json
+    - eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-b8a03e156b27093093fe393a46967c3d/timing/evaluation_context.json
+    - eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-f40d139ed7ecac9ed8f1360c5f34570f/quality-result.json
+    - eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-e7aa032ef7f44ced9df87e4371e10398/quality-result.json
+    - diagnostics/N006-research-v1/records/n006-selected-recovery-01/record.json
+    - diagnostics/N006-research-v1/records/n006-selected-recovery-01/results/n006-selected-recovery.json
+    - diagnostics/N006-research-v1/records/n006-fresh-probe-02/record.json
+    - diagnostics/N006-research-v1/records/n006-fresh-probe-02/stderr.log
+    follow_up_questions:
+    - discriminator: Restore the selected state and compare native versus one forced
+        refresh over genuine consecutive training minibatches, using a fixed fresh
+        probe. At the next scheduled refresh, use same-state shadows independently
+        including incoming EF in range construction and right-coefficient input, alongside
+        both/neither controls. Measure actual parameter increments and phase-by-phase
+        probe loss. EF-dependent recovery supports deferred-signal repair; recovery
+        without EF, or disappearance on new minibatches, favors history or repetition
+        effects.
+      id: Q1
+      importance: 'The Node establishes non-negligible lag and transient recovery,
+        but does not identify the recovery channel. This gives the inherited EF-channel
+        question a concrete phase-specific target relevant to the range-reuse explanation.
+        Sources: diagnostics/N006-research-v1/records/n006-selected-recovery-01/results/n006-selected-recovery.json;
+        evidence/notes/nodes/N004/research_analysis_v1.json.'
+      question: Does retained EF cause the next-refresh catch-up, or does it arise
+        from changed Q and Muon history under repeated minibatches?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'Alternating range construction at the selected wider rank supplies a quality-compatible,
+      dense-beating timing point beyond the parent''s every-step design, while retaining
+      higher language loss and substantially slower recorded vision training. Sources:
+      evidence/notes/nodes/N004/research_analysis_v1.json; evidence/eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/n006-train2/quality-result.json;
+      evidence/eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-b8a03e156b27093093fe393a46967c3d/timing-result.json;
+      evidence/eval_logs/0d9f3fb5b821825c20446427ccbd9f137a18c27a/final-e7aa032ef7f44ced9df87e4371e10398/quality-result.json.'
+    - 'The early rank-8 lag observation extends to the selected rank-12 final state.
+      A new four-update intervention reveals temporary next-refresh catch-up and a
+      returning reuse penalty, narrowing the explanation from negligible lag to a
+      possible within-cycle compensation effect. Fresh-data confirmation remains unavailable.
+      Sources: evidence/eval_logs/46cbac9206d8e513c2b07c1edf4e77af71ed5662/n006-reuse-probe1/records/n006-reuse-probe1/results/reuse-probe.json;
+      diagnostics/N006-research-v1/records/n006-selected-recovery-01/results/n006-selected-recovery.json;
+      diagnostics/N006-research-v1/records/n006-fresh-probe-02/record.json.'
+    - 'The selected refinement reduces collective stages without necessarily reducing
+      factor payload relative to its lower-rank parent; for square matrices the payload
+      increases 12.5%. This separates the verified protocol change from an unsupported
+      bandwidth explanation. Sources: code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/comm_hooks/power_track_hook.py;
+      code/0d9f3fb5b821825c20446427ccbd9f137a18c27a/method_policy.py; evidence/notes/nodes/N004/research_analysis_v1.json.'
+    node_id: N006
+    practical_verdict: solved
+    problem_ref: null
+    question: Can alternating warm range refresh and fixed-basis projection reduce
+      PowerTrack synchronization and QR cost while preserving the fixed quality gate?
+    research_sha: 0d9f3fb5b821825c20446427ccbd9f137a18c27a
+    sources:
+      engineering_analysis:
+        document_sha256: cd522de892cd526332c2a9c65fa5a858be2365492eb07391a1a6271b009a7c6b
+        path: nodes/N006/engineering_analysis_v1.md
+        record_path: nodes/N006/engineering_analysis_v1.json
+        sha256: 406d3fac8103ebf978858345eea625e4c0f846f0374deff7c1f215732e8c35e1
+      research_analysis:
+        document_sha256: 2f794e50ab7a36b0d71ea57a857abaf28a5d3042ef0eda75840fb620b1619f78
+        path: nodes/N006/research_analysis_v1.md
+        record_path: nodes/N006/research_analysis_v1.json
+        sha256: d29a772a504bcb7f3f4c8fbabe36d380dbd8ad51046d7d25bade052446b66235
+      spec:
+        path: nodes/N006/spec.md
+        sha256: 78601955de054ba8bf7eed3170362bc95e479a8685eb75e103c8ee1eb3ab1ec6
+    version: 1

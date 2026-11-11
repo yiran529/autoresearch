@@ -1,0 +1,123 @@
+{
+  "status": "pass",
+  "source_sha": "44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "checkpoint": "/workspace/checkpoints/6d5f99b8e50b977485d51a01",
+  "step": 4000,
+  "optimizer": "muon",
+  "rank": 0,
+  "rows": [
+    {
+      "input": "saved_halves",
+      "update_local_batch": 64,
+      "probe_local_batch": 64,
+      "before_loss": 3.4536440624547056,
+      "geometry": {
+        "parent": {
+          "local_h2": 1.1600669579491387,
+          "local_residual2": 0.40083533700944496,
+          "global_h2": 0.07840093014196141,
+          "global_error2": 0.025926180876696035,
+          "raw_mean_error2": 0.022003471066466527
+        },
+        "candidate": {
+          "local_h2": 1.1600669579491387,
+          "local_residual2": 0.35371471614693517,
+          "global_h2": 0.07840093014196141,
+          "global_error2": 0.02277877212413949,
+          "raw_mean_error2": 0.020362032678432843
+        }
+      },
+      "arms": {
+        "parent": {
+          "probe_loss": 3.412075253345734,
+          "preclip_norm": 0.2294921875,
+          "increment2": 11.051382570875871
+        },
+        "candidate": {
+          "probe_loss": 3.411987623162564,
+          "preclip_norm": 0.236328125,
+          "increment2": 11.091631762102223
+        },
+        "candidate_repeat": {
+          "probe_loss": 3.411987623162564,
+          "preclip_norm": 0.236328125,
+          "increment2": 11.091631762102223
+        },
+        "full_H": {
+          "probe_loss": 3.398216044235856,
+          "preclip_norm": 0.279296875,
+          "increment2": 11.544329271492314
+        }
+      },
+      "comparison": {
+        "candidate_minus_parent_loss": -8.763018316981785e-05,
+        "repeat_minus_candidate_loss": 0.0,
+        "candidate_parent_increment_difference2": 5.646899319809921,
+        "repeat_candidate_increment_difference2": 0.0,
+        "candidate_fullH_increment_difference2": 8.522006258781207,
+        "parent_fullH_increment_difference2": 8.910744505091207,
+        "candidate_parent_gradient_relative_l2": 0.4351828453619257,
+        "candidate_parent_increment_relative_l2": 0.7148200337240348
+      },
+      "bucket_count": 8,
+      "residual_buckets": 8
+    },
+    {
+      "input": "predefined_validation_260000_update_270000_probe_rankstride512_batch16",
+      "update_local_batch": 16,
+      "probe_local_batch": 16,
+      "before_loss": 3.5328745862959616,
+      "geometry": {
+        "parent": {
+          "local_h2": 3.53934306547263,
+          "local_residual2": 1.0261572017365403,
+          "global_h2": 0.23175257297568755,
+          "global_error2": 0.06557865621491062,
+          "raw_mean_error2": 0.06717893541577225
+        },
+        "candidate": {
+          "local_h2": 3.53934306547263,
+          "local_residual2": 0.8747843905909751,
+          "global_h2": 0.23175257297568755,
+          "global_error2": 0.05579649734405956,
+          "raw_mean_error2": 0.058450606521583945
+        }
+      },
+      "arms": {
+        "parent": {
+          "probe_loss": 3.5348028138626453,
+          "preclip_norm": 0.412109375,
+          "increment2": 11.352841146144415
+        },
+        "candidate": {
+          "probe_loss": 3.5345297860769564,
+          "preclip_norm": 0.423828125,
+          "increment2": 11.431947766231215
+        },
+        "candidate_repeat": {
+          "probe_loss": 3.5345297860769564,
+          "preclip_norm": 0.423828125,
+          "increment2": 11.431947766231215
+        },
+        "full_H": {
+          "probe_loss": 3.533860470947419,
+          "preclip_norm": 0.482421875,
+          "increment2": 12.061455880743594
+        }
+      },
+      "comparison": {
+        "candidate_minus_parent_loss": -0.00027302778568882857,
+        "repeat_minus_candidate_loss": 0.0,
+        "candidate_parent_increment_difference2": 6.663398938638421,
+        "repeat_candidate_increment_difference2": 0.0,
+        "candidate_fullH_increment_difference2": 10.068568853558222,
+        "parent_fullH_increment_difference2": 10.547684892351743,
+        "candidate_parent_gradient_relative_l2": 0.4003512140127559,
+        "candidate_parent_increment_relative_l2": 0.7661179310042691
+      },
+      "bucket_count": 8,
+      "residual_buckets": 8
+    }
+  ],
+  "scope": "One-step constructed intervention; matching model, optimizer, RNG, FP32 EF and guarded bucket layout. Scheduler state is not advanced: restored optimizer learning rates apply once. Parent counterfactual uses archived N019 codec with asserted content hash, not an available complete parent checkout. Residual alternatives are cloned for message formation and not followed through history. Saved halves were encountered in training; separate predefined validation update/probe slices have unverified overlap with formal evaluation and are not campaign-held-out quality. full_H uses diagnostic FP64 reduction and is not a cheap method or certified bound. No original stream continuation and no runtime profiling."
+}

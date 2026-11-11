@@ -1,0 +1,42 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "a14aeb5bce87326fe6f47419415640c964b916f8",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "cpu-check.log",
+      "sha256": "7e5eef43ad0da9191b4f72a489b110d6991be356c3285f2357a6d8a984da1c38",
+      "size_bytes": 93
+    },
+    {
+      "name": "cpu-ddp.log",
+      "sha256": "4585146bf0eaaa8938f6de4d7eaac5bf9031c156547e8bf084f2ff8242ac9e77",
+      "size_bytes": 376
+    },
+    {
+      "name": "preflight.json",
+      "sha256": "03d2bd3234e2a6409f78b725b78b3e955d933d3c4fbf3acbcabe5f840b6af4f3",
+      "size_bytes": 2140
+    },
+    {
+      "name": "runtime-check.log",
+      "sha256": "60074836e95121593fada1229ce025c08e4caaaee13c5b6bde2e8a99b946a4a6",
+      "size_bytes": 98
+    },
+    {
+      "name": "runtime_check.py",
+      "sha256": "7e2ca8f0a0d4ebc338a30fb796559cb4431645aa1d02eec04bef99046ed78174",
+      "size_bytes": 808
+    },
+    {
+      "name": "selfcheck.py",
+      "sha256": "400686833c8458b1a3e0d3086a16585fb7889954bd2033d835e2bb8ae106e131",
+      "size_bytes": 4334
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-cpu-checks"
+}

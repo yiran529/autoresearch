@@ -1,0 +1,181 @@
+node_id: N017
+parent_node: N015
+parent_commit: 78e46f77e7f75937675fb273795b090cffaab948
+base_commit: 78e46f77e7f75937675fb273795b090cffaab948
+hypothesis: N015 body projection is a stronger quality limitation than exclusion quantization.
+  Giving square matrices all-coordinate block4 coverage while retaining rank16 alternating
+  low-rank projection on elongated matrices will reduce representation restriction
+  and improve language quality without paying whole-model quantization traffic.
+selection_rationale: Select eligible N015 Research 78e46f77e7f75937675fb273795b090cffaab948.
+  N015 Research Analysis v1 reports loss3.662914888 near gate3.671555894, small sign-changing
+  exclusion-codec probe effects, but body compression raises same-state loss0.000865-0.013162.
+  N011 all-coordinate quantization passes near dense. These motivate a partial transfer
+  preserving elongated-layer low-rank savings. Square Llama body matrices are attention
+  projections; elongated matrices are FFN. Shape is an inexpensive prespecified routing
+  signal, not a measured spectral claim.
+delta: Extend N015 quantization routing from dense exclusions>=4096 coordinates to
+  also flattened square matrices n==m with>=4096 coordinates. Keep all other N015
+  routing, native body EF, alternating rank16/rank64, prefixes, block128 symmetric4bit
+  codec and FP32 quantizer EF. Preserve initial random draws for retained parent groups
+  by consuming the parent group seed schedule. No rank, cadence or optimizer change.
+  Unlike N011, elongated eligible matrices remain low-rank; unlike N015, square body
+  matrices have full coordinate coverage.
+risk: Square shape need not identify the layers causing loss. Quantizing attention
+  can cost more bytes/decoding than factors, and independent local scales require
+  replicated AllGather. Changing packed reduction length can alter floating-point
+  behavior in retained groups. One seed and historical Parent comparison do not establish
+  causal superiority. FP32 EF memory and quantizer timing can offset reduced QR/GEMM
+  work.
+falsification_criteria: Reject incorrect routing, illegal aggregation, residual equations,
+  nonfinite output or state restoration. Practical quality prediction is completed
+  development passing1.05 gate and improving parent loss by>=0.02; smaller improvement
+  weakens shape targeting. Cost prediction is complete-step timing below dense in
+  both precisions and no more than5percent slower than historical N015 (cross-cohort
+  comparison only). Reduced square reconstruction error alone cannot establish quality
+  improvement.
+analysis_refs:
+  parent_research: nodes/N015/research_analysis_v1.md
+  parent_engineering: nodes/N015/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Acquired authoritative planning lease and reread all N000-N016 Spec
+    hypotheses/deltas and Tree. N015 is completed and eligible. N011 quantizes whole
+    buckets; N015 quantizes only large dense exclusions; N010 low-ranks head; N012/13
+    modify temporal factor schedule; active N016 selects coordinate magnitude supports.
+    This design extends N015 mixed routing to square matrices only, retains elongated
+    matrix factor compression, and does not claim a new codec primitive.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+  - nodes/N012/spec.md
+  - nodes/N013/spec.md
+  - nodes/N014/spec.md
+  - nodes/N015/spec.md
+  - nodes/N016/spec.md
+research_intent:
+  problem_ref: null
+  question: Can shape-selective coordinate coverage on square body matrices improve
+    N015 language quality while retaining useful low-rank savings on elongated matrices
+    under the four-GPU protocol?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N017/research.json:
+    iterations[0].design (sha256 6ae8994d9fd9ed86169561315be85c91c6e428361aff390ac5ae6daee2817088)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N017/research.json: iterations[0].design (sha256 6ae8994d9fd9ed86169561315be85c91c6e428361aff390ac5ae6daee2817088)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: 'This refines N015 representation allocation and its observed
+    body-quality limitation, rather than directly answering Q1 about long-run exclusion
+    EF interaction, hence problem_ref null. Compare fixed-quality endpoints and matched
+    square/elongated representation measurements without claiming synergy. Literature
+    precedents: PowerSGD arxiv.org/abs/1905.13727 and ACP-SGD arxiv.org/abs/2306.08881
+    support legal shared-factor aggregation, not this shape policy or Muon guarantees.'
+  engineering_review: 'Read N015 Research/Engineering v1 plus Engineering Summary.
+    Reuse completion-only producing-stream Future from retained Engineering3698d82
+    as separately declared support; defer overlap/strided prototypes failing exact
+    FP32 full-state checks. Both mandatory runtime fixes are inherited in Parent:
+    reverse-patch check passes. They normalize JSON config and tolerate Git-less archives;
+    no algorithmic credit. Keep codec and optimizer unchanged.'
+parent_handover:
+  path: nodes/N015/handover.json
+  sha256: aef275c8c0777149475cd6edd3d2490523a6fa672e58c48e4d7cdcff69124a5f
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 40dda878cfeae522590cb1a26ab795724ad98f64e24e49e6e47e4cf0cc6f7dc4
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N015/research.json
+    - code/78e46f77e7f75937675fb273795b090cffaab948/method_policy.py
+    - code/78e46f77e7f75937675fb273795b090cffaab948/comm_hooks/power_track_hook.py
+    - code/78e46f77e7f75937675fb273795b090cffaab948/comm_hooks/block4_hook.py
+    - code/78e46f77e7f75937675fb273795b090cffaab948/optimizer/muon_utils.py
+    - diagnostics/N015-research-N015/attachments/n015-cpu-checks/exact_failure.log
+    - diagnostics/N015-research-N015/attachments/n015-payload-check/payload.log
+    - eval_logs/78e46f77e7f75937675fb273795b090cffaab948/n015-complete2/quality-result.json
+    - eval_logs/78e46f77e7f75937675fb273795b090cffaab948/n015-geometry2-ipv4/records/n015-geometry2-ipv4/results/hybrid-geometry.json
+    - eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-c164a4ed7a47dcf414d0c53318cd8e87/quality-result.json
+    - eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-d4b6e340b7b1d1135083e09b020e010a/quality-result.json
+    - eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-c2798249f40dd09f60be2050db745590/timing-result.json
+    - eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-c2798249f40dd09f60be2050db745590/timing/evaluation_context.json
+    - diagnostics/N015-research-v1/records/n015-analyzer-exclusions-01/record.json
+    - diagnostics/N015-research-v1/records/n015-analyzer-exclusions-01/results/n015-analyzer-exclusions-01.json
+    - diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/record.json
+    - diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/results/n015-analyzer-exclusions-02.json
+    - diagnostics/analysis-context-N015-research-v1/notes/nodes/N010/research_analysis_v1.md
+    - diagnostics/analysis-context-N015-research-v1/notes/nodes/N011/research_analysis_v1.md
+    follow_up_questions:
+    - discriminator: 'From an early and late saved language state, restore the exact
+        training-stream position, model, optimizer, scheduler, RNG and bucket layout.
+        Compare native hybrid execution with dense aggregation of exclusions while
+        preserving body packing. Let both branches evolve independently over a bounded
+        sequence of original-size consecutive minibatches, measuring actual increments
+        and a prespecified separate FP32 loss probe after the first and later updates.
+        Persistent small differences support stable coexistence; growing or reversing
+        differences support accumulated interaction. Sources: code/78e46f77e7f75937675fb273795b090cffaab948/diagnostic_checkpoint.py;
+        diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/scripts/n015_analyzer_probe.py.'
+      id: Q1
+      importance: 'The current tests support local compatibility but cannot distinguish
+        stable coexistence from accumulated interaction. Resolving this would change
+        whether preserved quality is explained as a benign transport substitution
+        or as a history-dependent balance. Sources: diagnostics/N015-research-v1/records/n015-analyzer-exclusions-01/results/n015-analyzer-exclusions-01.json;
+        diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/results/n015-analyzer-exclusions-02.json.'
+      question: Do the small immediate exclusion effects remain small as exclusion
+        EF, optimizer moments and body factors adapt independently, or do they accumulate
+        into consequential drift or compensation?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'N015 supplies a passing mixed-compressor point that substantially reduces modeled
+      post-prefix dense-exclusion transport at four workers. It preserves quality
+      near historical N009, but does not establish the original BF16 incremental timing
+      target or superiority over all-coordinate quantization. Sources: evidence/notes/nodes/N015/research.json;
+      evidence/eval_logs/78e46f77e7f75937675fb273795b090cffaab948/final-c2798249f40dd09f60be2050db745590/timing-result.json;
+      evidence/diagnostics/analysis-context-N015-research-v1/notes/nodes/N011/research_analysis_v1.md.'
+    - 'Fresh controlled interventions distinguish local compatibility from positive
+      interaction: exclusion quantization has small, sign-changing loss effects, while
+      body compression has a substantially larger adverse same-state probe effect
+      across both batch sets. Exclusion EF consistently worsens dense-update fidelity
+      but has conditional loss effects, extending and narrowing inherited history-versus-fidelity
+      evidence. Sources: diagnostics/N015-research-v1/records/n015-analyzer-exclusions-01/results/n015-analyzer-exclusions-01.json;
+      diagnostics/N015-research-v1/records/n015-analyzer-exclusions-02/results/n015-analyzer-exclusions-02.json.'
+    - 'The transport benefit has an explicit worker-count boundary under the archived
+      ring model: packet AllGather replication can exceed dense exclusion transport
+      at eight BF16 workers or sixteen FP32 workers. This narrows applicability beyond
+      the evaluated four-worker setting without claiming measured scaling behavior.
+      Sources: evidence/diagnostics/N015-research-N015/attachments/n015-payload-check/payload.log;
+      code/78e46f77e7f75937675fb273795b090cffaab948/comm_hooks/power_track_hook.py;
+      code/78e46f77e7f75937675fb273795b090cffaab948/comm_hooks/block4_hook.py.'
+    node_id: N015
+    practical_verdict: partially_solved
+    problem_ref: null
+    question: Can layer-selective block4 EF quantization remove the dense-exclusion
+      communication floor of alternating low-rank projections while preserving the
+      fixed quality gate?
+    research_sha: 78e46f77e7f75937675fb273795b090cffaab948
+    sources:
+      engineering_analysis:
+        document_sha256: 3688902ffa73207ea1ce23c037779399ff09e70a39a7788d57585fb7dd86c715
+        path: nodes/N015/engineering_analysis_v1.md
+        record_path: nodes/N015/engineering_analysis_v1.json
+        sha256: 537ddb7cdf363112137e623aadc4aa508e3b3043ee490079bcc6805d477ea996
+      research_analysis:
+        document_sha256: 90ca438b7ac4bfc5e3861b768ae9bb7366c57dbaeb370d23872e510783139f8f
+        path: nodes/N015/research_analysis_v1.md
+        record_path: nodes/N015/research_analysis_v1.json
+        sha256: a471b62455e95302a9df8c3e88414e9d57bab5d52c97a0b6c32387d144eee93a
+      spec:
+        path: nodes/N015/spec.md
+        sha256: 712abc030b5ed37548b4d62686ebba165151a614afe5d4475cb51b506a35e4b1
+    version: 1

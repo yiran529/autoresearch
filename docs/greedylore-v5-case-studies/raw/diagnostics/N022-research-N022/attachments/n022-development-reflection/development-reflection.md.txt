@@ -1,0 +1,83 @@
+---
+creator: research-N022
+created: 2026-10-30T04:19:58+00:00
+commit: efa276e33a9488a7215391dac5be600c2c3a2379
+type: experiment
+claim: "Guarded shared prediction preserves development quality but reduces conditional local compression SSE by only 1.35% at the training batch size."
+status: confirmed
+confidence: high
+evidence:
+  attempt: efa276e33a9488a7215391dac5be600c2c3a2379
+  score_delta: "Historical N019 devloss 3.509574 -> 3.508932571 (-0.000641429); not a causal quality gain."
+  verified: true
+based_on: [46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c, a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a]
+touched: [comm_hooks/guarded_predictor_hook.py, comm_hooks/utils.py, method_policy.py, c4/table_v_timing.py, pytorch-cifar/train_ddp.py, submission.yaml]
+tags: [sparsification, quantization, prediction, error-feedback, development]
+---
+
+# Guarded dense prediction: passing quality, modest conditional representation benefit
+
+## Context
+
+N022 EXPLORE, registered Parent N019 Research SHA 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c. The question is whether a shared dense temporal predictor plus sparse innovations can improve the quality/cost tradeoff at unchanged top1of4 correction density. No focus file is used; the frozen initial and corrective designs are in [N022 research.json](notes/nodes/N022/research.json). This is a motivated composition/guard test, not a claim to invent prediction or error feedback. N019's remaining omission error motivated changing the reconstruction centre; N019's optimizer counterexamples caution against equating local SSE and quality.
+
+Candidate efa276 has a shared FP32 EMA predictor p per bucket. For H=g+e, encode C(H) and p+C(H-p) using N019 top1of4/four-bit selected-value coding. Choose the strictly lower actual decoded-residual SSE per128 coordinates, comparing in FP64; ties choose raw. Byte AllGather carries rank-local mode. Decode every rank with the same old p, average in rank order FP32, update local e with its actual reconstruction, and set p_next=.9p+.1mean before native output cast. These constants and packet layout are registered design/code values, not fitted from results. Packet32 bytes/128 versus parent28, with one flag plus three padding bytes; persistent predictor adds4 bytes/coordinate. Packet counts describe collective inputs, not total network traffic. Dense prefix, clipping, optimizer, seeds and formal recipes are unchanged. Timing period is1.
+
+Required reused-root runtime compatibility is already present in ancestor2028831; reverse patch check passed before managed work. It normalizes checkpoint JSON comparisons and supports Git-less timing. No algorithmic credit is assigned to it.
+
+## Result
+
+| Observable | Comparator / original prediction | Observed | Interpretation |
+|---|---|---|---|
+| Development final loss,4000 updates | Historical N0193.509574; target<=3.51; aim-.003 | 3.508932570728722, quality_pass=true | -0.000641429 vs historical parent; approximate quality preservation; improvement aim missed |
+| Predicted block fraction, batch16/rank | >=10% | 35.52%,35.72% on offsets4096/8192 | Activation supported |
+| Local SSE gain, batch16/rank | >=5% versus raw C(H) | 0.7114%,0.6704% | Fidelity magnitude prediction contradicted |
+| Predicted fraction, batch128/rank | Follow-up on fresh offsets12288/16384 | 32.917%,33.244% | Active at actual training batch size |
+| Local SSE gain, batch128/rank | Retain initial>=5% target | 1.3527%,1.3566% | Still misses target; no parameter change |
+| Unguarded local SSE change, batch128 | Raw C(H) comparator | +1.3406%,+1.2838% | Unguarded predictor worsens conditional representation |
+| Standardized complete-step BF16/FP32 | Historical N019111.549/121.400ms; within20% overhead | 121.041/127.727ms | About+8.51%/+5.21% historically; no parent efficiency improvement established |
+| Dense timing ratios | Host fixed dense reference | 1.26736x/1.81908x, geometric1.51837x | Cross-topology; not causal matched-topology speedup |
+
+**Development efficiency score: 1.518366863**, host performance_eligible=true. Relative repetition spreads are2.1396% BF16 and1.3095% FP32. Two repetitions/cell,400 measured steps each, all4ranks emit400 period1 events; coverage confirmed. Per-repetition max-rank continuous elapsed/400 means: BF16119.7464/122.3363ms, FP32128.5634/126.8908ms. There is no formal quality measurement in timing. Dense/candidate GPU UUID, NUMA groups and topology fingerprints differ; host permits comparison with cross_topology warning. No full-training speedup claim follows from the350M AdamW batch1/rank timing workload.
+
+The training response's eligible:false is not a failed development quality gate; Final is pending. Mandatory formal eligibility is unresolved before Final. Development results are one seed1243 and one completed candidate, not a superiority test.
+
+## Mechanism
+
+- **Implementation supported within tested scope.** Four-rank native corrected intervention passes266 checks/rank: independent scalar packet/EF, cold/normal/subnormal/tails,12step hook/state roundtrip and9step actual Conv2d+Linear AdamW in BF16/FP32. Its exact effective CUDA source SHA256 c1451fa5c57bdc92bd99d5b59e6d19f38eca90eac362384b02b5e3760ee40cfd equals the committed candidate. CPU4 passes154 checks/rank; exact checkpoint/next-update integration and namespace preflight pass. Full training and timing exercise committed native dispatch. Cold p=0 degeneracy reproduces raw coding in checks. This does not cover every shape/hardware/compiler.
+- **Guard operates but predicted capacity is weak at the measured endpoint.** Both probes check bitwise common p acrossranks, zero guard violations and zero accounting error. Batch128 predictor energy is only0.886%/0.851% of local H energy; p/H cosine is-0.06325/-0.06163. Batch16 energy is0.175%/0.157%, cosine-0.04660/-0.04295. These measured quantities concern compensated H, not raw gradients. They support a weak/mismatched predictor explanation, without isolating raw-gradient versus EF-history causes.
+- **Local discrimination does not prove learning value.** All branches use the same outgoing candidate-trained e/p/model and fresh validation gradients, with no optimizer update. The FP64 mean of stored FP32 residual vectors improves1.2304%/1.3884% at batch128 (0.6234%/0.5875% at16). This is an auxiliary mean-residual proxy, not the native rank-order optimizer-visible gradient error or a causal quality intervention. No matched independently trained no-predictor history exists.
+- **Batch sensitivity was checked prospectively after exploration.** Initial16/rank probes missed5%; before submitting fullbatch follow-up, wrote the archived rationale fixing128/rank and offsets12288/16384. The follow-up increases predictor energy and benefit, but still contradicts the original magnitude target. Both batchsizes retained. C4 validation is fresh relative to training and prior probe offsets, but reused campaign validation is not independent heldout evidence.
+- **Cost is inherent as well as implementation-dependent.** Current design scores two encodings using FP64, adds predictor state and a perblock flag, and transmits32 vs28bytes (+14.29%). No transport/encoder profile separates these costs; measured complete steps are the correct practical evidence. Future lossless flag packing might remove padding but has not been implemented or timed.
+
+## What did not work
+
+- **Original implicit widening in CUDA guard (a828a159).** n022-guarded-cuda-check failed packet equality on FP32 subnormals; n022-subnormal-probe showed stored7.174648137343064e-43 widens to0 under ordinary generated conversion but survives explicit non-FTZ PTX. Original11/48 packet cases failed, corrected0/48. Iteration1 stopped at1000 dense-only updates. Registered design2 retains the mechanism and repairs conversion, then iteration2 trains from scratch. This is candidate arithmetic failure and consumed trajectory, not infrastructure retry. See [archived runtime note](diagnostics/N022-research-N022/attachments/n022-corrective-checks/subnormal-guard-cast.md).
+- **Strong representation and quality expectations.** >=5% local SSE gain and >=.003 parent loss improvement were not observed. Activation alone is insufficient; unguarded predictions worsen the conditional representation. No coefficient sweep or third trajectory is justified by these measurements.
+- **Original scratch harness expectation.** Perfect-predictor test initially expected every block to choose prediction; single-coordinate tail ties correctly choose raw. A scratch dense comparator also required clone to avoid aliasing. Original failure and corrected scripts are preserved; these were harness fixes, not candidate changes.
+- **Generic prediction benefit is not universal.** Postimplementation memo derives exact cancellation for a fixed common linear idempotent projector and p0=0. A tiny constant-common toy has a benefit, whereas a zero-common +/-worker toy has p=0 and no mean benefit. Both are limited constructions, not neural quality evidence. The memo and toys are not retroactive preregistered predictions.
+
+## Surprises / open questions
+
+The small predictor and negative p/H alignment challenge the intuition that shared temporal prediction supplies a strong missing-coordinate signal at this endpoint. H includes accumulated e, so raw-gradient predictability, EF geometry, support turnover and timing within state updates remain rival explanations. The finite strict local guard is useful relative to unguarded prediction here, but its positive conditional SSE effect cannot explain the tiny final-loss delta. A matched causal learning experiment was not run. Transfer and vision robustness are pending Final and will not be used to tune the candidate.
+
+Total development search:2 designs and2 trajectories,1000 stopped dense updates +4000 completed =5000 optimizer updates; no prefix reuse.5 diagnostics total,4successful/1failed; worker runtimes6.988857+5.281027+10.598120+18.208285+20.454764 =61.531054seconds, excluding provisioning/queue/publication. One development timing execution:4 windows x400 measuredsteps=1600; max-rank measured-window sums199.014770seconds, excluding warmup, preparation, runtime launch and publication. CPU/preflight/archive work is separate. Candidate runtime costs above must not be confused with this search cost. Final timing/training will consume additional frozen-evaluation work.
+
+## Next
+
+1. **Freeze iteration2 and complete mandatory Final.** Expected payoff: robustness/transfer and fresh timing evidence for this new route; no assumed gain. Risk: method may be parent-dominated, vision/transfer quality may fail. Stop development now; do not tune from Final.
+2. **Independent Analysis of predictor target/history.** Highest explanatory payoff: distinguish g versus e contributions and native optimizer effects using matched saved states. No numerical gain forecast is warranted; risk of local-to-learning overinterpretation remains.
+3. **Only if Engineering is quality-gated eligible, consider lossless flag packing.** The archived unexecuted idea uses scale sign bits and could return32 to28bytes (12.5% smaller packet); expected speed multiplier unknown and alignment can offset byte savings. Requires semantic preservation incl negativezero and measured full timing. It is not part this candidate or a result.
+
+## References
+
+All paths below are public-relative evidence anchors; host indexes publications. Shared historical records are immutable, so original prediction backfills are in this new note and research decision rather than edits to old notes. No shared index is edited directly.
+
+- [N022 registered designs and jobs](notes/nodes/N022/research.json); [N022 Spec](notes/nodes/N022/spec.md).
+- [N019 Research Analysis](notes/nodes/N019/research_analysis_v1.md); [N019 Engineering Analysis](notes/nodes/N019/engineering_analysis_v1.md); [N016 Research Analysis](notes/nodes/N016/research_analysis_v1.md); [Engineering Summary](notes/engineering_summary.md); [Research Summary](notes/research_summary.md); [wisdom](notes/wisdom.md). These informed the registered origin; N019 owns numerical parent comparisons.
+- [Construction C1](notes/toolkit/references/algorithm_construction.md), [sparsification](notes/toolkit/references/sparsification.md), [stateful optimizer](notes/toolkit/references/stateful_optimizer.md), [semantic criteria](notes/toolkit/references/semantic_criteria.md). Policy/optimizer cautions and linear-cancellation boundary.
+- [Initial harness](diagnostics/N022-research-N022/attachments/n022-initial-harness/manifest.json), [CPU checks and prospective plan](diagnostics/N022-research-N022/attachments/n022-cpu-checks/manifest.json), [corrective checks and toys](diagnostics/N022-research-N022/attachments/n022-corrective-checks/manifest.json). Uploader-provided attachments certify identity, not execution; managed sources below own native results.
+- Original failure: eval_logs/a828a159ff3f99ebb9bed41bf6f9c7aaf910a82a/n022-guarded-cuda-check/records/n022-guarded-cuda-check/stderr.log; arithmetic probe: sameSHA/n022-subnormal-probe/records/n022-subnormal-probe/results/subnormal.json; corrected intervention: sameSHA/n022-fixed-variant-check/records/n022-fixed-variant-check/results/. Here sameSHA means the full preceding a828a159 SHA path, not current HEAD.
+- [Completed dev quality](eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-train2/quality-result.json); [dev timing](eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-timing2/timing-result.json); [timing context](eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-timing2/timing/evaluation_context.json).
+- Batch16 managed source: eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-geometry2/records/n022-geometry2/results/geometry-{0,1,2,3}.json. Batch128: eval_logs/efa276e33a9488a7215391dac5be600c2c3a2379/n022-geometry-fullbatch/records/n022-geometry-fullbatch/results/geometry-{0,1,2,3}.json. Archived summaries are arithmetic projections of all4ranks, not new executions.
+- Prior-art comparisons in registration: [CAFe](https://arxiv.org/html/2512.22623v1), [temporal predictive coding](https://arxiv.org/html/2410.02478v1), [3PC](https://proceedings.mlr.press/v162/richtarik22a.html). General prediction/EF claims remain prior art; N022 tests the guarded composition and its operating point.

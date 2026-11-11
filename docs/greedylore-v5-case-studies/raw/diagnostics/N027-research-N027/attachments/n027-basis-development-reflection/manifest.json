@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "development-reflection.md",
+      "sha256": "62d0bd05a14f7454ded2cbe60681799d6f9510a0b5c5b56438fca2ed4be625cb",
+      "size_bytes": 4246
+    },
+    {
+      "name": "onset-summary.json",
+      "sha256": "97b87626b4bdf083b67a22993c484a2773ac35690693ca2282480f7f255bfbe1",
+      "size_bytes": 170
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-development-reflection"
+}

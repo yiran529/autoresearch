@@ -1,0 +1,29 @@
+# Evaluation N011
+
+Selected Research SHA: `bc2b7ab9c145fd6437b56933bc123fc9220f9d56`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | e1f37f2ed59196b94f94bcdaefa5b5703320d58f | research:N011 | crashed | — | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | — | — | [attempts/e1f37f2ed59196b94f94bcdaefa5b5703320d58f.json](../../../attempts/e1f37f2ed59196b94f94bcdaefa5b5703320d58f.json) |
+| research | bc2b7ab9c145fd6437b56933bc123fc9220f9d56 | research:N011 | regressed | 1.349364167593418 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | — | [attempts/bc2b7ab9c145fd6437b56933bc123fc9220f9d56.json](../../../attempts/bc2b7ab9c145fd6437b56933bc123fc9220f9d56.json) |
+| engineering | 46f24d6e0b393a5ed80fd5bf61da501e93bf961e | engineering:N011 | improved | 0.9124364643826866 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | d2869655a779485d8b65a5015482e5e2:improved | [attempts/46f24d6e0b393a5ed80fd5bf61da501e93bf961e.json](../../../attempts/46f24d6e0b393a5ed80fd5bf61da501e93bf961e.json); [eval_logs/46f24d6e0b393a5ed80fd5bf61da501e93bf961e/d2869655a779485d8b65a5015482e5e2](../../../eval_logs/46f24d6e0b393a5ed80fd5bf61da501e93bf961e/d2869655a779485d8b65a5015482e5e2) |
+| engineering | ffe8eb4c0513c6dd4c4ad26558fc11399354ae18 | engineering:N011 | improved | 1.3745562584964306 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | a4b55feec7c24eae913f747032362148:improved | [attempts/ffe8eb4c0513c6dd4c4ad26558fc11399354ae18.json](../../../attempts/ffe8eb4c0513c6dd4c4ad26558fc11399354ae18.json); [eval_logs/ffe8eb4c0513c6dd4c4ad26558fc11399354ae18/a4b55feec7c24eae913f747032362148](../../../eval_logs/ffe8eb4c0513c6dd4c4ad26558fc11399354ae18/a4b55feec7c24eae913f747032362148) |
+| engineering | a098686007211a02d1bf0deb97def03acf1bd06c | engineering:N011 | improved | 1.3853649319225032 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 08da1cf79e9341d0bb3b5ded92581620:improved | [attempts/a098686007211a02d1bf0deb97def03acf1bd06c.json](../../../attempts/a098686007211a02d1bf0deb97def03acf1bd06c.json); [eval_logs/a098686007211a02d1bf0deb97def03acf1bd06c/08da1cf79e9341d0bb3b5ded92581620](../../../eval_logs/a098686007211a02d1bf0deb97def03acf1bd06c/08da1cf79e9341d0bb3b5ded92581620) |
+
+Hardware comparison warnings (cross_topology / 跨拓扑比较):
+
+- `bc2b7ab9c145fd6437b56933bc123fc9220f9d56`: topology_fingerprint differs from the baseline.
+- `bc2b7ab9c145fd6437b56933bc123fc9220f9d56`: numa_nodes differ from the baseline.
+- `46f24d6e0b393a5ed80fd5bf61da501e93bf961e`: topology_fingerprint differs from the baseline.
+- `46f24d6e0b393a5ed80fd5bf61da501e93bf961e`: numa_nodes differ from the baseline.
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| bc2b7ab9c145fd6437b56933bc123fc9220f9d56 | — | — | — | — | measured | fixed_root_reference_unavailable |
+| 46f24d6e0b393a5ed80fd5bf61da501e93bf961e | 1.221668339325249 | 1.0883706042256198 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| ffe8eb4c0513c6dd4c4ad26558fc11399354ae18 | 1.840404156537703 | 1.6395953954054343 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+| a098686007211a02d1bf0deb97def03acf1bd06c | 1.8548759741712442 | 1.65248817521731 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

@@ -1,0 +1,37 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "cpu-basis.log",
+      "sha256": "e7e1bce11b41416bb29a5a4db947f138a01ac374ac566ada93c054cc31510652",
+      "size_bytes": 1679
+    },
+    {
+      "name": "cpu-ddp-v2.log",
+      "sha256": "91da87d11fa98e885a8fddc6e1dde017fd6bdec1437f38eb9d3dfd25210a2836",
+      "size_bytes": 3356
+    },
+    {
+      "name": "parent_codec.py",
+      "sha256": "d567d6cb7f7c2199e3bee3da9c222702f8a54ff408e1f87e06d9a67da2b1670f",
+      "size_bytes": 14302
+    },
+    {
+      "name": "selfcheck_basis.py",
+      "sha256": "e72f5288880c173754b8ab0f8de0e90450ea19c2b0579e53099ad70f0e614152",
+      "size_bytes": 6059
+    },
+    {
+      "name": "unit-basis.log",
+      "sha256": "a156bc1ddcabce41168185b31aa2a9dca3630e62255c60c832be68cbdc3db419",
+      "size_bytes": 186
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-checks"
+}

@@ -1,0 +1,58 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/precision.py"
+  ],
+  "candidate_sha": "db1c2ce7dda91f244e8f750e621cdd1127563259",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/code/db1c2ce7dda91f244e8f750e621cdd1127563259",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace",
+  "diagnostic_id": "N021-engineer-E0019/n021-e-final-precision-transport",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793335974.3605423,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N021",
+  "owner_agent_id": "engineer-E0019",
+  "queue_seconds": 50.852787665091455,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/records/n021-e-final-precision-transport/record.json",
+  "record_ref": "diagnostics/N021-engineer-E0019/records/n021-e-final-precision-transport/record.json",
+  "request_id": "n021-e-final-precision-transport",
+  "requested_at": 1793335913.856056,
+  "research_sha": "44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/records/n021-e-final-precision-transport/results",
+  "runtime_seconds": 9.318132218904793,
+  "scripts_dir": "/tmp/coral-engineer/9dd81bf19f7583b2ae51de724072455c/engineer-E0019/diagnostics",
+  "started": true,
+  "started_at": 1793335965.0395615,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/records/n021-e-final-precision-transport/stderr.log",
+  "stderr_tail": "r_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:16: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  p=anchor.encode_cuda(g,e).reshape(-1,32)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:16: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  p=anchor.encode_cuda(g,e).reshape(-1,32)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:16: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  p=anchor.encode_cuda(g,e).reshape(-1,32)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:22: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(received,a,world);candidate.decode_cuda(received,b,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:22: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(received,a,world);candidate.decode_cuda(received,b,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:22: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(received,a,world);candidate.decode_cuda(received,b,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:22: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  anchor.decode_cuda(received,a,world);candidate.decode_cuda(received,b,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:30: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  packet=candidate.encode_cuda(g,e);received=torch.empty(packet.numel()*4,device='cuda',dtype=torch.uint8)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:30: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  packet=candidate.encode_cuda(g,e);received=torch.empty(packet.numel()*4,device='cuda',dtype=torch.uint8)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:30: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  packet=candidate.encode_cuda(g,e);received=torch.empty(packet.numel()*4,device='cuda',dtype=torch.uint8)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/workspace/experiments/precision.py:30: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  packet=candidate.encode_cuda(g,e);received=torch.empty(packet.numel()*4,device='cuda',dtype=torch.uint8)\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N021/diagnostics/N021-engineer-E0019/records/n021-e-final-precision-transport/stdout.log",
+  "stdout_tail": "1 PASS 420\n0 PASS 420\n3 PASS 420\n2 PASS 420\n",
+  "timeout": 600.0
+}

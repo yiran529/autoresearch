@@ -1,0 +1,27 @@
+{
+  "agent_id": "research-N021",
+  "commit_sha": "44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "planning-channel-unresponsive.md",
+      "sha256": "5e9b886e7cab7d2e101a52bca1f2c6a1d81b7b56f03f130d407beb387f3c282d",
+      "size_bytes": 5421
+    },
+    {
+      "name": "preflight-template-mismatch.md",
+      "sha256": "c1afab5b35d34a61146c358c6d4c2ec81d6798786ac97180eca17d8e450d98ec",
+      "size_bytes": 2162
+    },
+    {
+      "name": "preflight.json",
+      "sha256": "f8ac120385da666798121dab0aeebbf38bb53f1c8eef7b23481706378543c59c",
+      "size_bytes": 2140
+    }
+  ],
+  "mode": "research",
+  "node_id": "N021",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n021-runtime-findings"
+}

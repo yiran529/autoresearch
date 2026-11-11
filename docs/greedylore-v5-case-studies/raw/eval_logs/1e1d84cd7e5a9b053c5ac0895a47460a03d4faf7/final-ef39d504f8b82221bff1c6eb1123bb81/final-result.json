@@ -1,0 +1,5 @@
+{
+  "evidence_path": "eval_logs/1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7/final-ef39d504f8b82221bff1c6eb1123bb81",
+  "reason": "InfraFailure: timing interference: GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a PID 2831883, UID 1011",
+  "status": "infra_failed"
+}

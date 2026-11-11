@@ -1,0 +1,274 @@
+{
+  "sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "scope": "Constructed half-saved-batch updates at restored post-update states; no original-next-stream replay. All branches inherit candidate EF and optimizer history; no scheduler advancement. Native codec is inherited module in supplied candidate SHA, not a separately supplied N016 snapshot.",
+  "cases": [
+    {
+      "tag": "onset130m",
+      "checkpoint": "/workspace/checkpoints/265ab5150a166c23440830ea",
+      "step": 1000,
+      "optimizer": "muon",
+      "saved_batch_size": 128,
+      "lr": [
+        0.005,
+        0.0005,
+        0.0005
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "no_update_probe_loss": 4.067045183891392,
+          "geometry": {
+            "h2": 5.612327843845387,
+            "omission2": 1.8943947882539725,
+            "quantization2": 0.03285077595028902,
+            "native_cast2": 0.0,
+            "global_precision_delta2": 0.008721600321492474,
+            "global_native2": 1.8629284294162205,
+            "packet_q_bytes": 117342624.0,
+            "packet_native_bytes": 301738176.0,
+            "ef_identity_max": 0.0
+          },
+          "branches": {
+            "native": {
+              "probe_loss": 4.004545183891392,
+              "probe_loss_minus_no_update": -0.0625,
+              "preclip_norm": 0.68359375,
+              "update_norm2": 3.026479925231093
+            },
+            "q4": {
+              "probe_loss": 4.004545183891392,
+              "probe_loss_minus_no_update": -0.0625,
+              "preclip_norm": 0.68359375,
+              "update_norm2": 3.027200347774809
+            },
+            "fullH": {
+              "probe_loss": 4.024505413532342,
+              "probe_loss_minus_no_update": -0.04253977035904999,
+              "preclip_norm": 0.87109375,
+              "update_norm2": 3.1343567503054643
+            }
+          },
+          "realized_precision_update_delta2": 0.15979725077789267,
+          "realized_omission_update_delta2": 1.8171837683424457,
+          "q4_minus_native_probe_loss": 0.0
+        },
+        {
+          "fold": 1,
+          "no_update_probe_loss": 4.101565158429913,
+          "geometry": {
+            "h2": 5.305463481423181,
+            "omission2": 1.803829727977577,
+            "quantization2": 0.03038167620924572,
+            "native_cast2": 0.0,
+            "global_precision_delta2": 0.00795361390383678,
+            "global_native2": 1.656076842613167,
+            "packet_q_bytes": 117342624.0,
+            "packet_native_bytes": 301738176.0,
+            "ef_identity_max": 0.0
+          },
+          "branches": {
+            "native": {
+              "probe_loss": 4.0429436512940615,
+              "probe_loss_minus_no_update": -0.058621507135851125,
+              "preclip_norm": 0.64453125,
+              "update_norm2": 3.0143653303068274
+            },
+            "q4": {
+              "probe_loss": 4.0429436512940615,
+              "probe_loss_minus_no_update": -0.058621507135851125,
+              "preclip_norm": 0.64453125,
+              "update_norm2": 3.015301037973965
+            },
+            "fullH": {
+              "probe_loss": 4.0468221441582095,
+              "probe_loss_minus_no_update": -0.05474301427170314,
+              "preclip_norm": 0.82421875,
+              "update_norm2": 3.113520024776781
+            }
+          },
+          "realized_precision_update_delta2": 0.15766487485796046,
+          "realized_omission_update_delta2": 1.8070468581136943,
+          "q4_minus_native_probe_loss": 0.0
+        }
+      ]
+    },
+    {
+      "tag": "final130m",
+      "checkpoint": "/workspace/checkpoints/544112b873052829f6bb5121",
+      "step": 4000,
+      "optimizer": "muon",
+      "saved_batch_size": 128,
+      "lr": [
+        0.009728616793536588,
+        0.0009728616793536587,
+        0.0009728616793536587
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "no_update_probe_loss": 3.4629257657744708,
+          "geometry": {
+            "h2": 1.2707893756640871,
+            "omission2": 0.42871474641112955,
+            "quantization2": 0.012137310454236638,
+            "native_cast2": 1.970199959449177e-06,
+            "global_precision_delta2": 0.003033917551354705,
+            "global_native2": 0.23167752533953276,
+            "packet_q_bytes": 117342624.0,
+            "packet_native_bytes": 301738176.0,
+            "ef_identity_max": 0.0
+          },
+          "branches": {
+            "native": {
+              "probe_loss": 3.4201347956324284,
+              "probe_loss_minus_no_update": -0.04279097014204236,
+              "preclip_norm": 0.240234375,
+              "update_norm2": 11.03962959069107
+            },
+            "q4": {
+              "probe_loss": 3.4201347956324284,
+              "probe_loss_minus_no_update": -0.04279097014204236,
+              "preclip_norm": 0.2421875,
+              "update_norm2": 11.054217235018667
+            },
+            "fullH": {
+              "probe_loss": 3.408474550681225,
+              "probe_loss_minus_no_update": -0.054451215093245686,
+              "preclip_norm": 0.296875,
+              "update_norm2": 11.578042210337697
+            }
+          },
+          "realized_precision_update_delta2": 1.1033263914337075,
+          "realized_omission_update_delta2": 8.95726548896614,
+          "q4_minus_native_probe_loss": 0.0
+        },
+        {
+          "fold": 1,
+          "no_update_probe_loss": 3.4080554142046915,
+          "geometry": {
+            "h2": 1.2415171571608752,
+            "omission2": 0.42353060017242034,
+            "quantization2": 0.011349499600646167,
+            "native_cast2": 1.9332875002479403e-06,
+            "global_precision_delta2": 0.0028341130908176113,
+            "global_native2": 0.2179076283628394,
+            "packet_q_bytes": 117342624.0,
+            "packet_native_bytes": 301738176.0,
+            "ef_identity_max": 0.0
+          },
+          "branches": {
+            "native": {
+              "probe_loss": 3.3611804142046915,
+              "probe_loss_minus_no_update": -0.046875,
+              "preclip_norm": 0.2333984375,
+              "update_norm2": 11.010314847693637
+            },
+            "q4": {
+              "probe_loss": 3.3611804142046915,
+              "probe_loss_minus_no_update": -0.046875,
+              "preclip_norm": 0.2353515625,
+              "update_norm2": 11.025898275903016
+            },
+            "fullH": {
+              "probe_loss": 3.3455554142046915,
+              "probe_loss_minus_no_update": -0.0625,
+              "preclip_norm": 0.2890625,
+              "update_norm2": 11.483384244961512
+            }
+          },
+          "realized_precision_update_delta2": 1.09312952682201,
+          "realized_omission_update_delta2": 8.903370305158276,
+          "q4_minus_native_probe_loss": 0.0
+        }
+      ]
+    },
+    {
+      "tag": "final60m",
+      "checkpoint": "/workspace/checkpoints/71d06b2a227adccfe3faa60c",
+      "step": 5000,
+      "optimizer": "adamw",
+      "saved_batch_size": 128,
+      "lr": [
+        0.0012303109166682082
+      ],
+      "folds": [
+        {
+          "fold": 0,
+          "no_update_probe_loss": 3.65063119064638,
+          "geometry": {
+            "h2": 0.646296189969888,
+            "omission2": 0.25324559959827064,
+            "quantization2": 0.00293883554161077,
+            "native_cast2": 1.0365172126105732e-06,
+            "global_precision_delta2": 0.0007348494985493315,
+            "global_native2": 0.10326471422776158,
+            "packet_q_bytes": 53097184.0,
+            "packet_native_bytes": 136535616.0,
+            "ef_identity_max": 0.0
+          },
+          "branches": {
+            "native": {
+              "probe_loss": 3.63500619064638,
+              "probe_loss_minus_no_update": -0.015625,
+              "preclip_norm": 0.1611328125,
+              "update_norm2": 1.746906445169333
+            },
+            "q4": {
+              "probe_loss": 3.63500619064638,
+              "probe_loss_minus_no_update": -0.015625,
+              "preclip_norm": 0.1611328125,
+              "update_norm2": 1.751663866642316
+            },
+            "fullH": {
+              "probe_loss": 3.61938119064638,
+              "probe_loss_minus_no_update": -0.03125,
+              "preclip_norm": 0.2080078125,
+              "update_norm2": 2.365302569998887
+            }
+          },
+          "realized_precision_update_delta2": 0.07124349522006632,
+          "realized_omission_update_delta2": 0.8890987058013892,
+          "q4_minus_native_probe_loss": 0.0
+        },
+        {
+          "fold": 1,
+          "no_update_probe_loss": 3.7089636578134133,
+          "geometry": {
+            "h2": 0.6272818660033896,
+            "omission2": 0.2456532559458612,
+            "quantization2": 0.0028513928549072204,
+            "native_cast2": 1.0053088327115648e-06,
+            "global_precision_delta2": 0.0007112827449743765,
+            "global_native2": 0.1008053921771,
+            "packet_q_bytes": 53097184.0,
+            "packet_native_bytes": 136535616.0,
+            "ef_identity_max": 0.0
+          },
+          "branches": {
+            "native": {
+              "probe_loss": 3.6854491616553915,
+              "probe_loss_minus_no_update": -0.023514496158021814,
+              "preclip_norm": 0.158203125,
+              "update_norm2": 1.7188258838388983
+            },
+            "q4": {
+              "probe_loss": 3.6854491616553915,
+              "probe_loss_minus_no_update": -0.023514496158021814,
+              "preclip_norm": 0.1591796875,
+              "update_norm2": 1.7235760283680088
+            },
+            "fullH": {
+              "probe_loss": 3.6777136578134133,
+              "probe_loss_minus_no_update": -0.03125,
+              "preclip_norm": 0.2060546875,
+              "update_norm2": 2.3172343463007614
+            }
+          },
+          "realized_precision_update_delta2": 0.07007281141502249,
+          "realized_omission_update_delta2": 0.8677706130873016,
+          "q4_minus_native_probe_loss": 0.0
+        }
+      ]
+    }
+  ]
+}

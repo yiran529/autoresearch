@@ -1,0 +1,58 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "torchrun",
+    "--nnodes=1",
+    "--nproc-per-node=4",
+    "--master-addr=127.0.0.1",
+    "--master-port=29616",
+    "experiments/full_check.py"
+  ],
+  "candidate_sha": "f4a3575868f8721a24ccdd2fc3aeffbac0169a07",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/code/f4a3575868f8721a24ccdd2fc3aeffbac0169a07",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace",
+  "diagnostic_id": "N016-engineer-E0015/n016-eng-group-full-06",
+  "evidence_hash": null,
+  "exit_code": 1,
+  "finished_at": 1793269782.5912151,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N016",
+  "owner_agent_id": "engineer-E0015",
+  "queue_seconds": 1.50826865574345,
+  "reason": "============================================================",
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-group-full-06/record.json",
+  "record_ref": "diagnostics/N016-engineer-E0015/records/n016-eng-group-full-06/record.json",
+  "request_id": "n016-eng-group-full-06",
+  "requested_at": 1793269677.7001686,
+  "research_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-group-full-06/results",
+  "runtime_seconds": 103.28758898563683,
+  "scripts_dir": "/tmp/engineer-E0015/n016/diagnostics/experiments",
+  "started": true,
+  "started_at": 1793269679.2982945,
+  "status": "failed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-group-full-06/stderr.log",
+  "stderr_tail": "ab4a1c48e341869caf5b6bf0fdac94c2', 'grads': '60c51dca2d90b3cac5ad9e50edb439d369e5d71a14208fab00b22053be4a1d9b', 'optimizer': '105f6a0b62e80a5d7787c4df137dc0bd05cbc1ba62efc10bfd0608ac0906aa02', 'ef': 'af91792804ef384182781b1254b314f5fdc6f06cecbfa01601123224b1e39914', 'rng': 'cdc8d9dc81c65847de543c390c6af156b6c49581e600c1cfe3ac23fdd2a54645'})\n[rank0]: Traceback (most recent call last):\n[rank0]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/full_check.py\", line 52, in <module>\n[rank0]:     if __name__=='__main__':main()\n[rank0]:                             ^^^^^^\n[rank0]:   File \"/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/experiments/full_check.py\", line 48, in main\n[rank0]:     assert item['hashes']==variants[0]['hashes'],(dtype,item['label'],'hash mismatch',item['hashes'],variants[0]['hashes'])\n[rank0]:            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n[rank0]: AssertionError: (torch.float32, 'repeat', 'hash mismatch', {'params': 'e4b1f4f4b494828b50896f879d9929af3362164c69e58abf22bc13710d877621', 'grads': '65aaa1d0fe66b0eba90437c721a7ad657f714618dd731f948f85ad33528628c8', 'optimizer': '528a49bf2d3b0e0778eec468187dd4d701e6a8843dcc5f842cc500453eab24be', 'ef': '4e7c30981a858b3df97c9298d96923acea60c757c38ddca01990b2b5ee41c2c4', 'rng': 'cdc8d9dc81c65847de543c390c6af156b6c49581e600c1cfe3ac23fdd2a54645'}, {'params': '25306ae6d92fe9be614b7bbb66a5b5f1ab4a1c48e341869caf5b6bf0fdac94c2', 'grads': '60c51dca2d90b3cac5ad9e50edb439d369e5d71a14208fab00b22053be4a1d9b', 'optimizer': '105f6a0b62e80a5d7787c4df137dc0bd05cbc1ba62efc10bfd0608ac0906aa02', 'ef': '4cc7163d46c61bdd115361756c3d9f9f32e8f9c0ec18a7e06e78fcb97ad8fcd3', 'rng': 'cdc8d9dc81c65847de543c390c6af156b6c49581e600c1cfe3ac23fdd2a54645'})\nW1029 10:29:41.805000 23303575177024 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 67 closing signal SIGTERM\nW1029 10:29:41.805000 23303575177024 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 68 closing signal SIGTERM\nW1029 10:29:41.805000 23303575177024 torch/distributed/elastic/multiprocessing/api.py:858] Sending process 69 closing signal SIGTERM\nE1029 10:29:42.133000 23303575177024 torch/distributed/elastic/multiprocessing/api.py:833] failed (exitcode: 1) local_rank: 3 (pid: 70) of binary: /home/wyr/greedy_lore/.venv/bin/python\nTraceback (most recent call last):\n  File \"/home/wyr/greedy_lore/.venv/bin/torchrun\", line 10, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 348, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 901, in main\n    run(args)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 892, in run\n    elastic_launch(\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 133, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 264, in launch_agent\n    raise ChildFailedError(\ntorch.distributed.elastic.multiprocessing.errors.ChildFailedError: \n============================================================\nexperiments/full_check.py FAILED\n------------------------------------------------------------\nFailures:\n  <NO_OTHER_FAILURES>\n------------------------------------------------------------\nRoot Cause (first observed failure):\n[0]:\n  time      : 2026-10-29_10:29:41\n  host      : wqd10nba10g5\n  rank      : 3 (local_rank: 3)\n  exitcode  : 1 (pid: 70)\n  error_file: <N/A>\n  traceback : To enable traceback see: https://pytorch.org/docs/stable/elastic/errors.html\n============================================================\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-group-full-06/stdout.log",
+  "stdout_tail": "reference torch.bfloat16 mean last8 0.13778868317604065\nrepeat torch.bfloat16 mean last8 0.13646978698670864\ncandidate torch.bfloat16 mean last8 0.13323825038969517\nreference torch.float32 mean last8 0.18374064937233925\nrepeat torch.float32 mean last8 0.18129897862672806\ncandidate torch.float32 mean last8 0.1839947160333395\n",
+  "timeout": 600.0
+}

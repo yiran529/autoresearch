@@ -1,0 +1,71 @@
+---
+creator: research-N019
+created: 2026-10-29T17:49:41+00:00
+commit: 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c
+type: experiment
+claim: "SparseQ4 matches its CPU codec/EF/mean reference in the covered four-rank CUDA tests and lowers isolated synthetic hook time; full-step cost and quality remain untested."
+status: confirmed
+confidence: medium
+evidence:
+  attempt: 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c
+  score_delta: n/a-managed-diagnostic
+  verified: true
+based_on: [872743cf2dfb575b9f117daa6ab6268142113966]
+touched: [comm_hooks/sparse_q4_hook.py, comm_hooks/utils.py, c4/table_v_timing.py, method_policy.py, pytorch-cifar/train_ddp.py, submission.yaml]
+tags: [sparsification, quantization, error-feedback, cuda, finite-correctness]
+---
+
+# SparseQ4 CUDA checks: exact covered outputs and 54–71% lower synthetic hook time
+
+## Context
+N019 REFINE uses N016 Research as its fixed Parent. SparseQ4 retains top1-of4 selection and worker-local AllGather, quantizes only selected values to symmetric4bit with a scale per32 selected values, and subtracts the decoded sparse-quantized message from one FP32 residual. These are registered constants, not tuned from this diagnostic. Composition of quantization/sparsification/EF is prior art; no primitive novelty or Muon/AdamW convergence claim. The candidate inherited committed runtime fixes2028831; reverse application of the supplied patch passes. No active local focus note exists.
+
+## Result
+Measured by `n019-cuda-check1`, results under `eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/n019-cuda-check1/records/n019-cuda-check1/results/`:
+
+| Scope | Parent/reference | SparseQ4 | Difference |
+|---|---:|---:|---:|
+| BF16 synthetic full hook + input copy, n367969280 | 51.730653 ms | 23.553793 ms | −54.4684% |
+| FP32 synthetic hook + input copy, n269047808 | 67.181642 ms | 20.041961 ms | −70.1675% |
+| FP32 synthetic hook + input copy, n98921472 | 24.796875 ms | 7.293903 ms | −70.5854% |
+| Covered CUDA packet/EF/mean cases per rank | CPU reference | 70 pass | zero numeric/packet mismatches |
+| Covered multi-step hooks per rank | CPU reference | 24 pass | zero numeric mismatches |
+| Tiny Conv2d+Linear AdamW updates per rank | independently reconstructed mean | 18 pass | exact parameters |
+
+Timings average two order-reversed repetitions, eight measured steps after three warmups per arm. All four ranks pass. Diagnostic deterministic algorithms/cudnn controls are active: PyTorch can fill empty allocations in this mode, and larger parent buffers can incur extra fill cost. These include synthetic input copying and exclude model/data/optimizer/scheduler. They are neither formal speedups nor full-step causal attribution. Host diagnostic runtime16.204742 seconds and queue0.012284 seconds do not equal the much longer command wall wait; do not attribute unexplained host/publication waiting to candidate runtime.
+
+The completed `n019-prefix1` pauses at1000 with exact stream metadata. `compare-prefix.py`/`compare-prefix.log` compare all1000 rank0 scalar rows against N016 `n016-train1`: loss/LR/tokens/update_step match exactly. This does not establish full model/optimizer state identity or compressed quality.
+
+## Mechanism
+- Derived from the registered packet:128 input coordinates produce8 support+16 value+4 scale bytes=28bytes, versus parent72BF16/136FP32bytes for aligned blocks. Synthetic cost supports a local saving; it does not isolate transport from encoding/allocation/decoding.
+- Exact CPU-reference packets, EF and decoded means pass BF16/FP32 tails, ties, zeros, subnormals, outliers and default/nondefault CUDA producing streams. Direct multi-step checks include worker heterogeneity. Small real DDP uses different worker batches and fixed initial models.
+- One residual includes omission and quantization. Trained-H error decomposition has not run; no inference from low geometric error to Muon learning is warranted.
+- Parent native values include BF16 cast error, while SparseQ4 uses FP32 shared scales before final mean casting. Later geometry must retain this actual comparator, not pretend both local messages have identical value arithmetic.
+
+## What did not work
+1. The initial CPU harness assumed reversed parameter order for a Conv2d model. It failed at the first compressed optimizer step. Recording actual bucket parameter names repairs the harness with no candidate changes and no tolerance relaxation. Initial script/failure and corrected scripts/logs are retained in `diagnostics/N019-research-N019/attachments/n019-cpu-checks/`.
+2. Only one N019 candidate has been implemented. All-coordinate quantization and active N018 shared support were considered but not screened as N019 candidates: they change the intended fixed-parent precision question. No negative outcome is invented for these untested alternatives.
+3. Synthetic cost cannot satisfy the original full-step prediction, especially with deterministic empty-allocation filling. Keep its measured scope and run the fixed timing protocol.
+
+## Surprises / open questions
+Original registered predictions remain immutable in `notes/nodes/N019/research.json`: packet size is supported in finite checks; trained-H quantization error versus omission is untested; final development loss within0.02 of parent3.509804 and the fixed gate are untested; at least5% lower standardized full-step time than parent141.449634/182.163346ms is untested. Those parent values are historical references cited by the frozen design, not fresh matched training/timing controls.
+
+Operational change in `n019-continue1`: defer proposed1600 pause/geometry to the completed4000 trajectory to avoid another checkpoint replay/publication cycle. No algorithm, code SHA, seed, recipe or budget change. A single endpoint probe will not support a multi-phase mechanism claim.
+
+## Next
+1. Complete fixed development4000 on the same SHA; expected benefit is a decisive quality result, not a predicted speed multiplier. Risk: quantization/EF/support histories can hurt learning despite finite correctness.
+2. At the completed checkpoint, compare identical compensated inputs and supports: omitted energy, quantization energy, parent cast error, selected values rounded to zero, exact EF identity. Risk: candidate-trained history limits causal interpretation.
+3. Run standardized complete-step timing in both precisions; original expectation is at least5% reduction against historical N016. Risk: synthetic savings may disappear in the model/data/optimizer critical path and hardware can differ.
+
+## References
+- [N019 frozen origin/design](../../../../notes/nodes/N019/research.json).
+- [N016 Research Analysis](../../../../notes/nodes/N016/research_analysis_v1.md), [N016 Engineering Analysis](../../../../notes/nodes/N016/engineering_analysis_v1.md).
+- [N011 quantization evidence](../../../../notes/nodes/N011/research_analysis_v1.md), [N017 fidelity/loss counterexamples](../../../../notes/nodes/N017/research_analysis_v1.md).
+- [Managed CUDA rank0](../../../../eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/n019-cuda-check1/records/n019-cuda-check1/results/cuda-check-0.json); ranks1–3 are adjacent files.
+- [CPU evidence manifest](../../../../diagnostics/N019-research-N019/attachments/n019-cpu-checks/manifest.json).
+- [Prefix comparison script](../n019-cuda-findings/compare-prefix.py), [prefix comparison log](../n019-cuda-findings/compare-prefix.log).
+- [Qsparse-local-SGD prior art](https://arxiv.org/abs/1906.02367).
+
+## Prediction backfill — 2026-10-29T19:34:57.660316+00:00
+
+Initial pending predictions are now evaluated without modifying the frozen design: development3.5095735968 meets fixed gate and within0.02 of parent3.5098040079; endpoint quantization/omission ratios2.0937% and3.7813% support the local precision-slack prediction; standardized BF16/FP32111.701515/123.493447ms beat historical parent by21.0309%/32.2073%, exceeding the registered5% target. The stronger native-FP32 bound extension is refuted by the retained subnormal CPU counterexample while EF remains exact. See [development reflection](eval-2-sparse-q4-development.md) for scope, sources, failures and next actions. These observations do not establish a learning mechanism, multi-seed reliability or Final transfer success.

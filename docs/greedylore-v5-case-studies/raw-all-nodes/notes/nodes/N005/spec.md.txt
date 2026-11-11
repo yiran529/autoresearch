@@ -1,0 +1,149 @@
+node_id: N005
+parent_node: N003
+parent_commit: 6783119d01865945d98786e002ed51594a83c46b
+base_commit: 6783119d01865945d98786e002ed51594a83c46b
+hypothesis: Residual outside the narrow dictionary contains useful deferred information.
+  Sending g+e at existing dense refresh and rebuilding from that same target closes
+  window-boundary information loss and aligns the new representation without another
+  collective; this can improve quality at similar complete-cycle cost.
+selection_rationale: N003 Analysis v1 measured 87.61% of averaged endpoint EF outside
+  the passing12r dictionary; its4r candidate failed quality while12r passed at loss3.641703.
+  N001 residual interventions suggest useful direction but do not establish closed-loop
+  benefit. N003 is an eligible completed parent with a direct residual-discard question
+  and a fast representation.
+delta: Retain N00312r randomized dictionary and independent Gaussian scoring; change
+  only EF14 dense refresh from mean(g),reset to mean(g+e),reset and construct dictionary
+  from compensated mean. This is classical EF dense flush at maintenance, not a new
+  compression primitive.
+risk: Accumulated stale residual can cause clipped spikes or adverse Muon momentum/orthogonalization.
+  Compensated basis may emphasize old information. Both update and basis target change
+  together, so task gain alone cannot isolate them. Historical parent comparison is
+  observational and one seed.
+falsification_criteria: Development final loss/dense>1.05 rejects practical compatibility.
+  Failure of global telescoping across refresh rejects implementation. No reduction
+  in boundary loss or optimizer relevance under matched diagnostics weakens useful-residual
+  explanation. Complete-cycle slowdown exceeding10% versus published N003 weakens
+  retained-efficiency prediction.
+analysis_refs:
+  parent_research: nodes/N003/research_analysis_v1.md
+  parent_engineering: nodes/N003/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: REFINE
+method_registration:
+  overlap_review: Under planning lock read current Tree, N000-N004 registered designs,
+    N003 fixed-SHA policy/hook and Research/Engineering evidence. N001 extends lifetime;
+    N002 score sketch; N003 narrows dictionaries but discards EF; N004 replaces method
+    with warm-started PowerSGD continuous EF. M005 retains GreedyLoRE selection/dictionary/cadence
+    and introduces dense residual flush with compensated refresh target, distinct
+    from all registered designs.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+research_intent:
+  problem_ref: N003:Q1
+  question: Can dense refresh release accumulated EF and construct its dictionary
+    from the compensated target, preserving quality while retaining narrow-dictionary
+    efficiency?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N005/research.json:
+    iterations[0].design (sha256 b70ca3c7242c7c693dc8af377ef9a51259d53bfac3ced6af6446de06ccc92c8c)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N005/research.json: iterations[0].design (sha256 b70ca3c7242c7c693dc8af377ef9a51259d53bfac3ced6af6446de06ccc92c8c)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: Addresses real N003 Q1 by deploying a full-residual release and
+    compensated-target dictionary, not the prescribed outside-span-only fixed-basis
+    intervention. Distinguish the deployable bundle from its causal constituents in
+    diagnosis.
+  engineering_review: Read N003 Research/Engineering v1 and shared summaries. Use
+    parent Research6783119, retain unused norm-sync removal and explicit CUDA barrier.
+    Defer N003 Engineering overlap/cache changes to isolate algorithm. Runtime normalization/Git-less
+    fixes already present in parent; verify reverse patch before jobs. No training,seed,optimizer
+    or timing-recipe changes.
+parent_handover:
+  path: nodes/N003/handover.json
+  sha256: 818b1ab4d0761ece920355340f063fcf5dd32f306c33f5a4dce8faf8f8f0e9b6
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 3bb7539de4cb300247a03552d609377a1061aee44d095d4e512de75df6bced61
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N003/research.json
+    - notes/nodes/N000/research_analysis_v1.md
+    - notes/nodes/N000/engineering_analysis_v1.md
+    - code/489a849bf34e076b969402ca9d8cd3d0cdec969d/method_policy.py
+    - code/6783119d01865945d98786e002ed51594a83c46b/method_policy.py
+    - code/6783119d01865945d98786e002ed51594a83c46b/comm_hooks/subspace_hook.py
+    - code/6783119d01865945d98786e002ed51594a83c46b/optimizer/muon.py
+    - eval_logs/489a849bf34e076b969402ca9d8cd3d0cdec969d/n003-continue1/quality-result.json
+    - eval_logs/489a849bf34e076b969402ca9d8cd3d0cdec969d/n003-timing1/timing-result.json
+    - eval_logs/6783119d01865945d98786e002ed51594a83c46b/n003-train2/quality-result.json
+    - eval_logs/6783119d01865945d98786e002ed51594a83c46b/n003-timing2/timing-result.json
+    - eval_logs/6783119d01865945d98786e002ed51594a83c46b/final-a75c6e2d3c1a3fae68f2f016a87c4126/timing-result.json
+    - eval_logs/6783119d01865945d98786e002ed51594a83c46b/final-a75c6e2d3c1a3fae68f2f016a87c4126/timing/evaluation_context.json
+    - eval_logs/6783119d01865945d98786e002ed51594a83c46b/final-e2a989307041ea53dcce358b73773e07/quality-result.json
+    - eval_logs/6783119d01865945d98786e002ed51594a83c46b/final-ca180cbfbd9902fc1dc67bab02d73775/quality-result.json
+    - diagnostics/N003-research-v1/records/n003-analyze-geometry01/record.json
+    - diagnostics/N003-research-v1/records/n003-analyze-geometry02/record.json
+    - diagnostics/N003-research-v1/records/n003-analyze-geometry03/record.json
+    - diagnostics/N003-research-v1/records/n003-analyze-geometry03/results/n003_probe.json
+    follow_up_questions:
+    - discriminator: From the supplied pre-refresh step-4000 state, restore matching
+        model, optimizer, compressor, RNG and a host-provided next batch. Compare
+        native raw-gradient refresh with an idealized diagnostic branch that additionally
+        releases only the outgoing averaged residual outside the stored dictionary,
+        keeping raw-gradient basis construction and residual reset fixed. Measure
+        actual parameter increments and loss on independent development data; repeat
+        at another refresh before inferring training relevance. Treat this as a mechanism
+        intervention without assuming deployment cost.
+      id: Q1
+      importance: 'This Node measures large global residual components that ordinary
+        compression cannot transmit, narrowing the parent''s residual-discard question.
+        Their usefulness remains unknown despite passing 12r quality. Sources: diagnostics/N003-research-v1/records/n003-analyze-geometry03/results/n003_probe.json;
+        evidence/notes/nodes/N000/research_analysis_v1.md.'
+      question: Does discarding the measured residual outside the dictionary harm
+        task loss at refresh, or is that residual largely unhelpful after optimizer
+        transformation?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'The tested representation/cost tradeoff has a consequential boundary: 4r fails
+      development quality, whereas revised 12r passes all numeric gates and retains
+      positive standardized timing speedup. Source: evidence/notes/nodes/N003/research.json.'
+    - 'The selected mapping is genuinely narrow on 130M but becomes full-dictionary
+      exact SVD on both Final quality workloads, limiting the transfer claim. Sources:
+      code/6783119d01865945d98786e002ed51594a83c46b/method_policy.py; the supplied
+      Final checkpoint manifests.'
+    - 'Narrow dictionaries retain substantial globally averaged EF outside their span,
+      including at the passing 12r endpoint. This gives the inherited residual-discard
+      question a measured target, without resolving its task-loss consequence. Source:
+      diagnostics/N003-research-v1/records/n003-analyze-geometry03/results/n003_probe.json.'
+    - 'Fresh randomized construction is reasonably accurate on the tested raw gradients,
+      while even exact full raw-gradient dictionaries leave substantial EF-input mismatch.
+      Factorization accuracy alone cannot explain or certify quality recovery. Source:
+      diagnostics/N003-research-v1/records/n003-analyze-geometry03/results/n003_probe.json.'
+    node_id: N003
+    practical_verdict: solved
+    problem_ref: null
+    question: Can a bounded randomized SVD dictionary replace GreedyLoRE's full basis
+      to reduce refresh and scoring cost while retaining the fixed quality gates?
+    research_sha: 6783119d01865945d98786e002ed51594a83c46b
+    sources:
+      engineering_analysis:
+        document_sha256: 53e73f7172b936d9dd41ad03c4a667dddff2dd19168bc1709cc30c42366706b4
+        path: nodes/N003/engineering_analysis_v1.md
+        record_path: nodes/N003/engineering_analysis_v1.json
+        sha256: 46534f6f4a3906947e21b08dd13097fd466fc8379c92fbee701bb457a44a15fd
+      research_analysis:
+        document_sha256: bdf2da1301659956d48ca9031fc8c7b47a81e15673e939f45b3b071447accb02
+        path: nodes/N003/research_analysis_v1.md
+        record_path: nodes/N003/research_analysis_v1.json
+        sha256: d57a454e8e131a17301e4ab965b7d63038a3df2aec70d1cd09c0fb23a3e04ade
+      spec:
+        path: nodes/N003/spec.md
+        sha256: eec54ac4f9dbbc7ee90ecf44fcc5459ea2e68d59fa81ca3512fa21dbb9518ef4
+    version: 1

@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "a14aeb5bce87326fe6f47419415640c964b916f8",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "checkpoint-check.log",
+      "sha256": "83597f7738f30246c194fd98fda18c7b35adeb7d11fca9c0a869c88ea42b0982",
+      "size_bytes": 175
+    },
+    {
+      "name": "checkpoint_check.py",
+      "sha256": "2130291fba45d6cbdfcdd45d7fac871ec2c6fe7813bcf062fa5154f520c08633",
+      "size_bytes": 2466
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-checkpoint-check"
+}

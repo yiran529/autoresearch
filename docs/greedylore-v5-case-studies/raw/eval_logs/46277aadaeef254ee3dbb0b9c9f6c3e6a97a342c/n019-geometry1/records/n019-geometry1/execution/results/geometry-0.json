@@ -1,0 +1,491 @@
+{
+  "status": "pass",
+  "checkpoint_step": 4000,
+  "rank": 0,
+  "world": 4,
+  "rows": [
+    {
+      "n": 24576000,
+      "h2": 0.05182512944797059,
+      "selected2": 0.03332102138556198,
+      "omitted2": 0.01850410806240861,
+      "quantization2": 0.0007155391340875088,
+      "parent_cast2": 6.464684361640022e-08,
+      "total_composed2": 0.019219647196496124,
+      "ef2": 0.01253322203434693,
+      "nonzero_selected": 6144000,
+      "zeroed_selected": 447658,
+      "packet_bytes": 5376000,
+      "ideal_bound_ratio": 0.3708557489623162,
+      "extra_to_selected": 0.021474105664646657,
+      "categories": {
+        "head": {
+          "n": 24576000,
+          "h2": 0.05182512944797059,
+          "selected2": 0.03332102138556198,
+          "omitted2": 0.01850410806240861,
+          "quantization2": 0.0007155391340875088,
+          "parent_cast2": 6.464684361640022e-08,
+          "ef2": 0.01253322203434693
+        }
+      },
+      "input": "saved_last_training_batch",
+      "bucket": 0,
+      "rank": 0
+    },
+    {
+      "n": 13569024,
+      "h2": 0.021289323898864045,
+      "selected2": 0.013476301748281707,
+      "omitted2": 0.007813022150582338,
+      "quantization2": 0.00024336784602600872,
+      "parent_cast2": 2.9732631019727467e-08,
+      "total_composed2": 0.008056389996608347,
+      "ef2": 0.005391131199558117,
+      "nonzero_selected": 3392256,
+      "zeroed_selected": 26971,
+      "packet_bytes": 2968224,
+      "ideal_bound_ratio": 0.3784239478379217,
+      "extra_to_selected": 0.018058949003352445,
+      "categories": {
+        "body": {
+          "n": 13569024,
+          "h2": 0.021289323898864045,
+          "selected2": 0.013476301748281705,
+          "omitted2": 0.00781302215058234,
+          "quantization2": 0.00024336784602600877,
+          "parent_cast2": 2.9732631019727467e-08,
+          "ef2": 0.005391131199558119
+        }
+      },
+      "input": "saved_last_training_batch",
+      "bucket": 1,
+      "rank": 0
+    },
+    {
+      "n": 13569024,
+      "h2": 0.01618792806758626,
+      "selected2": 0.009577753810145556,
+      "omitted2": 0.006610174257440704,
+      "quantization2": 6.396312094476413e-05,
+      "parent_cast2": 2.5193855461690505e-08,
+      "total_composed2": 0.00667413737838547,
+      "ef2": 0.004343452998809043,
+      "nonzero_selected": 3392256,
+      "zeroed_selected": 5552,
+      "packet_bytes": 2968224,
+      "ideal_bound_ratio": 0.41229102022941166,
+      "extra_to_selected": 0.006678300801280677,
+      "categories": {
+        "body": {
+          "n": 13569024,
+          "h2": 0.01618792806758626,
+          "selected2": 0.009577753810145556,
+          "omitted2": 0.006610174257440706,
+          "quantization2": 6.396312094476412e-05,
+          "parent_cast2": 2.5193855461690502e-08,
+          "ef2": 0.004343452998809044
+        }
+      },
+      "input": "saved_last_training_batch",
+      "bucket": 2,
+      "rank": 0
+    },
+    {
+      "n": 13569024,
+      "h2": 0.01776653871472887,
+      "selected2": 0.010790727422861099,
+      "omitted2": 0.006975811291867773,
+      "quantization2": 7.70810227173487e-05,
+      "parent_cast2": 2.7940324789923e-08,
+      "total_composed2": 0.007052892314585125,
+      "ef2": 0.0046844270142037845,
+      "nonzero_selected": 3392256,
+      "zeroed_selected": 6717,
+      "packet_bytes": 2968224,
+      "ideal_bound_ratio": 0.39697615995050917,
+      "extra_to_selected": 0.007143264739877112,
+      "categories": {
+        "body": {
+          "n": 13569024,
+          "h2": 0.017766538714728875,
+          "selected2": 0.010790727422861102,
+          "omitted2": 0.006975811291867777,
+          "quantization2": 7.708102271734869e-05,
+          "parent_cast2": 2.7940324789923003e-08,
+          "ef2": 0.004684427014203785
+        }
+      },
+      "input": "saved_last_training_batch",
+      "bucket": 3,
+      "rank": 0
+    },
+    {
+      "n": 13568256,
+      "h2": 0.021009196237324834,
+      "selected2": 0.013630888806469073,
+      "omitted2": 0.007378307430855761,
+      "quantization2": 0.00010776441619457878,
+      "parent_cast2": 3.429395395556121e-08,
+      "total_composed2": 0.007486071847050338,
+      "ef2": 0.005310929020944226,
+      "nonzero_selected": 3392064,
+      "zeroed_selected": 10459,
+      "packet_bytes": 2968056,
+      "ideal_bound_ratio": 0.356323571948489,
+      "extra_to_selected": 0.007905897973684222,
+      "categories": {
+        "body": {
+          "n": 13568256,
+          "h2": 0.02100919623732483,
+          "selected2": 0.013630888806469073,
+          "omitted2": 0.0073783074308557605,
+          "quantization2": 0.00010776441619457877,
+          "parent_cast2": 3.429395395556122e-08,
+          "ef2": 0.005310929020944226
+        }
+      },
+      "input": "saved_last_training_batch",
+      "bucket": 4,
+      "rank": 0
+    },
+    {
+      "n": 14158848,
+      "h2": 0.02262164325031122,
+      "selected2": 0.015602972713127394,
+      "omitted2": 0.007018670537183826,
+      "quantization2": 0.00011973272072806516,
+      "parent_cast2": 3.899624892316321e-08,
+      "total_composed2": 0.0071384032579118895,
+      "ef2": 0.005529623482076448,
+      "nonzero_selected": 3539712,
+      "zeroed_selected": 10044,
+      "packet_bytes": 3097248,
+      "ideal_bound_ratio": 0.31555635366204815,
+      "extra_to_selected": 0.007673712114315839,
+      "categories": {
+        "body": {
+          "n": 14158848,
+          "h2": 0.02262164325031122,
+          "selected2": 0.015602972713127394,
+          "omitted2": 0.007018670537183823,
+          "quantization2": 0.00011973272072806516,
+          "parent_cast2": 3.899624892316321e-08,
+          "ef2": 0.005529623482076449
+        }
+      },
+      "input": "saved_last_training_batch",
+      "bucket": 5,
+      "rank": 0
+    },
+    {
+      "n": 14158848,
+      "h2": 0.026566446357899818,
+      "selected2": 0.017059267536257743,
+      "omitted2": 0.009507178821642075,
+      "quantization2": 0.0001301888076408293,
+      "parent_cast2": 4.3668611096081446e-08,
+      "total_composed2": 0.009637367629282908,
+      "ef2": 0.00853346174656468,
+      "nonzero_selected": 3539712,
+      "zeroed_selected": 12814,
+      "packet_bytes": 3097248,
+      "ideal_bound_ratio": 0.36276465054638857,
+      "extra_to_selected": 0.007631559055166126,
+      "categories": {
+        "body": {
+          "n": 14158848,
+          "h2": 0.026566446357899818,
+          "selected2": 0.01705926753625774,
+          "omitted2": 0.009507178821642079,
+          "quantization2": 0.0001301888076408293,
+          "parent_cast2": 4.366861109608144e-08,
+          "ef2": 0.00853346174656468
+        }
+      },
+      "input": "saved_last_training_batch",
+      "bucket": 6,
+      "rank": 0
+    },
+    {
+      "n": 26936832,
+      "h2": 0.03903244914501912,
+      "selected2": 0.02168539892181617,
+      "omitted2": 0.01734705022320295,
+      "quantization2": 0.00018063021563587597,
+      "parent_cast2": 5.997977007737188e-08,
+      "total_composed2": 0.01752768043883883,
+      "ef2": 0.013625329364423212,
+      "nonzero_selected": 5274310,
+      "zeroed_selected": 108508,
+      "packet_bytes": 5892432,
+      "ideal_bound_ratio": 0.44905407738359937,
+      "extra_to_selected": 0.008329577716652308,
+      "categories": {
+        "body": {
+          "n": 2360832,
+          "h2": 0.022777469704997007,
+          "selected2": 0.012406238620215386,
+          "omitted2": 0.010371231084781623,
+          "quantization2": 0.00012674199796995755,
+          "parent_cast2": 3.442215297081383e-08,
+          "ef2": 0.008617759434104281
+        },
+        "embedding": {
+          "n": 24576000,
+          "h2": 0.016254979440022112,
+          "selected2": 0.009279160301600782,
+          "omitted2": 0.006975819138421329,
+          "quantization2": 5.3888217665918455e-05,
+          "parent_cast2": 2.5557617106558052e-08,
+          "ef2": 0.00500756993031893
+        }
+      },
+      "input": "saved_last_training_batch",
+      "bucket": 7,
+      "rank": 0
+    },
+    {
+      "n": 24576000,
+      "h2": 0.11707129505663513,
+      "selected2": 0.08631714189989562,
+      "omitted2": 0.030754153156739517,
+      "quantization2": 0.0025641541227272757,
+      "parent_cast2": 1.593225225842779e-07,
+      "total_composed2": 0.03331830727946678,
+      "ef2": 0.01253322203434693,
+      "nonzero_selected": 6144000,
+      "zeroed_selected": 325045,
+      "packet_bytes": 5376000,
+      "ideal_bound_ratio": 0.2845984343416422,
+      "extra_to_selected": 0.029706198169779492,
+      "categories": {
+        "head": {
+          "n": 24576000,
+          "h2": 0.11707129505663513,
+          "selected2": 0.08631714189989562,
+          "omitted2": 0.030754153156739517,
+          "quantization2": 0.0025641541227272757,
+          "parent_cast2": 1.593225225842779e-07,
+          "ef2": 0.01253322203434693
+        }
+      },
+      "input": "predefined_validation_180000_rankstride512_batch32",
+      "bucket": 0,
+      "rank": 0
+    },
+    {
+      "n": 13569024,
+      "h2": 0.04838074824896128,
+      "selected2": 0.03478533784749621,
+      "omitted2": 0.013595410401465072,
+      "quantization2": 0.0007589177183377782,
+      "parent_cast2": 7.103886803220851e-08,
+      "total_composed2": 0.014354328119802848,
+      "ef2": 0.005391131199558117,
+      "nonzero_selected": 3392256,
+      "zeroed_selected": 54969,
+      "packet_bytes": 2968224,
+      "ideal_bound_ratio": 0.2966950417124033,
+      "extra_to_selected": 0.0218171725588804,
+      "categories": {
+        "body": {
+          "n": 13569024,
+          "h2": 0.04838074824896127,
+          "selected2": 0.03478533784749621,
+          "omitted2": 0.01359541040146507,
+          "quantization2": 0.000758917718337778,
+          "parent_cast2": 7.103886803220851e-08,
+          "ef2": 0.005391131199558119
+        }
+      },
+      "input": "predefined_validation_180000_rankstride512_batch32",
+      "bucket": 1,
+      "rank": 0
+    },
+    {
+      "n": 13569024,
+      "h2": 0.03490369092806572,
+      "selected2": 0.023092795086101195,
+      "omitted2": 0.011810895841964528,
+      "quantization2": 0.0001832685980166776,
+      "parent_cast2": 6.130291156011888e-08,
+      "total_composed2": 0.011994164439981206,
+      "ef2": 0.004343452998809043,
+      "nonzero_selected": 3392256,
+      "zeroed_selected": 9625,
+      "packet_bytes": 2968224,
+      "ideal_bound_ratio": 0.34363599152595103,
+      "extra_to_selected": 0.007936180844863644,
+      "categories": {
+        "body": {
+          "n": 13569024,
+          "h2": 0.03490369092806572,
+          "selected2": 0.023092795086101195,
+          "omitted2": 0.011810895841964528,
+          "quantization2": 0.0001832685980166776,
+          "parent_cast2": 6.130291156011886e-08,
+          "ef2": 0.004343452998809044
+        }
+      },
+      "input": "predefined_validation_180000_rankstride512_batch32",
+      "bucket": 2,
+      "rank": 0
+    },
+    {
+      "n": 13569024,
+      "h2": 0.041258543893479924,
+      "selected2": 0.028517027313001285,
+      "omitted2": 0.012741516580478639,
+      "quantization2": 0.00024661970680684754,
+      "parent_cast2": 7.439467479431455e-08,
+      "total_composed2": 0.012988136287285491,
+      "ef2": 0.0046844270142037845,
+      "nonzero_selected": 3392256,
+      "zeroed_selected": 12337,
+      "packet_bytes": 2968224,
+      "ideal_bound_ratio": 0.314798707409982,
+      "extra_to_selected": 0.008648156208568429,
+      "categories": {
+        "body": {
+          "n": 13569024,
+          "h2": 0.04125854389347993,
+          "selected2": 0.02851702731300128,
+          "omitted2": 0.012741516580478646,
+          "quantization2": 0.0002466197068068475,
+          "parent_cast2": 7.439467479431455e-08,
+          "ef2": 0.004684427014203785
+        }
+      },
+      "input": "predefined_validation_180000_rankstride512_batch32",
+      "bucket": 3,
+      "rank": 0
+    },
+    {
+      "n": 13568256,
+      "h2": 0.05620584218431514,
+      "selected2": 0.042179821216096224,
+      "omitted2": 0.014026020968218915,
+      "quantization2": 0.0003948324703340171,
+      "parent_cast2": 1.0622255181143096e-07,
+      "total_composed2": 0.014420853438552934,
+      "ef2": 0.005310929020944226,
+      "nonzero_selected": 3392064,
+      "zeroed_selected": 21494,
+      "packet_bytes": 2968056,
+      "ideal_bound_ratio": 0.25657214407112344,
+      "extra_to_selected": 0.009360695682212736,
+      "categories": {
+        "body": {
+          "n": 13568256,
+          "h2": 0.05620584218431514,
+          "selected2": 0.04217982121609622,
+          "omitted2": 0.014026020968218917,
+          "quantization2": 0.0003948324703340171,
+          "parent_cast2": 1.0622255181143096e-07,
+          "ef2": 0.005310929020944226
+        }
+      },
+      "input": "predefined_validation_180000_rankstride512_batch32",
+      "bucket": 4,
+      "rank": 0
+    },
+    {
+      "n": 14158848,
+      "h2": 0.06072173463015741,
+      "selected2": 0.0482583861468284,
+      "omitted2": 0.012463348483329015,
+      "quantization2": 0.0004330390937506269,
+      "parent_cast2": 1.195464929411116e-07,
+      "total_composed2": 0.012896387577079643,
+      "ef2": 0.005529623482076448,
+      "nonzero_selected": 3539712,
+      "zeroed_selected": 22660,
+      "packet_bytes": 3097248,
+      "ideal_bound_ratio": 0.21238503240443757,
+      "extra_to_selected": 0.008973343875053866,
+      "categories": {
+        "body": {
+          "n": 14158848,
+          "h2": 0.06072173463015742,
+          "selected2": 0.0482583861468284,
+          "omitted2": 0.012463348483329013,
+          "quantization2": 0.00043303909375062686,
+          "parent_cast2": 1.195464929411116e-07,
+          "ef2": 0.005529623482076449
+        }
+      },
+      "input": "predefined_validation_180000_rankstride512_batch32",
+      "bucket": 5,
+      "rank": 0
+    },
+    {
+      "n": 14158848,
+      "h2": 0.06732923296777613,
+      "selected2": 0.050108722258631874,
+      "omitted2": 0.01722051070914425,
+      "quantization2": 0.0004488860230771097,
+      "parent_cast2": 1.265726190314611e-07,
+      "total_composed2": 0.017669396732221364,
+      "ef2": 0.00853346174656468,
+      "nonzero_selected": 3539712,
+      "zeroed_selected": 26836,
+      "packet_bytes": 3097248,
+      "ideal_bound_ratio": 0.26243276439340935,
+      "extra_to_selected": 0.008958241257085402,
+      "categories": {
+        "body": {
+          "n": 14158848,
+          "h2": 0.06732923296777614,
+          "selected2": 0.050108722258631874,
+          "omitted2": 0.01722051070914426,
+          "quantization2": 0.00044888602307710973,
+          "parent_cast2": 1.265726190314611e-07,
+          "ef2": 0.00853346174656468
+        }
+      },
+      "input": "predefined_validation_180000_rankstride512_batch32",
+      "bucket": 6,
+      "rank": 0
+    },
+    {
+      "n": 26936832,
+      "h2": 0.08176424381900468,
+      "selected2": 0.04790618579696011,
+      "omitted2": 0.03385805802204457,
+      "quantization2": 0.0003426247977088679,
+      "parent_cast2": 1.2596662655899907e-07,
+      "total_composed2": 0.03420068281975344,
+      "ef2": 0.013625329364423212,
+      "nonzero_selected": 5274799,
+      "zeroed_selected": 107730,
+      "packet_bytes": 5892432,
+      "ideal_bound_ratio": 0.4182840961075957,
+      "extra_to_selected": 0.00715199492526932,
+      "categories": {
+        "body": {
+          "n": 2360832,
+          "h2": 0.04541383345731052,
+          "selected2": 0.02521602158441749,
+          "omitted2": 0.020197811872893028,
+          "quantization2": 0.00021527375970091343,
+          "parent_cast2": 6.899222231567797e-08,
+          "ef2": 0.008617759434104281
+        },
+        "embedding": {
+          "n": 24576000,
+          "h2": 0.03635041036169416,
+          "selected2": 0.02269016421254262,
+          "omitted2": 0.01366024614915154,
+          "quantization2": 0.0001273510380079544,
+          "parent_cast2": 5.697440424332109e-08,
+          "ef2": 0.00500756993031893
+        }
+      },
+      "input": "predefined_validation_180000_rankstride512_batch32",
+      "bucket": 7,
+      "rank": 0
+    }
+  ],
+  "scope": "Same-H same-support codec geometry at restored native SparseQ4 history. One saved training batch and one predefined validation batch32/rank. Head/embedding/body categories predeclared before development endpoint. No optimizer updates, no stream continuation, no after-update loss, no parent-history quality claim. Finite bound checks allow1e-5relative FP32 slack; packet/support/EF equality exact."
+}

@@ -1,0 +1,68 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "4f88031211d3f23fcebad3e23ae68bbea74ff9f69e15e970e1c7bce73323598f",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N012/research.json",
+    "code/d7666099b837dd037d7b85fe0cba4a2f81655109/method_policy.py",
+    "code/d7666099b837dd037d7b85fe0cba4a2f81655109/comm_hooks/power_track_hook.py",
+    "code/d7666099b837dd037d7b85fe0cba4a2f81655109/c4/run_llama_pretraining.py",
+    "code/d7666099b837dd037d7b85fe0cba4a2f81655109/optimizer/muon.py",
+    "eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/n012-train1/quality-result.json",
+    "eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/n012-correction-probe2/records/n012-correction-probe2/results/correction-probe.json",
+    "eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-55faf4476b13f9a2d61733cce536b66d/quality-result.json",
+    "eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-dec53c7db0fcdb9a21e81b0158c1a8b9/quality-result.json",
+    "eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-5a51f01eae4019d7ca55f8e35e08fc13/timing-result.json",
+    "eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-5a51f01eae4019d7ca55f8e35e08fc13/timing/evaluation_context.json",
+    "notes/nodes/N009/research_analysis_v1.md",
+    "notes/nodes/N009/engineering_analysis_v1.md",
+    "diagnostics/analysis-context-N012-research-v1/notes/nodes/N006/research_analysis_v1.md",
+    "diagnostics/N012-research-v1/records/n012-analyzer-delivery1/record.json",
+    "diagnostics/N012-research-v1/records/n012-analyzer-delivery1/results/n012_residual_delivery.json",
+    "diagnostics/N012-research-v1/records/n012-analyzer-delivery2/record.json",
+    "diagnostics/N012-research-v1/records/n012-analyzer-delivery3/record.json",
+    "diagnostics/N012-research-v1/records/n012-analyzer-delivery3/results/n012_update_delivery_check.json",
+    "diagnostics/N012-research-v1/records/n012-analyzer-delivery4/record.json",
+    "diagnostics/N012-research-v1/records/n012-analyzer-delivery4/results/n012_update_delivery_check.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "At authentic early and late correction boundaries, restore full rank-12 state and original-stream position. Compare native correction with the existing one-factor operation on identical new minibatches, allowing branch histories to evolve independently through a complete cycle. Include matched incoming-EF suppression at the following right phase and identical-gradient null controls. Measure actual increments, pre-rounding Muon outputs and prespecified separate FP32-loss probes. This distinguishes immediate capture benefits from subsequent history effects and numerical sensitivity.",
+      "id": "Q1",
+      "importance": "The rank-12 quality-compatible endpoint supports practical feasibility, but current reconstruction and saved-batch interventions cannot establish its learning cause. Resolving these competing explanations would change whether capture quality is a useful basis for judging correction cadence. Sources: evidence/notes/nodes/N012/research.json; diagnostics/N012-research-v1/records/n012-analyzer-delivery4/results/n012_update_delivery_check.json.",
+      "question": "Which of immediate current-input capture, delayed residual delivery and numerical optimizer sensitivity explains correction’s effect on fresh-data learning?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N012 adds a quality-compatible rank-12 point consistent with the proposed rescue, but does not establish an improved quality–cost frontier over the selected parent. Its original incremental timing prediction fails numerically while dense-relative efficiency remains supported. Sources: evidence/notes/nodes/N012/research.json; evidence/eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/n012-train1/quality-result.json; evidence/eval_logs/d7666099b837dd037d7b85fe0cba4a2f81655109/final-5a51f01eae4019d7ca55f8e35e08fc13/timing-result.json.",
+    "The correction/next-right interaction creates an exact-arithmetic residual-delivery exclusion, confirmed approximately in both final language states. Later ordinary phases deliver substantial retained residual. This extends the inherited tracking discussion with a concrete temporal mechanism, without resolving fresh-data usefulness. Sources: code/d7666099b837dd037d7b85fe0cba4a2f81655109/comm_hooks/power_track_hook.py; diagnostics/N012-research-v1/records/n012-analyzer-delivery1/results/n012_residual_delivery.json.",
+    "Numerically small residual-related gradient differences can materially alter native Muon parameter increments, with exact null controls and sensitivity already visible before parameter rounding. Therefore ideal projection identities and gradient proximity alone cannot certify optimizer-level insignificance. Learning relevance remains unknown. Sources: diagnostics/N012-research-v1/records/n012-analyzer-delivery3/results/n012_update_delivery_check.json; diagnostics/N012-research-v1/records/n012-analyzer-delivery4/results/n012_update_delivery_check.json."
+  ],
+  "node_id": "N012",
+  "practical_verdict": "partially_solved",
+  "problem_ref": null,
+  "question": "Can an occasional current-input two-stage correction recover rank12 alternating-projection quality while preserving lower complete-cycle cost than the selected rank16 parent?",
+  "research_sha": "d7666099b837dd037d7b85fe0cba4a2f81655109",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "c328389ca1880a107d8476ee019cbb07590b9c835b1a9b07f5525fbc3dff58b2",
+      "path": "nodes/N012/engineering_analysis_v1.md",
+      "record_path": "nodes/N012/engineering_analysis_v1.json",
+      "sha256": "11daaef06c07927b68af29ff42f64d6544bf0a73c2b78aa258d12dc50297bd6f"
+    },
+    "research_analysis": {
+      "document_sha256": "23e68c8588cf4cab70408bdd3af0e5d0594e4ad2bf64770f23fe2a8850e120e4",
+      "path": "nodes/N012/research_analysis_v1.md",
+      "record_path": "nodes/N012/research_analysis_v1.json",
+      "sha256": "db6cefab38322175d007cd60d1e2bdd8e1e118a69afb9b40152a72bd9f1bde74"
+    },
+    "spec": {
+      "path": "nodes/N012/spec.md",
+      "sha256": "88678b8ef9cb5e5bc7a4b53ee5b225e30e524dfb30fbc254b5d16193aad36781"
+    }
+  },
+  "version": 1
+}

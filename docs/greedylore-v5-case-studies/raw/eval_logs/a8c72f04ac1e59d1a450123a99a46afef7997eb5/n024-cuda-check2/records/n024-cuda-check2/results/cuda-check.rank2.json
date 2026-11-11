@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "rank": 2,
+  "world": 4,
+  "device": "cuda:2",
+  "checks": 729,
+  "exhaustive_supports": 1820,
+  "scope": "scalar/reference/CUDA if requested, real collectives, 10-step optimizer state roundtrip, 9-step Conv2d+Linear DDP; synthetic, not long full-model quality"
+}

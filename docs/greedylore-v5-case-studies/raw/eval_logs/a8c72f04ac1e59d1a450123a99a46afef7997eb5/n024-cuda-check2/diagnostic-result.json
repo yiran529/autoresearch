@@ -1,0 +1,31 @@
+{
+  "exit_code": 0,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "queue_seconds": 0.014136509969830513,
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/records/n024-cuda-check2/results",
+  "runtime_seconds": 11.22368905087933,
+  "started": true,
+  "started_at": 1793339494.07708,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/records/n024-cuda-check2/stderr.log",
+  "stderr_tail": "m_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  decoded=torch.empty_like(gd);m.decode_cuda(torch.cat(messages),decoded,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:68: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  decoded=torch.empty_like(gd);m.decode_cuda(torch.cat(messages),decoded,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:68: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  decoded=torch.empty_like(gd);m.decode_cuda(torch.cat(messages),decoded,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:68: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  decoded=torch.empty_like(gd);m.decode_cuda(torch.cat(messages),decoded,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:62: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  gd=g.to(device);ed=e.to(device);cd=m.encode_cuda(gd,ed)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:62: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  gd=g.to(device);ed=e.to(device);cd=m.encode_cuda(gd,ed)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:62: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  gd=g.to(device);ed=e.to(device);cd=m.encode_cuda(gd,ed)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:62: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  gd=g.to(device);ed=e.to(device);cd=m.encode_cuda(gd,ed)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:68: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  decoded=torch.empty_like(gd);m.decode_cuda(torch.cat(messages),decoded,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:68: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  decoded=torch.empty_like(gd);m.decode_cuda(torch.cat(messages),decoded,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:68: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  decoded=torch.empty_like(gd);m.decode_cuda(torch.cat(messages),decoded,world)\n/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/workspace/experiments/selfcheck.py:68: DeprecationWarning: ExternalStream is deprecated. Use Stream.from_external() instead to interoperate with external streams that implement the CUDA stream protocol.\n  decoded=torch.empty_like(gd);m.decode_cuda(torch.cat(messages),decoded,world)\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N024/runs/n024-cuda-check2/records/n024-cuda-check2/stdout.log",
+  "stdout_tail": "{\"status\": \"pass\", \"rank\": 2, \"world\": 4, \"device\": \"cuda:2\", \"checks\": 729, \"exhaustive_supports\": 1820, \"scope\": \"scalar/reference/CUDA if requested, real collectives, 10-step optimizer state roundtrip, 9-step Conv2d+Linear DDP; synthetic, not long full-model quality\"}{\"status\": \"pass\", \"rank\": 3, \"world\": 4, \"device\": \"cuda:3\", \"checks\": 729, \"exhaustive_supports\": 1820, \"scope\": \"scalar/reference/CUDA if requested, real collectives, 10-step optimizer state roundtrip, 9-step Conv2d+Linear DDP; synthetic, not long full-model quality\"}{\"status\": \"pass\", \"rank\": 0, \"world\": 4, \"device\": \"cuda:0\", \"checks\": 729, \"exhaustive_supports\": 1820, \"scope\": \"scalar/reference/CUDA if requested, real collectives, 10-step optimizer state roundtrip, 9-step Conv2d+Linear DDP; synthetic, not long full-model quality\"}\n{\"status\": \"pass\", \"rank\": 1, \"world\": 4, \"device\": \"cuda:1\", \"checks\": 729, \"exhaustive_supports\": 1820, \"scope\": \"scalar/reference/CUDA if requested, real collectives, 10-step optimizer state roundtrip, 9-step Conv2d+Linear DDP; synthetic, not long full-model quality\"}\n\n\n"
+}

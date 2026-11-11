@@ -1,0 +1,22 @@
+{
+  "agent_id": "research-N021",
+  "commit_sha": "44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "endpoint-plan-global.json",
+      "sha256": "caea1762d77144538d63ffb778f10e6f2609cbcb2dd8fcf9ef19a9b9f978435f",
+      "size_bytes": 2195
+    },
+    {
+      "name": "geometry_probe.py",
+      "sha256": "29ac97e5e5299511af2e5ddd4c229289d893c98580fa0b258bcf8acfde15eed8",
+      "size_bytes": 9860
+    }
+  ],
+  "mode": "research",
+  "node_id": "N021",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n021-global-probe-plan"
+}

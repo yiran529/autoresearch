@@ -1,0 +1,73 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "e776459bb6529229ad06b9ac0156eece695086fa2dc516008a3367c74c678d5e",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N032/research.json",
+    "notes/nodes/N024/research_analysis_v1.md",
+    "code/08683534cc6c8c5705c6801027ec93d3feab10dc/comm_hooks/sparse_q4_hook.py",
+    "code/d1f08287cc8e8d116b494f7ede57c5e697e0087f/comm_hooks/sparse_q4_hook.py",
+    "code/d1f08287cc8e8d116b494f7ede57c5e697e0087f/c4/run_llama_pretraining.py",
+    "diagnostics/N032-research-N032/attachments/n032-development-selection/development-selection.md",
+    "eval_logs/d1f08287cc8e8d116b494f7ede57c5e697e0087f/n032-complete2/quality-result.json",
+    "eval_logs/d1f08287cc8e8d116b494f7ede57c5e697e0087f/final-f597e0fac7b9c5648c12dabcbad8bd99/quality-result.json",
+    "eval_logs/d1f08287cc8e8d116b494f7ede57c5e697e0087f/final-3020571c5f20289b6a98d62376be4791/quality-result.json",
+    "eval_logs/d1f08287cc8e8d116b494f7ede57c5e697e0087f/final-9f2b1c81741317216052c0955678e3f6/timing-result.json",
+    "eval_logs/d1f08287cc8e8d116b494f7ede57c5e697e0087f/final-9f2b1c81741317216052c0955678e3f6/timing/evaluation_context.json",
+    "diagnostics/N032-research-v1/records/5a704e26c20146acafc316da058d3455/record.json",
+    "diagnostics/N032-research-v1/records/5a704e26c20146acafc316da058d3455/results/sign-onset.rank0.json",
+    "diagnostics/N032-research-v1/records/5a704e26c20146acafc316da058d3455/results/sign-onset.rank1.json",
+    "diagnostics/N032-research-v1/records/5a704e26c20146acafc316da058d3455/results/sign-onset.rank2.json",
+    "diagnostics/N032-research-v1/records/5a704e26c20146acafc316da058d3455/results/sign-onset.rank3.json",
+    "diagnostics/N032-research-v1/records/c05b7424de544c0f95d2114e4b822637/record.json",
+    "diagnostics/N032-research-v1/records/c05b7424de544c0f95d2114e4b822637/results/sign-endpoint.rank0.json",
+    "diagnostics/N032-research-v1/records/c05b7424de544c0f95d2114e4b822637/results/sign-endpoint.rank1.json",
+    "diagnostics/N032-research-v1/records/c05b7424de544c0f95d2114e4b822637/results/sign-endpoint.rank2.json",
+    "diagnostics/N032-research-v1/records/c05b7424de544c0f95d2114e4b822637/results/sign-endpoint.rank3.json",
+    "diagnostics/N032-research-v1/records/c06d7520a953446781e75d2950ebf5a9/record.json",
+    "diagnostics/N032-research-v1/records/c06d7520a953446781e75d2950ebf5a9/results/sign-confirm.rank0.json",
+    "diagnostics/N032-research-v1/records/c06d7520a953446781e75d2950ebf5a9/results/sign-confirm.rank1.json",
+    "diagnostics/N032-research-v1/records/c06d7520a953446781e75d2950ebf5a9/results/sign-confirm.rank2.json",
+    "diagnostics/N032-research-v1/records/c06d7520a953446781e75d2950ebf5a9/results/sign-confirm.rank3.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "Branch the two existing codecs from the shared selected step-1000 checkpoint for a short prespecified continuation on the exact subsequent stream at formal batch size. Restore model, optimizer, scheduler, RNG and bucket layout; retain independent EF and optimizer histories. Compare locked separate token-weighted FP32 loss probes, residual divergence and actual parameter increments, with an identical-codec repeat control. This tests the existing methods without a new algorithm. Sources: code/d1f08287cc8e8d116b494f7ede57c5e697e0087f/diagnostic_checkpoint.py; evidence/eval_logs/d1f08287cc8e8d116b494f7ede57c5e697e0087f/n032-prefix2/checkpoints/llama130m_muon/step-00001000/manifest.json.",
+      "id": "Q1",
+      "importance": "Modest fidelity gains, sign-dependent effects and nearby historical quality results permit both a useful accumulated learning benefit and a largely neutral redistribution of updates. Distinguishing them changes whether this representation degree of freedom has demonstrated learning value. Sources: evidence/diagnostics/N032-research-N032/attachments/n032-development-selection/development-selection.md; diagnostics/N032-research-v1/records/c05b7424de544c0f95d2114e4b822637/record.json.",
+      "question": "Does the constant channel produce a sustained training-quality advantage over the zero-offset parent when their EF and optimizer histories evolve independently? Sources: evidence/notes/nodes/N032/research.json; evidence/notes/nodes/N024/research_analysis_v1.md."
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N032 establishes a modest additional equal-byte reconstruction capability while preserving measured numerical quality and the registered cost envelope. The formal endpoint miss narrows the original uniform ≥1% prediction; completed results do not establish a superior N024 training frontier. Sources: evidence/spec.md; evidence/notes/nodes/N032/research.json; evidence/diagnostics/N032-research-N032/attachments/n032-development-selection/development-selection.md.",
+    "Independent magnitude-preserving sign interventions narrow the common-mode explanation: most gain survives randomized signs, confirmed on newly selected text. Original signs contribute conditionally, helping the separate endpoint input but hindering the saved endpoint input. Thus useful constant-channel capacity is supported without requiring exceptional original sign coherence. Sources: diagnostics/N032-research-v1/records/5a704e26c20146acafc316da058d3455/record.json; diagnostics/N032-research-v1/records/c05b7424de544c0f95d2114e4b822637/record.json; diagnostics/N032-research-v1/records/c06d7520a953446781e75d2950ebf5a9/record.json.",
+    "The supplied EF intervention survives independent numerical checking: smaller relative gains coexist with larger absolute savings. This rules out interpreting the percentage decline alone as evidence that EF harms the constant channel or learning. Sources: evidence/diagnostics/N032-research-N032/attachments/n032-development-selection/geometry-ef-summary.json; evidence/diagnostics/N032-research-N032/attachments/n032-development-selection/geometry-ef-fresh-summary.json."
+  ],
+  "node_id": "N032",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can an explicitly transmitted quantized constant component complement top4of16 sparse corrections at exactly the parent packet size, improving reconstruction enough to preserve practical quality and cost?",
+  "research_sha": "d1f08287cc8e8d116b494f7ede57c5e697e0087f",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "82d941816efa7f838153b40d073176805efe419afd3abe7c806f6bd2a21a8478",
+      "path": "nodes/N032/engineering_analysis_v1.md",
+      "record_path": "nodes/N032/engineering_analysis_v1.json",
+      "sha256": "175c3c08599c7fe9d784b3570ae0498dc533a9018900966d006983d2725d188d"
+    },
+    "research_analysis": {
+      "document_sha256": "d2645a656dd0b948574b95a78e3c4cf34c0e297f75671cbc7eadc902cb5d8711",
+      "path": "nodes/N032/research_analysis_v1.md",
+      "record_path": "nodes/N032/research_analysis_v1.json",
+      "sha256": "30216a8a5c1fdd5904a1ac903be507cd4248d81b82023d0a42535c99be2520e3"
+    },
+    "spec": {
+      "path": "nodes/N032/spec.md",
+      "sha256": "0aa5755c040975800b43e5cb252729586d4ce1197f189f4a37bfa3ec2ce950a0"
+    }
+  },
+  "version": 1
+}

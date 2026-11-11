@@ -1,0 +1,29 @@
+---
+creator: research-N027
+created: 2026-10-30
+commit: 1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7
+type: synthesis
+claim: Padding-funded common-basis sparse pooling is a testable equal-packet refinement, not a new sparsification primitive.
+status: untested
+confidence: medium
+based_on: [N024, N023, N025]
+evidence:
+  sources: raw-literature.json
+  code: 1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7
+touched: [comm_hooks/sparse_q4_hook.py, method_policy.py, submission.yaml]
+---
+# Guarded pooled basis selection: original rationale and limits
+
+The raw browser retrievals in [raw-literature.json](raw-literature.json) preserve three primary-source abstracts and URLs. Direct shell retrieval failed through the network allow list; browser retrieval succeeded. No performance number from these papers is transferred to this candidate.
+
+ATOMO (NeurIPS2018) supplies the established idea of sparsification in alternative atomic decompositions. Its randomized unbiased estimator differs from this deterministic biased top4 codec. EF-SGD (ICML2019) supplies residual feedback precedent; its convergence statements do not certify this Muon/AdamW composition. Total-error sparsification (NeurIPS2021) cautions that a per-update fidelity objective and a complete-trajectory budget objective differ. These are distinctions grounded in the saved abstracts, not claims that the proposed combination is globally novel.
+
+Four dimensions guide this bounded investigation: representation/metadata capacity (covered by the construction and N024/N023 source evidence); native arithmetic (partial, CPU checks only initially); learning response (untested); complete-step runtime (untested). All registered N000-N026 deltas were inspected. N024 Research/Engineering analyses and N025 Research Analysis were checked directly. N024's pooled support has an unused packet byte; N025 uses it for precision while this candidate uses it for representation. N023's alternative local atoms motivate complementarity but do not establish this larger common-basis mechanism.
+
+Alternatives considered: mandatory Hadamard coding has no coordinate fallback; N023 H4-only tests supply bounded counterevidence; half-scale adaptation is already N025; a straightforward independently mixed four-atom representation needs more support metadata than this common-basis construction; no optimal metadata lower bound is claimed. Chosen common coordinate/H16 basis uses one bit per16, eight11-bit supports per128 occupy11bytes, eight basis flags occupy1byte,32coefficients occupy16bytes and one FP32 scale4bytes, total32bytes. Each16 chooses four atoms from only one of the two bases, not all mixed four-atom subsets.
+
+The original hypothesis and >=5% conditional local-SSE target are registered before training. Parent scale is unchanged. Transformed coefficients can clip at that scale, so even an exactly coherent Hadamard direction need not reconstruct exactly. Native residual guarding compares actual decoded FP32 residual scores; it does not certify aggregate-error or task-loss ordering. Gaussian gain tests only generic family capacity. Fresh real gradients and completed quality remain separate requirements.
+
+CPU480 checks and two-rank521 checks/rank pass, along with20 repository tests (logs archived separately). Initial test harness incorrectly deep-copied ProcessGroup; v2 rebuilds the state while retaining the group, matching the serializable-state boundary. This is a harness failure, not a candidate training result. CUDA/native device arithmetic, full-model compressed training and timing remain untested here. Parent runtime support is already inherited, reverse-patch checked, retained in the committed candidate and receives no algorithmic credit.
+
+Shared publication is through task evidence/archive and research commands; no shared notes/index or historical files were directly edited. The saved registration is the authoritative prediction record.

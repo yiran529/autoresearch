@@ -1,0 +1,261 @@
+{
+  "rank": 0,
+  "world": 4,
+  "diagnostic_aten_subnormal_checks_passed": true,
+  "checkpoint_manifest_sha256": "6d3d79e85d75be6b05ac26976903c777b0dcb3c0c749198544caced7e5a3ba92",
+  "update_step": 4000,
+  "code": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N022/code/efa276e33a9488a7215391dac5be600c2c3a2379",
+  "probes": [
+    {
+      "offset": 4096,
+      "examples_per_rank": 16,
+      "sequence_length": 256,
+      "probe_loss": 3.59375,
+      "allrank_totals": {
+        "h_energy": 3.476258244764596,
+        "raw_sse": 1.0145260934899116,
+        "unguarded_sse": 1.0177782798694741,
+        "guarded_sse": 1.0073085321454454,
+        "predictor_energy": 0.006077722781488363,
+        "predictor_dot_h": -0.003362449094562473,
+        "mode1_blocks": 1488563.0,
+        "blocks": 4190808.0,
+        "guard_violations": 0.0,
+        "sum_accounting_max": 0.0
+      },
+      "mean_stored_residual_proxy": {
+        "mean_h_energy": 0.21411899327054607,
+        "raw_sse": 0.06407210142762969,
+        "unguarded_sse": 0.06448689098046845,
+        "guarded_sse": 0.06367269177525674,
+        "relative_guard_improvement": 0.006233752966945949
+      },
+      "relative_sse_improvement": 0.007114219526516363,
+      "mode1_fraction": 0.3551971362085784,
+      "local_buckets": [
+        {
+          "index": 0,
+          "predictor_identical_to_rank0": true,
+          "n": 24576000,
+          "selected_mode": 75705,
+          "blocks": 192000,
+          "raw_sse": 0.0613000998055115,
+          "unguarded_sse": 0.061466541967348964,
+          "guarded_sse": 0.06099930330831021,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 1,
+          "predictor_identical_to_rank0": true,
+          "n": 13569024,
+          "selected_mode": 46023,
+          "blocks": 106008,
+          "raw_sse": 0.025778832806934087,
+          "unguarded_sse": 0.025855556107142394,
+          "guarded_sse": 0.02563433544806068,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 2,
+          "predictor_identical_to_rank0": true,
+          "n": 13569024,
+          "selected_mode": 46261,
+          "blocks": 106008,
+          "raw_sse": 0.021097158219364837,
+          "unguarded_sse": 0.021153368063188148,
+          "guarded_sse": 0.020958138432648724,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 3,
+          "predictor_identical_to_rank0": true,
+          "n": 13569024,
+          "selected_mode": 46542,
+          "blocks": 106008,
+          "raw_sse": 0.021979636622674933,
+          "unguarded_sse": 0.022043568377464594,
+          "guarded_sse": 0.021823185357275045,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 4,
+          "predictor_identical_to_rank0": true,
+          "n": 13568256,
+          "selected_mode": 46047,
+          "blocks": 106002,
+          "raw_sse": 0.02203528328996867,
+          "unguarded_sse": 0.02212962504436055,
+          "guarded_sse": 0.021859391915869428,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 5,
+          "predictor_identical_to_rank0": true,
+          "n": 14158848,
+          "selected_mode": 48846,
+          "blocks": 110616,
+          "raw_sse": 0.019479150863468502,
+          "unguarded_sse": 0.019542116491707163,
+          "guarded_sse": 0.019299560355490193,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 6,
+          "predictor_identical_to_rank0": true,
+          "n": 14158848,
+          "selected_mode": 49415,
+          "blocks": 110616,
+          "raw_sse": 0.024650445365380858,
+          "unguarded_sse": 0.024700666304263076,
+          "guarded_sse": 0.024311776623422623,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 7,
+          "predictor_identical_to_rank0": true,
+          "n": 26936832,
+          "selected_mode": 19249,
+          "blocks": 210444,
+          "raw_sse": 0.04995164589694265,
+          "unguarded_sse": 0.05010655061304907,
+          "guarded_sse": 0.0496016046535831,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        }
+      ]
+    },
+    {
+      "offset": 8192,
+      "examples_per_rank": 16,
+      "sequence_length": 256,
+      "probe_loss": 3.75,
+      "allrank_totals": {
+        "h_energy": 3.864599265508425,
+        "raw_sse": 1.1238648934143063,
+        "unguarded_sse": 1.1273388177149948,
+        "guarded_sse": 1.11633051214308,
+        "predictor_energy": 0.006077722781488363,
+        "predictor_dot_h": -0.003369027722268227,
+        "mode1_blocks": 1496928.0,
+        "blocks": 4190808.0,
+        "guard_violations": 0.0,
+        "sum_accounting_max": 0.0
+      },
+      "mean_stored_residual_proxy": {
+        "mean_h_energy": 0.2530492066723264,
+        "raw_sse": 0.0726663053530294,
+        "unguarded_sse": 0.07318533360173368,
+        "guarded_sse": 0.07223937653026179,
+        "relative_guard_improvement": 0.0058751964984802285
+      },
+      "relative_sse_improvement": 0.006703992014855831,
+      "mode1_fraction": 0.35719317134070566,
+      "local_buckets": [
+        {
+          "index": 0,
+          "predictor_identical_to_rank0": true,
+          "n": 24576000,
+          "selected_mode": 83686,
+          "blocks": 192000,
+          "raw_sse": 0.06621648627621732,
+          "unguarded_sse": 0.06632836184775645,
+          "guarded_sse": 0.06586521031634979,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 1,
+          "predictor_identical_to_rank0": true,
+          "n": 13569024,
+          "selected_mode": 47838,
+          "blocks": 106008,
+          "raw_sse": 0.02915576758444009,
+          "unguarded_sse": 0.029191613826026818,
+          "guarded_sse": 0.028983333140697717,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 2,
+          "predictor_identical_to_rank0": true,
+          "n": 13569024,
+          "selected_mode": 47544,
+          "blocks": 106008,
+          "raw_sse": 0.024660602820195714,
+          "unguarded_sse": 0.024709247304046035,
+          "guarded_sse": 0.024509671157916694,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 3,
+          "predictor_identical_to_rank0": true,
+          "n": 13569024,
+          "selected_mode": 48173,
+          "blocks": 106008,
+          "raw_sse": 0.02613487384752664,
+          "unguarded_sse": 0.0261866058940115,
+          "guarded_sse": 0.025961078693841393,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 4,
+          "predictor_identical_to_rank0": true,
+          "n": 13568256,
+          "selected_mode": 47306,
+          "blocks": 106002,
+          "raw_sse": 0.028309548544886418,
+          "unguarded_sse": 0.02836419396646156,
+          "guarded_sse": 0.028091609383023092,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 5,
+          "predictor_identical_to_rank0": true,
+          "n": 14158848,
+          "selected_mode": 49137,
+          "blocks": 110616,
+          "raw_sse": 0.02453372063967349,
+          "unguarded_sse": 0.024609665224353497,
+          "guarded_sse": 0.02434003110423697,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 6,
+          "predictor_identical_to_rank0": true,
+          "n": 14158848,
+          "selected_mode": 48311,
+          "blocks": 110616,
+          "raw_sse": 0.03362528385237695,
+          "unguarded_sse": 0.033805450634995175,
+          "guarded_sse": 0.033283056986308505,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        },
+        {
+          "index": 7,
+          "predictor_identical_to_rank0": true,
+          "n": 26936832,
+          "selected_mode": 18779,
+          "blocks": 210444,
+          "raw_sse": 0.06827740264173668,
+          "unguarded_sse": 0.0686086327867397,
+          "guarded_sse": 0.06790883717572416,
+          "accounting_max": 0.0,
+          "guard_violations": 0
+        }
+      ]
+    }
+  ],
+  "scope": "Predefined validation offsets4096/8192; separate from training stream and prior diagnostics, but reused campaign validation source. Native BF16 gradients on candidate-trained history, no DDP backward, no optimizer intervention. Local-SSE totals and auxiliary FP64 mean-of-stored-FP32-residual energy are separate from native rank-ordered gradient error, optimizer response and causal training benefit."
+}

@@ -1,0 +1,22 @@
+# Evaluation N030
+
+Selected Research SHA: `b776e2291e6fe89a93bffdeab2a74b72f05fd4e3`
+
+| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |
+| --- | --- | --- | --- | ---: | --- | --- | --- | --- |
+| research | b776e2291e6fe89a93bffdeab2a74b72f05fd4e3 | research:N030 | regressed | 1.5666594748216502 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | cross_topology | — | [attempts/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3.json](../../../attempts/b776e2291e6fe89a93bffdeab2a74b72f05fd4e3.json) |
+| engineering | c5930107ca66c1a09bc1e3df797b4125ca145d98 | engineering:N030 | improved | 1.6174084133015545 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | 6225a26d5eb04ccab8d67832f6438eb6:improved | [attempts/c5930107ca66c1a09bc1e3df797b4125ca145d98.json](../../../attempts/c5930107ca66c1a09bc1e3df797b4125ca145d98.json); [eval_logs/c5930107ca66c1a09bc1e3df797b4125ca145d98/6225a26d5eb04ccab8d67832f6438eb6](../../../eval_logs/c5930107ca66c1a09bc1e3df797b4125ca145d98/6225a26d5eb04ccab8d67832f6438eb6) |
+
+Hardware comparison warnings (cross_topology / 跨拓扑比较):
+
+- `b776e2291e6fe89a93bffdeab2a74b72f05fd4e3`: topology_fingerprint differs from the baseline.
+- `b776e2291e6fe89a93bffdeab2a74b72f05fd4e3`: numa_nodes differ from the baseline.
+
+Advisory utility (optional; never a selection or exploration gate):
+
+| commit | U | S | worst loss increase | reference | quality source | unavailable reason |
+| --- | ---: | ---: | ---: | --- | --- | --- |
+| b776e2291e6fe89a93bffdeab2a74b72f05fd4e3 | — | — | — | — | measured | fixed_root_reference_unavailable |
+| c5930107ca66c1a09bc1e3df797b4125ca145d98 | 2.136807933954453 | 1.9292738078542055 | — | 91d446f3e87139df100d1979cfe0f23fcd8eae26 | inherited (provisional) | — |
+
+Evidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.

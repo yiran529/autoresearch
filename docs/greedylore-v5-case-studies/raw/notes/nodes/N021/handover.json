@@ -1,0 +1,65 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "1640d775c5940dd64f3a251c3bd2c53cd2e6b323630c59a7497101c18e6fbd7b",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N021/research.json",
+    "notes/nodes/N019/research_analysis_v1.md",
+    "code/44418c701d22a8c33e25476e88de7a5d7f1da95d/comm_hooks/sparse_q4_hook.py",
+    "code/44418c701d22a8c33e25476e88de7a5d7f1da95d/method_policy.py",
+    "diagnostics/N021-research-N021/attachments/n021-cpu-checks/support-family-derivation.md",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-geometry1/records/n021-geometry1/results/geometry-0.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-geometry1/records/n021-geometry1/results/geometry-1.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-geometry1/records/n021-geometry1/results/geometry-2.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-geometry1/records/n021-geometry1/results/geometry-3.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-complete1/quality-result.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/n021-timing1/timing-result.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/final-b48f84e9c49097fb45eb09027e8ed327/quality-result.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/final-05ecfc276896a9bd91f8c3a12dc4cf7d/quality-result.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/final-dd14a8afe9333a40046b854feb61ea79/timing-result.json",
+    "eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/final-dd14a8afe9333a40046b854feb61ea79/timing/evaluation_context.json",
+    "diagnostics/N021-research-v1/records/n021-analyzer-update-01/results/onset-update.json",
+    "diagnostics/N021-research-v1/records/n021-analyzer-update-02/results/onset-update.json",
+    "diagnostics/N021-research-v1/records/n021-analyzer-update-03/results/development-update.json",
+    "diagnostics/N021-research-v1/records/n021-analyzer-update-04/results/transfer-update.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From the shared step-1000 checkpoint, run short, fixed-horizon continuations of the existing one-of-four and two-of-eight rules on the exact same subsequent training stream, restoring matching model, optimizer, scheduler, RNG, world size and bucket layout. Let each branch evolve its own EF and supports. Compare early versus later loss on locked separate probes alongside residual divergence and support disagreement. Persistent or growing quality separation would support a history-mediated benefit; disappearance or reversal would favor transient conditional effects. Sources: code/44418c701d22a8c33e25476e88de7a5d7f1da95d/diagnostic_checkpoint.py; diagnostics/N021-research-v1/records/n021-analyzer-update-01/results/onset-update.json.",
+      "id": "Q1",
+      "importance": "Same-state reconstruction improves consistently, immediate loss improves in five of six comparisons, and historical final quality is favorable. These observations still cannot distinguish a durable feedback-history benefit from transient local effects and single-trajectory variation. Resolving that distinction would determine how strongly omission reduction should guide later design. Sources: evidence/notes/nodes/N021/research.json; diagnostics/N021-research-v1/records/n021-analyzer-update-01/results/onset-update.json; diagnostics/N021-research-v1/records/n021-analyzer-update-03/results/development-update.json; diagnostics/N021-research-v1/records/n021-analyzer-update-04/results/transfer-update.json.",
+      "question": "Does quota pooling produce a sustained quality advantage when the two support rules develop independent residual, support and optimizer histories?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N021 converts the inherited omission-dominance observation into a controlled support-family refinement: unchanged nominal density and scales produce lower reconstruction error and passing quality at a 14.3% packet premium and approximately 2–5% historical-parent Final step-time premium. This adds a measured tradeoff, without establishing statistical superiority or a new compression primitive. Sources: evidence/spec.md; evidence/notes/nodes/N019/research_analysis_v1.md; evidence/notes/nodes/N021/research.json; evidence/eval_logs/44418c701d22a8c33e25476e88de7a5d7f1da95d/final-dd14a8afe9333a40046b854feb61ea79/timing-result.json.",
+    "Independent interventions show that the geometric advantage persists at compression onset and both language endpoints, while producing large realized update changes and predominantly favorable, but non-uniform, immediate loss effects. The zero-EF onset counterexample narrows explanations based solely on accumulated sparse residuals or clipping. This advances the omission question; it does not answer N019's separate native-versus-four-bit evolving-history question. Sources: diagnostics/N021-research-v1/records/n021-analyzer-update-01/results/onset-update.json; diagnostics/N021-research-v1/records/n021-analyzer-update-03/results/development-update.json; diagnostics/N021-research-v1/records/n021-analyzer-update-04/results/transfer-update.json; evidence/notes/nodes/N019/research_analysis_v1.md."
+  ],
+  "node_id": "N021",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Does relaxing one-of-four selection to two-of-eight at unchanged selected-value count and identical quantization scales convert reduced omission error into better quality at tolerable complete-step cost?",
+  "research_sha": "44418c701d22a8c33e25476e88de7a5d7f1da95d",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "df60240a2e23f6e0ec54b9af308a97781a57c2f74370bbef7b16a6c4b1dbca49",
+      "path": "nodes/N021/engineering_analysis_v1.md",
+      "record_path": "nodes/N021/engineering_analysis_v1.json",
+      "sha256": "e6ea9c4e94c723efce13d0c984170d405c66f5e41f5c62e84cd039eefef7ce70"
+    },
+    "research_analysis": {
+      "document_sha256": "f390ef32cadfe41fe9e80750473574d7bf1fa9902bff3a404605619208519899",
+      "path": "nodes/N021/research_analysis_v1.md",
+      "record_path": "nodes/N021/research_analysis_v1.json",
+      "sha256": "2888774dea32ae360d1808c024d30d72c3ea90c493b2db36a5bc67e752c791fe"
+    },
+    "spec": {
+      "path": "nodes/N021/spec.md",
+      "sha256": "2e06736a93d7f868ca2b5cb90efe983369f906ab4ac38fcd7f00c676a6f24d1e"
+    }
+  },
+  "version": 1
+}

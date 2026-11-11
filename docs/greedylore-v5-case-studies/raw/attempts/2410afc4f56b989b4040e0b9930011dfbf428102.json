@@ -1,0 +1,333 @@
+{
+  "commit_hash": "2410afc4f56b989b4040e0b9930011dfbf428102",
+  "agent_id": "research-N033",
+  "title": "Staged Research",
+  "score": 1.5343342686467445,
+  "status": "regressed",
+  "parent_hash": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+  "timestamp": "2026-10-31T03:41:45.145894+00:00",
+  "feedback": "Warning [cross_topology]: topology_fingerprint differs from the baseline. numa_nodes differ from the baseline.",
+  "metadata": {
+    "timing_declaration": {
+      "period_steps": 1
+    },
+    "mode": "research",
+    "node_id": "N033",
+    "node_type": "research",
+    "base_commit": "a8c72f04ac1e59d1a450123a99a46afef7997eb5",
+    "quality_anchor": null,
+    "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+    "max_infra_retries": 0,
+    "submission_hash": "2d16d31bea7b2ade9b6381f6db822da1d53b87a8a75ac9c790a673fcc7a08cd9",
+    "evaluation_policy": {
+      "version": "quality-gated-efficiency-v2",
+      "max_relative_eval_loss": 1.05,
+      "workload_policies": {
+        "llama60m_adamw": {
+          "metric": "final_eval_loss",
+          "comparison": "candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss",
+          "max_relative_eval_loss": 1.05
+        },
+        "llama130m_muon": {
+          "metric": "final_eval_loss",
+          "comparison": "candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss",
+          "max_relative_eval_loss": 1.05
+        },
+        "resnet18_cifar100_muon": {
+          "metric": "final_validation_accuracy",
+          "comparison": "dense final_validation_accuracy - candidate final_validation_accuracy <= max_accuracy_drop_pp",
+          "max_accuracy_drop_pp": 1.0,
+          "selection": "final_epoch",
+          "validation_examples": 5000,
+          "split_seed": 1243
+        }
+      }
+    },
+    "utility": {
+      "version": "mean-log-ppl-ratio-v2",
+      "advisory_only": true,
+      "formula": "S * exp(-mean(candidate_loss - baseline_loss over the two language workloads))",
+      "value": null,
+      "speedup": null,
+      "mean_loss_delta": null,
+      "reference": null,
+      "reason": "fixed_root_reference_unavailable",
+      "quality_source": "measured"
+    },
+    "timing_protocol": {
+      "cycle_evidence": [
+        {
+          "cell": "350m_adamw_bf16",
+          "confirmed": true,
+          "coverage_scope": "declared_periods",
+          "event_count_per_rank": 400,
+          "reason": null,
+          "repetition": 0
+        },
+        {
+          "cell": "350m_adamw_fp32",
+          "confirmed": true,
+          "coverage_scope": "declared_periods",
+          "event_count_per_rank": 400,
+          "reason": null,
+          "repetition": 0
+        },
+        {
+          "cell": "350m_adamw_fp32",
+          "confirmed": true,
+          "coverage_scope": "declared_periods",
+          "event_count_per_rank": 400,
+          "reason": null,
+          "repetition": 1
+        },
+        {
+          "cell": "350m_adamw_bf16",
+          "confirmed": true,
+          "coverage_scope": "declared_periods",
+          "event_count_per_rank": 400,
+          "reason": null,
+          "repetition": 1
+        }
+      ],
+      "host_override": null,
+      "maximum_iterations": 800,
+      "measured_iterations": 400,
+      "minimum_iterations": 400,
+      "period_steps": 1,
+      "reference_window_matches": true,
+      "requested_steps": null,
+      "version": "bounded-cycles-v2",
+      "window_covers_period": true
+    },
+    "performance_eligible": true,
+    "ineligibility_reasons": [],
+    "failure_class": null,
+    "comparability": "cross_topology",
+    "hardware_comparison": {
+      "allowed": true,
+      "baseline": {
+        "gpu_names": [
+          "NVIDIA GeForce RTX 4090",
+          "NVIDIA GeForce RTX 4090",
+          "NVIDIA GeForce RTX 4090",
+          "NVIDIA GeForce RTX 4090"
+        ],
+        "gpu_uuids": [
+          "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+          "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+          "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+          "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+        ],
+        "nccl_env": {
+          "NCCL_DEBUG": "INFO",
+          "NCCL_P2P_DISABLE": "1",
+          "NCCL_SHM_DISABLE": "0"
+        },
+        "numa_nodes": [
+          3,
+          2,
+          1,
+          0
+        ],
+        "topology_fingerprint": "16c8c8d8545d0950931908de357d479caef5bb4f76ab35fd3e4cf3eefdc6f416"
+      },
+      "candidate": {
+        "gpu_names": [
+          "NVIDIA GeForce RTX 4090",
+          "NVIDIA GeForce RTX 4090",
+          "NVIDIA GeForce RTX 4090",
+          "NVIDIA GeForce RTX 4090"
+        ],
+        "gpu_uuids": [
+          "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+          "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+          "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+          "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+        ],
+        "nccl_env": {
+          "NCCL_DEBUG": "INFO",
+          "NCCL_P2P_DISABLE": "1",
+          "NCCL_SHM_DISABLE": "0"
+        },
+        "numa_nodes": [
+          7,
+          6,
+          5,
+          4
+        ],
+        "topology_fingerprint": "a0ae6f8a24ae5dbf02bbb5266cbca732042c0869a4560618612a9e07eb37d328"
+      },
+      "differences": {
+        "gpu_uuids": {
+          "baseline": [
+            "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+            "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+            "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+            "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+          ],
+          "candidate": [
+            "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+            "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+            "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+            "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+          ]
+        },
+        "numa_nodes": {
+          "baseline": [
+            3,
+            2,
+            1,
+            0
+          ],
+          "candidate": [
+            7,
+            6,
+            5,
+            4
+          ]
+        },
+        "topology_fingerprint": {
+          "baseline": "16c8c8d8545d0950931908de357d479caef5bb4f76ab35fd3e4cf3eefdc6f416",
+          "candidate": "a0ae6f8a24ae5dbf02bbb5266cbca732042c0869a4560618612a9e07eb37d328"
+        }
+      },
+      "reason": null,
+      "status": "cross_topology",
+      "warnings": [
+        "topology_fingerprint differs from the baseline.",
+        "numa_nodes differ from the baseline."
+      ]
+    },
+    "evidence_paths": [
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-9f18c4913bc80fc82bed1c9a3617a18a",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-9f954236bdc51647c23d0a0905102c95",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/final-fea1521e5ee13c66620012d1376f9477",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-complete3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-cuda-check3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-early3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-endpoint3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-geometry-onset3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-guard-endpoint3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-onset3",
+      "eval_logs/2410afc4f56b989b4040e0b9930011dfbf428102/n033-timing3",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-conversion-cause2",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-conversion-sign-cause2",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-cuda-check2",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-early2",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-prefix-recovery1",
+      "eval_logs/a14aeb5bce87326fe6f47419415640c964b916f8/n033-prefix1"
+    ],
+    "staged_research": true,
+    "budget_class": "real",
+    "scores": {
+      "llama60m_eval_loss": {
+        "value": 3.5944590179586635,
+        "name": "llama60m_eval_loss",
+        "explanation": null,
+        "metadata": {}
+      },
+      "llama60m_loss_ratio": {
+        "value": 1.0024505341213286,
+        "name": "llama60m_loss_ratio",
+        "explanation": null,
+        "metadata": {}
+      },
+      "llama60m_quality_pass": {
+        "value": 1.0,
+        "name": "llama60m_quality_pass",
+        "explanation": null,
+        "metadata": {}
+      },
+      "llama130m_eval_loss": {
+        "value": 3.502507457896164,
+        "name": "llama130m_eval_loss",
+        "explanation": null,
+        "metadata": {}
+      },
+      "llama130m_loss_ratio": {
+        "value": 1.0016551394705793,
+        "name": "llama130m_loss_ratio",
+        "explanation": null,
+        "metadata": {}
+      },
+      "llama130m_quality_pass": {
+        "value": 1.0,
+        "name": "llama130m_quality_pass",
+        "explanation": null,
+        "metadata": {}
+      },
+      "resnet18_validation_accuracy": {
+        "value": 75.56,
+        "name": "resnet18_validation_accuracy",
+        "explanation": null,
+        "metadata": {}
+      },
+      "resnet18_accuracy_drop_pp": {
+        "value": -0.8400000000000034,
+        "name": "resnet18_accuracy_drop_pp",
+        "explanation": null,
+        "metadata": {}
+      },
+      "resnet18_quality_pass": {
+        "value": 1.0,
+        "name": "resnet18_quality_pass",
+        "explanation": null,
+        "metadata": {}
+      },
+      "quality_gate": {
+        "value": 1.0,
+        "name": "quality_gate",
+        "explanation": null,
+        "metadata": {}
+      },
+      "bf16_timing_mean": {
+        "value": 0.12038895910489372,
+        "name": "bf16_timing_mean",
+        "explanation": null,
+        "metadata": {}
+      },
+      "bf16_timing_spread": {
+        "value": 0.010935962812129968,
+        "name": "bf16_timing_spread",
+        "explanation": null,
+        "metadata": {}
+      },
+      "bf16_speedup": {
+        "value": 1.274231389336066,
+        "name": "bf16_speedup",
+        "explanation": null,
+        "metadata": {}
+      },
+      "fp32_timing_mean": {
+        "value": 0.12576032754266636,
+        "name": "fp32_timing_mean",
+        "explanation": null,
+        "metadata": {}
+      },
+      "fp32_timing_spread": {
+        "value": 0.006330111737354894,
+        "name": "fp32_timing_spread",
+        "explanation": null,
+        "metadata": {}
+      },
+      "fp32_speedup": {
+        "value": 1.8475307292268,
+        "name": "fp32_speedup",
+        "explanation": null,
+        "metadata": {}
+      },
+      "efficiency_score": {
+        "value": 1.5343342686467445,
+        "name": "efficiency_score",
+        "explanation": null,
+        "metadata": {}
+      },
+      "advisory_utility": {
+        "value": null,
+        "name": "advisory_utility",
+        "explanation": "optional reference; never a gate",
+        "metadata": {}
+      }
+    }
+  }
+}

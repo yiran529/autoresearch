@@ -1,0 +1,56 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "/run/coral-ipv4-launch.py",
+    "--nproc-per-node",
+    "4",
+    "--port",
+    "0",
+    "experiments/n019_precision_probe_02.py",
+    "--output",
+    "results/n019-precision-02.json"
+  ],
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/workspace",
+  "diagnostic_id": "N019-research-v1/n019-analyzer-precision-02",
+  "evidence_hash": "b7b18db5383ad3b49e8c6942011008ed172ead5ffadd81b2b310d0dc5ed5bbae",
+  "exit_code": 0,
+  "finished_at": 1793311517.4789608,
+  "gpu_device_minors": [
+    3,
+    2,
+    1,
+    0
+  ],
+  "gpu_indices": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "gpu_uuids": [
+    "GPU-27a23dc7-1b91-44b7-092c-93a30892ef4a",
+    "GPU-c6310a68-2302-2147-b92a-22049a5253d0",
+    "GPU-e6622753-895a-f8fc-6082-ac71bbfa0037",
+    "GPU-f7d3c0fb-aed7-235f-7332-68966b63e0c5"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N019",
+  "queue_seconds": 1.3614519219845533,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/records/n019-analyzer-precision-02/record.json",
+  "record_ref": "diagnostics/N019-research-v1/records/n019-analyzer-precision-02/record.json",
+  "request_id": "n019-analyzer-precision-02",
+  "requested_at": 1793311468.4514914,
+  "research_sha": "46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/records/n019-analyzer-precision-02/results",
+  "runtime_seconds": 47.35844752704725,
+  "started": true,
+  "started_at": 1793311470.1189556,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/records/n019-analyzer-precision-02/stderr.log",
+  "stderr_tail": " inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nLlamaForCausalLM has generative capabilities, as `prepare_inputs_for_generation` is explicitly defined. However, it doesn't directly inherit from `GenerationMixin`. From \ud83d\udc49v4.50\ud83d\udc48 onwards, `PreTrainedModel` will NOT inherit from `GenerationMixin`, and this model will lose the ability to call `generate` and other related functions.\n  - If you're using `trust_remote_code=True`, you can get rid of this warning by loading the model with an auto class. See https://huggingface.co/docs/transformers/en/model_doc/auto#auto-classes\n  - If you are the owner of the model architecture code, please modify your model class such that it inherits from `GenerationMixin` (after `PreTrainedModel`, otherwise you'll get an exception).\n  - If you are not the owner of the model architecture class, please contact the model code owner to update it.\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\nYou are using an old version of the checkpointing format that is deprecated (We will also silently ignore `gradient_checkpointing_kwargs` in case you passed it).Please update to the new format on your modeling file. To use the new format, you need to completely remove the definition of the method `_set_gradient_checkpointing` in your model.\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N019/diagnostics/N019-research-v1/records/n019-analyzer-precision-02/stdout.log",
+  "stdout_tail": "tive_probe_loss\": 0.0}\nfinal130m 0 {\"fold\": 0, \"no_update_probe_loss\": 3.4629257657744708, \"geometry\": {\"h2\": 1.2707893756640871, \"omission2\": 0.42871474641112955, \"quantization2\": 0.012137310454236638, \"native_cast2\": 1.970199959449177e-06, \"global_precision_delta2\": 0.003033917551354705, \"global_native2\": 0.23167752533953276, \"packet_q_bytes\": 117342624.0, \"packet_native_bytes\": 301738176.0, \"ef_identity_max\": 0.0}, \"branches\": {\"native\": {\"probe_loss\": 3.4201347956324284, \"probe_loss_minus_no_update\": -0.04279097014204236, \"preclip_norm\": 0.240234375, \"update_norm2\": 11.03962959069107}, \"q4\": {\"probe_loss\": 3.4201347956324284, \"probe_loss_minus_no_update\": -0.04279097014204236, \"preclip_norm\": 0.2421875, \"update_norm2\": 11.054217235018667}, \"fullH\": {\"probe_loss\": 3.408474550681225, \"probe_loss_minus_no_update\": -0.054451215093245686, \"preclip_norm\": 0.296875, \"update_norm2\": 11.578042210337697}}, \"realized_precision_update_delta2\": 1.1033263914337075, \"realized_omission_update_delta2\": 8.95726548896614, \"q4_minus_native_probe_loss\": 0.0}\nfinal130m 1 {\"fold\": 1, \"no_update_probe_loss\": 3.4080554142046915, \"geometry\": {\"h2\": 1.2415171571608752, \"omission2\": 0.42353060017242034, \"quantization2\": 0.011349499600646167, \"native_cast2\": 1.9332875002479403e-06, \"global_precision_delta2\": 0.0028341130908176113, \"global_native2\": 0.2179076283628394, \"packet_q_bytes\": 117342624.0, \"packet_native_bytes\": 301738176.0, \"ef_identity_max\": 0.0}, \"branches\": {\"native\": {\"probe_loss\": 3.3611804142046915, \"probe_loss_minus_no_update\": -0.046875, \"preclip_norm\": 0.2333984375, \"update_norm2\": 11.010314847693637}, \"q4\": {\"probe_loss\": 3.3611804142046915, \"probe_loss_minus_no_update\": -0.046875, \"preclip_norm\": 0.2353515625, \"update_norm2\": 11.025898275903016}, \"fullH\": {\"probe_loss\": 3.3455554142046915, \"probe_loss_minus_no_update\": -0.0625, \"preclip_norm\": 0.2890625, \"update_norm2\": 11.483384244961512}}, \"realized_precision_update_delta2\": 1.09312952682201, \"realized_omission_update_delta2\": 8.903370305158276, \"q4_minus_native_probe_loss\": 0.0}\nfinal60m 0 {\"fold\": 0, \"no_update_probe_loss\": 3.65063119064638, \"geometry\": {\"h2\": 0.646296189969888, \"omission2\": 0.25324559959827064, \"quantization2\": 0.00293883554161077, \"native_cast2\": 1.0365172126105732e-06, \"global_precision_delta2\": 0.0007348494985493315, \"global_native2\": 0.10326471422776158, \"packet_q_bytes\": 53097184.0, \"packet_native_bytes\": 136535616.0, \"ef_identity_max\": 0.0}, \"branches\": {\"native\": {\"probe_loss\": 3.63500619064638, \"probe_loss_minus_no_update\": -0.015625, \"preclip_norm\": 0.1611328125, \"update_norm2\": 1.746906445169333}, \"q4\": {\"probe_loss\": 3.63500619064638, \"probe_loss_minus_no_update\": -0.015625, \"preclip_norm\": 0.1611328125, \"update_norm2\": 1.751663866642316}, \"fullH\": {\"probe_loss\": 3.61938119064638, \"probe_loss_minus_no_update\": -0.03125, \"preclip_norm\": 0.2080078125, \"update_norm2\": 2.365302569998887}}, \"realized_precision_update_delta2\": 0.07124349522006632, \"realized_omission_update_delta2\": 0.8890987058013892, \"q4_minus_native_probe_loss\": 0.0}\nfinal60m 1 {\"fold\": 1, \"no_update_probe_loss\": 3.7089636578134133, \"geometry\": {\"h2\": 0.6272818660033896, \"omission2\": 0.2456532559458612, \"quantization2\": 0.0028513928549072204, \"native_cast2\": 1.0053088327115648e-06, \"global_precision_delta2\": 0.0007112827449743765, \"global_native2\": 0.1008053921771, \"packet_q_bytes\": 53097184.0, \"packet_native_bytes\": 136535616.0, \"ef_identity_max\": 0.0}, \"branches\": {\"native\": {\"probe_loss\": 3.6854491616553915, \"probe_loss_minus_no_update\": -0.023514496158021814, \"preclip_norm\": 0.158203125, \"update_norm2\": 1.7188258838388983}, \"q4\": {\"probe_loss\": 3.6854491616553915, \"probe_loss_minus_no_update\": -0.023514496158021814, \"preclip_norm\": 0.1591796875, \"update_norm2\": 1.7235760283680088}, \"fullH\": {\"probe_loss\": 3.6777136578134133, \"probe_loss_minus_no_update\": -0.03125, \"preclip_norm\": 0.2060546875, \"update_norm2\": 2.3172343463007614}}, \"realized_precision_update_delta2\": 0.07007281141502249, \"realized_omission_update_delta2\": 0.8677706130873016, \"q4_minus_native_probe_loss\": 0.0}\n",
+  "timeout": 600.0
+}

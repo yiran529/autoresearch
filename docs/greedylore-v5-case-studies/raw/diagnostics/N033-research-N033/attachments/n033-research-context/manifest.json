@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N033",
+  "commit_sha": "a14aeb5bce87326fe6f47419415640c964b916f8",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "research-context.txt",
+      "sha256": "8645e43f2d43e42e0508bbeeb3dcd253bc8905129f52efb040e32b1cfc2c87ab",
+      "size_bytes": 3301
+    }
+  ],
+  "mode": "research",
+  "node_id": "N033",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n033-research-context"
+}

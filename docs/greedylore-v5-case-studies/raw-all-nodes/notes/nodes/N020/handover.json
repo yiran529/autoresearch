@@ -1,0 +1,60 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "3c741247a8fc43e152e30d4f94262eb07c254eeff3da613fffc558e9cf2046ef",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N020/research.json",
+    "code/9e6eb70cbc9034e1b360addddce39a20eab92b4e/comm_hooks/power_track_hook.py",
+    "code/9e6eb70cbc9034e1b360addddce39a20eab92b4e/comm_hooks/block4_hook.py",
+    "eval_logs/9e6eb70cbc9034e1b360addddce39a20eab92b4e/n020-complete1/quality-result.json",
+    "eval_logs/9e6eb70cbc9034e1b360addddce39a20eab92b4e/final-0971d7c73525bdb65306cf64f226765e/quality-result.json",
+    "eval_logs/9e6eb70cbc9034e1b360addddce39a20eab92b4e/final-7897934aff6e5b99e52bc77d4486a46a/quality-result.json",
+    "eval_logs/9e6eb70cbc9034e1b360addddce39a20eab92b4e/final-02c69517fbf09999b04c07e74e368593/timing-result.json",
+    "eval_logs/9e6eb70cbc9034e1b360addddce39a20eab92b4e/final-02c69517fbf09999b04c07e74e368593/timing/evaluation_context.json",
+    "notes/nodes/N017/research_analysis_v1.md",
+    "notes/nodes/N017/engineering_analysis_v1.md",
+    "diagnostics/analysis-context-N020-research-v1/notes/nodes/N011/research_analysis_v1.md",
+    "diagnostics/N020-research-v1/records/n020-analyzer-persistence-03/record.json",
+    "diagnostics/N020-research-v1/records/n020-analyzer-persistence-03/results/n020-persistence.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "Restore identical pre-escape states and compare immediate versus one-update-delayed delivery of the identical captured correction, with matched residual bookkeeping and delivery counts, plus an omission control. Measure actual increments and phase-resolved separate loss while subsequent histories evolve independently. Fixing the correction separates delivery timing from changes in correction content; this remains a controlled intervention, not an implementation recommendation. Sources: diagnostics/N020-research-v1/records/n020-analyzer-persistence-03/scripts/n020_persistence.py; code/9e6eb70cbc9034e1b360addddce39a20eab92b4e/comm_hooks/power_track_hook.py.",
+      "id": "Q1",
+      "importance": "The current evidence supports delivery but cannot distinguish complementary information from phase-specific interaction with factor and optimizer histories. That distinction changes how broadly the temporal mechanism can be understood. Sources: evidence/diagnostics/N020-research-N020/attachments/n020-temporal-scope/temporal-scope.txt; diagnostics/N020-research-v1/records/n020-analyzer-persistence-03/results/n020-persistence.json.",
+      "question": "Is escape usefulness sensitive to its locked right-projection timing, or does comparable benefit follow delivery in the adjacent projection phase? Sources: code/9e6eb70cbc9034e1b360addddce39a20eab92b4e/comm_hooks/power_track_hook.py; diagnostics/N020-research-v1/records/n020-analyzer-persistence-03/results/n020-persistence.json."
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N020 adds a passing practical residual-delivery refinement: historical parent language quality improves while complete-cycle Final timing satisfies the registered cost allowance. This does not establish superiority over all-coordinate quantization. Sources: evidence/notes/nodes/N020/research.json; evidence/eval_logs/9e6eb70cbc9034e1b360addddce39a20eab92b4e/final-02c69517fbf09999b04c07e74e368593/timing-result.json; evidence/diagnostics/analysis-context-N020-research-v1/notes/nodes/N011/research_analysis_v1.md.",
+    "Independent evidence advances from geometric contraction to short persistent learning benefit: omitting one escape harms separate-batch loss through ordinary updates and two later escapes at early and final 130M states, without clipping activation and with exact native repeats. This answers a narrower persistence question within N020 histories; it does not directly resolve N017's ideal compensated-delivery intervention in N017 histories. Sources: diagnostics/N020-research-v1/records/n020-analyzer-persistence-03/results/n020-persistence.json; evidence/notes/nodes/N017/research_analysis_v1.md.",
+    "Fresh-input native-cast residual measurements preserve approximately 97.7–97.8% first-escape energy removal, narrowing the earlier caveat that the saved 97.9% statistic preceded native casting. Sources: diagnostics/N020-research-v1/records/n020-analyzer-persistence-03/results/n020-persistence.json; evidence/diagnostics/N020-research-N020/attachments/n020-temporal-scope/temporal-scope.txt."
+  ],
+  "node_id": "N020",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can a periodic quantized escape channel for elongated projection residuals improve N017 learning while amortizing full-coordinate communication over four updates?",
+  "research_sha": "9e6eb70cbc9034e1b360addddce39a20eab92b4e",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "b035effa42489f460e3a2c9c5cb2101537dd0cef8c07520873cdf93a4893a51a",
+      "path": "nodes/N020/engineering_analysis_v1.md",
+      "record_path": "nodes/N020/engineering_analysis_v1.json",
+      "sha256": "0b1f182c30cb11f9316ebd1b754ffd755770620b2ee9207968fa88b5dd79c0c6"
+    },
+    "research_analysis": {
+      "document_sha256": "90758ef9cdbbe8f34cd487e28e87c4eba0d0d39fa3140e6caa127c447cf365c8",
+      "path": "nodes/N020/research_analysis_v1.md",
+      "record_path": "nodes/N020/research_analysis_v1.json",
+      "sha256": "66cbcfa9e83b044c2cec5609927a2e6d30268b8313b9128a4abc26c4590f2d5f"
+    },
+    "spec": {
+      "path": "nodes/N020/spec.md",
+      "sha256": "10bd9969bc8bfdc4a5e3fda41c4f7c32a8f7638b5f1cc6180ea7be4acfacd1fe"
+    }
+  },
+  "version": 1
+}

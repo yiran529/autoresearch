@@ -1,0 +1,142 @@
+{
+  "rank": 0,
+  "cases": 110,
+  "strict_magnitude_improvements": 52,
+  "same_input_geometry": [
+    {
+      "dtype": "torch.float32",
+      "n": 1,
+      "top1_error": 0.0,
+      "cyclic_error": 0.0
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 3,
+      "top1_error": 2.994964332421006,
+      "cyclic_error": 3.219830339770411
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 4,
+      "top1_error": 1.1560062573573626,
+      "cyclic_error": 1.7089226867556029
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 5,
+      "top1_error": 1.9545066829714612,
+      "cyclic_error": 4.054718569677126
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 15,
+      "top1_error": 6.154638977743061,
+      "cyclic_error": 8.304355740553063
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 16,
+      "top1_error": 3.1149912941275417,
+      "cyclic_error": 11.2868214400877
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 17,
+      "top1_error": 7.351814285816829,
+      "cyclic_error": 13.482520520962513
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 127,
+      "top1_error": 54.32563556645759,
+      "cyclic_error": 110.03694962235826
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 257,
+      "top1_error": 103.23606650567294,
+      "cyclic_error": 197.32324239246327
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 513,
+      "top1_error": 203.73095118138724,
+      "cyclic_error": 367.42906377378506
+    },
+    {
+      "dtype": "torch.float32",
+      "n": 4099,
+      "top1_error": 1539.820944368364,
+      "cyclic_error": 2986.2160140190917
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 1,
+      "top1_error": 2.3283064365386963e-10,
+      "cyclic_error": 2.3283064365386963e-10
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 3,
+      "top1_error": 1.4049967521951459,
+      "cyclic_error": 1.4049967521951459
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 4,
+      "top1_error": 2.5622717577390492,
+      "cyclic_error": 5.636397334736225
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 5,
+      "top1_error": 0.8978294088726991,
+      "cyclic_error": 5.42061825387535
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 15,
+      "top1_error": 1.4194577358872484,
+      "cyclic_error": 7.727857915612389
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 16,
+      "top1_error": 10.47618679744464,
+      "cyclic_error": 20.22272045347181
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 17,
+      "top1_error": 7.07889709833842,
+      "cyclic_error": 17.81497043920979
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 127,
+      "top1_error": 41.110107298993526,
+      "cyclic_error": 89.29072414551717
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 257,
+      "top1_error": 106.99417746877938,
+      "cyclic_error": 192.65850391535224
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 513,
+      "top1_error": 212.08611962715656,
+      "cyclic_error": 433.57219518947284
+    },
+    {
+      "dtype": "torch.bfloat16",
+      "n": 4099,
+      "top1_error": 1628.8683780252534,
+      "cyclic_error": 3078.169080964593
+    }
+  ],
+  "hook_updates": 20,
+  "status": "pass",
+  "scope": "constructed finite synthetic inputs; BF16/FP32; exact CPU packet/EF and rank-order mean; NCCL10-step hooks; no real-data training effect or full optimizer attribution"
+}

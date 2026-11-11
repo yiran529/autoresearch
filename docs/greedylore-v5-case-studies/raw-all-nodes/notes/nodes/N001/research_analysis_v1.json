@@ -1,0 +1,1551 @@
+{
+  "engineering_attempts": [],
+  "evaluation_snapshot": "# Evaluation N001\n\nSelected Research SHA: `91a6bb8666216f284a8a684c575f6d0d8b4e9790`\n\n| mode | commit | submission | status | score | contract | comparable | run IDs | evidence |\n| --- | --- | --- | --- | ---: | --- | --- | --- | --- |\n| research | 4439d53973ee24b69f0e3d8d051599827c00ad11 | research:N001 | crashed | — | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | — | — | [attempts/4439d53973ee24b69f0e3d8d051599827c00ad11.json](../../../attempts/4439d53973ee24b69f0e3d8d051599827c00ad11.json) |\n| research | f45cc0b18cb9ee66689f8137a8377c6787c78d72 | research:N001 | crashed | — | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | — | — | [attempts/f45cc0b18cb9ee66689f8137a8377c6787c78d72.json](../../../attempts/f45cc0b18cb9ee66689f8137a8377c6787c78d72.json) |\n| research | 91a6bb8666216f284a8a684c575f6d0d8b4e9790 | research:N001 | regressed | 0.9356303363638055 | 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304 | comparable | — | [attempts/91a6bb8666216f284a8a684c575f6d0d8b4e9790.json](../../../attempts/91a6bb8666216f284a8a684c575f6d0d8b4e9790.json) |\n\nAdvisory utility (optional; never a selection or exploration gate):\n\n| commit | U | S | worst loss increase | reference | quality source | unavailable reason |\n| --- | ---: | ---: | ---: | --- | --- | --- |\n| 91a6bb8666216f284a8a684c575f6d0d8b4e9790 | — | — | — | — | measured | fixed_root_reference_unavailable |\n\nEvidence labels are relative to the public state directory; links resolve from this Node. Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. Analysis JSON records preserve their frozen evidence manifests.\n",
+  "evaluation_version": "8f9659c0823cc8a03914193c813b7f31e00fc816704b618106281bb5fd0e6a8f",
+  "evidence_manifest": {
+    "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+    "engineering_attempts": [],
+    "evaluation_version": "8f9659c0823cc8a03914193c813b7f31e00fc816704b618106281bb5fd0e6a8f",
+    "evidence_paths": [
+      "code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/comm_hooks/subspace_hook.py",
+      "code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/method_policy.py",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-01/record.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-01/scripts/residual_boundary.py",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-01/stderr.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-01/stdout.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-02/record.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-02/results/residual_boundary.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-02/scripts/residual_boundary.py",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-02/stderr.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-02/stdout.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-03/record.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-03/results/residual_boundary.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-03/results/residual_boundary_independent.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-03/scripts/residual_boundary.py",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-03/stderr.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-03/stdout.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-04/record.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary_controls.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary_independent.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-04/scripts/residual_boundary.py",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-04/stderr.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-04/stdout.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/record.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_controls.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_independent.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/scripts/residual_boundary.py",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/stderr.log",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/stdout.log",
+      "evidence/diagnostics/N001-research-N001/attachments/n001-selfcheck1",
+      "evidence/diagnostics/N001-research-N001/attachments/n001-selfcheck2",
+      "evidence/diagnostics/N001-research-N001/attachments/n001-selfcheck3",
+      "evidence/eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1",
+      "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361",
+      "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157",
+      "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c",
+      "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3",
+      "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3",
+      "evidence/eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2",
+      "evidence/eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2",
+      "evidence/evaluation.md",
+      "evidence/notes/nodes/N000/engineering_analysis_v1.json",
+      "evidence/notes/nodes/N000/engineering_analysis_v1.md",
+      "evidence/notes/nodes/N000/research_analysis_v1.json",
+      "evidence/notes/nodes/N000/research_analysis_v1.md",
+      "evidence/notes/nodes/N001/research.json",
+      "evidence/spec.md"
+    ],
+    "evidence_records": [
+      {
+        "path": "code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/comm_hooks/subspace_hook.py",
+        "sha256": "779c30d574ae64da58dd9f38b3560fe5f2ab2556be7b92653b16533d7bc796f2",
+        "status": "present"
+      },
+      {
+        "path": "code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/method_policy.py",
+        "sha256": "2f85f862dc51cfc14f2b82149d8efb2b3d36a5cde77cce80add28354754e4e6d",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck1/check.log",
+        "sha256": "d8a7631780939bb5823dfc94430f7f511903e169137ed6ae39dbf3aaf7be2aae",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck1/check.py",
+        "sha256": "ee4f6fb4b2be0147c45a731a08d6354210754a209545a32e74daf436c9b14fa5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck1/manifest.json",
+        "sha256": "1095fa60efc659735db5b7a8b20788ed7aea0a61c1f2db55f493ac48a62204b7",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck2/check2.log",
+        "sha256": "4f3d59369a40228316f9a129a194708a2cd97677df76030f1aef6331a88a8441",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck2/check2.py",
+        "sha256": "236ba071f90e5e7dd9aa753fe753e907c611a68233b7d89f29e8769d4a475cd0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck2/manifest.json",
+        "sha256": "a6adad01d19e143cf366fee4bfc06b14cdc67ee9297a81232eaab05d5012cccf",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck3/check2.py",
+        "sha256": "236ba071f90e5e7dd9aa753fe753e907c611a68233b7d89f29e8769d4a475cd0",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck3/check3.log",
+        "sha256": "4f3d59369a40228316f9a129a194708a2cd97677df76030f1aef6331a88a8441",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-N001/attachments/n001-selfcheck3/manifest.json",
+        "sha256": "93f0cf9e4572f89ba290f7fde725f5d6913d518fea525173e4be3224b9f65dff",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-01/record.json",
+        "sha256": "d3761cf337cffdb9df78d0cb2cf038f45acd7cef5e0bcd080d9dce8a111f9bd4",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-01/scripts/residual_boundary.py",
+        "sha256": "b6503d310d092abcd806a95967e6eb65ad73a1f77bdc511c988ec70aaf629ec7",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-01/stderr.log",
+        "sha256": "1bb1cd845828203f304683c18c67e9b99b9c7fe80636a122aa3ac123d9ddba83",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-01/stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-02/record.json",
+        "sha256": "350200b6a6ed5bdbaf336755dbce3ea78e833386913a14332770078166f5534c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-02/results/residual_boundary.json",
+        "sha256": "793a3412f2e83dcdb60abe0093f31e82bf46abfa80e95983ccadda406170d9a2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-02/scripts/residual_boundary.py",
+        "sha256": "5782b9d85834b5b85e2093fea81095d6198f2c2119171785bce7b29dcd46358c",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-02/stderr.log",
+        "sha256": "47016baa625be456fd99d79f1ff42464755f5ad9bb04989c1640d5070942d800",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-02/stdout.log",
+        "sha256": "eb860a86cb4e3da33f5a7d60304ec640517e8ff1d9790476bac88630bf690518",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-03/record.json",
+        "sha256": "0694421c0f58f34c788a1c313c983784f2629b4f9e77ae3b7a1eaf1390927a46",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-03/results/residual_boundary.json",
+        "sha256": "793a3412f2e83dcdb60abe0093f31e82bf46abfa80e95983ccadda406170d9a2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-03/results/residual_boundary_independent.json",
+        "sha256": "d5e35b4873881b825196cabaed0b49c17d1db188b02a6e92b59109407aa38cfd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-03/scripts/residual_boundary.py",
+        "sha256": "f867c56d6832c02a5f27ae0dae853ad5cdd8d5d7b2e5a5133ab4a7b2e2419094",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-03/stderr.log",
+        "sha256": "47016baa625be456fd99d79f1ff42464755f5ad9bb04989c1640d5070942d800",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-03/stdout.log",
+        "sha256": "6ecdc6bfe36e2d60a10edbd25e64e8974a55163002c89368cc7bce905826455b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-04/record.json",
+        "sha256": "54663606faeaaa310935b40f83d8dbed040b4263b6d94b9c09af12893a83ee85",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary.json",
+        "sha256": "793a3412f2e83dcdb60abe0093f31e82bf46abfa80e95983ccadda406170d9a2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary_controls.json",
+        "sha256": "a27e97b5ce2afcef2d28965018b8afbb97b0ec29d8fbb807033d0103ff55f3d5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary_independent.json",
+        "sha256": "d5e35b4873881b825196cabaed0b49c17d1db188b02a6e92b59109407aa38cfd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-04/scripts/residual_boundary.py",
+        "sha256": "983b1764e9516fb2ec88dcef2b274eb625a41d2049025fa80f3419dfa31c96d3",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-04/stderr.log",
+        "sha256": "47016baa625be456fd99d79f1ff42464755f5ad9bb04989c1640d5070942d800",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-04/stdout.log",
+        "sha256": "acda7ceb155231f56bb7acff27b297edda7cd0a1cc5fcf48227bc0ea44579146",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-05/record.json",
+        "sha256": "a6dca5617e420e200e7271139c66a5098865c1d5def2d436fa4cc977e8022a8e",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary.json",
+        "sha256": "793a3412f2e83dcdb60abe0093f31e82bf46abfa80e95983ccadda406170d9a2",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_controls.json",
+        "sha256": "a27e97b5ce2afcef2d28965018b8afbb97b0ec29d8fbb807033d0103ff55f3d5",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json",
+        "sha256": "075ad63bf3019d8dbee2ff81770bd136266d92ed3eb577b6cec34609af90ae9b",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_independent.json",
+        "sha256": "d5e35b4873881b825196cabaed0b49c17d1db188b02a6e92b59109407aa38cfd",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-05/scripts/residual_boundary.py",
+        "sha256": "dca50a3fafad8d904afb81e8f9edf99b2a064d76f08a8e857bb1cbb08d0e38ea",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-05/stderr.log",
+        "sha256": "c8d3f26a401d68edfdf35516d307c5274035f4b299a8844583b9cb230449acbe",
+        "status": "present"
+      },
+      {
+        "path": "diagnostics/N001-research-v1/records/n001-residual-boundary-05/stdout.log",
+        "sha256": "32138fa578528a9877917c17a1e2fc325a25e484aed885f6e639a90a05ade1f7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/artifact_inventory.json",
+        "sha256": "c9fac6a156b222693f8980204b4685d43a7187d0f6c8fb41007c3b584ce2b4bd",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/environment-command.json",
+        "sha256": "c820d2dfaeebc4141b92dae2a9bc512964ce0f683fcfd1102bd60e44f2154a65",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/environment.stderr.log",
+        "sha256": "d95fb3ae3417201bfc8550f5dcb12dcc8e761e648e275dc112ec6216927410ca",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/runtime-preflight.process/594096ab2a9a4cdc9480891cf5df4889.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/runtime-preflight.process/594096ab2a9a4cdc9480891cf5df4889.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing-result.json",
+        "sha256": "ef677f09217c8e0b7843c3a15b98d6fb4089c2de8a6e91cf3418d8b9228de1b2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_bf16.process/ad01c80c66734f1ea819f874d1fc465f.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_bf16.process/ad01c80c66734f1ea819f874d1fc465f.stdout.log",
+        "sha256": "170d708bc1ab91b8e09bd4ce6ef1bdc71428d8fdbd80aed97831793d788da9c3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "01608c3263fed659db01e98d846d2a34b10a873a85de599c9444f68e19377619",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "5a849fc9fdaf6f4c421df4ddbc325916cc06a20d29fd86e45286a8680d1ce385",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "29eca52d493b874cec8deb3a3ff0442e16d86de73159ca3aaf2804665b1a389b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_fp32.process/278685688d044104811bbae42b6d3aed.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_fp32.process/278685688d044104811bbae42b6d3aed.stdout.log",
+        "sha256": "b4b826444192311062a0971c633ef00d0767d51c732ceeebb0b578fdb58c2653",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "cecd9416c31dd85ba249d5954060c3ed77c26ca067e30a3e9ded6e319328ff7d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "2a1e61936450429111ef98a369c3cd96dfc6777bf3a554705cd2bc775fafdc0a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "06bf20e4d7583c26f7690370bd7f16da4d402b91cf26ccb7bc9539936f6e1817",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_bf16.process/82de5446bbef4b239a889cd0a66ded52.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_bf16.process/82de5446bbef4b239a889cd0a66ded52.stdout.log",
+        "sha256": "4d8214ba17d38c4c865fd8efaaee1a26afb684727b3ff76be54418f152a0dd68",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "ab5ece2e9de1a5a0ebe77ec24c83d7ca55e3f7146b604904ce0384744e43483e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "d3445de969c76ae1154321dc1b6194ddf525a8f31f583830691322ae9c0b58e5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "957030359c695ffdcf5d4d01c59d665792ee60e97579bae716ab216264843bbf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_fp32.process/b460ec08bccb4c8eb4b917791714b32d.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_fp32.process/b460ec08bccb4c8eb4b917791714b32d.stdout.log",
+        "sha256": "b8ce8acfd02b435d61a4d53981e6be174706a16bdfe2e50406517c80684809d9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "31517bf8fd2f03d23f7f90d57a222da7349d0aa4a2477cc2f647c90d6ddb5326",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "c4a7a34aa4922395c6a26e2c76042d24a1eb485a9dbd3104e6433a51fba0ede9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "3591960fac4ba2ae9448fa94cbc0be46037b988e5606f14333096b69cdf435be",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/evaluation_context.json",
+        "sha256": "13accfa7f9c42915f902acf33635f90228bf24232ed2d106bf0d5ea4ad6b4bf1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/gpu_resources.json",
+        "sha256": "d5c821927898a4028174c62a423084d1c5f61c570a5c89884ad76d8c8887fa8c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/gpu_resources.jsonl",
+        "sha256": "2d4852a70ff1379d9992744dc5654a91431fb9aeec03769bff7459da8f4cdad5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing/source_identity.json",
+        "sha256": "4ab9e8acdccf85a73565fca100313eef45515ab2cd128bddd7cdd0ad035f56a9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/artifact_inventory.json",
+        "sha256": "a4c8eddafc4c1dc99c6878b97635946c1940ce7e94b975dddb268fc2ac3b3aa7",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/checkpoints/llama60m_adamw/manifest.json",
+        "sha256": "ccafb4378431936583f2de267769da6ad656c9941b21e52178370821d6419198",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/checkpoints/llama60m_adamw/step-00001000/manifest.json",
+        "sha256": "6bb82be5fa62e86f9d84cb6e6cc56c6898a719bc5b9e629714cbbfb9f9c521e9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/checkpoints/llama60m_adamw/step-00002000/manifest.json",
+        "sha256": "a375e4e84321c4cbf674d8cbad3e1a26d013e6efe8ee019e1e7934b225453d6a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/checkpoints/llama60m_adamw/step-00003000/manifest.json",
+        "sha256": "9deec7b7d24f4a38dfff9cec49858a1001da1660c871957378a66341d25e030b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/checkpoints/llama60m_adamw/step-00004000/manifest.json",
+        "sha256": "739378bfe8eff87be7a99628e5706c0e35ae488b93928d1efa9d4b264b013d4c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/checkpoints/llama60m_adamw/step-00005000/manifest.json",
+        "sha256": "ccafb4378431936583f2de267769da6ad656c9941b21e52178370821d6419198",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/environment-command.json",
+        "sha256": "f92318686fe3de7f77d730080d9352bd9f1c3f7c284a49c92a222a74e86d55c3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/final-result.json",
+        "sha256": "39813a431061af97f1a22791c233f27a7f0582ccb1a02e3ab74bc0a9fdf8ecb6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/process.json",
+        "sha256": "f10982754b01d7215a62d8b2e91dfeb45ef6741308bf5287c69af9fe82fface5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/quality-result.json",
+        "sha256": "6341737b4b20c02b97736b01b4a9840547f646ecdb57d439b2c166727c80fe02",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/quality/llama60m_adamw.process/317f765031f44e71909f4666183c3cc9.stderr.log",
+        "sha256": "8a0aa500f74ebf6aacf89189f0a9d27d3db828ad55e179554b378b13c225dfcd",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/quality/llama60m_adamw.process/317f765031f44e71909f4666183c3cc9.stdout.log",
+        "sha256": "148d4e437f688a74485ec6a1a34e92c7f76c4bdd099c066e28bd267f44887330",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/quality/llama60m_adamw/all_results.json",
+        "sha256": "3642b67ca899b4e700d872c4c4a6fc68a5b5687740c8ac94f6702a8573d6a827",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/runtime-preflight.process/81192367ab46407cb0c144e02bf08cd0.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/runtime-preflight.process/81192367ab46407cb0c144e02bf08cd0.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/training_metrics.jsonl",
+        "sha256": "b27d7b67bb081dea189b22f791ccafd26244288bc04be62f1dd7167b8fee521a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/artifact_inventory.json",
+        "sha256": "14165a15dc4af1498a27030622382e2c6e2bb0af8b27f56844bcc69127fd3777",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/environment-command.json",
+        "sha256": "f92318686fe3de7f77d730080d9352bd9f1c3f7c284a49c92a222a74e86d55c3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/runtime-preflight.process/eb04eb281f184303ace591015a5ab012.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/runtime-preflight.process/eb04eb281f184303ace591015a5ab012.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing-result.json",
+        "sha256": "6642d6fae6edbcbb864c5568af0f4cb5215a1d9c00be1407fdede17cf14b5b46",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_bf16.process/a7eee1949e5a4291ada3800516272cb7.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_bf16.process/a7eee1949e5a4291ada3800516272cb7.stdout.log",
+        "sha256": "4a5f96354b7e421c7801602585de663120de5ca42008ee217d92959e67365592",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "4803e2c760aa8f0add85531584b085b468b43f61e68f7d6c901e61a2df585237",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "39f3dcf50294b40898ed79e004648a3086eb3cfaa50281f15abfcaacab92bc37",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "bcb0218dcac95916d8cdd2bc7d66367646fdb8e2aaa72c078eeeb65bb8cde728",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_fp32.process/ed93a26913d640358360819c5e12fbbf.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_fp32.process/ed93a26913d640358360819c5e12fbbf.stdout.log",
+        "sha256": "6a7c09f643a0cb461651915632580524aef0718f2fd3a8844941f77cf8d2da83",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "1c8a2f2f300386eb882a0f53456a14a633a027904dff90d8b138aca47dac1711",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "ef6363479f742c34634eac8b2c9dda2d5f2aff8bca86044c1c5d75a6ffba6dc6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "81b339d0112dd74842c851d9a0773dde9155e400fc32a4da7e269449e2f69c26",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_bf16.process/49f694dd2e5247889a1b4766d33ed17a.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_bf16.process/49f694dd2e5247889a1b4766d33ed17a.stdout.log",
+        "sha256": "1831e1daee8fed1e8cb9819a49d321cb268e98cdbb6dba5e634c3708b5a16870",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "3c2e631ea11fe4310f48c129258fc519ed95fa772bdd1ead45e6dfb137371dac",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "7616db39b6d8b15b8902b52563c05b74dee1cbba712553034bf509d0aea82fb6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "bedb3475921082aed5b31a6d11208d4bccfb20bc403e9714d34daa010c60787e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_fp32.process/a1b067313da64e5b823eb3bc6864af91.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_fp32.process/a1b067313da64e5b823eb3bc6864af91.stdout.log",
+        "sha256": "6f73685369b753cb2a5a7fccb2835b62915679c3c40cdc4a068cfd974443f14e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "1685e8b3a35a9d5bd5a78c6922a81390d6b0b159e707e7a827b4dcfdfba24f8a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "ba49b72c22439742796e90aa2493d1156d9b4764237b2d6a27614761df8c46f5",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "2d7ff1fbf79e89e6ad51e1fe248760c567a66e4e0efea3b3b0e829223845df61",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/evaluation_context.json",
+        "sha256": "8791d5ce222accb2817f6cbb8b7dfce69190e37855a1ae95deced86a754b7458",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/gpu_resources.json",
+        "sha256": "30da02e3e2c70681cbc3dd59fc7026d4d1c92a02901fbcb9b5cc5d64a7063c9d",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/gpu_resources.jsonl",
+        "sha256": "22f21df9caa25239fa4977fa57b0bd5b01a948e9fd408c6c595485f34123d65a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/source_identity.json",
+        "sha256": "fcf1cfaccdb4575f00ccdea259a14047cf515a57d4319d86ec473b66f728ca65",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/artifact_inventory.json",
+        "sha256": "63a8954be5ca6810220fa36d309598c34fa5296f9caef0621486eb91648203c8",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/manifest.json",
+        "sha256": "a22ae70f7d4c2a90203ba1d03b8b71cd8345abb84917d2e550d2ef9b8fd6645f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00001000/manifest.json",
+        "sha256": "2b12f20e8b1104f1a9335f91f33ceda31b55538ec38898b466995117ff2dee49",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00002000/manifest.json",
+        "sha256": "cc9f9f2693de3ab7ebc798816376cfca256f824ad28de54b3915fd86861943e9",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00003000/manifest.json",
+        "sha256": "dc4455f727eeb9a0609e9ee58841d145d014ccee63de50160e6ff03c075d9f33",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00004000/manifest.json",
+        "sha256": "2d823ecc1cdf3bb713f5b088b84dfc9e6ebfcea660519240c7e7c4d130ea51d2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00005000/manifest.json",
+        "sha256": "e3b6ab42cca7cfbe02ee10ab76f1ef545e2dc162e5585a93bfc3a2679f5e8833",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00006000/manifest.json",
+        "sha256": "46f60afc0de89445d3ab2f7b3febb8fb5fe94a4bec6332bbef4383d22a3c8c9b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00007000/manifest.json",
+        "sha256": "efd18988e8926cdffddd2d9ead30635e43131276a4e5036347a32d4aa338a024",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00008000/manifest.json",
+        "sha256": "cccf41cbe7d78f5361de70076869f2c1779afecdfcfe00403c5f707ba98979af",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00009000/manifest.json",
+        "sha256": "4482e651c5c43d9f0e9cda3cb8310d11c17b5a05c198c63d14f8992f3456aa23",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00010000/manifest.json",
+        "sha256": "ac78fc20e3b3faddea3b8d58e02dc13efc6544dd5b7f3be091d489e293523b43",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00011000/manifest.json",
+        "sha256": "24d1c2ed25baf64c5e0ed79e7cce46fe9f4cf4731ddd730ef9788c14d69542ae",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00012000/manifest.json",
+        "sha256": "9700e8999e40e716aeb529bc978c08327970bd8df21a8aa43c5df2bd63360bdb",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00013000/manifest.json",
+        "sha256": "70c8fa81de987900ca4a8c592babbbaab6888dc90fd88b1ef4f1bf366368e6ff",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00014000/manifest.json",
+        "sha256": "adaeb87d8db544044fa3f977f8ff9488fec06fa7334228018db1232d04d306f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/checkpoints/resnet18_cifar100_muon/step-00014080/manifest.json",
+        "sha256": "a22ae70f7d4c2a90203ba1d03b8b71cd8345abb84917d2e550d2ef9b8fd6645f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/environment-command.json",
+        "sha256": "f92318686fe3de7f77d730080d9352bd9f1c3f7c284a49c92a222a74e86d55c3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/final-result.json",
+        "sha256": "2faf4b0c54c4e53818c8ce399ee2883366a9732d7ce7b09da1f42bc684a5ba43",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/process.json",
+        "sha256": "a2e5f25924c015afd87215bd51f023c9a46e19446fbea1ca945fb135e84b0994",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/quality-result.json",
+        "sha256": "ec37ffa6be6873a75a04702b80e80ce29cfa8bec8046852a7f17ca5d556d2fc3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/quality/resnet18_cifar100_muon.process/5a2f710b821641fea6995b1bb1579b8d.stderr.log",
+        "sha256": "a705b8564b8ff3cfee2c6298dfee806847f337644a0f9c1f082c2e5fabb14c32",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/quality/resnet18_cifar100_muon.process/5a2f710b821641fea6995b1bb1579b8d.stdout.log",
+        "sha256": "220c873b9e3f603bb77c259b0d5903ce1fdde6265d924807903d93ccd9d1b7d1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/quality/resnet18_cifar100_muon/all_results.json",
+        "sha256": "7466739a1b27057842680f14b8a95130a12bd0e82d741525c74fc3ef7aa6c1f4",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/quality/resnet18_cifar100_muon/config.json",
+        "sha256": "f6d09ca3d02160de57e6bf108bcfa549de0cbb53275725cd56b089cb67992047",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/quality/resnet18_cifar100_muon/metrics.jsonl",
+        "sha256": "fa72e58e6e2b7737c733d589dfa7e96041d66e10b5a46c95d7777911365069e6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/runtime-preflight.process/616ed4a7ab6b453bb461051be1db35ae.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/runtime-preflight.process/616ed4a7ab6b453bb461051be1db35ae.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/artifact_inventory.json",
+        "sha256": "5a260f3f3353f4ac52186e3f6bf3f89c85ce07a1764c80e492a092f2d30d870e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/environment-command.json",
+        "sha256": "f92318686fe3de7f77d730080d9352bd9f1c3f7c284a49c92a222a74e86d55c3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/runtime-preflight.process/6396c85a8342443b823deb4a984c21e5.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/runtime-preflight.process/6396c85a8342443b823deb4a984c21e5.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing-result.json",
+        "sha256": "60483a526bbf9dc8454abcaa9804f5b6552f22d795520df6ff71819177501ab2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_bf16.process/65d51a3552a14651a0c624855cdb6d4c.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_bf16.process/65d51a3552a14651a0c624855cdb6d4c.stdout.log",
+        "sha256": "b9e6e036eb60535853ba27c838546cff6875e15abec4abec45f90f5ba7ba8976",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "edd3cba1b65a78d2c3bebd585ecbba171e9d3bd497bbd454782da139ebcc2bb1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "338941b9d1766d1dcd26828d5440acbfc1f8801d4bdba100df714cb09548abfd",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "ed4429c816717322cb68c09346e413f73052933708fc60af1a88114a8ca50e27",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_fp32.process/198c3d585a794b468cd25fb29257c4fe.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_fp32.process/198c3d585a794b468cd25fb29257c4fe.stdout.log",
+        "sha256": "3a1bfa07995fdc2f658df3d694d92a8e1abf0220f6126f75a92546e132ed0057",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "3ad6c48a567193874ec5230ca8c8c6185a6864846ad7a0c4cfc2c8faf613bcd6",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "e33c18431405da081ce351ebe9cfc3e33260495c8a975deea0fe8b62820fd0b1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "5c952a4030711f12633fa1a1acf9116e63a65ebfc4449a49aa1990b8c1f7d956",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_bf16.process/25d50c5c4bbd479f91622d6dcfea7616.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_bf16.process/25d50c5c4bbd479f91622d6dcfea7616.stdout.log",
+        "sha256": "3a1cbe71b3ad9d03c9f888c90ff9b74887c2c9858ee1b1c8ba68abfd7dc1a323",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "9eeff1bd1e856d4bb6a0c8938f2f4c0227690b15e2013b129ca156b96d7d33af",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "2f10bcd1532ad61ad06469265097bfb3b61c322f34d9af48d35492f23fcae687",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "ce9bb867d4033ee494c3128acdd10be19915352928263199cfd3f75c4c51c0ec",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_fp32.process/0e46fa916b3546a6ac56ef37d9377c0d.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_fp32.process/0e46fa916b3546a6ac56ef37d9377c0d.stdout.log",
+        "sha256": "1c13137c4271b1faf8b01a68620ead63c8dea01137d316a0626904749da4829f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "b02402e83f8eae338fe74c15694469831a9b208942486accf3c9f16a6aa66faf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "5c247d322b19227f4544125c1454a35877999aa689159119d2fa000cdcbaadeb",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "85d539bc6306f95b2038f2ed471db8fb8bf48c27789c2502977c1949fd22cd52",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/evaluation_context.json",
+        "sha256": "8791d5ce222accb2817f6cbb8b7dfce69190e37855a1ae95deced86a754b7458",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/gpu_resources.json",
+        "sha256": "10efad092bc19cdfe6576466569e317f901ef5e0e5e1835d12dfccbe9bae8ba1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/gpu_resources.jsonl",
+        "sha256": "e83b33135e3196962ec2f1327db6ff6953d5871b0988f833593fe11388c47b5f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing/source_identity.json",
+        "sha256": "fcf1cfaccdb4575f00ccdea259a14047cf515a57d4319d86ec473b66f728ca65",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/artifact_inventory.json",
+        "sha256": "56d5b48f967bc5472493c17b527c6532bf43ac1a413403c049bfbb3b8c65fc8c",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/checkpoints/llama130m_muon/manifest.json",
+        "sha256": "12da7e271b12db4c9f2318940e405d19baebc9aa0218acee65f2ac43bbe685ca",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/checkpoints/llama130m_muon/step-00001000/manifest.json",
+        "sha256": "c4d1f781f43f77c372da47d97c1bce88f028c63ad35de9891a5e55d75bade575",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/checkpoints/llama130m_muon/step-00002000/manifest.json",
+        "sha256": "0f8dd50319ebd1febd46a570a8763bc011f6a8a7515f5ce0e77de6aabd7ddbbc",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/checkpoints/llama130m_muon/step-00003000/manifest.json",
+        "sha256": "dd0b311e5fbb1d5e83690c9a5a27e87dc1bd2149b449fff9d3699c471e00d0ac",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/checkpoints/llama130m_muon/step-00004000/manifest.json",
+        "sha256": "12da7e271b12db4c9f2318940e405d19baebc9aa0218acee65f2ac43bbe685ca",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/environment-command.json",
+        "sha256": "f92318686fe3de7f77d730080d9352bd9f1c3f7c284a49c92a222a74e86d55c3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/environment.stderr.log",
+        "sha256": "8a8450f960a5c004d1ff66a268778f434bec2ea955c05a6ec6dcb4b207cbd1cf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/process.json",
+        "sha256": "343a5cf4526eef4fe98e3878b1dfdda492af38f01afb0d3a8aa636c16b7e4f4a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/quality-result.json",
+        "sha256": "691cb2af8e6f5544ddafaf312460fd3aab65fd7670cf806ecde27d9d35b8d751",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/quality/llama130m_muon.process/e339587fe9c14479bae17e2c982de9f5.stderr.log",
+        "sha256": "a4702e8b80948c2b3e1493f33e0c8d684776bdecf6546bda541dda0593fb2526",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/quality/llama130m_muon.process/e339587fe9c14479bae17e2c982de9f5.stdout.log",
+        "sha256": "2e04aefef3aebf84e064caffd8014d4c6ffaabf4110983328bd6ab69c22b8ea3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/quality/llama130m_muon/all_results.json",
+        "sha256": "b6589fc556c9a33406280d66c40e1e3193d08001cc1c11ec0bdcf7dea0747802",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/runtime-preflight.process/d772ce688c4f4961b741fd31b4c65f11.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/runtime-preflight.process/d772ce688c4f4961b741fd31b4c65f11.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/training_metrics.jsonl",
+        "sha256": "1aafba6804e6b5eb4717d709aaf7943cc5af615c9b0772ddebd31fd1259f92c2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/artifact_inventory.json",
+        "sha256": "bd7f2b2b5d1f45eb7e4b5609f7072ab66bc37272899826b316b561598b2b3440",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/environment-command.json",
+        "sha256": "fadeabf31a15094e4ef8e8109bc34dc982859214b6474169f2c0d32e1c84cec2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/environment.stderr.log",
+        "sha256": "8a8450f960a5c004d1ff66a268778f434bec2ea955c05a6ec6dcb4b207cbd1cf",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/runtime-preflight.process/f9204671dbb748be8c6741493cc63255.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/runtime-preflight.process/f9204671dbb748be8c6741493cc63255.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing-result.json",
+        "sha256": "0f38475849e077a37036db93876ec3af21d0a4fe5e73c986b6b35e9f278e7e54",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_bf16.process/74c909e4c0434c4ca446ac6879db8be9.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_bf16.process/74c909e4c0434c4ca446ac6879db8be9.stdout.log",
+        "sha256": "2a691421332101c190d284ab00229a9a9ae70d2ddfc1ef318699a6f46ac49429",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_bf16.process/process.json",
+        "sha256": "e787b570fa3db3b7d53f08b5a503b76e14ca9f2893c0e1672754e6dab1a5ee47",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_bf16/all_results.json",
+        "sha256": "3cf8fc228735d89c7857a5b694ecdadd01da908ccd337f902c425d952f2a4050",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_bf16/config.json",
+        "sha256": "78bea129bca8cbfa066a4fda37092b863dbed86a3b254b439385d2447efb7b91",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_fp32.process/ee3dbb96c0dd48d2886b88edbea40ef2.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_fp32.process/ee3dbb96c0dd48d2886b88edbea40ef2.stdout.log",
+        "sha256": "ce560fcce7573c6a7753177caafeb6b104176332efdca34874abdecc4aa83791",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_fp32.process/process.json",
+        "sha256": "cbfec94853b58148f0b5db2cfa61bcc2e52550245d000f2f4a6ed807aab4ab01",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_fp32/all_results.json",
+        "sha256": "c9bc19cf6cc439866387318023c3077f452c592e9fd381f6cbc63f2519dc7e3f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r1-350m_adamw_fp32/config.json",
+        "sha256": "dbaac6131b366f96447e3d9ff85f4feee28a33dd500c76a7e7a0ead33e2a98d4",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_bf16.process/6e3e9c3ebed1440fb65678499b99f176.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_bf16.process/6e3e9c3ebed1440fb65678499b99f176.stdout.log",
+        "sha256": "e0337c1f2e5833c3e45e1c758ee60765cba0261cfe94d5a0461e45c139a41191",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_bf16.process/process.json",
+        "sha256": "1b39544e261baed95b4adaabd12ed02cba79b7c09a26f175b83efc4c91bfdc7e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_bf16/all_results.json",
+        "sha256": "7dc1290d979cd48f6b82df1e823ecfaa9b54ba6b082627e378268ba33160205b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_bf16/config.json",
+        "sha256": "813643f08db3f6b6f1343a5e386fbbc15016935f0a53f9edabb4bd40da9ff70a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_fp32.process/9ae253192f2e4c5fb214c7f7f3e5d8f5.stderr.log",
+        "sha256": "b15e7b520829e672d2d4cd4211c6d9fdcdd266af126050e4347038218df9a26b",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_fp32.process/9ae253192f2e4c5fb214c7f7f3e5d8f5.stdout.log",
+        "sha256": "4e87ef9ed703dbfd0ce8265871f5b19ed4c364c8786f3138a21add69667bd24a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_fp32.process/process.json",
+        "sha256": "1a012fdc35ea9ef517cc5c02b5fb820a56ef8d06c2a5e0280f777d72799443ac",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_fp32/all_results.json",
+        "sha256": "a610659cc746eed18c1dc2219f2fb1e21a5a9d9db64e63d69130b1affbeb1212",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/efficiency/r2-350m_adamw_fp32/config.json",
+        "sha256": "c652dc86f6a6c0b747d300e0f5295687bb6f067787d2d5a20846dd97e025bbc2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/evaluation_context.json",
+        "sha256": "8791d5ce222accb2817f6cbb8b7dfce69190e37855a1ae95deced86a754b7458",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/gpu_resources.json",
+        "sha256": "7f7e109bb058f371f84e4d79a27244c767d422ba3bd396ca24652f0908242950",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/gpu_resources.jsonl",
+        "sha256": "3e974ef0323852a80d057fb0942adb312ce73ee08e697c17375011a91f749132",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing/source_identity.json",
+        "sha256": "a3173200cb930688fb35fafad76a80ec54c22eb107960cf95b1207125cf3ca82",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/artifact_inventory.json",
+        "sha256": "ce64de07585ca45fd0c29ccfb14093cc4b91640b0380d07c0e5ac00e0edd88a3",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/checkpoints/llama130m_muon/step-00001000/manifest.json",
+        "sha256": "ccdd54b32329c145dcfe5f46552d2c8674c474d0e986bb89ccf46fa8c52ccad1",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/environment-command.json",
+        "sha256": "fadeabf31a15094e4ef8e8109bc34dc982859214b6474169f2c0d32e1c84cec2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/environment.stderr.log",
+        "sha256": "36fd12fc2287962bf26ee756aa1fac99c5ede6dd1b5c364cb57058377d615048",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/environment.stdout.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/process.json",
+        "sha256": "6eaee703abd9297bd6172b367135725852643454b3b3aa406546b969b469c55e",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/quality/llama130m_muon.process/2e9e680d887a4bf5813ee8cebe366537.stderr.log",
+        "sha256": "812caf75c1c19d3a1b799ebe1c03e762dca956f875f8584df35c6818db44e43f",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/quality/llama130m_muon.process/2e9e680d887a4bf5813ee8cebe366537.stdout.log",
+        "sha256": "54a05dab802dec1ce78ffed82f19f680212131e32535126993f9cefb842d631a",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/runtime-preflight.process/db4d701fe83e4d9ab9f405c6e1dc7059.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/runtime-preflight.process/db4d701fe83e4d9ab9f405c6e1dc7059.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/runtime-preflight.stderr.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/runtime-preflight.stdout.log",
+        "sha256": "e58ff44943dd1b12a3631cbe06ec72046374eae4ed301e29d0802a8be3adf3f2",
+        "status": "present"
+      },
+      {
+        "path": "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/training_metrics.jsonl",
+        "sha256": "2b2af1ea0bb2d1f9958c2cf4aff5bdad57b5c36b8f524188ec240f5165aee971",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N000/engineering_analysis_v1.json",
+        "sha256": "d7594060c3c5b94852714487a2e446d06afbb4bef05de42ce2dac93027705322",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N000/engineering_analysis_v1.md",
+        "sha256": "d4e61220bd8d1f051cba9ecf2949e7482438ae82c1944a98f3da9a2142cb6b91",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N000/research_analysis_v1.json",
+        "sha256": "58f38e7cf63e38a04aa402405f25e7631349a0599a8d721631dd6ffb019532eb",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N000/research_analysis_v1.md",
+        "sha256": "726c4430027633f93fa335be6d8622fbe25ad14bb0fd878620b749d3859db2dc",
+        "status": "present"
+      },
+      {
+        "path": "notes/nodes/N001/research.json",
+        "sha256": "f9934c6bbb5aece18ff24e702a13cdc155ad96bed1a192908b72ee90507f2b32",
+        "status": "present"
+      }
+    ],
+    "mode": "research",
+    "node_id": "N001",
+    "research_attempts": [
+      {
+        "archived": false,
+        "budget_class": "real",
+        "commit_sha": "4439d53973ee24b69f0e3d8d051599827c00ad11",
+        "comparability": "—",
+        "eval_refs": [
+          "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3",
+          "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2",
+          "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2"
+        ],
+        "run_ids": [],
+        "score": null,
+        "status": "crashed",
+        "timestamp": "2026-10-27T15:28:02.368469+00:00"
+      },
+      {
+        "archived": false,
+        "budget_class": "real",
+        "commit_sha": "f45cc0b18cb9ee66689f8137a8377c6787c78d72",
+        "comparability": "—",
+        "eval_refs": [
+          "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3",
+          "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2",
+          "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2"
+        ],
+        "run_ids": [],
+        "score": null,
+        "status": "crashed",
+        "timestamp": "2026-10-27T15:28:02.369293+00:00"
+      },
+      {
+        "archived": false,
+        "budget_class": "real",
+        "commit_sha": "91a6bb8666216f284a8a684c575f6d0d8b4e9790",
+        "comparability": "comparable",
+        "eval_refs": [
+          "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3",
+          "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3",
+          "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2",
+          "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2"
+        ],
+        "run_ids": [],
+        "score": 0.9356303363638055,
+        "status": "regressed",
+        "timestamp": "2026-10-27T15:28:02.430539+00:00"
+      }
+    ],
+    "research_sha": "91a6bb8666216f284a8a684c575f6d0d8b4e9790",
+    "spec_sha256": "72b9a5934cb3bb899ac93aae7c3e545b151e774f01e74b1cb971dd8f87130c91"
+  },
+  "evidence_manifest_hash": "ae7be77bdbfb5da12540018faa2ed724716e1b4ce72c9cb999b7943bdc5ac87d",
+  "evidence_paths": [
+    "code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/comm_hooks/subspace_hook.py",
+    "code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/method_policy.py",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-01/record.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-01/scripts/residual_boundary.py",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-01/stderr.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-01/stdout.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-02/record.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-02/results/residual_boundary.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-02/scripts/residual_boundary.py",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-02/stderr.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-02/stdout.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-03/record.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-03/results/residual_boundary.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-03/results/residual_boundary_independent.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-03/scripts/residual_boundary.py",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-03/stderr.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-03/stdout.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-04/record.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary_controls.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary_independent.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-04/scripts/residual_boundary.py",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-04/stderr.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-04/stdout.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-05/record.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_controls.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_independent.json",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-05/scripts/residual_boundary.py",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-05/stderr.log",
+    "diagnostics/N001-research-v1/records/n001-residual-boundary-05/stdout.log",
+    "evidence/diagnostics/N001-research-N001/attachments/n001-selfcheck1",
+    "evidence/diagnostics/N001-research-N001/attachments/n001-selfcheck2",
+    "evidence/diagnostics/N001-research-N001/attachments/n001-selfcheck3",
+    "evidence/eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1",
+    "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361",
+    "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157",
+    "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c",
+    "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3",
+    "evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3",
+    "evidence/eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2",
+    "evidence/eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2",
+    "evidence/evaluation.md",
+    "evidence/notes/nodes/N000/engineering_analysis_v1.json",
+    "evidence/notes/nodes/N000/engineering_analysis_v1.md",
+    "evidence/notes/nodes/N000/research_analysis_v1.json",
+    "evidence/notes/nodes/N000/research_analysis_v1.md",
+    "evidence/notes/nodes/N001/research.json",
+    "evidence/spec.md"
+  ],
+  "findings": [
+    "[OBSERVED] Doubling language basis lifetime preserves contracted quality in the completed selected runs, with little endpoint change from the parent. Development 130M/Muon loss is 3.594160 versus dense 3.496720, ratio 1.027866; post-freeze 60M/AdamW loss is 3.715877 versus 3.585672, ratio 1.036313. Both pass the 1.05 gate. Published parent losses were 3.596602 and 3.713974, respectively, so these results support compatibility rather than a quality improvement. The selected policy changes language/timing lifetime to 400 while retaining rank32/EF14. Sources: code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/method_policy.py; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/quality-result.json; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/quality-result.json; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/evaluation_context.json; evidence/notes/nodes/N000/research_analysis_v1.md.",
+    "[OBSERVED] The selected bundle delivers a useful historical cost improvement without beating dense. Final BF16/FP32 means are 169.448/240.285 ms, versus dense 153.403/232.346 ms, producing speedups 0.9053×/0.9670× and geometric mean 0.93563×. These means are 14.67%/18.96% below published Root means. Development timing independently measured 168.370/238.032 ms. Selected-design windows match the 400-update reference, use matching hardware, and confirm one refresh per rank in each repetition. This supports the revised cost prediction at bundle level; it does not isolate lifetime from retained Engineering changes. The original 800-update candidate measured 156.477/196.226 ms, but its explicit reference-window exclusion prevents a formal comparative speed claim. Sources: evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing-result.json; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-timing3/timing-result.json; evidence/eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1/timing-result.json; evidence/notes/nodes/N000/research_analysis_v1.md.",
+    "[SUPPORTED] The failed second design is a compatibility counterexample to transferring finite implementation checks into full Muon training, rather than evidence against longer lifetime. Its first 1,002 recorded losses, learning rates and token counts exactly match the successful third trajectory; nonfinite metric serialization then stops it at update 1,003. Gap200 and gap400 refresh schedules have not diverged at that point. The third snapshot changes reconstruction/error-difference storage and restores the callback CUDA barrier, while retaining gap400, and completes 4,000 updates. The withdrawn bundle's precise culprit remains unidentified. Its attractive FP32 timing—1.055× dense—therefore cannot establish practical success. Sources: evidence/eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/training_metrics.jsonl; evidence/eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/quality/llama130m_muon.process/2e9e680d887a4bf5813ee8cebe366537.stderr.log; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/training_metrics.jsonl; code/f45cc0b18cb9ee66689f8137a8377c6787c78d72/comm_hooks/subspace_hook.py; code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/comm_hooks/subspace_hook.py; evidence/eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2/timing-result.json.",
+    "[SUPPORTED] Refresh discards optimization-relevant residual information in the tested final 60M/AdamW state. Native refresh clears EF, averages raw gradients and rebuilds the basis. In four-rank constructed replay at the next scheduled refresh, 34.5% of average local residual energy survives worker averaging; its norm is 1.18–1.19 times the replayed dense-gradient norm. Adding that averaged residual while preserving the raw-gradient basis/reset changes the actual parameter displacement by 94% relative to native, with update cosine 0.707–0.708. Across two update-batch halves, loss on the separate step-4000 batch decreases an additional 0.00221–0.00279, including its previously unused confirmation half. BF16 scaling failed to equalize displacement norms, but a separate FP32 parameter interpolation matched squared norms within 0.002% and retained a 0.00188–0.00213 loss advantage. Consequently, magnitude alone does not explain the advantage in that idealized comparison. This advances inherited Q2 beyond residual accounting; it does not show that residual retention improves closed-loop training or explains gap400's endpoint quality. Sources: code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/comm_hooks/subspace_hook.py; diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary_controls.json; diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json; evidence/notes/nodes/N000/research_analysis_v1.md.",
+    "[REPLICATION] The vision quality benefit persists under the retained vision policy: final-epoch accuracy is 75.84% versus dense 74.72%, a 1.12-point gain and a passing result. Published Root accuracy was 75.74%. Vision retains rank64/start4000/gap1200, so this is informative replication of the earlier benefit, not evidence that extending language lifetime improves vision. It adds little understanding of the benefit's cause. Sources: evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c/quality-result.json; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/evaluation_context.json; code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/method_policy.py; evidence/notes/nodes/N000/research_analysis_v1.md."
+  ],
+  "handover": {
+    "evidence_refs": [
+      "spec.md",
+      "evaluation.md",
+      "notes/nodes/N001/research.json",
+      "notes/nodes/N000/research_analysis_v1.md",
+      "notes/nodes/N000/engineering_analysis_v1.md",
+      "code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/method_policy.py",
+      "code/91a6bb8666216f284a8a684c575f6d0d8b4e9790/comm_hooks/subspace_hook.py",
+      "eval_logs/4439d53973ee24b69f0e3d8d051599827c00ad11/n001-timing1",
+      "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2",
+      "eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-timing2",
+      "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3",
+      "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361",
+      "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157",
+      "eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-ec448a0ed1e1ac5856a9fad7c686284c",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-01/record.json",
+      "diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json"
+    ],
+    "follow_up_questions": [
+      {
+        "discriminator": "At one earlier authentic pre-refresh state, restore identical model, optimizer, EF, RNG and bucket layout. Compare native refresh with the same raw-gradient basis/reset plus outgoing residual in the returned gradient, using the actual next batch and a fresh disjoint probe. Let branches evolve independently for a short continuation; retain an explicitly idealized equal-norm directional control. Consistent fresh-probe gains would support useful omitted information; disappearance or reversal would favor checkpoint/data dependence.",
+        "id": "Q1",
+        "importance": "The diagnostic advances inherited Q2 from accounting to a local task-loss effect, making residual discard a plausible contributor to the lifetime trade-off; it does not yet explain completed training quality. Source: diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json.",
+        "question": "Does the observed residual-retention advantage persist on fresh stream data and subsequent updates, or depend on this final checkpoint and previously trained probes?"
+      }
+    ],
+    "mechanism_verdict": "partially_solved",
+    "new_information": [
+      "The revised lifetime400 bundle preserves language quality gates while reducing measured cost relative to published Root, but still fails to beat dense. The original lifetime800 quality hypothesis remains open. Sources: evidence/notes/nodes/N001/research.json; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing-result.json; evidence/notes/nodes/N000/research_analysis_v1.md.",
+      "The early failure occurs before refresh-lifetime divergence, narrowing the explanation toward the withdrawn implementation bundle without identifying its culprit. Sources: evidence/eval_logs/f45cc0b18cb9ee66689f8137a8377c6787c78d72/n001-train2/training_metrics.jsonl; evidence/notes/nodes/N001/research.json.",
+      "Inherited Q2 is partially resolved: outgoing EF survives aggregation and materially affects a genuine AdamW shadow update and separate-batch task loss at the tested refresh phase. Equal-norm FP32 interpolation retains a local directional advantage, narrowing a magnitude-only explanation. Fresh-stream and closed-loop consequences remain unresolved. Source: diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json."
+    ],
+    "practical_verdict": "partially_solved"
+  },
+  "limitations": [
+    "Quality evidence uses seed1243 and one completed trajectory per selected workload. The 4,000/5,000-update language endpoints do not complete their longer 20,000/8,393-step schedules. The 800-update design has no training-quality evidence, and the failed second design has no completed score. No continuation or training replication should be inferred from these revisions. Sources: evidence/notes/nodes/N001/research.json; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/n001-train3/quality-result.json; evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-161d4039ac75e02e823c90f4fc19b361/quality-result.json.",
+    "Lifetime jointly changes basis age and residual-reset frequency. A fresh gap200 control with the selected implementation was not supplied, preventing separate attribution of quality or cost changes. Parent comparisons rely on supplied published Analyses; their underlying snapshots are unavailable here. Those reports distinguish Root source S0=0880b44815a3e4574ea387f4fdcb7b7b8c842f26 from evaluated A0=5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e. Sources: evidence/spec.md; evidence/notes/nodes/N000/research_analysis_v1.md; evidence/notes/nodes/N000/engineering_analysis_v1.md; evidence/notes/nodes/N001/research.json.",
+    "Formal timing covers two repetitions per precision and one refresh per selected 400-update window on 350M/AdamW with batch1 per device. It does not establish later-phase behavior or end-to-end savings on the quality workloads. Dense references are embedded contract records rather than supplied raw baseline runs. Final components are recorded after selection, but their workloads and parent feedback were already exposed; they are not independent campaign-level held-out evidence. Sources: evidence/eval_logs/91a6bb8666216f284a8a684c575f6d0d8b4e9790/final-3fa04f14d093c7fe5ae2c3d09c3df157/timing/evaluation_context.json; evidence/notes/nodes/N001/research.json; evidence/notes/nodes/N000/research_analysis_v1.md.",
+    "The residual experiment restores model, AdamW, compressor, RNG and guarded DDP bucket layout, but deliberately uses half saved batches: global batch256 rather than contracted512. It is constructed replay at a native refresh phase, not original-stream continuation. Initial same-batch probes overlap the residual's source data; the separate step-4000 probes avoid that accumulation window but were previously seen during training. Only one checkpoint/optimizer condition is tested. FP32 residual averaging and equal-norm parameter interpolation are idealized interventions with no certified implementation cost or long-run benefit. Sources: diagnostics/N001-research-v1/records/n001-residual-boundary-02/results/residual_boundary.json; diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json.",
+    "Diagnostic 01 failed during launcher rendezvous and produced no model evidence. Executions 02–05 reuse the same trained state and are not independent replications. The BF16 norm control did not achieve matched norms; directional interpretation therefore rests specifically on the declared FP32 interpolation. The inherited basis-replacement/task-loss question remains unresolved, especially for vision. Sources: diagnostics/N001-research-v1/records/n001-residual-boundary-01/record.json; diagnostics/N001-research-v1/records/n001-residual-boundary-04/results/residual_boundary_controls.json; diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json; evidence/notes/nodes/N000/research_analysis_v1.md."
+  ],
+  "mode": "research",
+  "node_id": "N001",
+  "research_sha": "91a6bb8666216f284a8a684c575f6d0d8b4e9790",
+  "summary": "Retain selected anchor 91a6bb8666216f284a8a684c575f6d0d8b4e9790. The original fourfold lifetime hypothesis remains untested for quality: candidate 4439d53973ee24b69f0e3d8d051599827c00ad11 received only timing, excluded for a reference-window mismatch. Candidate f45cc0b18cb9ee66689f8137a8377c6787c78d72 reduced lifetime to 400 but failed training; the selected implementation correction retained 400 and completed development plus every Final component. Language loss increases of 2.79% and 3.63%, and vision accuracy of 75.84% versus dense 74.72%, pass the contracted gates. Final geometric-mean speed is 0.93563× dense: faster than published Root measurements, but still slower than dense. Thus the revised twofold policy partially supports the practical hypothesis. A controlled diagnostic additionally shows that discarded EF can affect optimizer updates and task loss, narrowing an inherited mechanism question without establishing a training benefit. Sources: evidence/notes/nodes/N001/research.json; evidence/evaluation.md; evidence/notes/nodes/N000/research_analysis_v1.md; diagnostics/N001-research-v1/records/n001-residual-boundary-05/results/residual_boundary_direction.json."
+}

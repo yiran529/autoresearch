@@ -1,0 +1,74 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "1250dc319a7429415bcab7a953eae080d832a4bc57e968ab7d808523cf8bdc00",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N029/research.json",
+    "code/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/comm_hooks/sparse_q4_hook.py",
+    "code/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/method_policy.py",
+    "code/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/c4/run_llama_pretraining.py",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-geometry-onset/records/n029-geometry-onset/results/geometry-0.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-geometry-onset/records/n029-geometry-onset/results/geometry-1.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-geometry-onset/records/n029-geometry-onset/results/geometry-2.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-geometry-onset/records/n029-geometry-onset/results/geometry-3.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-geometry-endpoint/records/n029-geometry-endpoint/results/geometry-0.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-geometry-endpoint/records/n029-geometry-endpoint/results/geometry-1.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-geometry-endpoint/records/n029-geometry-endpoint/results/geometry-2.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-geometry-endpoint/records/n029-geometry-endpoint/results/geometry-3.json",
+    "diagnostics/N029-research-N029/attachments/n029-onset-reflection/onset-summary.json",
+    "diagnostics/N029-research-N029/attachments/n029-completed-reflection/endpoint-summary.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-complete1/quality-result.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/final-b65e33231674468ce3a92747808df055/quality-result.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/final-61d9ebb97f07447a8bc2b3b0ded43524/quality-result.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/final-d09a242fa70453a433aa45ccd2361113/timing-result.json",
+    "eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/final-d09a242fa70453a433aa45ccd2361113/timing/evaluation_context.json",
+    "notes/nodes/N028/research_analysis_v1.md",
+    "diagnostics/analysis-context-N029-research-v1/context.json",
+    "diagnostics/N029-research-v1/records/02083dbc5e7c48748c7f9e0a84900d74/record.json",
+    "diagnostics/N029-research-v1/records/02083dbc5e7c48748c7f9e0a84900d74/results/tail-guard.json",
+    "diagnostics/N029-research-v1/records/73d60066e1ed407db90ede2fbf9dc5af/record.json",
+    "diagnostics/N029-research-v1/records/73d60066e1ed407db90ede2fbf9dc5af/results/tail-guard-layouts.json",
+    "diagnostics/N029-research-v1/records/b81f1f0d158445a6bcdf8f2fb26ccc53/record.json",
+    "diagnostics/N029-research-v1/records/706e9f6c36404037ad41685366fd4806/record.json",
+    "diagnostics/N029-research-v1/records/69796fa2c1f547238e544326c6856d1a/record.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From the shared step-1000 checkpoint, compare a short prespecified continuation of refitting and the existing parent-scale operation on the authentic subsequent stream at the formal batch size. Restore model, optimizer, scheduler, RNG, EF and bucket layout; evolve histories separately, include an identical-rule repeat, and compare locked separate loss probes at early and later boundaries alongside reconstruction and residual divergence. Sources: code/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/diagnostic_checkpoint.py; evidence/eval_logs/33bcc3dacb88d06ab75e4658f20b688f20c92bdd/n029-prefix1/checkpoints/llama130m_muon/step-00001000/manifest.json.",
+      "id": "Q1",
+      "importance": "Reliable selected-error gains coexist with tiny total-error gains and an onset aggregate-error reversal. Historical quality differences cannot distinguish learning improvement from redistribution through EF and the optimizer; resolving this would change the value assigned to further coefficient-fidelity refinement. Sources: evidence/notes/nodes/N029/research.json; evidence/diagnostics/N029-research-N029/attachments/n029-onset-reflection/onset-summary.json; evidence/diagnostics/N029-research-N029/attachments/n029-completed-reflection/endpoint-summary.json.",
+      "question": "Does fixed-code scale refitting improve sustained task loss over the existing parent-scale operation when EF and optimizer histories evolve independently?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N029 adds a tested equal-byte scale-calibration refinement addressing N028's maximum-anchor restriction. Selected-error gains exceed the registered threshold, with the largest maximum-group improvements in half-offset packets. Omission limits total-error gains, and aggregation can reverse their sign. This advances representation understanding without resolving independent-history learning effects. Sources: evidence/notes/nodes/N029/research.json; evidence/diagnostics/N029-research-N029/attachments/n029-onset-reflection/onset-summary.json; evidence/diagnostics/N029-research-N029/attachments/n029-completed-reflection/endpoint-summary.json.",
+    "Independent CPU/CUDA controls distinguish padded-packet score dominance from valid-coordinate error dominance. Partial packets can improve the former while worsening the latter despite correct EF writeback. Saved vision layouts contain partial packets, whereas the saved language endpoint layouts do not. This narrows the guard's applicability without overturning the measured full-packet language gains or establishing actual vision harm. Sources: diagnostics/N029-research-v1/records/02083dbc5e7c48748c7f9e0a84900d74/results/tail-guard.json; diagnostics/N029-research-v1/records/73d60066e1ed407db90ede2fbf9dc5af/results/tail-guard-layouts.json."
+  ],
+  "node_id": "N029",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can guarded fixed-code scale refitting remove the maximum-anchor restriction in N028 at equal bytes and state, improving coefficient fidelity while preserving useful fixed-gate quality and complete-step cost?",
+  "research_sha": "33bcc3dacb88d06ab75e4658f20b688f20c92bdd",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "2bca03c2f734f8ed8e8c3333c900e1735f9722ad99edcbf5760e70a196002b1c",
+      "path": "nodes/N029/engineering_analysis_v1.md",
+      "record_path": "nodes/N029/engineering_analysis_v1.json",
+      "sha256": "f27c9e7dd93305b84358769732b7f4b6874fa31bb8adc5fbf0c3070180951a44"
+    },
+    "research_analysis": {
+      "document_sha256": "f4afe5712867e5b1fdfd0b827c27030d928e9cec5a806ca265c8bb703fb5a59a",
+      "path": "nodes/N029/research_analysis_v1.md",
+      "record_path": "nodes/N029/research_analysis_v1.json",
+      "sha256": "bacc03c0d9c8397bbabad69db0ab5afc83aa61c154a7885d844d5f2b4870c784"
+    },
+    "spec": {
+      "path": "nodes/N029/spec.md",
+      "sha256": "6777d3873af61949a4599442a432a5525ac8764507fef34eef99e33a38886b7c"
+    }
+  },
+  "version": 1
+}

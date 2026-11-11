@@ -1,0 +1,70 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "1a594a2be87fb4ceb91fd8f66e49afdc8fd7c65d79c352c0ff984bf7ed7c508a",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N028/research.json",
+    "code/846ca82072b4676947ba36a15f8e4d83078b53dd/comm_hooks/sparse_q4_hook.py",
+    "code/846ca82072b4676947ba36a15f8e4d83078b53dd/method_policy.py",
+    "code/846ca82072b4676947ba36a15f8e4d83078b53dd/c4/run_llama_pretraining.py",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-onset/records/n028-geometry-onset/results/geometry-0.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-onset/records/n028-geometry-onset/results/geometry-1.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-onset/records/n028-geometry-onset/results/geometry-2.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-onset/records/n028-geometry-onset/results/geometry-3.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-endpoint/records/n028-geometry-endpoint/results/geometry-0.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-endpoint/records/n028-geometry-endpoint/results/geometry-1.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-endpoint/records/n028-geometry-endpoint/results/geometry-2.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-geometry-endpoint/records/n028-geometry-endpoint/results/geometry-3.json",
+    "diagnostics/N028-research-N028/attachments/n028-prior-art/synthetic-controls.json",
+    "diagnostics/N028-research-N028/attachments/n028-maximum-strata/synthetic-maximum.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-complete1/quality-result.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/final-53a7bb773a5ab46175672caddc67634e/quality-result.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/final-7211770c8785c1f88cc8bf73892fa209/quality-result.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/final-a2cd519a8f60b8614b82d0a2cea919d8/timing-result.json",
+    "eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/final-a2cd519a8f60b8614b82d0a2cea919d8/timing/evaluation_context.json",
+    "notes/nodes/N025/research_analysis_v1.json",
+    "diagnostics/N028-research-v1/records/89510611d2d148f496563281eee91ca3/record.json",
+    "diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/record.json",
+    "diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/results/n028-update-probe.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "From the shared step-1000 checkpoint, compare a short prespecified continuation of the existing union and forced-parent operations on the authentic subsequent stream at the formal batch size. Restore model, optimizer, scheduler, RNG, EF, and bucket layout; let histories evolve independently. Include an identical-rule repeat and locked separate loss probes at early and later boundaries, alongside reconstruction and residual divergence. Sources: code/846ca82072b4676947ba36a15f8e4d83078b53dd/diagnostic_checkpoint.py; evidence/eval_logs/846ca82072b4676947ba36a15f8e4d83078b53dd/n028-prefix1/checkpoints/llama130m_muon/step-00001000/manifest.json.",
+      "id": "Q1",
+      "importance": "The union improves reconstruction but changes actual updates substantially, and its immediate-loss advantage reverses at the transfer endpoint. Resolving whether it improves learning or mainly redistributes updates could change the value assigned to further coefficient-fidelity refinements. Source: diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/results/n028-update-probe.json.",
+      "question": "Does guarded lattice-family choice produce a sustained learning advantage over forced-parent coding when their EF and optimizer histories evolve independently?"
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "N028 adds a feasible equal-byte lattice-family refinement beyond subgroup scale adaptation, while narrowing its explanation to guarded complementarity. The registered sparse-conditioning contrast fails, and omission limits the measured total-error benefit. Sources: evidence/notes/nodes/N028/research.json; evidence/diagnostics/N028-research-N028/attachments/n028-prior-art/synthetic-controls.json; evidence/diagnostics/N028-research-N028/attachments/n028-development-reflection/endpoint-summary.json.",
+    "Independent real-gradient evidence extends the synthetic maximum-anchor explanation across onset, development endpoint, and transfer endpoint. Maximum-containing groups penalize forced alternate coding sufficiently that it loses overall at all three states, despite gains elsewhere; the union preserves conditional improvements. Source: diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/results/n028-update-probe.json.",
+    "Independent full-batch interventions show that lattice-family choice changes actual increments by 15.20–27.73%, with exact repeat controls and inactive clipping. Immediate losses favor the union at both Muon states and the parent at the AdamW endpoint. This separates representation improvement from immediate learning benefit, without resolving sustained family-choice effects or the inherited subgroup-scale-history question. Sources: diagnostics/N028-research-v1/records/2dd4bc4bad144cb0b79c5d865cedb8de/results/n028-update-probe.json; evidence/notes/nodes/N025/research_analysis_v1.json."
+  ],
+  "node_id": "N028",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can a packet-level, sign-tagged union of zero-containing and zero-free coefficient lattices reduce selected-value error beyond subgroup scale adaptation at unchanged sparse support, bytes and persistent state, while retaining useful quality and cost?",
+  "research_sha": "846ca82072b4676947ba36a15f8e4d83078b53dd",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "034711729e88519ffe11725ec10d2645f4205c7f0864950654504677e57cc199",
+      "path": "nodes/N028/engineering_analysis_v1.md",
+      "record_path": "nodes/N028/engineering_analysis_v1.json",
+      "sha256": "2e6022dcbf6285a2d2fbb22fb97c7b7df435a0523f99a4c7862076468b3c0c77"
+    },
+    "research_analysis": {
+      "document_sha256": "2cf5a6aefa91dadd3790722389e2ea666a6015a02ab682c4b8c8e405be293714",
+      "path": "nodes/N028/research_analysis_v1.md",
+      "record_path": "nodes/N028/research_analysis_v1.json",
+      "sha256": "861467dba68f61a3102d8a6dcab0a751f27cd180fa9ced0304e8c4bcd8e72627"
+    },
+    "spec": {
+      "path": "nodes/N028/spec.md",
+      "sha256": "f65fba5ad88ddbb0186411eb700578707f5ca60dd7b487f64117d695395e2d00"
+    }
+  },
+  "version": 1
+}

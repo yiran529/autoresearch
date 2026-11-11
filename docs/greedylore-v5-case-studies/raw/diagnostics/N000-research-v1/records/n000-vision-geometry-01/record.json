@@ -1,0 +1,52 @@
+{
+  "analysis_version": 1,
+  "argv": [
+    "python",
+    "experiments/vision_probe.py",
+    "--output",
+    "results/vision_probe.json"
+  ],
+  "cwd": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/workspace",
+  "diagnostic_id": "N000-research-v1/n000-vision-geometry-01",
+  "evidence_hash": "b62ca0ba42096918834de4a36cee2ae89fc1e97e41d75eea297b42daf184429a",
+  "exit_code": 1,
+  "finished_at": 1793105253.1527314,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "research",
+  "node_id": "N000",
+  "queue_seconds": 1.5021978598088026,
+  "reason": "subprocess.CalledProcessError: Command '['/home/wyr/greedy_lore/.venv/bin/python', '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=4', '/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/workspace/experiments/vision_probe.py', '--worker', '--output', 'results/vision_probe.json']' returned non-zero exit status 1.",
+  "record_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-01/record.json",
+  "record_ref": "diagnostics/N000-research-v1/records/n000-vision-geometry-01/record.json",
+  "request_id": "n000-vision-geometry-01",
+  "requested_at": 1793105131.6143093,
+  "research_sha": "5b9a4b0b3276d8e0a4ec4eda1df4ba640db1088e",
+  "results_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-01/results",
+  "runtime_seconds": 119.99870177963749,
+  "started": true,
+  "started_at": 1793105133.1524065,
+  "status": "failed",
+  "stderr_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-01/stderr.log",
+  "stderr_tail": "3 - Temporary failure in name resolution).\n[E1027 12:47:32.692733739 socket.cpp:957] [c10d] The client socket has timed out after 60s while trying to connect to (localhost, 0).\nTraceback (most recent call last):\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py\", line 158, in _create_tcp_store\n    store = TCPStore(\n            ^^^^^^^^^\ntorch.distributed.DistNetworkError: The client socket has timed out after 60s while trying to connect to (localhost, 0).\n\nThe above exception was the direct cause of the following exception:\n\nTraceback (most recent call last):\n  File \"<frozen runpy>\", line 198, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 905, in <module>\n    main()\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/multiprocessing/errors/__init__.py\", line 348, in wrapper\n    return f(*args, **kwargs)\n           ^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 901, in main\n    run(args)\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/run.py\", line 892, in run\n    elastic_launch(\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 133, in __call__\n    return launch_agent(self._config, self._entrypoint, list(args))\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/launcher/api.py\", line 236, in launch_agent\n    rdzv_handler=rdzv_registry.get_rendezvous_handler(rdzv_parameters),\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/rendezvous/registry.py\", line 66, in get_rendezvous_handler\n    return handler_registry.create_handler(params)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/rendezvous/api.py\", line 347, in create_handler\n    handler = creator(params)\n              ^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/rendezvous/registry.py\", line 36, in _create_c10d_handler\n    backend, store = create_backend(params)\n                     ^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py\", line 256, in create_backend\n    store = _create_tcp_store(params)\n            ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/wyr/greedy_lore/.venv/lib/python3.11/site-packages/torch/distributed/elastic/rendezvous/c10d_rendezvous_backend.py\", line 182, in _create_tcp_store\n    raise RendezvousConnectionError(\ntorch.distributed.elastic.rendezvous.api.RendezvousConnectionError: The connection to the C10d store has failed. See inner exception for details.\nTraceback (most recent call last):\n  File \"/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/workspace/experiments/vision_probe.py\", line 132, in <module>\n    subprocess.run([sys.executable,'-m','torch.distributed.run','--standalone','--nproc_per_node=4',str(Path(__file__).resolve()),'--worker','--output',a.output],env=env,check=True)\n  File \"/home/wyr/.local/share/uv/python/cpython-3.11.15-linux-x86_64-gnu/lib/python3.11/subprocess.py\", line 571, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['/home/wyr/greedy_lore/.venv/bin/python', '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node=4', '/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/workspace/experiments/vision_probe.py', '--worker', '--output', 'results/vision_probe.json']' returned non-zero exit status 1.\n",
+  "stdout_path": "/home/wyr/coral-experiments/greedylore-v5-dense-reuse-20261027/run/.coral/public/diagnostics/N000-research-v1/records/n000-vision-geometry-01/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

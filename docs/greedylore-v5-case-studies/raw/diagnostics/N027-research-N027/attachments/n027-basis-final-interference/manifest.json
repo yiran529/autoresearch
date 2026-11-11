@@ -1,0 +1,17 @@
+{
+  "agent_id": "research-N027",
+  "commit_sha": "1e1d84cd7e5a9b053c5ac0895a47460a03d4faf7",
+  "commit_sha_source": "Uploader-declared context SHA; verified to exist, not verified as executed code.",
+  "execution_verified": false,
+  "files": [
+    {
+      "name": "final-interference-note.md",
+      "sha256": "0d6be67698c6e56a66f58fb84cbc84eb2a0fcd579fa1ef9eea86d1eec3d7924d",
+      "size_bytes": 1900
+    }
+  ],
+  "mode": "research",
+  "node_id": "N027",
+  "provenance": "Agent-provided files; content archived by host, execution not verified.",
+  "request_id": "n027-basis-final-interference"
+}

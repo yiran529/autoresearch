@@ -1,0 +1,57 @@
+{
+  "analysis_version": null,
+  "argv": [
+    "torchrun",
+    "--nnodes=1",
+    "--nproc-per-node=4",
+    "--master-addr=127.0.0.1",
+    "--master-port=29616",
+    "experiments/check_pipeline.py"
+  ],
+  "candidate_sha": "3e5090dc87f6f4dd8ccb3fc0034dff4009562cb7",
+  "code_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace/code/3e5090dc87f6f4dd8ccb3fc0034dff4009562cb7",
+  "cwd": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/workspace",
+  "diagnostic_id": "N016-engineer-E0015/n016-eng-pipeline-03",
+  "evidence_hash": null,
+  "exit_code": 0,
+  "finished_at": 1793269461.1117325,
+  "gpu_device_minors": [
+    7,
+    6,
+    5,
+    4
+  ],
+  "gpu_indices": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "gpu_uuids": [
+    "GPU-0bc7caf4-d72c-c6b9-a9c1-60d2ff5779c4",
+    "GPU-76169292-9c3b-c2e1-682b-bacd97a2f23c",
+    "GPU-7f6d4fbc-2dac-56fc-5bb4-d221c28f37e3",
+    "GPU-ef070131-0f32-4dbe-b24f-e026f1fd28b9"
+  ],
+  "gpus": 4,
+  "mode": "engineering",
+  "node_id": "N016",
+  "owner_agent_id": "engineer-E0015",
+  "queue_seconds": 1.7063030037097633,
+  "record_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-pipeline-03/record.json",
+  "record_ref": "diagnostics/N016-engineer-E0015/records/n016-eng-pipeline-03/record.json",
+  "request_id": "n016-eng-pipeline-03",
+  "requested_at": 1793269440.6006267,
+  "research_sha": "872743cf2dfb575b9f117daa6ab6268142113966",
+  "results_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-pipeline-03/results",
+  "runtime_seconds": 18.712877050042152,
+  "scripts_dir": "/tmp/engineer-E0015/n016/diagnostics/experiments",
+  "started": true,
+  "started_at": 1793269442.3965504,
+  "status": "completed",
+  "stderr_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-pipeline-03/stderr.log",
+  "stderr_tail": "W1029 10:24:04.020000 22772380907328 torch/distributed/run.py:779] \nW1029 10:24:04.020000 22772380907328 torch/distributed/run.py:779] *****************************************\nW1029 10:24:04.020000 22772380907328 torch/distributed/run.py:779] Setting OMP_NUM_THREADS environment variable for each process to be 1 in default, to avoid your system being overloaded, please further tune the variable for optimal performance in your application as needed. \nW1029 10:24:04.020000 22772380907328 torch/distributed/run.py:779] *****************************************\n",
+  "stdout_path": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N016/diagnostics/N016-engineer-E0015/records/n016-eng-pipeline-03/stdout.log",
+  "stdout_tail": "",
+  "timeout": 600.0
+}

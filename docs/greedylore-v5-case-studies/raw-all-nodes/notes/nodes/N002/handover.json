@@ -1,0 +1,59 @@
+{
+  "contract_hash": "50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304",
+  "evaluation_version": "0f5aab0adef3af71a705eb7c5044457d9be8fb84d83c5fb243588f7c890f51b8",
+  "evidence_refs": [
+    "spec.md",
+    "evaluation.md",
+    "notes/nodes/N002/research.json",
+    "notes/nodes/N000/research_analysis_v1.json",
+    "notes/nodes/N000/engineering_analysis_v1.json",
+    "code/adf6bf321d6b4a4d26ff5f3972081b919e92619f/comm_hooks/subspace_hook.py",
+    "eval_logs/adf6bf321d6b4a4d26ff5f3972081b919e92619f/n002-complete1/quality-result.json",
+    "eval_logs/adf6bf321d6b4a4d26ff5f3972081b919e92619f/final-86c00571364193aa450a15efab1e0ba6/quality-result.json",
+    "eval_logs/adf6bf321d6b4a4d26ff5f3972081b919e92619f/final-490e7f673580b7b479254c4536b3f531/quality-result.json",
+    "eval_logs/adf6bf321d6b4a4d26ff5f3972081b919e92619f/final-e49235134e3ffe8ddc302e5957dc3d29/timing-result.json",
+    "diagnostics/N002-research-v1/records/n002-analysis-score1400/record.json",
+    "diagnostics/N002-research-v1/records/n002-analysis-score4000/record.json",
+    "diagnostics/N002-research-v1/records/n002-analysis-score1400/results/score1400.json",
+    "diagnostics/N002-research-v1/records/n002-analysis-score4000/results/score4000.json"
+  ],
+  "follow_up_questions": [
+    {
+      "discriminator": "At a native ordinary event, restore identical model, optimizer, EF, basis, batch and RNG state. Compare independent K1, independent K4, shared K4 and exact-energy shadow branches through the actual aggregation, clipping and optimizer path. Measure parameter increments and after-step loss on a separate development batch; repeat at one additional phase. Treat these as diagnostic interventions, without inferring deployable cost or long-run benefit.",
+      "id": "Q1",
+      "importance": "The Node resolves a conditional selection question but leaves the link to training quality untested. Lower reconstruction error, historical optimizer filtering and EF compensation remain competing explanations for the modest language differences.",
+      "question": "Does the demonstrated four-probe selection improvement change optimizer updates and independent task loss, or mainly reconstruction components with limited optimization relevance? Sources: records/n002-analysis-score1400/results/score1400.json; records/n002-analysis-score4000/results/score4000.json."
+    }
+  ],
+  "legacy": false,
+  "mechanism_verdict": "partially_solved",
+  "new_information": [
+    "The original target—lower complete-cycle cost than published Root while passing contracted quality—holds for this frozen candidate. This does not establish an efficiency advantage over dense or dominance over the parent's engineered implementation. Sources: evidence/notes/nodes/N002/research.json; evidence/notes/nodes/N000/engineering_analysis_v1.json.",
+    "At two 130M checkpoints, four-probe scoring closes approximately 39–43% of the tested independent-one-probe-to-exact selection gap. Equal-K controls narrow the explanation toward probe averaging; shared correlations show no consistent additional reconstruction advantage in these samples. Sources: records/n002-analysis-score1400/results/score1400.json; records/n002-analysis-score4000/results/score4000.json.",
+    "The refinement improves the sampling component without resolving the parent's basis-mismatch or refresh-residual questions, and its geometric improvement has not been linked to optimizer updates or task loss. Sources: evidence/notes/nodes/N000/research_analysis_v1.json; records/n002-analysis-score4000/results/score4000.json."
+  ],
+  "node_id": "N002",
+  "practical_verdict": "solved",
+  "problem_ref": null,
+  "question": "Can shared preprojection sketches remove full-basis scoring cost while retaining GreedyLoRE quality at fixed rank and refresh cadence?",
+  "research_sha": "adf6bf321d6b4a4d26ff5f3972081b919e92619f",
+  "sources": {
+    "engineering_analysis": {
+      "document_sha256": "23416606481828e8d787c6327e96f4cc25d16ef6d61ce9c190bf715103ea499e",
+      "path": "nodes/N002/engineering_analysis_v1.md",
+      "record_path": "nodes/N002/engineering_analysis_v1.json",
+      "sha256": "cce43fc5378c32cbda07c7633e485ba83adf3ecb4b494b51c38d991446678ea9"
+    },
+    "research_analysis": {
+      "document_sha256": "0142954347fec890cbcb6d64b8d2a3d39d71c70833cad98b2c91d528b68effd9",
+      "path": "nodes/N002/research_analysis_v1.md",
+      "record_path": "nodes/N002/research_analysis_v1.json",
+      "sha256": "7a481b14b02661b35c5bc777c413a7fb9c76f2f64313ae1574fb8b38c2f114d1"
+    },
+    "spec": {
+      "path": "nodes/N002/spec.md",
+      "sha256": "31993c0fc9587546660dabd7e9b7cbbba7ff88e301a500023399d3659541ee5f"
+    }
+  },
+  "version": 1
+}

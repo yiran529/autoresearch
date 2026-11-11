@@ -1,0 +1,99 @@
+{
+  "passed": true,
+  "code": "/dev/shm/wyr_tmp/coral/777fc58fccb6cd85da08f462/nodes/N033/code/2410afc4f56b989b4040e0b9930011dfbf428102",
+  "checkpoint_step": 4000,
+  "world": 4,
+  "samples": [
+    {
+      "start": 20000,
+      "per_rank_examples": 128,
+      "arms": {
+        "parent": {
+          "local_sse": 0.15268839069550638,
+          "omission_sse": 0.14618322123967376,
+          "rounding_sse": 0.006505169455832627,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.49846045310361,
+          "alternative_packets": 0,
+          "packets": 4190808,
+          "global_native_sse": 0.010334476178638662,
+          "global_target_energy": 0.0498201883184062,
+          "finite": true
+        },
+        "candidate": {
+          "local_sse": 0.13130081661529724,
+          "omission_sse": 0.11611970476652614,
+          "rounding_sse": 0.015181111848771106,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.49846045310361,
+          "alternative_packets": 3300524,
+          "packets": 4190808,
+          "global_native_sse": 0.008764424954250272,
+          "global_target_energy": 0.0498201883184062,
+          "finite": true
+        },
+        "candidate_repeat": {
+          "local_sse": 0.13130081661529724,
+          "omission_sse": 0.11611970476652614,
+          "rounding_sse": 0.015181111848771106,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.49846045310361,
+          "alternative_packets": 3300524,
+          "packets": 4190808,
+          "global_native_sse": 0.008764424954250272,
+          "global_target_energy": 0.0498201883184062,
+          "finite": true
+        }
+      },
+      "local_reduction": 0.1400733479656654,
+      "global_reduction": 0.15192363862947222,
+      "alternative_fraction": 0.7875626848092301
+    },
+    {
+      "start": 40000,
+      "per_rank_examples": 128,
+      "arms": {
+        "parent": {
+          "local_sse": 0.15159474718626564,
+          "omission_sse": 0.14494864105087157,
+          "rounding_sse": 0.00664610613539407,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.4884854414437746,
+          "alternative_packets": 0,
+          "packets": 4190808,
+          "global_native_sse": 0.010130569763078405,
+          "global_target_energy": 0.04703005081078892,
+          "finite": true
+        },
+        "candidate": {
+          "local_sse": 0.13044481017113552,
+          "omission_sse": 0.11528208968798942,
+          "rounding_sse": 0.015162720483146097,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.4884854414437746,
+          "alternative_packets": 3296284,
+          "packets": 4190808,
+          "global_native_sse": 0.008613158376227526,
+          "global_target_energy": 0.04703005081078892,
+          "finite": true
+        },
+        "candidate_repeat": {
+          "local_sse": 0.13044481017113552,
+          "omission_sse": 0.11528208968798942,
+          "rounding_sse": 0.015162720483146097,
+          "incoming_ef_energy": 0.1339511157376014,
+          "raw_gradient_energy": 0.4884854414437746,
+          "alternative_packets": 3296284,
+          "packets": 4190808,
+          "global_native_sse": 0.008613158376227526,
+          "global_target_energy": 0.04703005081078892,
+          "finite": true
+        }
+      },
+      "local_reduction": 0.13951629200676086,
+      "global_reduction": 0.14978539433993088,
+      "alternative_fraction": 0.7865509467386719
+    }
+  ],
+  "scope": "Two predeclared validation slices with formal128/rank batch and saved BF16 model/EF/bucket layout/RNG. No optimizer updates, no evolved alternative histories; aggregate uses native final cast. Overlap with formal validation unverified. Geometry and mode rates do not imply loss or quality superiority. Omission/rounding are local composed squared errors. Parent codec fixed N024 Research SHA."
+}

@@ -1,0 +1,200 @@
+node_id: N022
+parent_node: N019
+parent_commit: 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c
+base_commit: 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c
+hypothesis: A slowly smoothed shared aggregate predicts a useful dense common component
+  that N019 repeatedly omits. Local EF plus sparse quantized innovations can transmit
+  deviations while recovering the common component for free on the network. Selecting
+  prediction only when its actual decoded block error beats zero-centred coding guards
+  against stale prediction or worker mismatch; this should reduce same-input omission
+  error without an oracle or extra collective and improve the practical quality-cost
+  tradeoff.
+selection_rationale: N019 Research v1 reports omission SSE37.46%/28.55% of H energy
+  versus quantization0.78%/1.08%, all three numerical quality policies passed, and
+  local full-H benefit reverses with phase. This motivates richer reconstruction with
+  a local fallback, not assuming less error always improves loss. N019 has published
+  Research and completed Engineering; its selected Research SHA46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c
+  provides a tested sparse transport and continuation baseline. Explore a changed
+  encoded object/state rather than another rank, quota or precision setting.
+delta: Maintain shared FP32 predictor p per bucket, initially zero at compression
+  onset. Each128-coordinate block forms H=fp32(g)+e; candidate0=C(H), candidate1=p+C(H-p),
+  with the same top1of4/symmetric4bit codec and independent scale for each candidate.
+  Choose candidate1 only when its actual reconstructed FP32 residual has strictly
+  smaller FP64 sum of squares; ties choose0. Send32 bytes/block:8support+16values+4scale+1mode+3zero
+  padding, versus parent28. AllGather local packets; reconstruct each rank using its
+  mode and old common p, rank-order FP32 sum/mean, expose cast mean to unchanged optimizer.
+  Set e=H-local_reconstruction and p_next=fp32(fp32(.9*p)+fp32(.1*mean)) before output
+  cast. Unlike CAFe retain local EF, use EMA and perblock decoded-distortion guard;
+  unlike temporal LS prediction no learned coefficients/event skip; unlike EF21 do
+  not replace residual accounting by gradient tracking. No new general compression
+  primitive or imported convergence claim.
+risk: Local SSE selection can worsen global cancellation or nonlinear Muon/AdamW response;
+  trained histories differ, so same-state geometry is not causal quality evidence.
+  Predictor costs4bytes/coordinate additional state and read/write bandwidth, two
+  code candidates add compute, packet increases14.3%. FP32/subnormal arithmetic, mode
+  alignment, common predictor identity, callback streams, bucket layout and checkpoint
+  state must be checked. EMA coefficient0.9 is a fixed design choice, not an optimizer
+  change.
+falsification_criteria: Reject implementation if packet/state/continuation or matrix/convolution
+  checks fail. Guard must never choose a larger same-input native-residual SSE under
+  its declared FP64 accumulation. If fewer than10% blocks select prediction or aggregate
+  local SSE decreases less than5% on later fresh probes, useful common-component explanation
+  is weakened. Predict completed dev loss <=3.51 (historical parent3.509574), aim
+  >=.003 improvement; fixed1.05dense gate is mandatory. Complete step times above1.2
+  times historical parent Final111.549/121.400ms weaken practical value even if quality
+  passes. No global-error or training guarantee from local guard.
+analysis_refs:
+  parent_research: nodes/N019/research_analysis_v1.md
+  parent_engineering: nodes/N019/engineering_analysis_v1.md
+research_origin_version: 3
+research_mode: EXPLORE
+method_registration:
+  overlap_review: Reread tree and all N000-N021 Spec hypotheses under acquired lease;
+    checked N019 Research/Engineering v1 and N020/N021 registered origins. N001-N010/N012-N013
+    alter dictionaries/projection; N011 quantizes raw+EF; N014 cycles support; N015/N017/N020
+    route projection/quantization or deliver residuals; N016/N019 use independent
+    local sparse messages; N018 coordinates support; active N021 pools 1of4 quotas
+    into2of8. None maintains a shared dense temporal predictor and blockwise chooses
+    between prediction-centred and zero-centred sparse quantization using actual decoded
+    distortion. Borrow N019 packet codec, not N021 selection. Literature checked CAFe
+    (https://arxiv.org/html/2512.22623v1), temporal predictive coding (https://arxiv.org/html/2410.02478v1),
+    3PC (https://proceedings.mlr.press/v162/richtarik22a.html); shared prediction
+    and state-dependent compressors are established. Proposed contribution is distortion-guarded
+    dense-prediction/sparse-innovation composition with continuous local EF and a
+    fixed small mode budget, not a new prediction or EF primitive.
+  reviewed_specs:
+  - nodes/N000/spec.md
+  - nodes/N001/spec.md
+  - nodes/N002/spec.md
+  - nodes/N003/spec.md
+  - nodes/N004/spec.md
+  - nodes/N005/spec.md
+  - nodes/N006/spec.md
+  - nodes/N007/spec.md
+  - nodes/N008/spec.md
+  - nodes/N009/spec.md
+  - nodes/N010/spec.md
+  - nodes/N011/spec.md
+  - nodes/N012/spec.md
+  - nodes/N013/spec.md
+  - nodes/N014/spec.md
+  - nodes/N015/spec.md
+  - nodes/N016/spec.md
+  - nodes/N017/spec.md
+  - nodes/N018/spec.md
+  - nodes/N019/spec.md
+  - nodes/N020/spec.md
+  - nodes/N021/spec.md
+research_intent:
+  problem_ref: null
+  question: Can a distortion-guarded shared dense predictor turn worker-local sparse
+    four-bit messages into higher-fidelity gradient delivery at unchanged correction
+    density, preserving fixed quality with tolerable complete-step cost?
+  mechanism_test: 'Judge the mechanism predictions and matched tests in notes/nodes/N022/research.json:
+    iterations[0].design (sha256 6bdb80fd78c2daa5a19d85a29a53f0bffaa162592b606aa173fec483e0c84a9e)
+    (predictions and tests fields). Keep mechanism and practical verdicts separate.'
+  practical_test: 'Judge the quality and complete-cycle cost predictions/tests in
+    notes/nodes/N022/research.json: iterations[0].design (sha256 6bdb80fd78c2daa5a19d85a29a53f0bffaa162592b606aa173fec483e0c84a9e)
+    against the authoritative evaluation contract; interim diagnostics do not replace
+    its gates.'
+  handover_response: 'No direct parent handover question is claimed: N019 Q1 asks
+    independently evolving native-vs-fourbit histories, whereas this exploration changes
+    the represented object by adding a dense shared predictor plus local distortion
+    safeguard. It responds to parent omission dominance and phase-dependent full-H
+    findings while preserving composed EF and testing a new from-scratch history.'
+  engineering_review: Read N019 Research/Engineering Analysis v1 and global Engineering
+    summary. Retain Research codec and producing-stream Future dependency/rank-order
+    FP32 aggregation; adapt kernels for predictor/mode. Exact reciprocal division
+    optimization04181280 may be reused only after correctness, but do not mix unmeasured
+    encoder variants. Parent already contains runtime fixes from2028831; git apply
+    --reverse --check reused_root_runtime_compatibility.patch passed at clean Parent
+    checkout. These committed inherited fixes receive no algorithm credit. Synthetic
+    codec timing is insufficient for full-step attribution.
+parent_handover:
+  path: nodes/N019/handover.json
+  sha256: e3767abe5c3ed1531ce0a8f4ec70284036d1ca0f056518958dc7b5eec731c1ec
+  snapshot:
+    contract_hash: 50a97960fe2f6caf4ba321b4f6e35ab5f86ec2d668219805932cc2860f229304
+    evaluation_version: 361e439e6a89a4eee1fddb0f12948789fb9ea3306e53aaca5f7887049e466545
+    evidence_refs:
+    - spec.md
+    - evaluation.md
+    - notes/nodes/N019/research.json
+    - code/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/comm_hooks/sparse_q4_hook.py
+    - code/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/comm_hooks/block_top1_hook.py
+    - code/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/method_policy.py
+    - eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/n019-complete1/quality-result.json
+    - eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/n019-timing1/timing-result.json
+    - eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/final-101973f913233beee7ebf47500d83eee/quality-result.json
+    - eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/final-99aad00ada8b14f229d3c5a18c3bba0c/quality-result.json
+    - eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/final-96357bcb24259db6ac92d108284c8931/timing-result.json
+    - eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/final-96357bcb24259db6ac92d108284c8931/timing/evaluation_context.json
+    - diagnostics/N019-research-N019/attachments/n019-development-analysis/geometry-summary.json
+    - diagnostics/N019-research-N019/attachments/n019-development-reflection/native-bound-counterexample.json
+    - notes/nodes/N016/research_analysis_v1.md
+    - diagnostics/analysis-context-N019-research-v1/notes/nodes/N011/research_analysis_v1.md
+    - diagnostics/N019-research-v1/records/n019-analyzer-precision-01/record.json
+    - diagnostics/N019-research-v1/records/n019-analyzer-precision-02/results/n019-precision-02.json
+    - diagnostics/N019-research-v1/records/n019-analyzer-precision-03/record.json
+    - diagnostics/N019-research-v1/records/n019-analyzer-precision-03/results/n019-precision-03.json
+    follow_up_questions:
+    - discriminator: 'Restore the update-1000 language checkpoint with its exact training
+        stream, model, optimizer, scheduler, RNG and guarded bucket layout. Compare
+        short native-valued and four-bit continuations under the frozen schedule,
+        allowing each branch''s existing residual recurrence and supports to evolve
+        independently. Measure initial versus later separate-batch loss differences
+        alongside support disagreement and residual divergence. Persistent small effects
+        would support tolerance beyond inherited state; growing effects would favor
+        delayed history accumulation. Sources: code/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/diagnostic_checkpoint.py;
+        diagnostics/N019-research-v1/records/n019-analyzer-precision-03/results/n019-precision-03.json.'
+      id: Q1
+      importance: 'Large realized increment differences coexist with small single-step
+        loss effects, so local geometry cannot distinguish persistent precision tolerance
+        from delayed accumulation through feedback and changing supports. N016''s
+        corresponding evolving-history question also remains open. Sources: diagnostics/N019-research-v1/records/n019-analyzer-precision-03/results/n019-precision-03.json;
+        evidence/notes/nodes/N016/research_analysis_v1.md.'
+      question: Do the small immediate precision-loss effects persist when native-valued
+        and four-bit branches develop their own residual, support and optimizer histories?
+    legacy: false
+    mechanism_verdict: partially_solved
+    new_information:
+    - 'N019 adds a passing selected-value four-bit operating point with smaller packets
+      and substantially lower standardized step cost than the historical native sparse
+      parent. It preserves approximate parent quality, while existing vision elapsed
+      time prevents a universal training-speed claim. Sources: evidence/notes/nodes/N019/research.json;
+      evidence/notes/nodes/N016/research_analysis_v1.md; evidence/eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/final-96357bcb24259db6ac92d108284c8931/timing-result.json;
+      evidence/eval_logs/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/final-99aad00ada8b14f229d3c5a18c3bba0c/quality-result.json.'
+    - "Analyzer interventions extend omission-dominated geometry to onset and transfer\
+      \ states, but show 20\u201332% realized increment differences despite small,\
+      \ mixed immediate precision-loss effects. Exact native repeats and finer loss\
+      \ evaluation distinguish this behavior from repeat noise and BF16 scalar-loss\
+      \ resolution. Source: diagnostics/N019-research-v1/records/n019-analyzer-precision-03/results/n019-precision-03.json."
+    - 'The full-H loss ordering reverses between compression onset and endpoints,
+      narrowing any universal claim that reducing omission improves immediate learning.
+      Separately, the scale maximum is unchanged by top1 selection within aligned
+      128-coordinate blocks; success does not establish a uniquely tighter scale than
+      the supplied all-coordinate 128-block description. Sources: diagnostics/N019-research-v1/records/n019-analyzer-precision-03/results/n019-precision-03.json;
+      code/46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c/comm_hooks/sparse_q4_hook.py;
+      evidence/diagnostics/analysis-context-N019-research-v1/notes/nodes/N011/research_analysis_v1.md.'
+    node_id: N019
+    practical_verdict: solved
+    problem_ref: null
+    question: Can quantizing only the magnitude-selected values with tightly local
+      scales preserve the sparse parent quality while reducing its worker-packet transport
+      cost?
+    research_sha: 46277aadaeef254ee3dbb0b9c9f6c3e6a97a342c
+    sources:
+      engineering_analysis:
+        document_sha256: 2cd7cfe312c404ca0b4d40b7a24257019c531cf9c87edc95b4bfd0aa31f68ba8
+        path: nodes/N019/engineering_analysis_v1.md
+        record_path: nodes/N019/engineering_analysis_v1.json
+        sha256: 1a83c75d955dd260fd8232acd7ddc5a458899d56963f4a818579a8842c5d792c
+      research_analysis:
+        document_sha256: e7d17e46b3af572b123c494f7eb0766e6d226ea7f8b3de7fb496168cbb143e2c
+        path: nodes/N019/research_analysis_v1.md
+        record_path: nodes/N019/research_analysis_v1.json
+        sha256: 6019b0973d92c68d0f18f673f90fdace6d513abdf5428a5bdecab9c121907c71
+      spec:
+        path: nodes/N019/spec.md
+        sha256: 5f470955c09448c5e7bfe3f54f4e59b24273526340430ac981e18b90f6c99dde
+    version: 1
