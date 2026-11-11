@@ -7,6 +7,13 @@ description: Use when writing, revising, reviewing, or translating prompts for C
 
 Use this skill to write and maintain role, analysis, knowledge-curation, shared-rule, and startup prompts. Help agents understand the problem, available conditions, and expected deliverables, so they can exercise research judgment within those conditions. Optimize for clarity and executability rather than minimum length.
 
+Follow the latest user intent and [documentation maintenance](../maintaining-autoresearch-docs/SKILL.md).
+The preferences and contracts below describe the current task; a new authorized
+requirement may revise them. Preserve wording strength when editing or translating,
+and make intentional behavior changes explicit with matching implementation,
+validation and significant history. Do not treat an older prompt as authority to
+reject a new user goal, or use an editorial rewrite to quietly weaken that goal.
+
 ## 1. State the purpose and expected outcome first
 
 Introduce each role through its background, responsibility, problem, and deliverable. Open larger sections with what the phase should accomplish, then explain available capabilities and grounds for judgment.

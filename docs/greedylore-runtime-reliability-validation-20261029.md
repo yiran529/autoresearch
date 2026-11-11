@@ -2,6 +2,8 @@
 
 整理：2026-11-02。本文保留既有引用路径，汇总历史验证的版本、证据与限制；**不表示这些检查在当前 HEAD 重新执行过，也不表示活跃 Run 已部署最新代码**。当前机制见 [架构](greedylore-autoresearch-architecture.md)、[工作流](greedylore-autoresearch-workflow.md)、[产物](greedylore-autoresearch-artifacts.md) 和 [运行时](greedylore-runtime-reliability-design-20261029.md)。
 
+本页保存检查事实与覆盖限制；项目目标见 [PROJECT](PROJECT.md)，需求与设计选择的历史见 [Changes](changes/README.md)。新增文档体系不改变下列原有测试数字的时间、版本或含义。
+
 ## 1. 验证记录与可追溯来源
 
 原顶层临时报告已合并到本索引。完整原文保存在整理前的 Git commit `64aa372`，可按下表路径读取，例如：

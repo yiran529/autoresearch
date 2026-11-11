@@ -1,67 +1,50 @@
 ---
 name: using-superpowers
-description: Use when starting any conversation - establishes how to find and use skills, requiring skill invocation before ANY response including clarifying questions
+description: Use when starting work in this repository to choose relevant skills while respecting user intent, scope and autonomous delivery.
 ---
 
-<SUBAGENT-STOP>
-If you were dispatched as a subagent to execute a specific task, ignore this skill.
-</SUBAGENT-STOP>
+# Using Skills in This Repository
 
-<EXTREMELY-IMPORTANT>
-If you think there is even a 1% chance a skill might apply to what you are doing, you ABSOLUTELY MUST invoke the skill.
+Follow [AGENTS](../../../AGENTS.md) and the latest user instruction. Use relevant
+skills for their practical guidance; loading a skill does not add authorization
+or replace the user's objective. Review [PROJECT](../../../docs/PROJECT.md) for
+project intent and document ownership.
 
-IF A SKILL APPLIES TO YOUR TASK, YOU DO NOT HAVE A CHOICE. YOU MUST USE IT.
+## Choose proportional guidance
 
-This is not negotiable. You cannot rationalize your way out of this.
-</EXTREMELY-IMPORTANT>
+Select skills by the actual task and consult their canonical sources. Announce
+those being applied briefly. Shared repository skills live under `.agents/skills/`;
+Claude entrypoints may link there. Framework-specific skills remain under
+`.claude/skills/`. Avoid loading unrelated skills merely because a keyword matches.
 
-## The Rule
+- Understand the requirement, investigate context, choose a design, implement,
+  verify and synchronize documentation within the authorized scope.
+- Brainstorming and planning may be internal, in chat or written when useful.
+  They do not require a fixed Spec/plan template, document-first sequence,
+  isolated worktree or human approval at every stage. A user's request to
+  directly complete authorized work takes precedence over such skill ceremony.
+- Investigate ordinary ambiguity and continue with a bounded provisional
+  assumption. Consolidate material assumptions and their effects at delivery.
+- Scope expansion and unresolved high-risk effects still require a decision;
+  use existing authorization and do not request it again for agreed work.
+- Select verification by the actual change. A documentation edit needs source,
+  link and consistency checks; a runtime behavior change needs relevant tests.
+  Neither requires a new testing framework or costly simulation by default.
 
-**Invoke relevant or requested skills BEFORE any response or action** — including clarifying questions, exploring the codebase, or checking files. If it turns out wrong for the situation, you don't have to use it.
+For AutoResearch document ownership and significant history use
+[maintaining-autoresearch-docs](../maintaining-autoresearch-docs/SKILL.md).
+For cross-file behavior use [maintaining-agent-contracts](../maintaining-agent-contracts/SKILL.md).
+These skills hold the detailed maintenance rules. Do not weaken requirements or
+historical scientific evidence to satisfy an implementation or a workflow.
 
-**Before entering plan mode:** if you haven't already brainstormed, invoke the brainstorming skill first.
+## Delivery
 
-Then announce "Using [skill] to [purpose]" and follow the skill exactly. If it has a checklist, create a todo per item.
+Follow the user's target branch and commit instructions. After a coherent major
+step and necessary verification, commit by default unless the user requests
+otherwise. Preserve unrelated changes. A local commit does not authorize push,
+publication, deployment or reruns. Report actual checks, material uncertainty and
+remaining work; retain upstream human-review requirements when submitting a PR.
 
-## Skill Priority
-
-When multiple skills apply, process skills come first — they set the approach, then implementation skills (frontend-design, etc.) carry it out. Brainstorming and systematic-debugging are Superpowers' most common process skills, but the rule holds for any of them.
-
-- "Let's build X" → superpowers:brainstorming first, then implementation skills.
-- "Fix this bug" → superpowers:systematic-debugging first, then domain skills.
-
-## Red Flags
-
-These thoughts mean STOP—you're rationalizing:
-
-| Thought | Reality |
-|---------|---------|
-| "This is just a simple question" | Questions are tasks. Check for skills. |
-| "I need more context first" | Skill check comes BEFORE clarifying questions. |
-| "Let me explore the codebase first" | Skills tell you HOW to explore. Check first. |
-| "I can check git/files quickly" | Files lack conversation context. Check for skills. |
-| "Let me gather information first" | Skills tell you HOW to gather information. |
-| "This doesn't need a formal skill" | If a skill exists, use it. |
-| "I remember this skill" | Skills evolve. Read current version. |
-| "This doesn't count as a task" | Action = task. Check for skills. |
-| "The skill is overkill" | Simple things become complex. Use it. |
-| "I'll just do this one thing first" | Check BEFORE doing anything. |
-| "This feels productive" | Undisciplined action wastes time. Skills prevent this. |
-| "I know what that means" | Knowing the concept ≠ using the skill. Invoke it. |
-
-## Platform Adaptation
-
-If your harness appears here, read its reference file for special instructions:
-
-- Codex: `references/codex-tools.md`
-- Pi: `references/pi-tools.md`
-- Antigravity: `references/antigravity-tools.md`
-- Hermes Agent: `references/hermes-tools.md`
-
-## User Instructions
-
-User instructions (CLAUDE.md, AGENTS.md, GEMINI.md, etc, direct requests) take precedence over skills, which in turn override default behavior. Only skip skill workflows or instructions when your human partner has explicitly told you to.
-
-## 完成大步骤
-
-每完成一个大的步骤并完成必要验证后，默认 commit；用户明确要求不提交时除外。
+Harness reference files under `references/` describe tool usage, not an obligation
+to spawn subagents, create worktrees or change models. Use only available tools
+and delegation authorized by the task or applicable instructions.

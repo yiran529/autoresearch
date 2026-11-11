@@ -1,51 +1,60 @@
 ---
 name: maintaining-agent-contracts
-description: Use when agent-facing behavior spans role prompts, command references, runtime instructions, or validators, and ownership or consistency is unclear.
+description: Use when agent-facing behavior spans role prompts, command references, runtime instructions or validators, and ownership, intent or consistency is unclear.
 ---
 
 # Maintaining Agent Contracts
 
 Give each rule an authoritative home and propagate it through references or
-generation. Keep the user-approved objective and interface consistent across
-roles, source checkouts, generated instructions, and deployed copies.
+generation. Follow [AGENTS](../../../AGENTS.md) and
+[documentation maintenance](../maintaining-autoresearch-docs/SKILL.md) for intent,
+assumptions and historical evidence. Authority identifies where a rule lives;
+it does not make an older rule override the latest user requirement.
 
 ## Locate the authority
 
-Identify the target repository and delivery branch, development checkout, and
-deployed source. Track modified, committed, integrated, and deployed states
-separately. A temporary worktree is a development location; complete delivery
-to the intended repository and branch within the existing authorization.
-
-For the behavior being changed, identify the authoritative source:
+Identify the target repository and delivery branch, development checkout and
+deployed source. Track modified, committed, integrated and deployed states
+separately. Complete delivery within existing authorization; a temporary worktree
+does not itself establish integration or authorize deployment.
 
 | Concern | Authoritative home |
 | --- | --- |
-| Shared objective | The shared objective source, using the wording approved by the user |
-| Operations and arguments | Command reference and the implementation defining the interface |
-| Environment and execution constraints | Runtime guidance |
-| Assignment ownership and state transitions | Lifecycle rules and their enforcing implementation |
+| Project goal and preferences | Latest user intent, reflected in PROJECT and significant Changes |
+| Runtime shared research objective | Shared objective source, with current user-authorized wording |
+| Operations and arguments | Command reference and implementation defining the interface |
+| Environment and execution constraints | Runtime guidance and enforcement |
+| Assignment ownership and state transitions | Lifecycle rules and enforcing implementation |
 | Accepted data and artifact formats | Schemas and validators |
+| Historical scientific behavior | Saved Run Contract, fixed code and original evidence |
 
-Follow the repository's actual layout. If operation instructions are buried
-in runtime guidance, establish a command reference and link to it rather than
-copying the same instructions into every role.
+Follow the repository's actual layout. Link existing command references from
+roles and runtime guidance rather than copying operations into every prompt.
 
-## Propagate the change
+## Reconcile and propagate the change
 
-- Change the authoritative source first. Keep role prompts focused on their
-  assignment and references to the applicable rules.
-- Trace affected templates, generated files, installed copies, and existing
-  workspaces. Update generators rather than only their rendered output.
-- Check file synchronization separately from process reload. An updated
-  source file does not prove a running process or resumed agent uses it.
-- Update design documentation to describe the implemented behavior, previous
-  behavior, compatibility boundaries, and how future edits propagate.
-- Run checks relevant to the changed contract. Follow the user's requested
-  stage and commit cadence; preserve unrelated working-tree changes.
+- Design, implementation, tests and authoritative descriptions may evolve in
+  the order that best resolves the task. No fixed document-first sequence or
+  per-step approval is required. Resolve conflicts at their source before delivery.
+- Change project Specs and technical decisions when required, with significant
+  reasons retained in Changes. Do not weaken user intent through a permissive
+  schema, missing validator, relaxed test or an unannounced editorial change.
+- Trace roles, references, templates, generated instructions, installed copies
+  and existing workspaces. Update generators rather than only rendered files.
+  Do not edit unrelated deployed copies without authorization.
+- Verify file synchronization separately from process reload. An updated source
+  does not prove a running process or resumed agent uses it. Use the
+  [live-run skill](../updating-live-runs/SKILL.md) for authorized updates.
+- Explain new behavior and compatibility in the current document that owns the
+  topic; keep prior reasons in history rather than duplicating old protocols
+  throughout current instructions. Preserve saved scientific identities.
+- Run checks relevant to the contract. Follow the user's branch, stage and commit
+  instructions; preserve unrelated working-tree changes. For ordinary uncertainty,
+  investigate and use an explicit provisional assumption, then disclose its effect.
 
 ## Handoff
 
-State the authoritative files changed, affected consumers, verification, and
-commit/integration/deployment status. Distinguish repository changes, necessary
-deployment adaptations, and temporary operator tools. Resolve conflicting
-instructions at their source instead of adding another competing explanation.
+State authoritative sources changed, affected consumers, actual verification,
+material assumptions and commit/integration/deployment status. Distinguish
+repository changes, deployment adaptations and temporary operator tools. Claims
+about agent behavior require observable execution evidence, not just a text review.

@@ -82,4 +82,4 @@ Right now there's only `coral/hooks/post_commit.py`. If you add another hook:
 
 - **Lint + test before pushing**: `uv run ruff check . && uv run ruff format . && uv run pytest tests/ -v`.
 - **Backward compatibility for run dirs.** People resume old runs. Anything that reads from `.coral/public/` must tolerate missing files (return defaults), not crash.
-- **No agent-side `git`.** All commits go through `coral eval` → `submit_eval`. Don't add helpers that shell out to git from agent context.
+- **Formal Run submission.** Preserve the task's supported submission protocol and trusted publication (`coral eval` → `submit_eval` for generic tasks). Task-specific candidate commits and normal Git commits in the CORAL development checkout are separate operations; neither may bypass Attempt authorization.

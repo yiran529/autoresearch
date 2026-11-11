@@ -1,5 +1,9 @@
 # CORAL
 
+For this AutoResearch checkout, follow [AGENTS.md](AGENTS.md) and start with
+[PROJECT](docs/PROJECT.md). The framework reference below complements those
+project goals and contribution rules.
+
 An orchestration system for **autonomous coding agents** — agents follow a CORAL.md guide, run experiments, share knowledge, and loop forever.
 
 ## Project Overview
@@ -205,39 +209,23 @@ uv run ruff format .
 
 ## Developer Workflows
 
-Project-local skills live under `.claude/skills/`. Claude Code loads them on demand by description match — describe the task and the matching skill triggers automatically.
+Project-local shared skills have canonical sources under `.agents/skills/`;
+Claude-specific framework skills live under `.claude/skills/`. Existing Claude
+symlinks point to the shared sources. Follow the [core principles](AGENTS.md#core-principles)
+for latest intent, autonomous delivery, ambiguity, scope and evidence; the
+[upstream contribution rules](AGENTS.md#upstream-contributions) apply when submitting
+PRs. Local development does not require a human approval for every design,
+document edit or test.
 
-### Scope discipline
-
-**Human approval is required before expanding scope.** When modifying this
-repository, stay within the user's authorized objective and constraints. Make
-only changes directly needed for that outcome, including relevant verification
-and documentation; touching another file alone is not scope expansion. Before
-adding work outside that scope, explain the concrete proposed change, why it is
-needed, and its impact, then wait for explicit human approval. Adjacent bugs,
-cleanup opportunities, future extensibility, and an agent's judgment that a
-change would be useful do not authorize extra work. Continue independent work
-already authorized, and honor approval already given. Do not implement an
-expansion first and ask afterward. This applies to refactors, new abstractions,
-dependencies, policy or default changes, artifact cleanup, deployment, and reruns
-as well as feature additions.
-
-### AutoResearch documentation
-
-For every change to AutoResearch behavior, seeds, evaluation, scheduling,
-role instructions, commands, artifacts, or recovery (including shared CORAL
-changes affecting the task), read and apply
-[maintaining-autoresearch-docs](.agents/skills/maintaining-autoresearch-docs/SKILL.md).
-Update the affected maintained documents in the same change. If the existing
-descriptions remain accurate, record the concrete no-impact reason in the
-handoff or PR; unrelated changes do not require cosmetic documentation edits.
-The skill's canonical source is under `.agents/skills/`; `.claude/skills/`
-links to it so both entrypoints use the same instructions.
-
-All ordinary PRs target `dev`. A release PR promotes `dev` to `main` with a
-merge commit; the promotion workflow verifies identical trees and puts the
-version tag on the promoted `dev` parent, so release ancestry remains shared
-without merging `main` back into `dev`. Do not make main-only release changes.
+For AutoResearch changes, use
+[maintaining-autoresearch-docs](.agents/skills/maintaining-autoresearch-docs/SKILL.md)
+to keep the current documents and significant history consistent with code and
+behavior. Use [maintaining-agent-contracts](.agents/skills/maintaining-agent-contracts/SKILL.md)
+when instructions, commands, generators or validators share a rule. These skills
+own the maintenance details; do not duplicate them here. Use the existing
+[live-run skill](.agents/skills/updating-live-runs/SKILL.md) for authorized deployment
+or restart, and [workflow testing skill](.agents/skills/testing-agent-workflows/SKILL.md)
+for behavioral checks and resource boundaries.
 
 | Skill | Use when |
 |---|---|

@@ -1,5 +1,12 @@
 # Gap-driven GreedyLoRE AutoResearch
 
+Start with [PROJECT](../../docs/PROJECT.md) for intent and document navigation.
+[Architecture](../../docs/greedylore-autoresearch-architecture.md),
+[Workflow](../../docs/greedylore-autoresearch-workflow.md) and
+[Artifacts](../../docs/greedylore-autoresearch-artifacts.md) own current system
+explanations; [Changes](../../docs/changes/README.md) retains significant reasons
+and evolution. This README and `references/` provide task operations and details.
+
 ## Shared research goal
 
 `prompts/shared_research_goal.md` supplies the common purpose for all four roles.

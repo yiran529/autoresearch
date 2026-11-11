@@ -1,6 +1,8 @@
 # CORAL AutoResearch 工作流与评估协议
 
-更新：2026-11-02，依据仓库实现 `64aa372`。本文描述 GreedyLoRE/ARC-TopK 的当前分阶段流程；各 Run 保存的 Contract、配置和代码快照是其权威依据。系统分工见 [架构](greedylore-autoresearch-architecture.md)，逐项命令与请求示例见 [Researcher 命令参考](../tasks/greedylore_autoresearch/references/research_commands.md) 和 [Engineer 命令参考](../tasks/greedylore_autoresearch/references/engineer_commands.md)。
+本文维护当前仓库的阶段与评估协议；具体实现版本可由 Git 历史追溯。本文描述 GreedyLoRE/ARC-TopK 的当前分阶段流程；各 Run 保存的 Contract、配置和代码快照是其权威依据。系统分工见 [架构](greedylore-autoresearch-architecture.md)，逐项命令与请求示例见 [Researcher 命令参考](../tasks/greedylore_autoresearch/references/research_commands.md) 和 [Engineer 命令参考](../tasks/greedylore_autoresearch/references/engineer_commands.md)。
+
+项目目标和长期偏好见 [PROJECT](PROJECT.md)。早期单次 Research Attempt 如何演变为开发／冻结／最终评估，见[决策历史](changes/2026-10-26-staged-research-and-evidence.md)；Seed 与重跑预算的纠正见[相关 Changes](changes/2026-11-03-seeds-recovery-and-context.md)。本文的当前默认值不重解释历史 Run，也不替代用户的新授权。
 
 ## 1. 选择 Seed 与建立 Root
 

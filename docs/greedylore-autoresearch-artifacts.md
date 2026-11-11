@@ -1,6 +1,8 @@
 # CORAL AutoResearch 产物：组织、内容与保存规则
 
-更新：2026-11-02，依据仓库实现 `64aa372`。本文适用于 GreedyLoRE 和 ARC-TopK 的单岛任务。先从 [架构](greedylore-autoresearch-architecture.md) 理解分工，从 [工作流](greedylore-autoresearch-workflow.md) 理解阶段；本文说明如何定位和解释实际记录。
+本文维护当前仓库的产物与证据说明；具体实现版本可由 Git 历史追溯。本文适用于 GreedyLoRE 和 ARC-TopK 的单岛任务。先从 [架构](greedylore-autoresearch-architecture.md) 理解分工，从 [工作流](greedylore-autoresearch-workflow.md) 理解阶段；本文说明如何定位和解释实际记录。
+
+项目级目标在 [PROJECT](PROJECT.md)，重要需求与架构演变在 [Changes](changes/README.md)；下文的 `research.json`、Spec 和 Analysis 则属于具体 Run 的科学记录，两类历史不能互相代替。现有 [v5 案例档案](greedylore-v5-case-studies/README.md)是历史过程与原始来源的查证入口；独立 [Validation 子项目](../validation/README.md)另行管理验证代码，不自动改变这些 Run 的结果。
 
 ## 1. 身份与证据层次
 

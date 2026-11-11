@@ -87,7 +87,7 @@ uv run coral start -c /tmp/coral-scratch/task.yaml agents.count=1 run.session=lo
 
 ## Conventions
 
-- **No `git` from agents.** All commits go through `coral eval`. If you're adding a feature that needs to commit, route it through `coral/hooks/post_commit.py` or `coral/hub/checkpoint.py`.
+- **Formal Run submission.** Use the task's supported submission protocol (`coral eval` → `submit_eval` for generic tasks); do not bypass its trusted Attempt or shared-state publication. Task-specific workflows may explicitly allow ordinary candidate commits. This does not restrict normal Git commits in the CORAL development checkout.
 - **Atomic writes** for any JSON in `.coral/public/`. Use `coral.hub.attempts.write_attempt` (tmp + rename) as the model.
 - **Idempotent setup.** `setup_run_dir`, `setup_grader_env`, `init_checkpoint_repo` must all be safe to call twice.
 - **Shared dir is configurable.** Don't hardcode `.claude`; thread `shared_dir` through (see `coral/template/coral_md.py`).

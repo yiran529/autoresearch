@@ -1,6 +1,8 @@
 # CORAL AutoResearch 运行时、诊断与资源访问
 
-更新：2026-11-02，依据仓库实现 `64aa372`。本文件保留历史路径以兼容既有设计引用，正文说明当前机制。整体分工、评估和产物分别见 [架构](greedylore-autoresearch-architecture.md)、[工作流](greedylore-autoresearch-workflow.md)、[产物说明](greedylore-autoresearch-artifacts.md)；历史测试结论见 [验证索引](greedylore-runtime-reliability-validation-20261029.md)。仓库已实现与活跃 Run 已部署是不同状态，本文不据此宣称任何历史 Run 已升级。
+本文维护当前仓库的运行时机制；具体实现版本可由 Git 历史追溯。本文件保留历史路径以兼容既有设计引用，正文说明当前机制。整体分工、评估和产物分别见 [架构](greedylore-autoresearch-architecture.md)、[工作流](greedylore-autoresearch-workflow.md)、[产物说明](greedylore-autoresearch-artifacts.md)；历史测试结论见 [验证索引](greedylore-runtime-reliability-validation-20261029.md)。仓库已实现与活跃 Run 已部署是不同状态，本文不据此宣称任何历史 Run 已升级。
+
+项目意图归 [PROJECT](PROJECT.md)，本机制的重要来由与纠正归 [Changes](changes/README.md)。修改项目设计不自动授予修改活动 Run 或历史账本的权限。
 
 ## 1. 权威来源与身份
 

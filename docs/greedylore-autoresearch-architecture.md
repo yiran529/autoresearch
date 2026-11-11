@@ -1,11 +1,13 @@
 # CORAL AutoResearch 架构：GreedyLoRE 与 ARC-TopK Seed
 
-更新：2026-11-02，依据仓库实现 `64aa372`。本文介绍共享 AutoResearch 系统的职责和边界；任务目录仍名为 `tasks/greedylore_autoresearch/`。保存过的 Run 按自身配置、Contract 和代码快照解释，修改仓库不会自动更新正在运行的实验。
+本文维护当前仓库的结构说明；具体实现版本可由 Git 历史追溯。本文介绍共享 AutoResearch 系统的职责和边界；任务目录仍名为 `tasks/greedylore_autoresearch/`。保存过的 Run 按自身配置、Contract 和代码快照解释，修改仓库不会自动更新正在运行的实验。
 
 ## 阅读入口
 
 | 想了解什么 | 文档 |
 | --- | --- |
+| 项目目标、长期偏好与非目标 | [PROJECT](PROJECT.md) |
+| 重要需求、决策理由及其演变 | [Changes](changes/README.md) |
 | 选 Seed、推进研究、理解评估和预算 | [工作流与评估协议](greedylore-autoresearch-workflow.md) |
 | 找代码、研究档案、结果和清理后的证据 | [产物与保存规则](greedylore-autoresearch-artifacts.md) |
 | 理解身份、资源视图、诊断、等待和恢复 | [运行时与资源访问](greedylore-runtime-reliability-design-20261029.md) |
@@ -32,7 +34,7 @@ flowchart TD
 
 Researcher 在一个 Node 内检验核心假设并迭代设计；Analyzer 在开发冻结、最终评估终态后独立审视证据；Engineer 从固定 Research SHA 做保持算法语义的实现优化，并自行提交 Engineering Analysis；Memory 整理跨节点认识。Research Analysis 与 Engineering 可以并行，二者按规则收尾后 Node 才能成为 Parent。
 
-研究共同目标是通过有学术新意的方法与科学认识改善质量—成本权衡。优先考虑低秩、稀疏化方向以及新的方法和机制；组合与自适应方法需说明互补性、决策依据、状态和成本。这些偏好不替代角色的独立判断，也不要求每个节点产生新发现。共同目标由 [shared_research_goal.md](../tasks/greedylore_autoresearch/prompts/shared_research_goal.md) 提供，角色规则由任务的 `roles/`、`prompts/` 和 `references/` 承担。
+长期研究意图与设计偏好归 [PROJECT](PROJECT.md)，目标和角色变化的依据见 [Changes](changes/README.md)。运行时共同目标由 [shared_research_goal.md](../tasks/greedylore_autoresearch/prompts/shared_research_goal.md) 提供，角色规则由任务的 `roles/`、`prompts/` 和 `references/` 承担；项目意图变化需同步这些实际入口，不能只改说明文档。
 
 ## 2. Seed 与固定协议
 

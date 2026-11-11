@@ -9,30 +9,31 @@ Test the agent's observable behavior under representative constraints, beyond
 the underlying functions. A successful producer command alone does not establish
 that another role can consume its output.
 
-## Obtain approval before execution
+## Choose checks within authorization
 
-**Before starting a model-backed agent simulation, present its scope and obtain
-explicit user approval.** This applies to simulation subagents, external model
-calls, repeated behavioral samples, and GPU-backed workflow exercises. Installing
-or automatically loading this skill is not approval to incur those costs.
+Follow [AGENTS](../../../AGENTS.md) for scope and existing authorization. Ordinary
+local tests, static checks, source review and bounded read-only coding-agent
+reviews using available tools within existing resource authorization are part of
+authorized verification; they do not need a separate approval at every step.
+A read-only label does not authorize an additional paid external service call.
+A text-only scenario review establishes interpretation, not runtime workflow
+effectiveness.
 
-Prepare a concrete proposal containing:
+Before a model-backed runtime simulation, external model campaign, repeated
+behavioral sampling or GPU exercise, establish whether the user's authorization
+already covers its scope and resource use. If it does, proceed within that bound.
+A generic request to check documentation does not authorize a costly campaign or
+live-system changes. If coverage is missing, prepare the scenarios, observable
+behavior, model/agent count, maximum repetitions, time/token/spend estimate and
+scarce-resource use, then obtain explicit approval for that concrete execution.
+Unknown prices remain unknown. Continue ordinary checks while awaiting a required
+decision; elapsed time is not consent.
 
-- The scenarios and observable behavior to verify.
-- Agent/model choice, number of agents, and maximum runs or repetitions.
-- A time/token/spend bound or estimate; label unknown prices as unknown.
-- GPU or other scarce-resource use, if any, and the stopping condition.
-
-Read-only inspection, scenario preparation, and ordinary local checks may proceed
-while awaiting approval. Wait for an explicit answer before launching the costly
-part; elapsed time is not consent. An existing explicit approval covering the
-same scope is sufficient. Generic requests to test, installation approval, and
-approval for an unrelated earlier simulation are insufficient.
-
-Stay within the approved scope. Obtain approval before increasing the model
-tier, agent count, repetitions, resource use, or cost ceiling. Do not repeatedly
-request approval for actions already covered by the agreed scope. Report the
-approval requirement with a link to this SKILL.md when asking for consent.
+Use the smallest representative exercise and an observable stopping condition.
+Do not increase cost or scope beyond the agreed bounds, or ask again for an
+already authorized run. When a resource decision is required, explain the missing
+authorization and link this skill. No simulation may weaken frozen scientific
+contracts or silently modify a live Run.
 
 ## Build a representative simulation
 
