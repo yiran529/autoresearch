@@ -1,0 +1,3 @@
+[submodule "validation/greedylore-validation"]
+	path = validation/greedylore-validation
+	url = ssh://wyr@219.146.211.36:3673/home/wyr/git/greedylore-validation.git
