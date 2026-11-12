@@ -16,7 +16,7 @@ Implementation 由 Agent 在有效 Intent、Spec 和授权范围内自主负责�
 
 ## 落地与边界
 
-详细原则集中在[文档维护 Skill](../../.agents/skills/maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation)，AGENTS 和 PROJECT 保留核心分工，CLAUDE、契约维护和技能入口引用同一规则。
+详细原则集中在[文档维护 Skill](../../.agents/skills/maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation)，AGENTS 和 PROJECT 保留核心分工，CLAUDE 与契约维护引用同一规则。初版还改写了通用技能入口；后续核实其已有用户指令优先级且由全局入口共享，已[恢复修改前版本](2026-11-12-intent-first-docs.md#恢复-superpowers-通用入口)，项目规则继续由 AGENTS 和维护 Skills 承担。
 
 Spec 是约定的可观察行为、约束与验收标准，可在会话或现有文档中表达，不强制另建文件。实现内部技术细节不自动成为须逐项审批的 Spec；已明确覆盖同一变更的用户指令／批准可以复用，不重复询问。暂定方案可以支持范围内探索，但不会自动取代已确认规格或成为已完成的正式交付。纯文档变更不因此要求训练或 GPU 验证。
 
