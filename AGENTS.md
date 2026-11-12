@@ -7,34 +7,26 @@ the upstream PR requirements below apply when submitting a contribution.
 
 ## Core principles
 
-- **User-owned Intent and Spec.** Derive Intent only from actual user requirements;
-  do not invent it or pass inference off as confirmation. Latest explicit intent
-  takes precedence. Agents draft Specs and refine them without changing meaning;
-  new Specs and material changes need user agreement before becoming effective.
-  Existing explicit authorization covering the change is sufficient.
-- **Autonomous implementation, continuous consistency.** Choose technical design,
-  code, tests and documentation within the authorized scope and effective Intent
-  and Spec. Implementation choices are autonomous unless the user specified them.
-  Check both specification meaning and observable behavior; no fixed document-first
-  sequence or per-step approval is required. Detailed boundaries live in the
-  [documentation skill](.agents/skills/maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation).
+- **User-owned Intent and Spec.** Ground Intent in actual user requirements;
+  latest explicit intent takes precedence, and inference is not confirmation.
+  Agents draft Specs; new Specs and material changes require user agreement
+  before taking effect. Explicit authorization for the same change is sufficient.
+- **Autonomous implementation.** Choose technical design, code, tests and docs
+  within authorized scope and effective Intent/Spec, respecting user-specified
+  choices. Verify both specification meaning and actual behavior; never weaken
+  requirements or tests to fit code. No fixed development sequence is required.
 - **Stay in scope.** Necessary implementation, verification and documentation
-  are part of the objective; touching another file alone is not expansion.
-  Adjacent fixes, cleanup, dependencies, abstractions, deployment and reruns are
-  not authorized merely because they would be useful. Before expanding scope,
-  explain the concrete change and impact and obtain explicit approval. Preserve
-  existing authorization; do not ask again for an agreed action.
-- **Preserve intent and evidence.** Never silently weaken requirements, gates or
-  tests to fit the implementation. Keep current docs, code and behavior contracts
-  consistent; preserve significant reasons and evolution in [Changes](docs/changes/README.md).
-  A project design may evolve; a saved Run Contract, frozen Node Spec or published
-  result remains historical evidence. Source changes alone do not deploy a Run.
-- **Keep maintenance proportional.** Use the existing
-  [documentation skill](.agents/skills/maintaining-autoresearch-docs/SKILL.md) for
-  document ownership, evidence and completion checks, and
-  [contract skill](.agents/skills/maintaining-agent-contracts/SKILL.md) for cross-file
-  behavior. Small changes need neither a Changes entry nor new templates. Keep
-  AGENTS and CLAUDE consistent; detailed rules live in Skills.
+  belong to the objective; touching another file alone is not expansion. Before
+  expanding scope, explain the proposed change and impact and obtain explicit
+  approval. This includes out-of-scope fixes, cleanup, dependencies, abstractions,
+  deployment and reruns.
+- **Preserve evidence.** Keep important reasons and evolution in
+  [Changes](docs/changes/README.md). A new design does not rewrite frozen Run
+  Contracts, Node Specs or published results, or deploy a running system.
+- **Keep maintenance proportional.** Follow the [documentation skill](.agents/skills/maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation)
+  for detailed agreement boundaries and document ownership, and the
+  [contract skill](.agents/skills/maintaining-agent-contracts/SKILL.md) for propagation.
+  Keep AGENTS and CLAUDE consistent. Small changes need no Changes entry or template.
 
 ## Runtime boundaries
 

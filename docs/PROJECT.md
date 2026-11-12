@@ -17,7 +17,7 @@
 - **有偏好的探索，而非排他路线。** 低秩与稀疏化是优先主线；其他路线可辅助，组合与自适应方法有空间。可以借鉴已有工作，不能把直接照搬已验证方法当成原创研究。机制或期望性质也可成为起点，不必机械承接 handover 问题。详见[研究方向与依据](changes/2026-10-29-research-intent.md)。
 - **用实验改进理解。** 开发中允许暂停、诊断、有限修订；选定候选后冻结，再做最终评估。记录原假设、失败、修正与竞争解释；实用收益和机制解释分别判断。具体预算、任务与门槛属于[工作流契约](greedylore-autoresearch-workflow.md)，不固定为长期项目目标。
 - **事实可追溯，维护有边界。** 固定代码、配置和原始测量，保留重要推翻与替代原因；小型证据持久保存，大型动态产物按生命周期清理。正常恢复与用户明确作废重跑不同，不能用自动“保护”逻辑改变用户要求。见[产物](greedylore-autoresearch-artifacts.md)及[恢复纠正记录](changes/2026-11-03-seeds-recovery-and-context.md)。
-- **用户决定 Intent 与 Spec，Agent 自主实现。** Intent 依据用户实际要求提炼；Agent 拟定 Spec，不改变语义的细化可自主完成，新 Spec 及实质变更经用户同意后生效。Agent 在有效 Intent、Spec 和授权范围内自主设计、实现、测试与维护文档，持续核对实际行为。详见[一致性原则](../.agents/skills/maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation)和[本次决策](changes/2026-11-12-intent-spec-implementation.md)。重要变化留历史，普通小改不要求 Changes。
+- **用户决定 Intent 与 Spec，Agent 自主实现。** Agent 在有效约定和授权范围内自主实现并验证一致性；细则见[一致性原则](../.agents/skills/maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation)，来由见[决策记录](changes/2026-11-12-intent-spec-implementation.md)。
 
 ## 非目标与证据边界
 

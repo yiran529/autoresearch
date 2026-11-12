@@ -6,18 +6,15 @@ description: Use when agent-facing behavior spans role prompts, command referenc
 # Maintaining Agent Contracts
 
 Give each rule an authoritative home and propagate it through references or
-generation. Follow [AGENTS](../../../AGENTS.md) and
-[Intent → Spec → Implementation](../maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation)
-for user authority, Spec agreement, provisional assumptions and consistency.
-Authority identifies where a rule lives;
-it does not make an older rule override the latest user requirement.
+generation. Apply [AGENTS](../../../AGENTS.md) and the
+[agreement boundaries](../maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation);
+this skill covers how rules reach their consumers.
 
 ## Locate the authority
 
-Identify the target repository and delivery branch, development checkout and
-deployed source. Track modified, committed, integrated and deployed states
-separately. Complete delivery within existing authorization; a temporary worktree
-does not itself establish integration or authorize deployment.
+Identify the target repository/branch, development checkout and deployed source.
+Track modified, committed, integrated and deployed states separately; a temporary
+worktree does not establish delivery or authorize deployment.
 
 | Concern | Authoritative home |
 | --- | --- |
@@ -29,35 +26,29 @@ does not itself establish integration or authorize deployment.
 | Accepted data and artifact formats | Schemas and validators |
 | Historical scientific behavior | Saved Run Contract, fixed code and original evidence |
 
-Follow the repository's actual layout. Link existing command references from
-roles and runtime guidance rather than copying operations into every prompt.
+Use the existing layout and link operational references from roles rather than
+copying command instructions into every prompt.
 
-## Reconcile and propagate the change
+## Propagate and verify
 
-- Design, implementation, tests and authoritative descriptions may evolve in
-  the order that best resolves the task. No fixed document-first sequence or
-  per-step approval is required. Resolve conflicts at their source before delivery.
-- Apply the linked Spec agreement boundary when revising project contracts;
-  internal technical choices remain autonomous. Retain significant reasons in
-  Changes. Do not weaken user intent through a permissive
-  schema, missing validator, relaxed test or an unannounced editorial change.
+- Resolve discrepancies at their authoritative source under the linked agreement
+  boundaries. Check schemas, validators and tests as well as prose; none may
+  silently weaken the requirement.
 - Trace roles, references, templates, generated instructions, installed copies
-  and existing workspaces. Update generators rather than only rendered files.
-  Do not edit unrelated deployed copies without authorization.
-- Verify file synchronization separately from process reload. An updated source
-  does not prove a running process or resumed agent uses it. Use the
-  [live-run skill](../updating-live-runs/SKILL.md) for authorized updates.
-- Explain new behavior and compatibility in the current document that owns the
-  topic; keep prior reasons in history rather than duplicating old protocols
-  throughout current instructions. Preserve saved scientific identities.
+  and workspaces. Update generators rather than only rendered files. Synchronize
+  deployed copies only within authorization.
+- Verify file synchronization separately from process reload; source changes do
+  not prove a running agent uses them. Use [updating-live-runs](../updating-live-runs/SKILL.md)
+  for authorized deployment and recovery.
+- Keep current behavior and compatibility in the owning document, significant
+  reasons in Changes, and historical scientific identities intact.
 - Verify observable behavior with relevant tests, execution and necessary
-  counterexamples; textual agreement alone is insufficient for a behavior claim.
-  Follow the user's branch, stage and commit
-  instructions; preserve unrelated working-tree changes.
+  counterexamples. Report unverified behavior and limits. Follow the user's
+  branch and commit instructions and preserve unrelated working-tree changes.
 
 ## Handoff
 
-State authoritative sources changed, affected consumers, actual verification,
-material assumptions and commit/integration/deployment status. Distinguish
-repository changes, deployment adaptations and temporary operator tools. Claims
-about agent behavior require observable execution evidence, not just a text review.
+Identify authoritative files, affected consumers, actual verification, material
+assumptions and delivery/deployment status. Distinguish repository changes,
+deployment adaptations and temporary operator tools. Text review alone does not
+establish runtime agent behavior.
