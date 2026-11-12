@@ -21,8 +21,10 @@ Claude entrypoints may link there. Framework-specific skills remain under
   verify and synchronize documentation within the authorized scope.
 - Brainstorming and planning may be internal, in chat or written when useful.
   They do not require a fixed Spec/plan template, document-first sequence,
-  isolated worktree or human approval at every stage. A user's request to
-  directly complete authorized work takes precedence over such skill ceremony.
+  isolated worktree or human approval at every stage. The
+  [Spec agreement boundary](../maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation)
+  still applies: no fixed sequence does not waive user agreement for a new Spec
+  or a material change. Reuse explicit authorization covering the same change.
 - Scope expansion and unresolved high-risk effects still require a decision;
   use existing authorization and do not request it again for agreed work.
 - Select verification by the actual change. A documentation edit needs source,

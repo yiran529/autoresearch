@@ -10,28 +10,66 @@ of delivering the user's objective. Start with [PROJECT](../../../docs/PROJECT.m
 and the relevant documents; paths below are relative to the repository root.
 Follow [AGENTS](../../../AGENTS.md) for authority, autonomy and scope.
 
-## Understand intent and reconcile the change
+## Intent → Spec → Implementation
 
-Use the latest explicit user requirement within applicable safety and permission
-limits. Investigate relevant user messages, code, tests, saved contracts and Git
-history; an implementation or an agent-authored design is evidence of a choice,
-not proof the user requested it. Separate confirmed intent, reasonable inference
-and unknowns.
+The user has final authority over Intent and Spec. The agent owns implementation
+choices and maintains the alignment between all three. These are responsibilities,
+not a mandatory development sequence or a requirement for a new Spec file.
 
-Choose the order of design, implementation, tests and documentation to suit the
-work. Revise project Specs, Architecture and decisions autonomously when the
-new requirement calls for it. Before delivery, reconcile all affected descriptions
-and behavior contracts with the final diff. Do not silently lower a user requirement,
-change a test's expected meaning or rewrite a gate to make existing behavior pass.
-An intentional requirement change needs the user's actual authority and a visible
-explanation. A stale test may be updated to the new requirement; it does not decide
-what the requirement is.
+**Intent — grounded in the user.** Use explicit user statements or a faithful,
+evidence-based synthesis of actual requirements. Investigate relevant messages,
+history and records; do not invent or change Intent, or present inference as
+confirmed intent. Latest explicit user intent takes precedence over older design
+and implementation, within applicable safety and permission limits.
 
-Project design documents are mutable. Run-local frozen Specs, saved evaluation
+**Spec — agent-drafted, user-confirmed.** Spec means the agreed observable behavior,
+constraints and acceptance criteria, whether recorded in a conversation or an
+existing document. A technical detail is part of Spec only when the user made it
+a requirement; not every Architecture edit or refactor changes Spec. The agent
+may draft, clarify and propose revisions. Meaning-preserving refinements need no
+new approval. New Specs and material changes to confirmed behavior, constraints
+or acceptance criteria require user agreement before becoming effective.
+An explicit user instruction or approval covering that same change is sufficient;
+do not ask for the same agreement twice. A broad goal or a generic request to fix
+a bug does not itself approve unrelated changes to accepted behavior. Identify
+which requirements actually have user confirmation; file existence, passing tests
+and agent-authored descriptions alone do not establish it.
+
+For unclear requirements, first investigate relevant history. Label reasonable
+assumptions as provisional and distinguish them from confirmed Spec. Low-risk,
+reversible development within authorization may continue; this does not make a
+proposal effective, override confirmed requirements, authorize deployment or expand
+scope. Present material assumptions and consequences together at delivery for
+user review. A decision needed for authorization or a high-risk action must be
+resolved before that dependent action.
+
+**Implementation — agent-owned within the agreement.** Choose technical design,
+code, refactoring, tests and documentation autonomously within authorized scope,
+unless the user explicitly constrained a choice through Intent or Spec. Follow
+the effective agreement; do not lower requirements, change acceptance criteria,
+relax tests or conceal deviations to accommodate existing code. A stale test may
+be corrected to an authorized requirement; tests do not define user intent by
+merely passing. Mark exploration and proposed behavior as such rather than
+reporting an unconfirmed result as completed delivery of the agreed requirement.
+
+**Consistency — continuous and behavioral.** Exploration, trial and iteration are
+allowed without a fixed Intent → Spec → Implementation order. Check whether Spec
+faithfully expresses Intent and implementation actually satisfies Spec, including
+relevant role prompts, command interfaces, generators, schemas and validators.
+Use tests, actual execution and necessary counterexamples appropriate to the
+changed behavior, rather than only making documents agree. Documentation-only
+changes need source/link/consistency checks, not GPU training; if needed execution
+is unavailable, report the unverified behavior and limits. When a mismatch appears,
+use user intent to determine whether Spec, design, code or tests need correction;
+apply the Spec agreement boundary above. Do not align them around a wrong
+implementation. Retain significant reasons in Changes and reconcile the final
+diff before delivery.
+
+Project design documents may evolve. Run-local frozen Specs, saved evaluation
 Contracts, selected SHAs, original measurements and published Analysis versions
-are historical evidence: changing the project design does not authorize rewriting
-them. New contracts, migrations, deployments or reruns require their own applicable
-authorization and compatibility treatment.
+remain historical evidence: a new project agreement does not authorize rewriting
+them. Migrations, deployments and reruns retain their own authorization and
+compatibility boundaries.
 
 ## Give each topic one primary home
 

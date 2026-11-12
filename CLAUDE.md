@@ -214,8 +214,9 @@ Claude-specific framework skills live under `.claude/skills/`. Existing Claude
 symlinks point to the shared sources. Follow the [core principles](AGENTS.md#core-principles)
 for latest intent, autonomous delivery, scope and evidence; the
 [upstream contribution rules](AGENTS.md#upstream-contributions) apply when submitting
-PRs. Local development does not require a human approval for every design,
-document edit or test.
+PRs. Technical implementation choices do not need per-step approval; new Specs
+and material changes require user agreement under the
+[Intent → Spec → Implementation principle](.agents/skills/maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation).
 
 For AutoResearch changes, use
 [maintaining-autoresearch-docs](.agents/skills/maintaining-autoresearch-docs/SKILL.md)

@@ -7,14 +7,17 @@ the upstream PR requirements below apply when submitting a contribution.
 
 ## Core principles
 
-- **Latest user intent first.** Within applicable safety and permission limits,
-  explicit current instructions supersede older plans, Specs, preferences and
-  skill workflows. Investigate actual user statements before attributing intent;
-  distinguish confirmed requirements, inference and unknowns.
-- **Complete authorized work autonomously.** Understand the requirement, choose
-  a design, implement, test and update affected documentation. Revise project
-  Specs, Architecture and technical decisions when the requirement warrants it;
-  there is no mandatory document-first sequence or approval at every step.
+- **User-owned Intent and Spec.** Derive Intent only from actual user requirements;
+  do not invent it or pass inference off as confirmation. Latest explicit intent
+  takes precedence. Agents draft Specs and refine them without changing meaning;
+  new Specs and material changes need user agreement before becoming effective.
+  Existing explicit authorization covering the change is sufficient.
+- **Autonomous implementation, continuous consistency.** Choose technical design,
+  code, tests and documentation within the authorized scope and effective Intent
+  and Spec. Implementation choices are autonomous unless the user specified them.
+  Check both specification meaning and observable behavior; no fixed document-first
+  sequence or per-step approval is required. Detailed boundaries live in the
+  [documentation skill](.agents/skills/maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation).
 - **Stay in scope.** Necessary implementation, verification and documentation
   are part of the objective; touching another file alone is not expansion.
   Adjacent fixes, cleanup, dependencies, abstractions, deployment and reruns are

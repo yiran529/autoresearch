@@ -14,6 +14,7 @@
 | 11-02～11-03 | [多 Seed、恢复预算纠正与上下文](2026-11-03-seeds-recovery-and-context.md)：必要扩展、撤销越界继承、无损外置 |
 | 11-11 | [研究档案与独立验证子项目](2026-11-11-research-records-and-validation.md)：提交事实已知，直接用户动机未找到 |
 | 11-12 | [Intent-first 自主文档维护](2026-11-12-intent-first-docs.md)：本轮明确要求及规则协调 |
+| 11-12，后续 | [Intent → Spec → Implementation](2026-11-12-intent-spec-implementation.md)：用户决定意图与规格，Agent 自主实现、持续验证 |
 
 ## 如何核查这些记录
 

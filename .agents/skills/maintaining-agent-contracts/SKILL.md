@@ -7,8 +7,9 @@ description: Use when agent-facing behavior spans role prompts, command referenc
 
 Give each rule an authoritative home and propagate it through references or
 generation. Follow [AGENTS](../../../AGENTS.md) and
-[documentation maintenance](../maintaining-autoresearch-docs/SKILL.md) for intent,
-assumptions and historical evidence. Authority identifies where a rule lives;
+[Intent → Spec → Implementation](../maintaining-autoresearch-docs/SKILL.md#intent--spec--implementation)
+for user authority, Spec agreement, provisional assumptions and consistency.
+Authority identifies where a rule lives;
 it does not make an older rule override the latest user requirement.
 
 ## Locate the authority
@@ -36,8 +37,9 @@ roles and runtime guidance rather than copying operations into every prompt.
 - Design, implementation, tests and authoritative descriptions may evolve in
   the order that best resolves the task. No fixed document-first sequence or
   per-step approval is required. Resolve conflicts at their source before delivery.
-- Change project Specs and technical decisions when required, with significant
-  reasons retained in Changes. Do not weaken user intent through a permissive
+- Apply the linked Spec agreement boundary when revising project contracts;
+  internal technical choices remain autonomous. Retain significant reasons in
+  Changes. Do not weaken user intent through a permissive
   schema, missing validator, relaxed test or an unannounced editorial change.
 - Trace roles, references, templates, generated instructions, installed copies
   and existing workspaces. Update generators rather than only rendered files.
@@ -48,7 +50,9 @@ roles and runtime guidance rather than copying operations into every prompt.
 - Explain new behavior and compatibility in the current document that owns the
   topic; keep prior reasons in history rather than duplicating old protocols
   throughout current instructions. Preserve saved scientific identities.
-- Run checks relevant to the contract. Follow the user's branch, stage and commit
+- Verify observable behavior with relevant tests, execution and necessary
+  counterexamples; textual agreement alone is insufficient for a behavior claim.
+  Follow the user's branch, stage and commit
   instructions; preserve unrelated working-tree changes.
 
 ## Handoff
