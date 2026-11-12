@@ -23,8 +23,6 @@ Claude entrypoints may link there. Framework-specific skills remain under
   They do not require a fixed Spec/plan template, document-first sequence,
   isolated worktree or human approval at every stage. A user's request to
   directly complete authorized work takes precedence over such skill ceremony.
-- Investigate ordinary ambiguity and continue with a bounded provisional
-  assumption. Consolidate material assumptions and their effects at delivery.
 - Scope expansion and unresolved high-risk effects still require a decision;
   use existing authorization and do not request it again for agreed work.
 - Select verification by the actual change. A documentation edit needs source,

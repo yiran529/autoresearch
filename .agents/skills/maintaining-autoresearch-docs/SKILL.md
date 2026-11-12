@@ -16,10 +16,7 @@ Use the latest explicit user requirement within applicable safety and permission
 limits. Investigate relevant user messages, code, tests, saved contracts and Git
 history; an implementation or an agent-authored design is evidence of a choice,
 not proof the user requested it. Separate confirmed intent, reasonable inference
-and unknowns. For ordinary ambiguity, investigate, adopt a bounded provisional
-assumption and continue; disclose material assumptions, consequences and unresolved
-questions together at delivery. Ask before scope expansion or an unresolved
-high-risk action, not for every routine technical choice.
+and unknowns.
 
 Choose the order of design, implementation, tests and documentation to suit the
 work. Revise project Specs, Architecture and decisions autonomously when the

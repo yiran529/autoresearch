@@ -15,10 +15,6 @@ the upstream PR requirements below apply when submitting a contribution.
   a design, implement, test and update affected documentation. Revise project
   Specs, Architecture and technical decisions when the requirement warrants it;
   there is no mandatory document-first sequence or approval at every step.
-- **Investigate ordinary ambiguity and continue.** Use available code, history
-  and records, make a bounded provisional assumption, and disclose material
-  uncertainty and consequences together at delivery. Ask when missing information
-  prevents a responsible decision or changes authorization or high-risk effects.
 - **Stay in scope.** Necessary implementation, verification and documentation
   are part of the objective; touching another file alone is not expansion.
   Adjacent fixes, cleanup, dependencies, abstractions, deployment and reruns are

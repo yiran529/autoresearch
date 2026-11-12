@@ -212,7 +212,7 @@ uv run ruff format .
 Project-local shared skills have canonical sources under `.agents/skills/`;
 Claude-specific framework skills live under `.claude/skills/`. Existing Claude
 symlinks point to the shared sources. Follow the [core principles](AGENTS.md#core-principles)
-for latest intent, autonomous delivery, ambiguity, scope and evidence; the
+for latest intent, autonomous delivery, scope and evidence; the
 [upstream contribution rules](AGENTS.md#upstream-contributions) apply when submitting
 PRs. Local development does not require a human approval for every design,
 document edit or test.

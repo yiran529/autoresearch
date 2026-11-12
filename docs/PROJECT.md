@@ -17,7 +17,7 @@
 - **有偏好的探索，而非排他路线。** 低秩与稀疏化是优先主线；其他路线可辅助，组合与自适应方法有空间。可以借鉴已有工作，不能把直接照搬已验证方法当成原创研究。机制或期望性质也可成为起点，不必机械承接 handover 问题。详见[研究方向与依据](changes/2026-10-29-research-intent.md)。
 - **用实验改进理解。** 开发中允许暂停、诊断、有限修订；选定候选后冻结，再做最终评估。记录原假设、失败、修正与竞争解释；实用收益和机制解释分别判断。具体预算、任务与门槛属于[工作流契约](greedylore-autoresearch-workflow.md)，不固定为长期项目目标。
 - **事实可追溯，维护有边界。** 固定代码、配置和原始测量，保留重要推翻与替代原因；小型证据持久保存，大型动态产物按生命周期清理。正常恢复与用户明确作废重跑不同，不能用自动“保护”逻辑改变用户要求。见[产物](greedylore-autoresearch-artifacts.md)及[恢复纠正记录](changes/2026-11-03-seeds-recovery-and-context.md)。
-- **个人开发由 Coding Agent 自主完成。** 最新用户意图优先，范围内自主理解、设计、实现、测试和更新文档；普通歧义调查后作暂定假设继续，交付时集中披露。重要变化留历史，普通小改不要求 Changes。规则入口是 [AGENTS](../AGENTS.md)，详细维护规则在[既有 Skill](../.agents/skills/maintaining-autoresearch-docs/SKILL.md)。
+- **个人开发由 Coding Agent 自主完成。** 最新用户意图优先，范围内自主理解、设计、实现、测试和更新文档。重要变化留历史，普通小改不要求 Changes。规则入口是 [AGENTS](../AGENTS.md)，详细维护规则在[既有 Skill](../.agents/skills/maintaining-autoresearch-docs/SKILL.md)。
 
 ## 非目标与证据边界
 
@@ -40,7 +40,7 @@
 | 历史研究的过程与原始来源 | [v5 案例档案](greedylore-v5-case-studies/README.md) |
 | 独立验证代码与版本管理 | [Validation 子项目](../validation/README.md) |
 
-## 暂定理解与未知
+## 本次历史整理的暂定理解与未知
 
 **合理推断（暂定）：** 当前目标是维护 CORAL 上的通信算法 AutoResearch 项目；因此保留既有 GreedyLoRE 命名路径，复用当前文档，不将本轮扩展成通用 CORAL 文档站改造或运行系统改造。新增 Seed 的进一步通用程度、未来研究领域和量化成功指标尚未确定，不提前设计。
 

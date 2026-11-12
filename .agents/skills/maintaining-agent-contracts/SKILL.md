@@ -49,8 +49,7 @@ roles and runtime guidance rather than copying operations into every prompt.
   topic; keep prior reasons in history rather than duplicating old protocols
   throughout current instructions. Preserve saved scientific identities.
 - Run checks relevant to the contract. Follow the user's branch, stage and commit
-  instructions; preserve unrelated working-tree changes. For ordinary uncertainty,
-  investigate and use an explicit provisional assumption, then disclose its effect.
+  instructions; preserve unrelated working-tree changes.
 
 ## Handoff
 
