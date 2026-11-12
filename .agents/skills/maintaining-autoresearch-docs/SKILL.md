@@ -11,36 +11,34 @@ documents. Paths below are relative to the repository root.
 
 ## Intent → Spec → Implementation
 
-[AGENTS](../../../AGENTS.md) defines the project-wide principles. This section
-applies them when maintaining requirements, specifications and implementation.
+[AGENTS](../../../AGENTS.md) defines the project-wide principles.
 
-- **Intent belongs to the user.** Use explicit statements or faithful synthesis
-  of actual requirements; latest explicit intent takes precedence. Investigate
-  relevant history and distinguish confirmed intent, inference and unknowns.
-  Do not invent or change Intent, or present inference as confirmation.
-- **Spec is agent-drafted and user-confirmed.** It records agreed behavior,
-  constraints and acceptance criteria, in a conversation or existing document;
-  no separate file is required. Meaning-preserving refinements are autonomous.
-  New Specs and material changes require user agreement before taking effect;
-  explicit authorization covering the same change is sufficient. Internal
-  technical choices are not Spec unless the user made them requirements. Code,
-  passing tests and agent-authored documents alone do not prove user confirmation.
+- **Intent belongs to the user.** Ground it in user statements or faithful
+  synthesis of actual requirements; latest explicit intent takes precedence.
+  Do not invent Intent or present inference as confirmation. Implementation and
+  agent-authored designs do not establish user intent or agreement.
+- **Spec is agent-drafted and user-confirmed.** Record agreed behavior,
+  constraints and acceptance criteria in a conversation or existing document;
+  no separate file is required. New Specs and material changes require user
+  agreement before taking effect; existing authorization for the same change
+  suffices. Meaning-preserving refinements are autonomous. Technical choices
+  are implementation decisions unless the user made them requirements.
 - **Implementation is autonomous within the agreement.** Choose design, code,
   refactoring, tests and docs within authorized scope and effective Intent/Spec.
-  Never lower requirements, change acceptance criteria, relax tests or conceal
+  Do not lower requirements, change acceptance criteria, relax tests or conceal
   deviations to accommodate code. Correct stale tests to authorized requirements.
-- **Consistency is continuous and behavioral.** No fixed development sequence is
-  required. Check that Spec expresses Intent and implementation satisfies Spec,
-  using appropriate tests, actual execution and necessary counterexamples. Resolve
-  discrepancies in design, Spec, code or tests according to user intent and the
-  agreement boundary above; do not make them agree around a wrong implementation.
+- **Consistency is continuous and behavioral.** No fixed sequence is required.
+  Verify that Spec expresses Intent and implementation satisfies Spec through
+  appropriate tests, actual execution and necessary counterexamples. Resolve
+  discrepancies according to user intent and the agreement boundary above,
+  rather than aligning documents and tests around a wrong implementation.
 
-For unclear requirements, investigate history first. Mark reasonable assumptions
-as provisional; authorized low-risk, reversible development may continue without
-replacing confirmed Spec or implying completed delivery. Present material
-assumptions and consequences together for user review at delivery. This grants no
-scope expansion or deployment; resolve authorization and high-risk decisions
-before dependent actions.
+For unclear requirements, investigate history and mark unresolved assumptions as
+provisional. Continue only authorized, low-risk, reversible work; do not replace
+confirmed Spec or claim unresolved requirements are fulfilled. Report material
+assumptions and consequences together at delivery. Resolve authorization and
+high-risk decisions before dependent actions; assumptions authorize no scope
+expansion or deployment.
 
 ## Give each topic one primary home
 
@@ -54,53 +52,52 @@ before dependent actions.
 | Executed validation worth retaining, with version and limits | `greedylore-runtime-reliability-validation-20261029.md` |
 | Important requirements, decisions, alternatives and their evolution | `changes/` |
 
-Use maintained documents for current behavior and consequential boundaries;
-exact commands and schemas belong in task references, generators and validators.
-Give brief context
-and links elsewhere. Historical archives provide evidence, not competing current
-specifications.
+Keep current behavior and boundaries in the owning document; exact commands and
+schemas belong in task references, generators and validators. Link instead of
+duplicating. Use historical archives as evidence, not current specifications.
 
-Check the actual diff, implementation and saved-contract compatibility against
-this map. One change may affect several documents. Update affected sections in
-the same change; if existing descriptions remain accurate, give a concrete
-no-impact reason rather than manufacturing edits. Unrelated work needs no
-AutoResearch documentation changes.
+Check the diff, implementation and saved-contract compatibility against this map.
+Update affected documents in the same change.
 
 ## Retain significant history without ceremony
 
-Record lasting goal changes, consequential architecture/role/evaluation choices,
-compatibility boundaries and important reversals in a small topical Changes entry.
-Ordinary fixes, wording and routine checks need only Git and current documentation.
+Add or update a small topical entry in `docs/changes/` only for:
 
-Explain the requirement, decision, reason and consequences; include a rejected
-alternative when it explains the choice. Link current documentation and locatable
-evidence: commit plus path, retained record, or user message with session ID,
-date/time and a short relevant excerpt. Line numbers are secondary hints. Prefer
-portable repository references and include enough context to understand local
-session evidence without private logs. Mark reconstructed history, inference and
-missing user evidence explicitly; do not publish raw transcripts or secrets.
-When a decision is superseded, retain its original reason, append the replacement
-and update the index. Never invent approval or rewrite earlier intent to match
-the latest design.
+- Lasting goal or non-goal changes.
+- Consequential architecture, role or evaluation decisions.
+- Compatibility boundaries or important reversals.
+
+Skip ordinary fixes, wording changes and routine checks.
+
+Record the requirement, decision, reason and consequences; include alternatives
+when useful. Link current docs and locatable evidence: commit plus path, retained
+record, or user message with session ID, timestamp and a short excerpt. Prefer
+portable repository references; make local session evidence understandable without
+private logs. Label reconstruction, inference and missing user evidence; exclude
+raw transcripts and secrets. Never invent approval or rewrite earlier intent.
+For superseded decisions, keep the original reason, append the replacement and
+update the index.
+
+Preserve saved Run Contracts, frozen Node Specs, selected SHAs, original
+measurements and published Analysis versions. Do not rewrite these records or
+their interpretation to match a new project design.
 
 ## Completion check
 
-Check the final diff against the map, follow affected links, anchors and code
-paths, and look for contradictions. Trace consumers after renames/deletions;
-preserve referenced paths when callers are outside scope. Verify historical
-sources when changing their attribution. Keep AGENTS and CLAUDE consistent.
+- Check the final diff against document ownership.
+- Follow affected links, anchors and code paths; trace consumers after renames
+  or deletions. Preserve referenced paths when callers are outside scope.
+- Resolve contradictory current rules; keep AGENTS and CLAUDE consistent.
+- Verify historical sources when changing attribution.
+- Run `git diff --check` and proportional checks; report actual results,
+  unverified behavior, material assumptions and limitations.
+
 Use [contract maintenance](../maintaining-agent-contracts/SKILL.md) for cross-file
-rules and generated instructions.
+rules and generated instructions. Documentation-only work needs source, link and
+consistency checks. Use [workflow testing](../testing-agent-workflows/SKILL.md)
+when actual agent execution is needed, within authorization and resource limits.
 
-Run `git diff --check` and checks proportional to the change. Documentation-only
-work needs source, link and consistency checks, not training or a new validation
-framework. Use [workflow testing](../testing-agent-workflows/SKILL.md) when actual
-agent execution is needed, within its authorization/resource boundaries. Report
-actual checks, unverified behavior, material assumptions and limitations.
-
-Keep saved Run Contracts, frozen Node Specs, selected SHAs, original measurements
-and published Analysis versions under their original interpretation. Project
-changes do not authorize rewriting them. Distinguish source changes, deployment,
-CPU/synthetic checks and scientific GPU results; never refresh historical test
-counts as if rerun today. Migrations, deployments and reruns retain their own
-authorization and compatibility boundaries.
+Distinguish source changes from deployment and CPU/synthetic checks from
+scientific GPU results. Do not present historical test counts as fresh runs.
+Migrations, deployments and reruns retain their authorization and compatibility
+boundaries.

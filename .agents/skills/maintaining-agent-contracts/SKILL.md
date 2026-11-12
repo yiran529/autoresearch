@@ -13,8 +13,7 @@ this skill covers how rules reach their consumers.
 ## Locate the authority
 
 Identify the target repository/branch, development checkout and deployed source.
-Track modified, committed, integrated and deployed states separately; a temporary
-worktree does not establish delivery or authorize deployment.
+Track working-tree, committed, integrated and deployed states separately.
 
 | Concern | Authoritative home |
 | --- | --- |
@@ -32,8 +31,7 @@ copying command instructions into every prompt.
 ## Propagate and verify
 
 - Resolve discrepancies at their authoritative source under the linked agreement
-  boundaries. Check schemas, validators and tests as well as prose; none may
-  silently weaken the requirement.
+  boundaries, including schemas, validators and tests.
 - Trace roles, references, templates, generated instructions, installed copies
   and workspaces. Update generators rather than only rendered files. Synchronize
   deployed copies only within authorization.
@@ -43,12 +41,10 @@ copying command instructions into every prompt.
 - Keep current behavior and compatibility in the owning document, significant
   reasons in Changes, and historical scientific identities intact.
 - Verify observable behavior with relevant tests, execution and necessary
-  counterexamples. Report unverified behavior and limits. Follow the user's
-  branch and commit instructions and preserve unrelated working-tree changes.
+  counterexamples. Preserve unrelated working-tree changes.
 
 ## Handoff
 
-Identify authoritative files, affected consumers, actual verification, material
-assumptions and delivery/deployment status. Distinguish repository changes,
-deployment adaptations and temporary operator tools. Text review alone does not
-establish runtime agent behavior.
+Report authoritative files, affected consumers, actual checks, unverified behavior,
+material assumptions and delivery/deployment status. Distinguish repository
+changes, deployment adaptations and temporary operator tools.
