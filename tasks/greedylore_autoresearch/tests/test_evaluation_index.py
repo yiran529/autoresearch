@@ -154,3 +154,16 @@ def test_evaluation_displays_cross_topology_warning(tmp_path):
     report = refresh_node_evaluation('N001', [attempt], tmp_path)
     assert 'cross_topology' in report
     assert 'topology_fingerprint differs' in report
+
+
+def test_evaluation_links_node_local_engineering_execution(tmp_path):
+    public = tmp_path / 'public'
+    attempt = _attempt('a' * 40, 'engineering', '2026-01-01T00:00:00+00:00')
+    record = 'notes/nodes/N001/executions/engineering-abc/execution.json'
+    target = public / record
+    target.parent.mkdir(parents=True)
+    target.write_text('{}')
+    attempt.metadata['grader_runs'][0]['execution_record'] = record
+    report = refresh_node_evaluation('N001', [attempt], public / 'eval_logs')
+    assert f'[{record}](../../../{record})' in report
+    assert not (public / 'eval_logs').exists()

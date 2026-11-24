@@ -319,7 +319,8 @@ def test_engineering_anchor_is_scoped_to_authenticated_island(tmp_path):
 
 
 @pytest.mark.parametrize("node_id", ["N023", "N000"])
-def test_engineering_provenance_uses_same_node_research_sha_and_allows_commit_chain(tmp_path, node_id):
+@pytest.mark.parametrize("unified", [False, True])
+def test_engineering_provenance_uses_same_node_research_sha_and_allows_commit_chain(tmp_path, node_id, unified):
     repo, base = _repo(tmp_path)
     (repo / "model.py").write_text("research = True\n")
     _git(repo, "add", "model.py")
@@ -333,6 +334,12 @@ def test_engineering_provenance_uses_same_node_research_sha_and_allows_commit_ch
         spec["node_id"] = node_id
         (node / "spec.md").write_text(yaml.safe_dump(spec))
         node.rename(node.with_name(node_id))
+    if unified:
+        node = coral_dir / "public/notes/nodes" / node_id
+        origin = yaml.safe_load((node / "spec.md").read_text())
+        origin['research_origin_version'] = 5
+        (node / 'research.json').write_text(json.dumps({'version': 5, 'origin': origin}))
+        (node / 'spec.md').unlink()
     attempts = coral_dir / "public" / "attempts"
     attempts.mkdir(parents=True)
     (attempts / f"{research_sha}.json").write_text(json.dumps({
@@ -353,6 +360,12 @@ def test_engineering_provenance_uses_same_node_research_sha_and_allows_commit_ch
         "contract_path": str(_contract(tmp_path)), "parent_hash": research_sha,
         "island_id": None,
     })["quality_anchor"] == research_sha
+
+    canonical = validate_submission(first, {
+        "worktree": str(repo), "coral_dir": str(coral_dir),
+        "contract_path": str(_contract(tmp_path)), "parent_hash": research_sha,
+    })
+    assert (canonical.get('execution_artifacts') == 'node-local-v1') is unified
 
     (repo / "model.py").write_text("research = True\noptimized = True\n")
     _git(repo, "add", "model.py")

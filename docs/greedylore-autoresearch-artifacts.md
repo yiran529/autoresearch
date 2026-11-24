@@ -38,8 +38,8 @@
     │   └── memory_state.json
     └── public/
         ├── attempts/<SHA>.json
-        ├── eval_logs/<SHA>/<execution-id>/
-        ├── diagnostics/
+        ├── eval_logs/<SHA>/<execution-id>/ # Root、历史协议及其他任务
+        ├── diagnostics/                 # 历史诊断及附件
         ├── logs/
         └── notes/
             ├── tree.md
@@ -80,7 +80,7 @@ job 指一次训练、测时或诊断任务；journal 是宿主保存其请求�
 
 正式 Attempt 位于 `<run>/.coral/public/attempts/<SHA>.json`，保存状态、评分、反馈、候选归属及 `metadata.grader_runs` 等运行历史。普通 grader 的同 SHA 基础设施重试追加执行记录与日志目录，不抹去原失败。分阶段 job 的关联及恢复以请求 journal 和 `research.json` 为准；预算看宿主记录，不能按日志目录数量推算。
 
-定位测量时，先看节点目录中的 `research.json`／`evaluation.md` 及 Attempt 的证据引用。新 v5 分阶段执行位于 `notes/nodes/<Node>/executions/<执行ID>/`；`execution.json` 记录状态、固定代码、预算信息及 stdout/stderr 的实际路径，适配器产物保存在 `outputs/`，不额外复制一棵 `eval_logs` 目录。下面表格列的是执行输出内可能出现的文件。普通 grader 和历史执行仍以 `eval_logs/<SHA>/<执行ID>/` 为证据根。所有引用以该次宿主返回路径为准；私有恢复缓存及外部大型 tensor 不搬入节点公开目录。
+定位测量时，先看节点目录中的 `research.json`／`evaluation.md` 及 Attempt 的证据引用。新 v5 分阶段执行位于 `notes/nodes/<Node>/executions/<执行ID>/`；`execution.json` 记录状态、固定代码、预算信息及 stdout/stderr 的实际路径，适配器产物保存在 `outputs/`，不额外复制一棵 `eval_logs` 目录。下面表格列的是执行输出内可能出现的文件。新 v5 Engineering 正式测时也使用节点内的 `engineering-<UUID>` 执行目录；Analyzer／Engineer 诊断分别使用带角色和任务身份的执行 ID。Root、其他任务及历史执行仍以 `eval_logs/<SHA>/<执行ID>/` 为证据根。所有引用以该次宿主返回路径为准；私有恢复缓存及外部大型 tensor 不搬入节点公开目录。
 
 | 内容 | 作用 |
 | --- | --- |
@@ -110,23 +110,22 @@ Memory 对包含新 `analysis.json` / `engineering.json` 的任务直接开放�
 
 ## 5. 诊断与补充证据
 
-受管 Analyzer 的典型归档如下，路径相对于 `<run>/.coral/`：
+新 v5 Analyzer／Engineer 的诊断公开入口与 Researcher 执行一致：
 
 ```text
-public/diagnostics/<Node>-research-v<version>/
-├── workspace/
-│   ├── code/                  # 固定 SHA，只读
-│   ├── evidence/              # 固定证据，只读
-│   ├── experiments/           # 工作脚本
-│   └── results/               # 工作输出
-└── records/<request-id>/
-    ├── record.json
+public/notes/nodes/<Node>/executions/<role>-<task>-<request>/
+├── execution.json
+└── outputs/
     ├── scripts/
     ├── input-results/
+    ├── results/
     ├── stdout.log
     ├── stderr.log
-    └── results/
+    └── artifact_inventory.json
 ```
+
+工作 workspace 和隔离执行副本留在动态存储。Host 返回公开 `record_ref` 及已归档结果路径，后续角色在工作目录退休后仍可读取。历史诊断保留 `public/diagnostics/<task>/records/<request>/record.json` 路径。手动上传附件位于新节点的 `attachments/<agent>/<request>/`，包含 `manifest.json` 和提交文件；附件不是一次执行，不伪装成 `execution.json`。
+
 
 这是逻辑视图；节点的大型 workspace 可位于宿主管理的动态根。引用优先使用返回的持久 `record_ref` 和归档文件。请求 ID 相同且参数相同返回原任务；改变脚本或参数需要新 ID。排队中的可写脚本不等于最终执行输入，获准执行时冻结的快照才用于归因。归档有限额，缺失或超额文件会明确记录；不保证超大输出完整保留。
 

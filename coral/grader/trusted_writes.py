@@ -277,6 +277,33 @@ def retry_attempt(
         return retried
 
 
+def _publish_engineering_execution(coral_dir, island_id, attempt, metadata, run, score=None):
+    """Publish the same immutable run identity at dispatch and finalization."""
+    commit_hash, run_id = attempt.commit_hash, run["run_id"]
+    if metadata.get("execution_artifacts") == "node-local-v1" and metadata.get("mode") == "engineering":
+        public = island_root(coral_dir, island_id)
+        outputs = public / run["log_dir"]
+        if not outputs.resolve().is_relative_to(public.resolve()):
+            raise TrustedWriteError("execution directory escapes public state")
+        outputs.mkdir(parents=True, exist_ok=True)
+        from coral.grader.execution_records import artifact_locations
+        record = {
+            "version": 1, "execution_id": run_id, "kind": "engineering_timing",
+            "mode": "engineering", "node_id": metadata["node_id"],
+            "code_sha": commit_hash, "agent_id": attempt.agent_id,
+            "state": run["status"], "created_at": run["started_at"], "updated_at": run["finished_at"] or run["started_at"],
+            "context": {key: metadata.get(key) for key in ("contract_hash", "quality_anchor", "timing_declaration")},
+            "artifacts": artifact_locations(outputs),
+            "result": {"score": score, "failure_class": run["failure_class"],
+                       "evidence_paths": [path for path in metadata.get("evidence_paths", [])
+                                          if isinstance(path, str) and path.startswith(run["log_dir"] + "/")]}
+                      if run["status"] != "running" else None,
+            "attempt_ref": f"attempts/{commit_hash}.json", "grader_run_id": run_id,
+        }
+        _atomic_json(outputs.parent / "execution.json", record, mode=0o644)
+        run["execution_record"] = str(Path(run["log_dir"]).parent / "execution.json")
+
+
 def begin_grader_run(
     coral_dir: str | Path,
     commit_hash: str,
@@ -329,9 +356,13 @@ def begin_grader_run(
                 feedback="Stale grader dispatch detected; explicit retry is required.",
                 metadata=metadata,
             )
+            _publish_engineering_execution(coral_dir, island_id, attempt, metadata, stale)
             write_attempt(coral_dir, crashed, island_id=island_id)
             raise DispatchClaimError("stale dispatch finalized; explicit retry is required")
-        run_id = uuid.uuid4().hex
+        unified = metadata.get("execution_artifacts") == "node-local-v1" and metadata.get("mode") == "engineering"
+        run_id = ("engineering-" if unified else "") + uuid.uuid4().hex
+        log_dir = (f"notes/nodes/{metadata['node_id']}/executions/{run_id}/outputs"
+                   if unified else f"eval_logs/{commit_hash}/{run_id}")
         dispatcher_pid = os.getpid()
         runs.append(
             {
@@ -341,7 +372,7 @@ def begin_grader_run(
                 "status": "running",
                 "failure_class": None,
                 "contract_hash": metadata.get("contract_hash"),
-                "log_dir": f"eval_logs/{commit_hash}/{run_id}",
+                "log_dir": log_dir,
                 "dispatcher_pid": dispatcher_pid,
                 "dispatcher_start_time": process_start_time(dispatcher_pid),
                 "resource_usage": None,
@@ -350,6 +381,7 @@ def begin_grader_run(
         )
         metadata["grader_runs"] = runs
         metadata["grader_invocation_count"] = int(metadata.get("grader_invocation_count", 0)) + 1
+        _publish_engineering_execution(coral_dir, island_id, attempt, metadata, runs[-1])
         dispatched = _copy_attempt(attempt, metadata=metadata)
         write_attempt(coral_dir, dispatched, island_id=island_id)
         return dispatched, run_id
@@ -404,6 +436,8 @@ def finalize_grader_run(
             feedback=feedback,
             metadata=metadata,
         )
+        _publish_engineering_execution(coral_dir, island_id, attempt, metadata, run, score)
+        runs[matches[0]] = run
         write_attempt(coral_dir, finalized, island_id=island_id)
         return finalized
 
@@ -920,6 +954,8 @@ class TrustedWriteService:
                 "quality_anchor": canonical["quality_anchor"],
                 **({"timing_declaration": canonical["timing_declaration"]}
                    if "timing_declaration" in canonical else {}),
+                **({"execution_artifacts": canonical["execution_artifacts"]}
+                   if "execution_artifacts" in canonical else {}),
                 "contract_hash": canonical["contract_hash"],
                 "max_infra_retries": int(canonical["max_infra_retries"]),
                 "infra_retry_count": 0,

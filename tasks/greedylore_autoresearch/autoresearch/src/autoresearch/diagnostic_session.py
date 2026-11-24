@@ -105,6 +105,8 @@ def _run_diagnostic_codex_once(prompt, read_roots, output_schema, scratch, task,
         socket = task.coral_dir / 'public/trusted.sock'
         mounts = [binary.parent, isolation_binary.parent, *read_roots, schema, tools, socket,
                   task.records]
+        if task.unified:
+            mounts.append(task.coral_dir / 'public')
         task.records.mkdir(exist_ok=True)
         for name in ('/etc/resolv.conf', '/etc/hosts', '/etc/nsswitch.conf', '/etc/ssl/certs'):
             if Path(name).exists():

@@ -910,3 +910,81 @@ def test_host_can_supply_public_tree_for_autonomous_analysis(task):
     for private in (task.coral_dir, task.coral_dir / 'private'):
         with pytest.raises(ValueError):
             build_sandbox(task.workspace, [private], [], ['true'], coral_dir=task.coral_dir)
+
+
+@pytest.fixture
+def unified_task(tmp_path):
+    coral = tmp_path / '.coral'
+    node = coral / 'public/notes/nodes/N001'
+    node.mkdir(parents=True)
+    (node / 'research.json').write_text(json.dumps({'version': 5}))
+    (coral / 'config.yaml').write_text(json.dumps({'grader': {'args': {
+        'dynamic_artifact_root': str(tmp_path / 'dynamic'), 'dynamic_artifact_min_free_bytes': 0}}}))
+    item = diagnostics.create_task(coral, 'N001', 'research', 1, 'a' * 40)
+    item.bind(os.getpid())
+    return item
+
+
+@pytest.mark.parametrize('status', ['completed', 'failed', 'timed_out', 'unavailable'])
+def test_unified_diagnostics_publish_and_replay_after_scratch_retirement(unified_task, status):
+    from pathlib import Path
+
+    from autoresearch.runtime_artifacts import RuntimeArtifacts
+
+    task = unified_task
+    calls = []
+    def run(item, payload, cancelled):
+        cancelled()
+        calls.append(payload['request_id'])
+        assert json.loads(item.public_record(payload['request_id']).read_text())['status'] == 'pending'
+        output = item.records / payload['request_id']
+        (output / 'stdout.log').write_text('original diagnostic log\n')
+        (output / 'stderr.log').write_text('')
+        (output / 'scripts').mkdir()
+        (output / 'scripts/probe.py').write_text('print(42)\n')
+        (output / 'results').mkdir()
+        (output / 'results/value.json').write_text('{"value":42}')
+        (output / 'results/large.txt').write_bytes(b'x' * (2**20 + 1))
+        return {'status': status, 'started': status != 'unavailable',
+                'stdout_path': str(output / 'stdout.log'), 'results_path': str(output / 'results')}
+
+    result = diagnostics.handle_diagnostic(request(), {'coral_dir': str(task.coral_dir),
+        'peer_pid': os.getpid()}, executor=run)
+    assert result['record_ref'] == 'notes/nodes/N001/executions/analyzer-N001-research-v1-request-1/execution.json'
+    assert Path(result['record_path']) == task.public_record('request-1')
+    record = json.loads(Path(result['record_path']).read_text())
+    assert record['status'] == status
+    assert record['state'] == status
+    assert record['code_sha'] == 'a' * 40
+    assert record['budget'] == {'gpus': 4, 'timeout': 300}
+    assert record['artifacts']['stdout'] == ['outputs/stdout.log']
+    assert record['result'] == result
+    assert record['stdout_path'] == result['stdout_path']
+    outputs = task.public_outputs('request-1')
+    assert not (outputs / 'record.json').exists()
+    assert not (outputs / 'results/large.txt').exists()
+    inventory = json.loads((outputs / 'artifact_inventory.json').read_text())['files']
+    assert any(row['path'] == 'results/large.txt' and not row['preserved'] for row in inventory)
+    assert not (task.coral_dir / 'public/diagnostics').exists()
+    RuntimeArtifacts(task.coral_dir).cleanup_node('N001', terminal=True)
+    reopened = diagnostics.DiagnosticTask(task.coral_dir, task.task_id)
+    assert reopened.run(request(), os.getpid(), run) == result
+    assert calls == ['request-1']
+    assert reopened.read()['executions'] == (status != 'unavailable')
+    assert Path(result['stdout_path']).read_text() == 'original diagnostic log\n'
+    assert (Path(result['results_path']) / 'value.json').read_text() == '{"value":42}'
+
+
+def test_unified_crash_is_charged_and_never_reexecuted(unified_task):
+    task = unified_task
+    def crash(*_):
+        raise KeyboardInterrupt('worker lost')
+    with pytest.raises(KeyboardInterrupt):
+        task.run(request(), os.getpid(), crash)
+    replay = task.run(request(), os.getpid(), lambda *_: pytest.fail('reexecuted'))
+    assert replay['status'] == 'interrupted'
+    assert replay['record_ref'].endswith('/execution.json')
+    assert task.read()['executions'] == 1
+    record = json.loads(task.public_record('request-1').read_text())
+    assert record['status'] == 'pending'
+    assert 'finished_at' not in record

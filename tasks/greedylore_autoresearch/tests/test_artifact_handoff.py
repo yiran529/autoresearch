@@ -251,3 +251,17 @@ def test_engineering_accepts_explicit_missing_evidence_descriptions(engineering_
     store, _, body = _engineer_with_attempts(engineering_ready)
     body['limitations'] = [text]
     assert store.submit_engineering_analysis('engineer-E0001', body)['status'] == 'finalizing'
+
+
+def test_simple_attachment_is_node_local_unverified_and_replayable(engineering_ready):
+    store, node, _ = _engineer_with_attempts(engineering_ready)
+    (node / 'research.json').write_text(json.dumps({'version': 5, 'origin': {
+        'research_origin_version': 5, 'parent_node': 'N000', 'research_mode': 'EXPLORE'}}))
+    result = _archive(store)
+    assert result['path'] == 'notes/nodes/N001/attachments/engineer-E0001/self-check'
+    target = store.island_root / result['path']
+    assert json.loads((target / 'manifest.json').read_text())['execution_verified'] is False
+    assert not (target / 'execution.json').exists()
+    assert _archive(store) == result
+    with pytest.raises(ValueError, match='immutable|conflict'):
+        _archive(store, files=[{'name': 'check.py', 'content': base64.b64encode(b'changed').decode()}])

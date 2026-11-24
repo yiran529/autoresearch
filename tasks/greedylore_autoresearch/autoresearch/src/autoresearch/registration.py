@@ -73,6 +73,8 @@ def register(host, data, request_id, identity):
         if pending:
             if pending['authored'] != authored:
                 raise ValueError('immutable pending registration conflicts')
+            if store.research_planning_lease_seconds:
+                require_lease(state, owner, token, identity)
             metadata = pending['metadata']
         else:
             if store.research_planning_lease_seconds:

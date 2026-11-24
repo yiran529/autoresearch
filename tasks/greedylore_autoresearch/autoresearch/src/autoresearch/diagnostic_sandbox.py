@@ -315,7 +315,8 @@ def execute_diagnostic(task, payload, cancelled, *, borrowed=None) -> dict:
                     'queue_seconds': time.monotonic() - queued}
         # Freeze both mutable inputs after queueing, then execute isolated copies.
         # The live Analyzer cannot change the bytes loaded by the command.
-        frozen = record / 'execution'
+        frozen = (task.workspace.parent / 'execution' / payload['request_id']
+                  if getattr(task, 'unified', False) else record / 'execution')
         try:
             snapshot_files(task.workspace / 'experiments', record / 'scripts')
             snapshot_files(record / 'scripts', frozen / 'experiments')

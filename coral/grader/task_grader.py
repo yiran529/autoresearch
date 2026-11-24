@@ -111,6 +111,15 @@ class TaskGrader(ABC):
         island-scoped (consistent with attempts/skills/notes/etc.).
         """
         coral_root = Path(self.private_dir).parent
+        metadata = self.tasks[0].metadata if self.tasks else {}
+        if metadata.get("execution_artifacts") == "node-local-v1":
+            from coral.hub._island import island_root
+            public = island_root(coral_root, getattr(self, "island_id", None))
+            d = public / metadata["grader_log_dir"]
+            if not d.resolve().is_relative_to(public.resolve()):
+                raise ValueError("grader log directory escapes public state")
+            d.mkdir(parents=True, exist_ok=True)
+            return d
         island_id = getattr(self, "island_id", None)
         if island_id is not None:
             d = (
@@ -140,6 +149,10 @@ class TaskGrader(ABC):
 
         Falls back to the original absolute path if it isn't under eval_logs/.
         """
+        if getattr(self, "tasks", None) and self.tasks[0].metadata.get("execution_artifacts") == "node-local-v1":
+            from coral.hub._island import island_root
+            public = island_root(Path(self.private_dir).parent, getattr(self, "island_id", None))
+            return Path(abs_path).relative_to(public)
         parts = Path(abs_path).parts
         try:
             idx = parts.index("eval_logs")

@@ -139,6 +139,8 @@ def run_engineer_diagnostic(coral: Path, peer: int, payload: dict, executor):
 
     result = task.run(payload, peer, executor, prepare=prepare,
                       authorize=lambda: _authorize(coral, binding))
+    if task.unified:
+        return result
     return PathView([(task.records, task.root / 'records')]).project_result(result, published=True)
 
 
@@ -175,5 +177,5 @@ def evidence_references(coral, node_id, research_sha):
         if ledger.get('owner_agent_id') != agent_id or ledger.get('research_sha') != research_sha:
             raise ValueError('Engineering diagnostic evidence identity mismatch')
         for request_id in ledger['requests']:
-            references.append(str((task.root / 'records' / request_id).relative_to(coral / 'public')))
+            references.append(str(task.public_execution(request_id).relative_to(coral / 'public')))
     return references

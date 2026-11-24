@@ -201,6 +201,9 @@ def _prune_attempt_checkpoints(coral_dir, node_id, candidates, selected=None, *,
             if root.parent != commit:
                 raise ArtifactValidationError('invalid checkpoint grader run path')
             expected_log = f'eval_logs/{attempt.commit_hash}/{run_id}'
+            if attempt.metadata.get('execution_artifacts') == 'node-local-v1':
+                expected_log = f'notes/nodes/{node_id}/executions/{run_id}/outputs'
+                root = _safe_path(island_root(coral_dir, island_id), Path(expected_log))
             if run.get('log_dir', expected_log) != expected_log:
                 raise ArtifactValidationError('checkpoint grader log path mismatch')
             roots.append((root, run_id))

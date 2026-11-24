@@ -270,3 +270,26 @@ def test_stale_dispatch_is_finalized_before_redispatch(tmp_path):
     assert current.status == "crashed"
     assert current.metadata["failure_class"] == "infra"
     assert current.metadata["grader_runs"][0]["status"] == "crashed"
+
+
+def test_engineering_execution_retry_preserves_each_run_record(tmp_path):
+    import json
+
+    queued = _attempt('pending')
+    queued.metadata.update(mode='engineering', node_id='N001', execution_artifacts='node-local-v1', grader_runs=[])
+    write_attempt(tmp_path, queued)
+    dispatched, first_id = begin_grader_run(tmp_path, queued.commit_hash, None)
+    first = tmp_path / 'public' / dispatched.metadata['grader_runs'][0]['execution_record']
+    assert json.loads(first.read_text())['state'] == 'running'
+    finalize_grader_run(tmp_path, queued.commit_hash, None, first_id, status='crashed',
+                        failure_class='infra', score=None, feedback='retry')
+    original = first.read_bytes()
+    retry_attempt(tmp_path, queued.commit_hash, None, expected_agent_id=queued.agent_id,
+                  expected_contract_hash='contract-v1', max_infra_retries=2)
+    dispatched, second_id = begin_grader_run(tmp_path, queued.commit_hash, None)
+    assert first_id != second_id
+    assert first.read_bytes() == original
+    finalize_grader_run(tmp_path, queued.commit_hash, None, second_id, status='improved',
+                        failure_class=None, score=2.0, feedback='done')
+    assert first.read_bytes() == original
+    assert not (tmp_path / 'public/eval_logs').exists()

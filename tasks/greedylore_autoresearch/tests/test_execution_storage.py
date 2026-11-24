@@ -187,3 +187,10 @@ def test_v5_train_timing_and_final_components_publish_originals_once(tmp_path, r
     controller.drain()
     assert measurements.calls == calls
     assert not (coral / 'public/eval_logs').exists()
+
+
+@pytest.mark.parametrize('prefix', ['analyzer-', 'engineer-', 'engineering-'])
+def test_research_requests_cannot_collide_with_other_role_execution_ids(tmp_path, prefix):
+    records = storage(tmp_path)
+    with pytest.raises(ValueError, match='role namespace'):
+        records.identity({'request_id': prefix + 'run', 'kind': 'train'})

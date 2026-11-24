@@ -674,7 +674,7 @@ class WorkflowStore:
             raise WorkflowError('research record must match the frozen host record') from exc
         selected = record.get('selected_iteration')
         rows = record.get('iterations', [])
-        if (record.get('version') not in {3, 4} or record.get('frozen') is not True
+        if (record.get('version') not in {3, 4, 5} or record.get('frozen') is not True
                 or type(selected) is not int or not 1 <= selected <= len(rows)
                 or rows[selected - 1].get('id') != selected
                 or rows[selected - 1].get('status') != 'completed'

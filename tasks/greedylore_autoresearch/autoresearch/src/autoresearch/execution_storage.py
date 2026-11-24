@@ -28,6 +28,8 @@ class ExecutionStorage:
         request = job['request_id']
         if not isinstance(request, str) or not re.fullmatch(r'[A-Za-z0-9_.-]+', request) or request in {'.', '..'}:
             raise ValueError('invalid execution request identity')
+        if self.unified and request.startswith(('analyzer-', 'engineer-', 'engineering-')):
+            raise ValueError('execution request uses a reserved role namespace')
         return request + ('-transfer' if job['kind'] == 'transfer' else '')
 
     def sha(self, job):
@@ -59,25 +61,12 @@ class ExecutionStorage:
         if previous and any(previous.get(key) != value for key, value in identity.items()):
             raise ValueError('execution record identity mismatch')
         now = datetime.now(UTC).isoformat()
-        logs = {'stdout': [], 'stderr': []}
-        inventory = outputs / 'artifact_inventory.json'
-        preserved = None
-        if inventory.is_file():
-            preserved = {row['path'] for row in json.loads(inventory.read_text())['files'] if row.get('preserved')}
-        if outputs.exists():
-            for log in sorted(outputs.rglob('*.log')):
-                safe_path(log)
-                if preserved is not None and log.relative_to(outputs).as_posix() not in preserved:
-                    continue
-                for stream in logs:
-                    if stream in log.name:
-                        logs[stream].append(log.relative_to(outputs.parent).as_posix())
+        from coral.grader.execution_records import artifact_locations
         record = {'version': 1, **identity, 'agent_id': self.host.agent_id,
                   'state': state, 'created_at': previous.get('created_at', now), 'updated_at': now,
                   'budget': {key: job[key] for key in ('pause_after_steps', 'timeout', 'workload') if key in job},
                   'context': job.get('timing_context') or job.get('canonical', {}),
-                  'artifacts': {'outputs': 'outputs' if outputs.is_dir() else None,
-                                'inventory': 'outputs/artifact_inventory.json' if inventory.is_file() else None, **logs},
+                  'artifacts': artifact_locations(outputs),
                   'reused_from': job.get('reused_from'),
                   'result': result if result is not None else previous.get('result')}
         _atomic_json(path, record, mode=0o644)

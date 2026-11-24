@@ -72,3 +72,10 @@ Engineer 首次 claim 返回 `/tmp/coral-engineer/<scratch_identity>/<engineer-i
 ## 实现入口
 
 传输与回执：[client.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/client.py)、[trusted_writes.py](../coral/grader/trusted_writes.py)、[提交 hook](../coral/hooks/post_commit.py)。环境与资源：[runtime_resources.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/runtime_resources.py)、[preflight.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/preflight.py)、[diagnostic_sandbox.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/diagnostic_sandbox.py)。身份与证据：[engineer_scratch.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/engineer_scratch.py)、[analysis_sources.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/analysis_sources.py)。
+
+
+## 统一公开执行入口
+
+新 v5 节点的 Researcher 执行、Analyzer／Engineer 诊断及 Engineering 正式测时统一发布到 `notes/nodes/<Node>/executions/<id>/execution.json` 和 `outputs/`。不同角色的执行 ID 分开命名，避免与用户请求 ID 冲突。尝试、预算和恢复账本仍由各实际执行器持有；公开入口不增加一套调度状态。结果引用、评估导航和 checkpoint 清理均使用该次记录的真实路径，旧协议按原路径读取。
+
+精简注册直接保存原始字段；记录发布前保持 reserved 状态和选题租约。未发布的中断注册必须持有当前租约才能继续；成功发布后切为 active 并释放租约。重试只能恢复同一份已接受的研究起点。

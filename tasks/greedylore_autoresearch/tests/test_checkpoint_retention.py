@@ -285,3 +285,20 @@ def test_completed_cleanup_keeps_root_policy(tmp_path):
     root = checkpoint(tmp_path, root_attempt)
     assert not prune_completed_node_checkpoints(tmp_path, 'N000', [root_attempt])
     assert (root / 'model.pt').exists()
+
+
+def test_completed_cleanup_accepts_node_local_engineering_runs(tmp_path):
+    from autoresearch.checkpoint_retention import prune_completed_node_checkpoints
+
+    candidate = attempt('a', runs=[run('engineering-abc')])
+    candidate.metadata.update(mode='engineering', execution_artifacts='node-local-v1')
+    relative = 'notes/nodes/N001/executions/engineering-abc/outputs'
+    candidate.metadata['grader_runs'][0]['log_dir'] = relative
+    legacy = checkpoint(tmp_path, candidate, 'engineering-abc')
+    outputs = tmp_path / 'public' / relative
+    outputs.parent.mkdir(parents=True)
+    legacy.parent.parent.rename(outputs)
+    assert prune_completed_node_checkpoints(tmp_path, 'N001', [candidate])
+    assert not (outputs / 'checkpoints/test-config/model.pt').exists()
+    assert (outputs / 'checkpoints/test-config/manifest.json').is_file()
+    assert (outputs / 'stdout.log').is_file()

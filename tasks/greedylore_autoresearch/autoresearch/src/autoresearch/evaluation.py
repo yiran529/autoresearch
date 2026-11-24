@@ -66,8 +66,9 @@ def _result_links(log_root: Path, attempt: Attempt) -> str:
     for run in attempt.metadata.get("grader_runs", []):
         run_id = run.get("run_id")
         if isinstance(run_id, str):
-            candidate = log_root / attempt.commit_hash / run_id
-            if candidate.is_dir() and candidate.resolve().is_relative_to(log_root.resolve()):
+            reference = run.get("execution_record") or run.get("log_dir")
+            candidate = public / reference if isinstance(reference, str) else log_root / attempt.commit_hash / run_id
+            if candidate.exists() and candidate.resolve().is_relative_to(public.resolve()):
                 references.append(candidate.relative_to(public).as_posix())
     return "; ".join(
         f"[{reference}](../../../{quote(reference, safe='/')})"

@@ -58,23 +58,39 @@ def read_source(reference, evidence, context, *, version=None):
         except (subprocess.SubprocessError, ValueError) as exc:
             raise ArtifactValidationError(f'fixed code evidence unavailable: {reference}') from exc
     parts = relative.parts
-    if len(parts) < 5 or parts[0] != 'diagnostics' or parts[2] != 'records':
-        raise ArtifactValidationError(f'unknown Analysis evidence reference: {reference}')
-    match = re.fullmatch(rf'{evidence.node_id}-{evidence.mode}-v([1-9][0-9]*)', parts[1])
-    if not match or (version is not None and int(match[1]) != version):
-        raise ArtifactValidationError(f'diagnostic belongs to another Analysis: {reference}')
     from .diagnostics import DiagnosticTask
 
-    task = DiagnosticTask(context.coral_dir, parts[1])
+    canonical = len(parts) >= 5 and parts[:3] == ('notes', 'nodes', evidence.node_id) and parts[3] == 'executions'
+    if canonical:
+        match = re.fullmatch(rf'analyzer-({evidence.node_id}-{evidence.mode}-v([1-9][0-9]*))-([a-zA-Z0-9_-]{{1,64}})', parts[4])
+        if not match or (version is not None and int(match[2]) != version):
+            raise ArtifactValidationError(f'diagnostic belongs to another Analysis: {reference}')
+        task = DiagnosticTask(context.coral_dir, match[1])
+        request_id, analysis_version = match[3], int(match[2])
+        suffix = parts[5:]
+        root = task.public_execution(request_id)
+        record_path = task.public_record(request_id)
+        if not task.unified:
+            raise ArtifactValidationError(f'unknown canonical diagnostic: {reference}')
+    else:
+        if len(parts) < 5 or parts[0] != 'diagnostics' or parts[2] != 'records':
+            raise ArtifactValidationError(f'unknown Analysis evidence reference: {reference}')
+        match = re.fullmatch(rf'{evidence.node_id}-{evidence.mode}-v([1-9][0-9]*)', parts[1])
+        if not match or (version is not None and int(match[1]) != version):
+            raise ArtifactValidationError(f'diagnostic belongs to another Analysis: {reference}')
+        task = DiagnosticTask(context.coral_dir, parts[1])
+        request_id, analysis_version = parts[3], int(match[1])
+        suffix = parts[4:]
+        root = task.root / 'records' / request_id
+        record_path = root / 'record.json'
     try:
         ledger = json.loads(_regular_bytes(task.path, task.private))
-        identity = {'node_id': evidence.node_id, 'mode': evidence.mode, 'version': int(match[1]),
+        identity = {'node_id': evidence.node_id, 'mode': evidence.mode, 'version': analysis_version,
                     'research_sha': evidence.research_sha, 'evidence_hash': evidence.manifest_hash}
         if any(ledger.get(key) != value for key, value in identity.items()):
             raise ValueError('ledger identity mismatch')
-        request = ledger['requests'][parts[3]]
-        record_path = (task.root / 'records') / parts[3] / 'record.json'
-        record = json.loads(_regular_bytes(record_path, (task.root / 'records')))
+        request = ledger['requests'][request_id]
+        record = json.loads(_regular_bytes(record_path, root))
         public_identity = {('analysis_version' if key == 'version' else key): value
                            for key, value in identity.items()}
         if (any(record.get(key) != value for key, value in public_identity.items())
@@ -83,12 +99,12 @@ def read_source(reference, evidence, context, *, version=None):
                 or any(record.get(key) != value for key, value in
                        {**request['request'], **request['result']}.items())):
             raise ValueError('diagnostic record is not authenticated and terminal')
-        suffix = parts[4:]
-        if suffix[0] not in {'record.json', 'stdout.log', 'stderr.log', 'results', 'scripts'}:
+        allowed_suffix = suffix[1:] if canonical and suffix and suffix[0] == 'outputs' else suffix
+        if not allowed_suffix or allowed_suffix[0] not in {'execution.json' if canonical else 'record.json', 'stdout.log', 'stderr.log', 'results', 'scripts'}:
             raise ValueError('not a diagnostic text/log/script result')
         if Path(suffix[-1]).suffix not in {'.json', '.log', '.txt', '.md', '.csv', '.tsv', '.py'}:
             raise ValueError('binary diagnostic payload is not citation evidence')
-        return _regular_bytes((task.root / 'records') / parts[3] / Path(*suffix), (task.root / 'records'))
+        return _regular_bytes(root / Path(*suffix), root)
     except (OSError, KeyError, ValueError) as exc:
         raise ArtifactValidationError(f'diagnostic evidence unavailable: {reference}: {exc}') from exc
 
@@ -104,6 +120,8 @@ def seal_sources(authored, evidence, context, version, *, diagnostic_evidence=No
                *(ref.removeprefix('evidence/') for ref in references),
                *(r.path for r in records.values() if r.status == 'present')}
     task_id = f'{evidence.node_id}-{evidence.mode}-v{version}'
+    from .diagnostics import DiagnosticTask
+    task = DiagnosticTask(context.coral_dir, task_id)
     total = 0
 
     def add(reference, *, required=True):
@@ -151,7 +169,13 @@ def seal_sources(authored, evidence, context, version, *, diagnostic_evidence=No
             _relative(original)
             reference = original.removeprefix('evidence/')
             if reference.startswith('records/'):
-                reference = f'diagnostics/{task_id}/{reference}'
+                if task.unified:
+                    _, request_id, suffix = reference.split('/', 2)
+                    target = (task.public_record(request_id) if suffix == 'record.json' else
+                              task.public_outputs(request_id) / suffix)
+                    reference = target.relative_to(context.coral_dir / 'public').as_posix()
+                else:
+                    reference = f'diagnostics/{task_id}/{reference}'
             if reference not in allowed:
                 # Nested log directories are readable in the snapshot but only
                 # their files carry frozen hashes. Expand from that manifest,
@@ -162,7 +186,7 @@ def seal_sources(authored, evidence, context, version, *, diagnostic_evidence=No
                 if children:
                     canonical.extend(children)
                     continue
-                if reference.startswith(('code/', 'diagnostics/')):
+                if reference.startswith(('code/', 'diagnostics/', f'notes/nodes/{evidence.node_id}/executions/analyzer-')):
                     add(reference)
                 else:
                     raise ArtifactValidationError(f'handover evidence_ref is not in the frozen evidence: {original}')
@@ -173,26 +197,23 @@ def seal_sources(authored, evidence, context, version, *, diagnostic_evidence=No
             document['handover'] = derive_body(document)
         except ValueError as exc:
             raise ArtifactValidationError(str(exc)) from exc
-    from .diagnostics import DiagnosticTask
-
-    task = DiagnosticTask(context.coral_dir, task_id)
     if task.path.is_file():
         ledger = task.read()
         for request_id, request in ledger.get('requests', {}).items():
             status = request.get('result', {}).get('status')
             if status not in _TERMINAL:
                 continue
-            root = (task.root / 'records') / request_id
+            root = task.public_outputs(request_id)
             if status == 'interrupted':
                 # The pre-execution interruption placeholder is deliberately
                 # charged, but is not a completed evidence record after a crash.
-                record_path = root / 'record.json'
+                record_path = task.public_record(request_id)
                 if not record_path.exists():
                     continue
-                record = json.loads(_regular_bytes(record_path, (task.root / 'records')))
+                record = json.loads(_regular_bytes(record_path, task.public_execution(request_id)))
                 if 'finished_at' not in record:
                     continue
-            paths = [root / 'record.json', root / 'stdout.log', root / 'stderr.log']
+            paths = [task.public_record(request_id), root / 'stdout.log', root / 'stderr.log']
             for name in ('results', 'scripts'):
                 paths.extend(sorted((root / name).rglob('*')))
             for path in paths:

@@ -8,6 +8,7 @@ import math
 import re
 import time
 from contextlib import contextmanager
+from datetime import UTC, datetime
 from pathlib import Path
 
 from coral.grader.timeouts import DIAGNOSTIC_EXECUTION_TIMEOUT
@@ -85,17 +86,35 @@ class DiagnosticTask:
         self.root = self.coral_dir / 'public/diagnostics' / task_id
         self.workspace = self.root / 'workspace'
         self.records = self.root / 'records'
+        from .simple_analysis import is_simple_node
+        self.unified = is_simple_node(self.coral_dir / 'public/notes', task_id[:4])
         self.dynamic_root = None
         from .runtime_artifacts import RuntimeArtifacts, settings
         workflow = self.coral_dir / 'private/autoresearch_state.json'
-        if workflow.exists() and settings(self.coral_dir).get('staged_research') is True:
-            state = json.loads(workflow.read_text())
+        if self.unified or (workflow.exists() and settings(self.coral_dir).get('staged_research') is True):
+            state = json.loads(workflow.read_text()) if workflow.exists() else {'nodes': {}}
             node = state['nodes'].get(task_id[:4], {})
-            if node.get('research', {}).get('protocol') == 'staged-v2':
+            if self.unified or node.get('research', {}).get('protocol') == 'staged-v2':
                 artifacts = RuntimeArtifacts(self.coral_dir)
                 self.dynamic_root = artifacts.namespace / 'nodes' / task_id[:4] / 'diagnostics' / task_id
                 self.workspace = self.dynamic_root / 'workspace'
                 self.records = self.dynamic_root / 'records'
+
+    def public_execution(self, request_id):
+        if not _REQUEST.fullmatch(request_id):
+            raise ValueError('invalid diagnostic request ID')
+        if self.unified:
+            role = 'engineer' if '-engineer-' in self.task_id else 'analyzer'
+            return (self.coral_dir / 'public/notes/nodes' / self.task_id[:4]
+                    / 'executions' / f'{role}-{self.task_id}-{request_id}')
+        return self.root / 'records' / request_id
+
+    def public_outputs(self, request_id):
+        root = self.public_execution(request_id)
+        return root / 'outputs' if self.unified else root
+
+    def public_record(self, request_id):
+        return self.public_execution(request_id) / ('execution.json' if self.unified else 'record.json')
 
     @contextmanager
     def locked(self, timeout=None, *, recovery_timeout=None):
@@ -208,6 +227,9 @@ class DiagnosticTask:
             interrupted = {'status': 'interrupted', 'started': True,
                            'diagnostic_id': diagnostic_id,
                            'reason': 'worker interrupted before completion; request is not rerun'}
+            if self.unified:
+                interrupted.update(record_path=str(self.public_record(request_id)),
+                    record_ref=self.public_record(request_id).relative_to(self.coral_dir / 'public').as_posix())
             # Conservatively charge before execution; a crash cannot reset the budget.
             state['executions'] += 1
             state['requests'][request_id] = {'request': payload, 'result': interrupted}
@@ -216,7 +238,19 @@ class DiagnosticTask:
             record_dir.mkdir(parents=True, exist_ok=True)
             # The private crash-recovery placeholder is not a public outcome:
             # a reader can inspect this record while execution is still active.
-            _atomic_json(record_dir / 'record.json', {**record, 'status': 'pending'}, mode=0o644)
+            record_path = self.public_record(request_id) if self.unified else record_dir / 'record.json'
+            if self.unified:
+                now = datetime.now(UTC).isoformat()
+                record.update(version=1, execution_id=self.public_execution(request_id).name,
+                              kind='diagnostic', state='pending', created_at=now, updated_at=now,
+                              code_sha=state.get('candidate_sha', state['research_sha']), iteration=None,
+                              agent_id=state.get('owner_agent_id', self.task_id),
+                              budget={'gpus': payload['gpus'], 'timeout': payload['timeout']},
+                              context={'mode': state['mode'], 'analysis_version': state['version'],
+                                       'evidence_hash': state.get('evidence_hash')},
+                              artifacts={'outputs': None, 'inventory': None, 'stdout': [], 'stderr': []},
+                              result=None, reused_from=None, source_role=state.get('source_role', 'analyzer'))
+            _atomic_json(record_path, {**record, 'status': 'pending'}, mode=0o644)
 
             def cancelled():
                 if authorize:
@@ -230,17 +264,28 @@ class DiagnosticTask:
                 result = executor(self, payload, cancelled)
             except Exception as exc:
                 result = {'status': 'failed', 'started': True, 'reason': str(exc)}
+            if self.unified:
+                from .artifact_paths import PathView
+                from .runtime_artifacts import RuntimeArtifacts
+                outputs = self.public_outputs(request_id)
+                inventory = RuntimeArtifacts(self.coral_dir).preserve_small(state['node_id'], record_dir, outputs)
+                _atomic_json(outputs / 'artifact_inventory.json', {'files': inventory}, mode=0o644)
+                result = PathView([(record_dir, outputs)]).project_result(result, published=True)
             result = {**result, 'diagnostic_id': diagnostic_id,
-                      'record_path': str(record_dir / 'record.json'),
-                      'record_ref': f'diagnostics/{self.task_id}/records/{request_id}/record.json'}
+                      'record_path': str(record_path),
+                      'record_ref': self.public_record(request_id).relative_to(self.coral_dir / 'public').as_posix()}
             if result.get('started') is False:
                 state['executions'] -= 1
             state['requests'][request_id]['result'] = result
-            _atomic_json(record_dir / 'record.json', {
+            if self.unified:
+                from coral.grader.execution_records import artifact_locations
+                record.update(state=result['status'], updated_at=datetime.now(UTC).isoformat(),
+                              result=result, artifacts=artifact_locations(self.public_outputs(request_id)))
+            _atomic_json(record_path, {
                 **record, **result, 'finished_at': time.time(),
             }, mode=0o644)
             _atomic_json(self.path, state)
-            if self.dynamic_root is not None:
+            if self.dynamic_root is not None and not self.unified:
                 from .runtime_artifacts import RuntimeArtifacts
                 artifacts = RuntimeArtifacts(self.coral_dir)
                 inventory = artifacts.preserve_small(state['node_id'], record_dir,
@@ -289,6 +334,8 @@ def handle_diagnostic(payload: dict, context: dict, *, executor=None) -> dict:
             from .artifact_paths import diagnostic_view
 
             result = task.run(payload, peer, executor)
+            if task.unified:
+                return result
             return diagnostic_view(task.workspace,
                 checkpoint_paths=task.read().get('checkpoint_paths', [])).project_result(result)
     from .engineer_diagnostics import run_engineer_diagnostic

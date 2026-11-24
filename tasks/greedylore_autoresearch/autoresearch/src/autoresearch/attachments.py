@@ -57,7 +57,11 @@ def archive(store, agent_id: str, payload: dict) -> dict:
             capture_output=True, check=False,
         ).returncode:
             raise WorkflowError('attachment commit is unavailable in the run repository')
-        reference = f'diagnostics/{node}-{agent_id}/attachments/{request_id}'
+        from .simple_analysis import is_simple_node
+
+        reference = (f'notes/nodes/{node}/attachments/{agent_id}/{request_id}'
+                     if is_simple_node(store.notes_root, node) else
+                     f'diagnostics/{node}-{agent_id}/attachments/{request_id}')
         target = store.island_root / reference
         if any(p.is_symlink() for p in (target, *target.parents)):
             raise WorkflowError('attachment destination traverses a symlink')

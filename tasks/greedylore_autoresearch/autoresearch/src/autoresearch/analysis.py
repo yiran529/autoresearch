@@ -159,6 +159,8 @@ def _attempt_evidence(attempt: Any, *, candidate: bool = False) -> EvidenceAttem
     references = {
         str(run["log_dir"]) for run in attempt.metadata.get("grader_runs", []) if run.get("log_dir")
     }
+    references.update(str(run["execution_record"]) for run in attempt.metadata.get("grader_runs", [])
+                      if run.get("execution_record"))
     references.update(
         value for value in attempt.metadata.get("evidence_paths", []) if isinstance(value, str)
     )
@@ -198,9 +200,16 @@ def _reference_path(reference: str, context: AnalysisContext) -> Path:
                 or not target.resolve().is_relative_to(root.resolve())):
             raise ArtifactValidationError('diagnostic evidence escapes public diagnostics')
         return target
+    if re.fullmatch(r"notes/nodes/N[0-9]{3}/(?:executions|attachments)/[^\x00]+", reference):
+        from .runtime_artifacts import safe_path
+        relative = Path(reference.removeprefix('notes/'))
+        target = safe_path(context.notes_root / relative)
+        if '..' in relative.parts or not target.resolve().is_relative_to(context.notes_root.resolve()):
+            raise ArtifactValidationError('node evidence escapes public notes')
+        return target
     if reference.startswith("notes/"):
         relative = reference.removeprefix("notes/")
-        if not re.fullmatch(r"nodes/N[0-9]{3}/(?:(?:research|engineering)_analysis_v[1-9][0-9]*\.(?:md|json|evidence\.json)|research\.json|research_details/[0-9a-f]{64}\.json)", relative):
+        if not re.fullmatch(r"nodes/N[0-9]{3}/(?:(?:research|engineering)_analysis_v[1-9][0-9]*\.(?:md|json|evidence\.json)|(?:research|analysis|engineering)\.json|research_details/[0-9a-f]{64}\.json)", relative):
             raise ArtifactValidationError("invalid historical Analysis reference")
         target = context.notes_root / relative
         if target.is_symlink() or not target.resolve().is_relative_to(context.notes_root.resolve()):

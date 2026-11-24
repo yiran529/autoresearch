@@ -65,20 +65,9 @@ def registration_from_origin(node_id, data):
 
 
 def _concise_registration(node_id, data):
-    origin = {key: copy.deepcopy(data[key]) for key in _CONCISE_FIELDS}
-    for key in ('parent_node', 'question', 'rationale'):
-        value = origin[key]
-        if not isinstance(value, str) or not value.strip():
-            raise ValueError(f'origin {key} must be nonempty text')
-        origin[key] = value.strip()
-    if not re.fullmatch(r'N[0-9]{3}', origin['parent_node']):
-        raise ValueError('origin parent_node is invalid')
-    if origin['problem_ref'] is not None and not isinstance(origin['problem_ref'], str):
-        raise ValueError('origin problem_ref must be a parent question reference or null')
-    design = validate_design({key: origin[key] for key in ('approach', 'checks')})
-    design = {'approach': design['approach'].strip(),
-              'checks': [check.strip() for check in design['checks']]}
-    origin.update(copy.deepcopy(design))
+    from .registration import normalize
+    origin = normalize(data)
+    design = {key: copy.deepcopy(origin[key]) for key in ('approach', 'checks')}
     digest = hashlib.sha256(json.dumps(design, sort_keys=True).encode()).hexdigest()
     source = f'notes/nodes/{node_id}/research.json: iterations[0].design (sha256 {digest})'
     registration = {

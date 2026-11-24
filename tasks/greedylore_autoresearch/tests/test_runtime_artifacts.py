@@ -128,7 +128,8 @@ def test_staged_analyzer_dynamic_results_are_external_and_only_small_evidence_pe
     assert (task.records / 'probe/tensor.pt').is_file()
 
 
-def test_staged_analyzer_citations_seal_and_read_after_tensor_cleanup(tmp_path):
+@pytest.mark.parametrize('unified', [False, True])
+def test_staged_analyzer_citations_seal_and_read_after_tensor_cleanup(tmp_path, unified):
     import os
     from types import SimpleNamespace
 
@@ -146,6 +147,10 @@ def test_staged_analyzer_citations_seal_and_read_after_tensor_cleanup(tmp_path):
     evidence = EvidenceBundle('N001', 'research', 'a'*40, 'contract', 'version', '',
         'spec-hash', '', '', (), (), (), 'fixed-input-hash')
     context = SimpleNamespace(coral_dir=coral, checkout_root=tmp_path)
+    if unified:
+        node = coral / 'public/notes/nodes/N001'
+        node.mkdir(parents=True)
+        (node / 'research.json').write_text(json.dumps({'version': 5}))
     task = create_task(coral, 'N001', 'research', 1, 'a'*40, evidence_hash=evidence.manifest_hash)
     task.bind(os.getpid())
     def run(item, payload, cancelled):
@@ -156,7 +161,7 @@ def test_staged_analyzer_citations_seal_and_read_after_tensor_cleanup(tmp_path):
         return {'status': 'completed', 'started': True}
     task.run({'request_id': 'probe', 'argv': ['true'], 'gpus': 4, 'timeout': 1}, os.getpid(), run)
     _, sealed = seal_sources({'summary': 'simulated'}, evidence, context, 1)
-    reference = 'diagnostics/N001-research-v1/records/probe/results/probe.csv'
+    reference = (task.public_outputs('probe') / 'results/probe.csv').relative_to(coral / 'public').as_posix()
     assert reference in {record.path for record in sealed.evidence_records}
     expected = read_source(reference, evidence, context, version=1)
     RuntimeArtifacts(coral).cleanup_node('N001', terminal=True)

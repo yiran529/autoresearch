@@ -763,7 +763,8 @@ def _engineer_with_attempts(engineering_ready, count=2, *, analysis_pending=Fals
     return store, node, body
 
 
-def test_staged_engineer_requires_selected_design_and_authoritative_timing(engineering_ready):
+@pytest.mark.parametrize('record_version', [3, 4, 5])
+def test_staged_engineer_requires_selected_design_and_authoritative_timing(engineering_ready, record_version):
     from autoresearch.state import WorkflowError, authorize_attempt
 
     coral_dir, repo, sha = engineering_ready
@@ -772,7 +773,7 @@ def test_staged_engineer_requires_selected_design_and_authoritative_timing(engin
     store.reconcile(0, 1)
     with pytest.raises(WorkflowError, match='research record'):
         store.claim_engineering('engineer-E0001', 'N001')
-    record = {'version': 3, 'frozen': True, 'selected_iteration': 1,
+    record = {'version': record_version, 'frozen': True, 'selected_iteration': 1,
               'iterations': [{'id': 1, 'status': 'completed', 'code_sha': sha},
                              {'id': 2, 'status': 'failed', 'code_sha': 'd' * 40}]}
     private = coral_dir / 'private/research_records/N001.json'

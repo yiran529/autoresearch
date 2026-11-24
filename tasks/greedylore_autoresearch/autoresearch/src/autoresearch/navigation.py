@@ -94,7 +94,7 @@ def rebuild_node_indexes(store, state: dict) -> None:
             for run in attempt.metadata.get('grader_runs', []):
                 run_id = run.get('run_id')
                 if isinstance(run_id, str):
-                    item = link(public / 'eval_logs' / attempt.commit_hash / run_id, run_id)
+                    item = link(public / run.get('log_dir', f'eval_logs/{attempt.commit_hash}/{run_id}'), run_id)
                     if item:
                         runs.append(item)
             lines.append(f'| {attempt.metadata.get("mode", "unknown")} | `{attempt.commit_hash}` | '
@@ -112,9 +112,14 @@ def rebuild_node_indexes(store, state: dict) -> None:
         if not attachments:
             lines.append('- No supporting attachments archived.')
         lines.extend(['', '## Managed diagnostics', ''])
+        executions = sorted((node / 'executions').glob('*/execution.json'))
+        for execution in executions:
+            item = link(execution)
+            if item:
+                lines.append(f'- {item}')
         diagnostics = public / 'diagnostics'
         directories = sorted(diagnostics.glob(f'{node_id}-*')) if diagnostics.exists() else []
-        found = False
+        found = bool(executions)
         for directory in directories:
             for child in ('records', 'workspace'):
                 item = link(directory / child)

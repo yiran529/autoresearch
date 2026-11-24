@@ -1644,3 +1644,66 @@ def test_continuous_daemon_releases_completed_results(tmp_path, monkeypatch):
         release.set()
         daemon.join(6)
     assert not daemon.is_alive()
+
+
+@pytest.mark.parametrize('unified', [False, True])
+def test_engineering_execution_normal_worker_publication(tmp_path, unified):
+    """Run a real CPU worker and check its published original output references."""
+    repo = _init_repo_and_coral(tmp_path)
+    coral = repo / '.coral'
+    _write_grader(repo, '''from coral.grader.task_grader import TaskGrader
+from coral.types import Score, ScoreBundle
+class Grader(TaskGrader):
+    def evaluate(self):
+        output = self.eval_logs_dir / 'timing.json'
+        output.write_text('{"seconds": 0.2}')
+        (self.eval_logs_dir / 'stdout.log').write_text('timing completed')
+        return ScoreBundle(scores={'eval': Score(2.0, 'eval')}, aggregated=2.0,
+                           metadata={'evidence_paths': [str(self.eval_logs_worktree_path(output))]})
+''')
+    sha = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
+    queued = Attempt(commit_hash=sha, agent_id='agent-1', title='timing', score=None,
+                     status='pending', parent_hash=None, timestamp=datetime.now(UTC).isoformat(),
+                     metadata={'mode': 'engineering', 'node_id': 'N001', 'quality_anchor': 'a' * 40,
+                               **({'execution_artifacts': 'node-local-v1'} if unified else {})})
+    write_attempt(coral, queued)
+    process_pending_once(coral)
+    attempt = read_attempt(coral, sha)
+    assert attempt.score == 2.0
+    run = attempt.metadata['grader_runs'][0]
+    output = coral / 'public' / run['log_dir'] / 'timing.json'
+    assert json.loads(output.read_text()) == {'seconds': 0.2}
+    assert attempt.metadata['evidence_paths'] == [output.relative_to(coral / 'public').as_posix()]
+    if unified:
+        record = json.loads((coral / 'public' / run['execution_record']).read_text())
+        assert record['code_sha'] == sha
+        assert record['context']['quality_anchor'] == 'a' * 40
+        assert record['artifacts']['stdout'] == ['outputs/stdout.log']
+        assert (coral / 'public' / record['attempt_ref']).is_file()
+        assert 'eval_logs/' not in attempt.feedback
+        assert not (coral / 'public/eval_logs').exists()
+    else:
+        assert run['log_dir'].startswith('eval_logs/')
+        assert 'execution_record' not in run
+
+
+def test_engineering_execution_migrates_original_outputs(tmp_path):
+    from coral.grader.daemon import _move_eval_logs_to_current_island
+
+    for island in ('0', '1'):
+        (tmp_path / 'islands' / island).mkdir(parents=True)
+    relative = 'notes/nodes/N001/executions/engineering-abc/outputs'
+    source = tmp_path / 'islands/0' / relative
+    source.mkdir(parents=True)
+    (source / 'stdout.log').write_text('original evidence')
+    (source.parent / 'execution.json').write_text('{}')
+    attempt = Attempt(commit_hash='a' * 40, agent_id='agent', title='timing', score=None,
+                      status='pending', parent_hash=None, timestamp='2026-01-01',
+                      metadata={'mode': 'engineering', 'execution_artifacts': 'node-local-v1',
+                                'grader_runs': [{'run_id': 'engineering-abc', 'log_dir': relative}]})
+    write_attempt(tmp_path, attempt, island_id='1')
+    _move_eval_logs_to_current_island(tmp_path, attempt.commit_hash, from_island_id='0', to_island_id='1')
+    target = tmp_path / 'islands/1' / relative
+    assert (target / 'stdout.log').read_text() == 'original evidence'
+    assert (target.parent / 'execution.json').is_file()
+    assert not source.parent.exists()

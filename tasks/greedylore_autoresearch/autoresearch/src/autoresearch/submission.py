@@ -189,7 +189,7 @@ def validate_submission(commit_hash: str, context: dict[str, Any]) -> dict[str, 
         raise SubmissionError("analysis_refs values must be strings or null")
     for field in ("change_summary", "selection_rationale"):
         value = declaration[field]
-        if not isinstance(value, str) or not value.strip() or len(value) > 4000:
+        if not isinstance(value, str) or not value.strip():
             raise SubmissionError(f"invalid {field}")
     semantic = declaration["semantic_self_check"]
     if not isinstance(semantic, dict) or set(semantic) != {"status", "commands", "limitations"}:
@@ -246,7 +246,11 @@ def validate_submission(commit_hash: str, context: dict[str, Any]) -> dict[str, 
     if not isinstance(max_retries, int) or max_retries < 0:
         raise SubmissionError("max_infra_retries must be a non-negative integer")
 
+    from .simple_analysis import is_simple_node
+    unified = mode == 'engineering' and is_simple_node(_notes_root(context), node_id)
+
     return {
+        **({"execution_artifacts": "node-local-v1"} if unified else {}),
         **({"timing_declaration": timing} if timing is not None else {}),
         "mode": mode,
         "node_id": node_id,

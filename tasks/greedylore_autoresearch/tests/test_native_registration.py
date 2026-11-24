@@ -57,3 +57,26 @@ def test_native_long_reason_and_question_reference(staged):
     with pytest.raises(ValueError, match='parent question'):
         register(staged, bad)
     assert register(staged, value)['origin']['rationale'] == value['rationale']
+
+
+def test_pending_registration_requires_current_planning_lease(staged, monkeypatch):
+    from autoresearch.research_record import ResearchRecord
+    staged.research_planning_lease_seconds = 60
+    calls = []
+    def lease(*args):
+        calls.append(1)
+        if len(calls) > 1:
+            raise ValueError('planning lease expired')
+    monkeypatch.setattr('autoresearch.registration.require_lease', lease)
+    original = ResearchRecord.initialize
+    def fail(*args, **kwargs):
+        raise OSError('publication interrupted')
+    monkeypatch.setattr(ResearchRecord, 'initialize', fail)
+    data = {**request(), 'overlap_review': 'Distinct matched test', 'planning_token': 'lease'}
+    with pytest.raises(OSError):
+        register(staged, data)
+    monkeypatch.setattr(ResearchRecord, 'initialize', original)
+    with pytest.raises(ValueError, match='lease expired'):
+        register(staged, data)
+    assert len(calls) == 2
+    assert not (staged.notes_root / 'nodes/N001/research.json').exists()

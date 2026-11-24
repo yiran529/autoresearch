@@ -39,6 +39,7 @@ from coral.grader.loader import load_grader
 from coral.hub.attempts import (
     get_agent_attempts,
     increment_eval_count,
+    read_attempt,
     write_attempt,
 )
 from coral.types import (
@@ -312,6 +313,21 @@ def _move_eval_logs_to_current_island(
     if src_island == dst_island:
         return
 
+    current = read_attempt(coral_dir, commit_hash, island_id=to_island_id)
+    if current and current.metadata.get("execution_artifacts") == "node-local-v1":
+        for run in current.metadata.get("grader_runs", []):
+            relative = Path(run["log_dir"]).parent
+            source_root = coral_dir / "islands" / src_island
+            target_root = coral_dir / "islands" / dst_island
+            source, target = source_root / relative, target_root / relative
+            if not source.resolve().is_relative_to(source_root.resolve()) or not target.resolve().is_relative_to(target_root.resolve()):
+                raise ValueError("execution directory escapes island")
+            if source.is_dir():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copytree(source, target, dirs_exist_ok=True)
+                shutil.rmtree(source)
+        return
+
     src = coral_dir / "islands" / src_island / "eval_logs" / commit_hash
     if not src.exists():
         return
@@ -444,7 +460,7 @@ def _grade_one(
                 key: attempt.metadata[key]
                 for key in (
                     "mode", "node_id", "node_type", "base_commit",
-                    "quality_anchor", "contract_hash", "submission_hash", "timing_declaration",
+                    "quality_anchor", "contract_hash", "submission_hash", "timing_declaration", "execution_artifacts",
                 )
                 if key in attempt.metadata
             },
@@ -452,6 +468,7 @@ def _grade_one(
             "agent_id": attempt.agent_id,
             "commit_hash": attempt.commit_hash,
             "grader_run_id": run_id,
+            "grader_log_dir": attempt.metadata["grader_runs"][-1]["log_dir"],
         },
     )
     timeout = config.grader.timeout
@@ -540,9 +557,13 @@ def _grade_one(
             island_id=final_island_id,
         )
 
-    feedback = _append_eval_logs_hint(
-        feedback, attempt.commit_hash, config.agents.runtime
-    )
+    if attempt.metadata.get("execution_artifacts") == "node-local-v1":
+        run_dir = Path(attempt.metadata["grader_runs"][-1]["log_dir"]).parent
+        feedback += f"\n\nExecution record: `{run_dir}/execution.json`; outputs: `{run_dir}/outputs`."
+    else:
+        feedback = _append_eval_logs_hint(
+            feedback, attempt.commit_hash, config.agents.runtime
+        )
     metadata_remove: set[str] = set()
     if grader_completed:
         if public_scores is None:

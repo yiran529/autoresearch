@@ -57,7 +57,8 @@ def test_live_engineer_runs_with_frozen_candidate_and_separate_budget(engineer):
         'peer_pid': os.getpid()}, executor=lambda *_: pytest.fail('duplicate')) == result
 
 
-def test_dynamic_engineer_returns_public_paths_without_rewriting_host_evidence(engineer, tmp_path):
+@pytest.mark.parametrize('unified', [False, True])
+def test_dynamic_engineer_returns_public_paths_without_rewriting_host_evidence(engineer, tmp_path, unified):
     import yaml
     from autoresearch.runtime_artifacts import RuntimeArtifacts
 
@@ -81,6 +82,8 @@ def test_dynamic_engineer_returns_public_paths_without_rewriting_host_evidence(e
     (coral / 'config.yaml').write_text(yaml.safe_dump(config))
     expected_resources = configured_resources(config['grader']['args'])
     RuntimeArtifacts(coral).node_root(node_id)
+    if unified:
+        (coral / 'public/notes/nodes' / node_id / 'research.json').write_text(json.dumps({'version': 5}))
 
     def execute(task, payload, cancelled):
         cancelled()
@@ -101,7 +104,12 @@ def test_dynamic_engineer_returns_public_paths_without_rewriting_host_evidence(e
         assert Path(result[field]).is_relative_to(coral / 'public'), result
         assert Path(result[field]).exists()
     record = json.loads(Path(result['record_path']).read_text())
-    assert record['stdout_path'].startswith(str(tmp_path / 'dynamic'))
+    if unified:
+        assert record['stdout_path'] == result['stdout_path']
+        assert Path(result['record_path']).name == 'execution.json'
+        assert '/executions/engineer-' in result['record_ref']
+    else:
+        assert record['stdout_path'].startswith(str(tmp_path / 'dynamic'))
     assert diagnostics.handle_diagnostic(payload, context,
         executor=lambda *_: pytest.fail('reexecuted')) == result
     RuntimeArtifacts(coral).cleanup_node(node_id, terminal=True)
