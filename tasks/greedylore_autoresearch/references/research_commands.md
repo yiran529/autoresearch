@@ -14,8 +14,8 @@ Staged actions use `autoresearch research <action> --node Nxxx --file /absolute/
 `train`, `timing`, `diagnostic` and `finish` submit and wait by default. Keep waiting on that command's terminal session using the shared 1800-second long-wait rule in `workflow_rules.md`; it returns early when the operation completes, pauses or fails. Do not write a separate watcher or parse `research.json` to detect completion. The returned job's `result.status` distinguishes `paused`, `completed`, `failed`, `infra_failed`, `cancelled` or `skipped`; the outer job status describes request execution/publication. Failures return nonzero after printing their result. `--no-wait` is an explicit submit-only option for host automation.
 | Action | Request JSON fields | Meaning |
 | --- | --- | --- |
-| `register` | `origin`, `design`; optional `planning_token`, `overlap_review` | Save origin and first design from a clean Worktree |
-| `design` | `method`, `mechanism`, `predictions`, `tests` | Append next design after previous trajectory ends |
+| `register` | `parent_node`, `problem_ref`, `question`, `rationale`, `approach`, `checks`; optional `planning_token`, `overlap_review` | Save origin and first design from a clean Worktree |
+| `design` | `approach`, `checks` | Append next design after previous trajectory ends |
 | `train` | `iteration`, `sha`; optional `pause_after_steps` | Start or continue that iteration at its fixed full SHA |
 | `timing` | `iteration`, `sha`; optional `repeat_reason` | Independent fixed-protocol timing; default reuse for matching evidence |
 | `diagnostic` | `iteration`, `argv`, `timeout`, `scripts_dir` | Managed diagnostic for a paused/completed trajectory |
@@ -25,30 +25,22 @@ Staged actions use `autoresearch research <action> --node Nxxx --file /absolute/
 | `wait` | No file; original `--request-id` required | Wait for or retrieve one existing request without rerunning work |
 | `recover` | No file | Trigger interrupted-job recovery/publication replay |
 
-`design` and `decision` print a compact receipt by default: Node, operation, request ID, `recorded: true`, and the public-relative `record_path`. A decision receipt also identifies the requested iteration/action. This confirms that the judgment or design is recorded, not that training started. Design receipts do not infer an iteration ID from the latest record: a retried request may predate later designs. Use `research status --summary` to inspect current iteration progress. To retrieve the complete research document, add `--full-output` to the same `design`/`decision` command with the original request ID and unchanged payload; it does not repeat the write. Other research commands keep their existing output.
+`design` and `decision` print a compact receipt by default: Node, operation, request ID, `recorded: true`, and the public-relative `record_path`. A decision receipt also identifies the requested iteration/action. This confirms that the judgment or design is recorded, not that training started. Design receipts do not infer an iteration ID from the latest record: a retried request may predate later designs. Use `research status` to inspect current iteration progress (summary is the default). To retrieve the concise public research document, add `--full-output` to the same `design`/`decision` command with the original request ID and unchanged payload; it does not repeat the write. Follow `detail_ref` for exact archived content omitted from the reading view; execution replies also use concise results.
 
-`origin` is the fixed Node starting point: Parent, question/hypothesis, evidence and selection rationale, delta/risks/falsification criteria, parent problem response and Engineering review. Each field below is required; `problem_ref` is null when the starting property/mechanism has no directly corresponding parent handover question, in either mode; explain the motivation and Parent connection in `parent_response`. Non-null references must identify a real parent question. The host assigns Node/mode/base SHA/evidence metadata; do not supply those host fields. The first `design` provides method, explanation, predictions and tests once; do not repeat it in a separate intent object. Planning token/overlap review are top-level registration controls, not research content. The host creates the initial Spec and compatibility handover fields automatically.
+Registration fixes the question, Parent and initial approach/checks. `rationale` explains the evidence, Parent connection and applicable Engineering lessons; `approach` explains the method, core mechanism, rivals and risks; `checks` is a nonempty text list of predicted observations and discriminating tests. Include quality and complete-cycle cost alongside mechanism checks. Planning token/overlap review remain controls. The host generates the initial Spec and compatibility fields; no separate intent or handover is authored. Saved `origin + design` registrations and four-field designs remain accepted for compatibility.
+
 Registration example (replace example text and token with actual values):
 ```json
 {
-  "origin": {
-    "parent_node": "N000",
-    "problem_ref": "N000:current",
-    "question": "One falsifiable research question",
-    "hypothesis": "The initial core hypothesis connecting the design to that question",
-    "selection_rationale": "Cite supporting evidence and explain why this question matters",
-    "delta": "Substantive method difference from the Parent and closest methods",
-    "risk": "Relevant side effects and confounds",
-    "falsification_criteria": "Results that would weaken the core hypothesis",
-    "parent_response": "Explain continuation, challenge or independent exploration of parent evidence",
-    "engineering_review": "Applicable Engineering evidence and reuse/defer decisions, or unavailable reports"
-  },
-  "design": {
-    "method": "Method, communication and persistent state",
-    "mechanism": "Explanation, evidence and relevant rival",
-    "predictions": "Separate mechanism, quality and complete-cycle cost predictions",
-    "tests": "Matched comparator, observable discriminator and falsification conditions"
-  },
+  "parent_node": "N000",
+  "problem_ref": null,
+  "question": "One falsifiable question from evidence, a desired property or a mechanism hypothesis",
+  "rationale": "Why this question and Parent matter; cite relevant prior evidence, overlap and Engineering lessons",
+  "approach": "Method and core explanation, difference from prior work, communication/state behavior, relevant rival and risks",
+  "checks": [
+    "Expected mechanism observation and matched test that could support or weaken the explanation",
+    "Expected quality and complete-cycle cost behavior, comparator and consequential uncertainty"
+  ],
   "planning_token": "TOKEN_RETURNED_BY_PLANNING",
   "overlap_review": "Methods inspected and substantive differences"
 }
@@ -118,7 +110,7 @@ autoresearch research decision --node N001 --file /tmp/revise1.json --request-id
 ```
 Write `/tmp/design2.json`:
 ```json
-{"method": "Second method and difference from iteration 1", "mechanism": "Evidence, explanation and rival", "predictions": "Updated mechanism/quality/cost predictions", "tests": "Matched control, discriminator and falsification"}
+{"approach": "Second method, difference from iteration 1, explanation and relevant rival", "checks": ["Updated mechanism prediction and discriminating matched control", "Expected quality and complete-cycle cost, with conditions that would weaken the claim"]}
 ```
 ```bash
 autoresearch research design --node N001 --file /tmp/design2.json --request-id n001-design2
@@ -140,6 +132,8 @@ autoresearch research finish --node N001 --file /tmp/finish.json --request-id n0
 ```
 The host checks completed development eligibility and first freezes the selected SHA, design, compression policy and workload mapping. The command waits through Final evaluation: fresh mandatory fixed-protocol timing, language transfer and ResNet18/CIFAR100. Final timing has its own budget; development measurements are not reused and timing magnitude adds no new gate. Training completion itself does not launch timing. Use null if none qualifies; if no candidate ever ran, also provide a committed representative `sha` as unexecuted evidence. Do not switch candidates after freeze. Successful host completion retires Researcher and hands over to Analysis; no further Researcher action is required.
 ## 4. State, recovery and evidence
+`research.json` and execution results omit bulky checkpoint config/layout/file inventories and parent handover snapshots; affected entries include `detail_ref` to an exact archived JSON under this run's public root. Read it only when those details affect your comparison or diagnosis. It is metadata, not permission to access tensors. Host authentication/validation contexts remain private.
+
 `status`, `wait`, and action/replay replies project checkpoint locations without changing private execution records or frozen evidence. When present, read `result.checkpoint.manifest_path` directly for metadata, or resolve its `ref` under this run's `.coral/public/`. `result.checkpoint_path` names that metadata directory only. Pass `checkpoint.diagnostic_path` as the checkpoint directory inside an authorized iteration diagnostic; this `/workspace/checkpoints/...` address is null after removal and is not an ordinary-shell path. Inspect `checkpoint.access` and `checkpoint.retention` before planning an inspection; `available` means retained, with tensor access still restricted to host-selected diagnostics. Cleanup/pruning preserves metadata and reports the changed retention status. Legacy `diagnostic_checkpoint.path` has the same metadata-only meaning when accompanied by explicit access information.
 
 The host appends execution observations and `timings[]`, and keeps diagnostics; there is no observation-write action. Put interpretation, evidence links and continue/revise/stop reasoning in `decision.reason`. `design` never edits code or runs training; `finish` never starts further Development experiments.
@@ -154,4 +148,4 @@ Use `autoresearch evidence archive --node Nxxx --request-id self-check-1 --files
 Training, timing and diagnostics serially borrow the four-GPU reservation held through Development experiments and all Final evaluation components. Do not submit off-path GPU jobs or reacquire a group yourself. Diagnostic and retry limits remain those in the role/host contract.
 The host controls `research_checkpoint_interval_steps` (default 1000 optimizer updates), with saves at requested pauses and training end. Periodic saving alone does not pause training. Use host-provided checkpoint/artifact locations under `dynamic_artifact_root` (default `/dev/shm/wyr_tmp`), organized by run/Node. Do not copy large tensors to the root filesystem, choose arbitrary host paths or alter retention; report space/recovery failures rather than falling back. Small records/logs persist; large artifacts are cleaned by the host after the whole Node finishes. Temporary memory storage is not a promise of tensor recovery after a machine restart.
 
-`research status` retains the full journal and adds `progress`; `research status --summary` returns a bounded projection with at most the latest 256 jobs and `job_count`; long text fields are truncated. Each job retains request ID, kind, status, candidate SHA and iteration where available, plus concise result status/evidence reference. Use `research wait --request-id` for full job details. `progress.development` reports each iteration's latest quality result; `progress.final` reports Final component status and quality result separately. For legacy records, `progress.final.components.transfer` reports the saved transfer and timing is `unknown` when no timing evidence is present. Skipped Final components are marked `skipped`. `progress.publication` is `not_started`, `pending`, or `completed`. `progress.formal_eligibility` is `pending`, `unknown`, `eligible`, or `ineligible`, based on the selected candidate's published Attempt metadata. A completed component or passing development quality does not establish formal eligibility. Status reads do not change journal or research evidence.
+`research status` returns a bounded summary by default (`--summary` is also accepted), with at most the latest 256 jobs and `job_count`. Each job retains identity/status, candidate SHA and iteration where available, plus failure reason, quality metrics, comparability and evidence references when provided. `progress.selected_sha` identifies the frozen choice. Use `research status --full-output` for detailed public state or `research wait --request-id` for one job, then follow its `detail_ref` when necessary. The private journal remains authoritative and is not returned. `progress.development` reports each iteration's latest quality result; `progress.final` reports Final component status and quality result separately. For legacy records, `progress.final.components.transfer` reports the saved transfer and timing is `unknown` when no timing evidence is present. Skipped Final components are marked `skipped`. `progress.publication` is `not_started`, `pending`, or `completed`. `progress.formal_eligibility` is `pending`, `unknown`, `eligible`, or `ineligible`, based on the selected candidate's published Attempt metadata. A completed component or passing development quality does not establish formal eligibility. Status reads do not change journal or research evidence.

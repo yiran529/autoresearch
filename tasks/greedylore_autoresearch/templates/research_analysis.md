@@ -1,24 +1,22 @@
 # Research Analysis — <node_id> / vN
 
-**Research commit / Attempt (unique):** `<full SHA>`
-**Formal quality+efficiency evidence:** `<CORAL attempt / grader logs>`
-**Infrastructure retries (same SHA, if any):** `<log paths, otherwise none>`
-**Comparison:** `<dense reference; ordinary child also compare parent; seed Root has no parent>`
-**Quality contract:** `<metrics, fixed steps, seed, tolerance>`
+The Analyzer returns JSON matching `analysis.schema.json`; the host renders this reading view and derives handover questions. Do not fill a second report.
 
-## 1. Quality observations
-- <Raw observations, quality pass/fail, environment validity and evidence citations.>
+## Assessment
 
-## 2. Gradient gap and possible mechanisms
-- <Seed Root: analyze the provided baseline's gap and improvement opportunities; do not invent a design delta without a parent.>
-- <Raw gradients / EF inputs, local/global definitions, hypotheses and supporting evidence.>
+- <Answer the frozen question and state the important uncertainty.>
+- <Practical quality/cost and consequential iteration result.>
+- Mechanism: <solved | partially_solved | not_solved | inconclusive>
+- Practical outcome: <solved | partially_solved | not_solved | inconclusive>
 
-## 3. Counterevidence / uncertainties
-- <Counterexamples, confounders, invalid evaluations or missing data.>
+## Findings
 
-## 4. Assessment
-- `supported | partially_supported | unsupported | inconclusive`
-- <Confidence/scope: this assessment is not equivalent to CORAL's improved status.>
+- <Conclusion, control/scope and consequential limitation.>
+  Evidence: <actual supplied evidence references>
 
-## 5. Actionable next-node hypotheses
-- <Algorithm component to change, expected quality/efficiency and falsification test; bugs/failures should motivate a new child, not rewriting this Node.>
+## Open questions
+
+- Q1: <Remaining question and why its answer could change research direction.>
+  Test: <Smallest discriminating comparison.>
+
+Use zero to two questions. The host assigns IDs and keeps provenance in the linked evidence document.

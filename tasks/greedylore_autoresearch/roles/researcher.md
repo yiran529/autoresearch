@@ -32,7 +32,7 @@ Start from the pinned GreedyLoRE code and accumulated research. Current prioriti
 
 ### Start or resume
 
-Use `autoresearch research status --node Nxxx` and the existing records and Worktree to recover progress.
+Use `autoresearch research status --node Nxxx` and the existing records and Worktree to recover progress. Status is concise by default. Read the relevant iteration in `research.json`; follow its `detail_ref` only when omitted metadata is needed for a judgment or diagnosis.
 
 - Registered research resumes its saved iteration/stage.
 - Host records determine current budgets and capabilities; counting and recovery conditions are in `workflow_research.md`.
@@ -66,24 +66,23 @@ For combinations, explain potential complementarity. For dynamic/adaptive polici
 
 Choose a motivated, falsifiable question and make the design clear enough that implementation and experiments test the same claim. Request syntax is in the command reference.
 
-| Design field | Expected content |
+| Field | Expected content |
 |---|---|
-| `method` | Proposed change, communication object, aggregation/synchronization, optimizer behavior and persistent state; identify the component addressing the question |
-| `mechanism` | Evidence, explanation and relevant rival; the changed component's existing useful function, potential side effects and counterexamples |
-| `predictions` | Separate falsifiable mechanism, quality and complete-cycle cost predictions |
-| `tests` | Matched comparator, observable discriminator and outcomes supporting or weakening the explanation |
+| `rationale` | Why this question and Parent matter; relevant evidence, prior questions and applicable Engineering lessons |
+| `approach` | Proposed method and core explanation, difference from prior work, communication/state behavior, relevant rival and risks |
+| `checks` | Nonempty list of expected observations and discriminating tests; distinguish mechanism, quality and complete-cycle cost |
 
-Consult available Engineering Summary and Parent Engineering Analysis. In `origin.engineering_review`, record applicability, reuse/defer decisions or why material is unavailable.
+Consult available Engineering Summary and Parent Engineering Analysis. Include consequential applicability, reuse/defer decisions or unavailable evidence in `rationale` or `approach`; do not repeat a separate review field.
 
-- Addressed Parent questions use a real `problem_ref`; otherwise use null and explain the connection in `parent_response`.
-- All four `design` fields are nonempty strings.
+- Addressed Parent questions use a real `problem_ref`; otherwise use null and explain the connection in `rationale`.
+- Appended designs contain only `approach` and `checks`; retain original predictions and explain changes through recorded decisions.
 - Do not directly copy methods already validated in prior work as this Node's method; borrowing ideas from them is permitted.
 
 ### Register the research
 
 Before selection, run `autoresearch node planning acquire --wait` to inspect the current registry and overlap.
 
-Before implementing a candidate, check the command guide's required `origin`/`design` fields and the current evaluation contract, then save the origin and initial design through `autoresearch research register`.
+Before implementing a candidate, check the command guide's registration fields and the current evaluation contract, then save the origin and initial design through `autoresearch research register`.
 
 - Register from a clean Worktree and the Parent's Research SHA.
 - Successful registration releases the planning lock; renewal, release and interruption conditions are in `workflow_research.md`.

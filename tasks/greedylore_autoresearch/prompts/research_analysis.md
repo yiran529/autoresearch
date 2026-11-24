@@ -16,7 +16,7 @@ Judge mechanism explanations separately from practical quality/cost. Your contri
 
 ### Frozen record
 
-Reconstruct the research from the provided `research.json`, Spec, Evaluation, all Attempts, and each `final_evaluation` component. Judge it using fixed-SHA code, raw results, and relevant diagnostics. `research.json` preserves origin, designs, observations, and decisions; Spec is the initial snapshot.
+Reconstruct the research using the provided concise `research.json`, Spec, Evaluation, Attempt inventory, and each `final_evaluation` component. Start with the evidence index and relevant record sections; follow `detail_ref` or the Analysis reading record's `evidence_ref` when the omitted metadata affects a judgment. Select needed keys or log ranges before reading a large file in full. Judge it using fixed-SHA code, raw results, and relevant diagnostics. `research.json` preserves origin, designs, observations, and decisions; Spec is the initial snapshot.
 
 Trace communicated objects, aggregation/synchronization, persistent state/EF, and actual optimizer updates through the code. Check the links between the question, rationale, mechanism, method, predictions, and results. Treat Researcher's explanations as claims to verify, preserving original predictions and contrary evidence.
 
@@ -82,15 +82,14 @@ Explain how evidence supports, weakens, or narrows an explanation. Distinguish r
 
 ## 4. Conclusions and handover
 
-**Summary.** In `summary`, answer the frozen question, assess relevant iterations against original predictions, and report practical quality/cost. In `findings`, explain what was learned and why it matters, with direct evidence, controls, and scope. Reliable practical gains, negative results, and informative replications are all valid findings.
+In `assessment.answer`, answer the frozen question in a short list, including consequential iteration changes, practical quality/cost and important uncertainty. Give separate mechanism and practical verdicts. Do not repeat the same explanation in several fields.
 
-**Limitations.** In `limitations`, summarize missing evidence and validity issues that materially constrain judgment, stating which conclusions each affects. Place critical scope boundaries beside their findings; consolidate general limitations.
+In `findings`, state what was learned, the evidence and why it matters. Put the controls, scope, counterevidence and missing evidence that materially constrain each conclusion beside it, and attach direct `evidence_refs`. Reliable practical gains, informative failures and replications are valid findings; distinguish new information from inherited knowledge. If no supported finding is possible, state the specific limitation without inventing a result.
 
-In `new_information`, explain what this Node added, ruled out, or narrowed, and what progress it made on inherited questions. Select follow-up questions that can change research direction. Explain their importance, relevant competing explanations, and the smallest discriminating experiment. Memory will organize knowledge from published Analyses.
+Use `open_questions` for at most two remaining questions whose answers could change research direction. Include their significance in `question` and the smallest discriminating comparison in `test`. The host assigns Q1/Q2 and derives the compatibility handover; do not author another handover or a separate limitations report. Memory will organize knowledge from published Analyses.
 
-- For pure replication that changes no understanding, leave `new_information` empty and describe replication value in `findings`.
-- `no supported gap`, `inconclusive`, and no new questions are valid outcomes. Do not fill quotas or exaggerate weak findings.
-- Additional seeds, routine replication, and missing measurements normally belong in `limitations`. List them as follow-up questions only when resolving them would directly change research direction.
+- `no supported gap`, `inconclusive`, and an empty `open_questions` list are valid outcomes. Do not fill quotas or exaggerate weak findings.
+- Routine replication and missing measurements normally belong beside the affected conclusion. Make them open questions only when resolving them would change research direction.
 - `improved` and advisory U are not success criteria. Untested explanations remain hypotheses; measured behavior without an explanation may still be a finding.
 
 ## 5. Evidence and write boundaries
@@ -109,12 +108,11 @@ Return one JSON object in English matching the host-provided schema. The host pu
 
 | Field | Expected content |
 |---|---|
-| `summary` | Research question, key iterations, quality/cost, and mechanism/practical judgments |
-| `findings` | String array of findings with evidence, controls, and scope |
-| `limitations` | String array of limitations that materially affect important conclusions |
-| `handover` | `mechanism_verdict`, `practical_verdict`, `evidence_refs`, `new_information`, `follow_up_questions` |
+| `assessment` | `answer`: a nonempty string list; `mechanism_verdict` and `practical_verdict` |
+| `findings` | Nonempty list of `{text, evidence_refs}`; each text carries the conclusion and its important scope/limitations |
+| `open_questions` | Zero to two `{question, test}` items; include why it matters and a discriminating test |
 
-- Use exactly these four top-level fields. `summary` must be nonempty; `findings` and `limitations` must be nonempty string arrays. Do not write a separate report.
-- Prefix findings with short labels: `[OBSERVED]`, `[SUPPORTED]`, `[REFUTED]`, `[REPLICATION]`, `[INCONCLUSIVE]`, or `[NO_SUPPORTED_GAP]`. Do not add schema fields.
-- Each verdict must be `solved`, `partially_solved`, `not_solved`, or `inconclusive`. Without `evidence_refs`, both must be `inconclusive`.
-- `new_information` and `follow_up_questions` may be empty. Include at most two questions with unique IDs Q1/Q2, each containing `id`, `question`, `importance`, and `discriminator`.
+- Use exactly these three top-level fields. Do not add a separate report, `handover`, manifest, validation hashes or host execution fields.
+- Prefix finding text with a short label: `[OBSERVED]`, `[SUPPORTED]`, `[REFUTED]`, `[REPLICATION]`, `[INCONCLUSIVE]`, or `[NO_SUPPORTED_GAP]`.
+- Each verdict must be `solved`, `partially_solved`, `not_solved`, or `inconclusive`. If all findings have empty `evidence_refs`, both verdicts must be `inconclusive`.
+- Each text item must be nonempty and at most 4000 characters. Use a few focused points, with source paths in `evidence_refs`; no fixed number of discoveries or diagnostics is required.

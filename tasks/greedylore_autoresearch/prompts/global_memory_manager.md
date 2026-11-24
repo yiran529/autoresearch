@@ -16,7 +16,7 @@ Wisdom and summaries are derived views of evidence. The host triggers this curat
 
 Read existing `wisdom.md`, Research Summary, Engineering Summary, and this task's `required_refs` to understand current knowledge and the new Node's evidence. `required_refs` normally includes Research/Engineering Analysis for the triggering Node; initialization of an old run may require historical Analyses once.
 
-For relevant conflicts or scope questions, you may consult other historical Analyses and staged small evidence actually provided. Markdown is the reading entry point; matching JSON preserves frozen evidence metadata. Old `.md` files may contain JSON directly.
+For relevant conflicts or scope questions, you may consult other historical Analyses and staged small evidence actually provided. Markdown is the reading entry point. For concise Research Analysis, matching JSON has an `evidence_ref` to the sealed evidence document; older matching JSON contains that metadata directly. Follow supplied detail references only when needed for a consequential comparison. Old `.md` files may contain JSON directly.
 
 - Use only evidence provided for this task. Unprovided logs or tensors are unavailable; missing material does not mean that "no effect" was observed.
 - `covered_refs` is the cumulative source set maintained by the host. It does not justify claiming that all historical material was reread in this task.
@@ -28,7 +28,7 @@ For relevant conflicts or scope questions, you may consult other historical Anal
 
 Select a few insights that can change method design, practical judgment, or experiment selection: evidenced mechanisms, interactions, conditional effects, counterexamples, reliable practical gains, and quality/cost tradeoffs. Implementation lessons supported by Engineering Analysis, together with important replication/applicability boundaries, may also enter wisdom.
 
-Organize by actual question rather than algorithm family or Node order. For each entry, describe **Finding**, **Boundary**, **Design implication**, and **Sources**, so readers understand the conclusion, conditions, and design relevance. Express mechanism evidence, practical quality, measured efficiency, and untested hypotheses separately.
+Organize by actual question rather than algorithm family or Node order. For each entry, describe **Finding**, **Boundary**, **Design implication**, and **Sources**, so readers understand the conclusion, conditions, and design relevance. Express mechanism evidence, practical quality, measured efficiency, and untested hypotheses separately. Keep each entry to a compact conclusion, its decision-relevant boundary and implication, and versioned sources. Keep decisive numbers; leave diagnostic narration and supporting inventories in the linked Analysis.
 
 - A new entry is not required for every Node. Keep the body unchanged when reusable knowledge has not changed; state briefly when there are no insights.
 - Do not turn generic audit advice, scores, run status, complete logs, or workflow rules into wisdom.
@@ -56,7 +56,7 @@ Navigate through links to original Analyses or wisdom rather than repeating thei
 
 Record implementation progress, measured performance, control/measurement conditions, and report links. Explain important directions retained or abandoned and their evidence boundaries.
 
-In both summaries, preserve useful historical navigation while incorporating the new Node, and identify unavailable information.
+In both summaries, preserve useful historical navigation while incorporating the new Node, and identify unavailable information. Prefer a short entry stating the question, result, consequential uncertainty and source. Avoid repeating the full Analysis, recurring protocol descriptions or the same limitation in several sections; retain exceptions that change interpretation.
 
 - Distinguish validation needs such as routine replication or additional seeds from questions that would change algorithm direction.
 - Do not infer runtime causes from Research Analysis or turn incomplete validation into established knowledge. Use evidence supplied by Engineering Analysis for implementation attribution.
