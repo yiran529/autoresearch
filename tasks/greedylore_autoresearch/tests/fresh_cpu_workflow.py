@@ -545,6 +545,7 @@ class InputsExported(BaseException):
 
 def authored_runner(root, role, output):
     def runner(prompt, roots, schema, scratch):
+        nonlocal output
         handoff = root / "handoffs" / role
         handoff.mkdir(parents=True, exist_ok=True)
         # Copy temporary inputs to persistent role-readable exports.
@@ -568,7 +569,9 @@ def authored_runner(root, role, output):
         write(handoff / "inputs.json", copied)
         if output is None:
             raise InputsExported("author output then rerun with --output")
-        return output.resolve()
+        result = output.resolve()
+        output = None  # Each fresh task requires its own authored response.
+        return result
 
     return runner
 
@@ -597,7 +600,7 @@ def memory(root, output):
     with host_session(root):
         try:
             result = consolidate_memory(
-                if_due=False,
+                if_due=True,
                 context=MemoryContext(store.coral_dir),
                 runner=authored_runner(root, "memory", output),
             )

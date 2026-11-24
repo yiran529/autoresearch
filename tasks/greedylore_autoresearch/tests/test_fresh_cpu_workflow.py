@@ -187,8 +187,16 @@ def test_fresh_cpu_lifecycle(tmp_path):
         },
     )
     assert harness.memory(root, None)["status"] == "inputs_exported"
+    assert harness.memory(root, authored_memory)["status"] == "inputs_exported"
+    task_inputs = json.loads((root / "handoffs/memory/input-2").read_text())
+    assert task_inputs["trigger_node"] == node
+    assert f"nodes/{node}/analysis.json" in task_inputs["required_refs"]
+    harness.write(authored_memory, {
+        key: "# Successor-ready CPU fixture\n\nN001 measurements remain CPU-only.\n"
+        for key in ["research_summary", "engineering_summary", "wisdom"]
+    })
     assert harness.memory(root, authored_memory)["status"] == "published"
-    assert harness.memory(root, authored_memory)["status"] == "published"
+    assert harness.memory(root, None)["status"] == "not_due"
     memory_state = json.loads((store.coral_dir / "private/memory_state.json").read_text())
     assert memory_state["nodes"][node]["status"] == "completed"
     for row in (outputs).glob('*/execution.json'):
