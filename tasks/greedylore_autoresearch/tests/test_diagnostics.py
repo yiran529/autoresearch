@@ -899,3 +899,14 @@ def test_configured_handler_runs_in_validator_process_without_gpu(task, monkeypa
 
 def test_ten_minute_diagnostic_is_accepted(task):
     assert task.run(request(timeout=600), os.getpid(), execute)["status"] == "completed"
+
+
+def test_host_can_supply_public_tree_for_autonomous_analysis(task):
+    from autoresearch.diagnostic_sandbox import build_sandbox
+    public = task.coral_dir / 'public'
+    command = build_sandbox(task.workspace, [public], [], ['true'], coral_dir=task.coral_dir)
+    mounts = [command[i + 1:i + 3] for i, arg in enumerate(command) if arg == '--ro-bind']
+    assert [str(public), str(public)] in mounts
+    for private in (task.coral_dir, task.coral_dir / 'private'):
+        with pytest.raises(ValueError):
+            build_sandbox(task.workspace, [private], [], ['true'], coral_dir=task.coral_dir)

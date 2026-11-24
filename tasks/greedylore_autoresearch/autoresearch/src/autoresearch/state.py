@@ -276,6 +276,13 @@ class WorkflowStore:
         except (ValueError, OSError):
             return False
 
+    def _analysis_path(self, node_id, mode, version):
+        from .simple_analysis import is_simple_node
+        filename = f'{mode}_analysis_v{version}.md'
+        if is_simple_node(self.notes_root, node_id):
+            filename = 'analysis.json' if mode == 'research' else 'engineering.json'
+        return self.notes_root / 'nodes' / node_id / filename
+
     def _research_published_unlocked(self, node_id: str, record: dict) -> bool:
         """Cheap publication check; evidence is validated at transition boundaries.
 
@@ -288,7 +295,7 @@ class WorkflowStore:
         if (record['research']['status'] != 'completed' or job.get('status') != 'completed'
                 or type(version) is not int or version < 1):
             return False
-        relative = f'nodes/{node_id}/research_analysis_v{version}.md'
+        relative = self._analysis_path(node_id, 'research', version).relative_to(self.notes_root).as_posix()
         return job.get('analysis_ref') == relative and self._analysis_publication_exists_unlocked(relative)
 
     def _completion_published_unlocked(self, state: dict, node_id: str) -> bool:
@@ -305,7 +312,7 @@ class WorkflowStore:
                 version = submission.get('version')
                 if type(version) is not int or version < 1:
                     return False
-                relative = f'nodes/{node_id}/engineering_analysis_v{version}.md'
+                relative = self._analysis_path(node_id, 'engineering', version).relative_to(self.notes_root).as_posix()
                 return self._analysis_publication_exists_unlocked(relative)
             # Older version-2 states may not retain the author submission.
             for path in (self.notes_root / 'nodes' / node_id).glob('engineering_analysis_v*.md'):
@@ -466,7 +473,7 @@ class WorkflowStore:
             try:
                 self._prepare_research_unlocked(state, node_id)
                 job = record["analysis"]
-                path = self.notes_root / "nodes" / node_id / f"research_analysis_v{job['version']}.md"
+                path = self._analysis_path(node_id, 'research', job['version'])
                 if job["status"] != "running" and path.exists():
                     self._adopt_analysis_unlocked(node_id, job)
                 record.pop("error", None)
@@ -495,9 +502,13 @@ class WorkflowStore:
         evidence = resolve_evidence(node_id, "research", context=context)
         if evidence.manifest_hash != job["evidence_hash"] or evidence.research_sha != job["research_sha"]:
             raise WorkflowError("Analysis job evidence changed")
-        path = self.notes_root / "nodes" / node_id / f"research_analysis_v{job['version']}.md"
+        path = self._analysis_path(node_id, 'research', job['version'])
         document = load_document(path)
-        validate_analysis(document, _artifact_evidence(document, evidence, context))
+        if path.name == 'analysis.json':
+            from .simple_analysis import validate_simple_analysis
+            validate_simple_analysis(document, evidence, job['version'])
+        else:
+            validate_analysis(document, _artifact_evidence(document, evidence, context))
         job.update(status="completed", analysis_ref=f"nodes/{node_id}/{path.name}", last_error=None)
 
     def advance(self) -> list[str]:
@@ -724,6 +735,16 @@ class WorkflowStore:
 
     def _validated_analysis_ref_unlocked(self, node_id: str, mode: str) -> str:
         node_root = self.notes_root / "nodes" / node_id
+        canonical = node_root / ('analysis.json' if mode == 'research' else 'engineering.json')
+        if canonical.is_file():
+            from types import SimpleNamespace
+
+            from .simple_analysis import validate_simple_analysis
+            document = load_document(canonical)
+            anchor = self._terminal_research_unlocked(node_id)
+            validate_simple_analysis(document, SimpleNamespace(
+                node_id=node_id, mode=mode, research_sha=anchor.commit_hash))
+            return f"nodes/{node_id}/{canonical.name}"
         versions = []
         for path in node_root.glob(f"{mode}_analysis_v*.md"):
             suffix = path.stem.removeprefix(f"{mode}_analysis_v")
@@ -779,10 +800,14 @@ class WorkflowStore:
             from .handover import _safe_file
 
             target = _safe_file(self.notes_root, f"nodes/{node_id}/spec.md")
+            from .node_records import initial_spec, spec_path
             from .planning import release_owned, require_lease
-
-            if target.exists():
-                fixed = yaml.safe_load(target.read_text())
+            target = spec_path(self.notes_root, node_id)
+            fixed = (initial_spec(self.notes_root, node_id) if target.exists()
+                     else research.get("initial_spec"))
+            spec_ref = (target.relative_to(self.notes_root).as_posix() if target.exists() else
+                        f"nodes/{node_id}/research.json" if origin_version else f"nodes/{node_id}/spec.md")
+            if fixed is not None:
                 if (not isinstance(fixed, dict) or fixed.get("node_id") != node_id
                         or origin_version is not None and fixed.get("research_origin_version") != origin_version
                         or any(fixed.get(key) != value for key, value in request.items())
@@ -792,11 +817,11 @@ class WorkflowStore:
                 before = copy.deepcopy(state)
                 release_owned(state, agent_id, planning_token)
                 if research["status"] == "reserved":
-                    research.update(status="active", spec_ref=f"nodes/{node_id}/spec.md")
+                    research.update(status="active", spec_ref=spec_ref)
                 if state != before:
                     self._save_unlocked(state)
                 return {"agent_id": agent_id, "node_id": node_id, "status": "active",
-                        "spec_ref": f"nodes/{node_id}/spec.md", "base_commit": fixed["base_commit"],
+                        "spec_ref": spec_ref, "initial_spec": fixed, "base_commit": fixed["base_commit"],
                         "research_mode": research.get("research_mode", "REFINE")}
             if self.research_planning_lease_seconds:
                 require_lease(state, agent_id, planning_token, owner_identity)
@@ -839,18 +864,24 @@ class WorkflowStore:
             if self.research_planning_lease_seconds:
                 evidence['method_registration'] = {
                     'overlap_review': overlap_review,
-                    'reviewed_specs': [f'nodes/{other}/spec.md' for other in sorted(state['nodes'])
-                                       if other != node_id and (self.notes_root / 'nodes' / other / 'spec.md').is_file()]}
+                    'reviewed_specs': [spec_path(self.notes_root, other).relative_to(self.notes_root).as_posix()
+                                       for other in sorted(state['nodes'])
+                                       if other != node_id and spec_path(self.notes_root, other).is_file()]}
             # Do not rewrite an immutable pre-upgrade Spec just to add mode metadata.
             if not target.exists() or "research_mode" in yaml.safe_load(target.read_text()):
                 evidence["research_mode"] = research.get("research_mode", "REFINE")
-            create_node({**request, "node_id": node_id}, evidence)
+            if origin_version is not None:
+                from .nodes import build_node_spec
+                research['initial_spec'] = build_node_spec({**request, 'node_id': node_id}, evidence)
+            else:
+                create_node({**request, "node_id": node_id}, evidence)
             release_owned(state, agent_id, planning_token)
             if research["status"] == "reserved":
-                research.update({"status": "active", "spec_ref": f"nodes/{node_id}/spec.md"})
+                research.update({"status": "active", "spec_ref": spec_ref})
                 self._save_unlocked(state)
             return {"agent_id": agent_id, "node_id": node_id,
-                    "status": "active", "spec_ref": f"nodes/{node_id}/spec.md",
+                    "status": "active", "spec_ref": spec_ref,
+                    "initial_spec": research.get("initial_spec"),
                     "base_commit": parent_attempt.commit_hash,
                     "research_mode": research.get("research_mode", "REFINE")}
 
@@ -905,7 +936,7 @@ class WorkflowStore:
         submission = worker.get("analysis_submission")
         if not submission:
             raise WorkflowError("Engineering completion requires an Engineer-authored summary")
-        path = self.notes_root / "nodes" / node_id / f"engineering_analysis_v{submission['version']}.md"
+        path = self._analysis_path(node_id, 'engineering', submission['version'])
         current = resolve_evidence(node_id, "engineering", context=self._context(include_archived_engineering=True))
         validate_analysis(submission["document"], current)
         if load_document(path) != submission["document"]:
@@ -927,11 +958,12 @@ class WorkflowStore:
         self._terminal_engineering_unlocked(agent_id, node_id)
         current = resolve_evidence(node_id, "engineering", context=self._context(include_archived_engineering=True))
         validate_analysis(submission["document"], current)
-        path = self.notes_root / "nodes" / node_id / f"engineering_analysis_v{submission['version']}.md"
-        if path.exists():
+        path = self._analysis_path(node_id, 'engineering', submission['version'])
+        if path.exists() and path.name != "engineering.json":
             if load_document(path) != submission["document"]:
                 raise WorkflowError("immutable Engineering Analysis conflicts with frozen submission")
-        publish_analysis(path, submission["document"])
+        publish_analysis(path, submission["document"],
+                         history_root=self.coral_dir / "private/analysis_history" / node_id)
         self._complete_engineering_unlocked(state, agent_id)
 
     def submit_engineering_analysis(self, agent_id: str, body: dict) -> dict[str, Any]:

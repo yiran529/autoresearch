@@ -121,7 +121,8 @@ def build_sandbox(workspace: Path, readonly_paths, devices, argv, *, network=Fal
             if coral_root.is_relative_to(path):
                 raise ValueError('diagnostic runtime mount is too broad')
             if ('.coral' in path.parts and not path.is_relative_to(own_task)
-                    and path != coral_root / 'public/trusted.sock' and path not in checkpoints):
+                    and path not in {coral_root / 'public', coral_root / 'public/trusted.sock'}
+                    and path not in checkpoints):
                 raise ValueError('diagnostic runtime mount exposes another task or private run data')
         command.extend(['--ro-bind', str(path), str(path)])
     for source, target in resource_mounts:

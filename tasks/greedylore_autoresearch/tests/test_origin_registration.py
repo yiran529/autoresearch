@@ -8,6 +8,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from autoresearch.node_records import initial_spec
 from autoresearch.staged_research import handle_action
 from test_problem_handover import body
 from test_research_record import design
@@ -53,14 +54,15 @@ def register(store, data=None, request_id='register1'):
 
 def test_origin_is_the_only_authored_research_start_and_generates_compatibility(staged):
     result = register(staged)
-    assert result['version'] == 3
+    assert result['version'] == 5
+    assert not (staged.notes_root / 'nodes/N001/spec.md').exists()
     assert result['question'] == origin()['question']
     assert {k: result['origin'][k] for k in origin()} == origin()
     assert result['origin']['node_id'] == 'N001'
     assert result['origin']['base_commit'] == 'a' * 40
     assert 'research_intent' not in result['origin']
     assert result['iterations'][0]['design'] == design()
-    spec = yaml.safe_load((staged.notes_root / 'nodes/N001/spec.md').read_text())
+    spec = initial_spec(staged.notes_root, 'N001')
     intent = spec['research_intent']
     assert intent['problem_ref'] == origin()['problem_ref']
     assert intent['question'] == origin()['question']
@@ -69,7 +71,7 @@ def test_origin_is_the_only_authored_research_start_and_generates_compatibility(
     for field in ('mechanism_test', 'practical_test'):
         assert 'notes/nodes/N001/research.json: iterations[0].design' in intent[field]
         assert 'predictions' in intent[field] and 'tests' in intent[field]
-    assert spec['parent_handover']['snapshot']['node_id'] == 'N000'
+    assert spec['parent_handover']['path'] == 'nodes/N000/handover.json'
 
 
 def test_register_replay_and_reopen_do_not_duplicate_or_rewrite_history(staged):
@@ -128,7 +130,7 @@ def test_interrupted_registration_freezes_first_design_before_record_publication
     with pytest.raises(OSError, match='interrupted'):
         register(staged)
     monkeypatch.setattr(ResearchRecord, 'initialize', original)
-    compat_spec = yaml.safe_load((staged.notes_root / 'nodes/N001/spec.md').read_text())
+    compat_spec = json.loads(staged.state_path.read_text())['nodes']['N001']['research']['initial_spec']
     old_registration = {key: compat_spec[key] for key in (
         'parent_node', 'hypothesis', 'selection_rationale', 'delta', 'risk', 'falsification_criteria', 'research_intent')}
     with pytest.raises(ValueError, match='origin'):
@@ -165,7 +167,7 @@ def test_old_registration_shape_cannot_bypass_origin_for_a_new_node(staged):
 
 def test_register_accepts_existing_record_id_contract(staged):
     result = register(staged, request_id='r.' + 'x' * 94)
-    assert result['version'] == 3
+    assert result['version'] == 5
 
 
 def test_origin_whitespace_normalization_is_replay_safe(staged):
@@ -227,20 +229,21 @@ def test_concise_registration_derives_compatibility_and_preserves_authored_start
     payload = concise_registration()
     register(staged, payload)
     result = ResearchRecord(staged, 'research-N001', 'N001').read()
-    assert result['version'] == 4
+    assert result['version'] == 5
+    assert not (staged.notes_root / 'nodes/N001/spec.md').exists()
     assert result['question'] == payload['question']
     assert {key: result['origin'][key] for key in payload} == payload
     initial = {'approach': payload['approach'], 'checks': payload['checks']}
     assert result['iterations'][0]['design'] == initial
     digest = hashlib.sha256(json.dumps(initial, sort_keys=True).encode()).hexdigest()
     assert result['origin']['initial_design_sha256'] == digest
-    spec = yaml.safe_load((staged.notes_root / 'nodes/N001/spec.md').read_text())
+    spec = initial_spec(staged.notes_root, 'N001')
     assert spec['hypothesis'] == payload['question']
     assert spec['selection_rationale'] == payload['rationale']
     assert spec['delta'] == payload['approach']
     assert spec['research_intent']['question'] == payload['question']
     assert spec['research_intent']['problem_ref'] == 'N000:Q1'
-    assert spec['parent_handover']['snapshot']['node_id'] == 'N000'
+    assert spec['parent_handover']['path'] == 'nodes/N000/handover.json'
     for key in ('mechanism_test', 'practical_test'):
         assert digest in spec['research_intent'][key]
         assert 'approach' in spec['research_intent'][key]
@@ -270,7 +273,7 @@ def test_concise_design_revision_preserves_question_first_design_and_replay(stag
         record.append_design({**revised, 'question': 'Another question'}, 'bad-question')
 
 
-@pytest.mark.parametrize('checks', [[], '', [''], ['   '], [1], [None], ['x' * 8001]])
+@pytest.mark.parametrize('checks', [[], '', [''], ['   '], [1], [None]])
 def test_concise_registration_rejects_invalid_checks_before_publication(staged, checks):
     payload = {**concise_registration(), 'checks': checks}
     with pytest.raises(ValueError, match='checks'):
@@ -312,7 +315,7 @@ def test_concise_design_can_follow_a_legacy_design(staged):
 def test_legacy_origin_can_reference_a_concise_first_design(staged):
     concise = {'approach': 'Refresh retained history.', 'checks': ['Check matched-state error.']}
     register(staged, {'origin': origin(), 'design': concise})
-    spec = yaml.safe_load((staged.notes_root / 'nodes/N001/spec.md').read_text())
+    spec = initial_spec(staged.notes_root, 'N001')
     assert 'approach' in spec['research_intent']['mechanism_test']
     assert 'checks' in spec['research_intent']['mechanism_test']
 
@@ -359,3 +362,10 @@ def test_legacy_initial_design_whitespace_and_hash_are_preserved(staged):
     assert saved['iterations'][0]['design'] == initial
     assert saved['origin']['initial_design_sha256'] == hashlib.sha256(
         json.dumps(initial, sort_keys=True).encode()).hexdigest()
+
+
+def test_registration_preserves_long_scientific_text(staged):
+    payload = {**concise_registration(), 'question': 'Q' * 5000, 'checks': ['C' * 9000]}
+    result = register(staged, payload)
+    assert result['origin']['question'] == payload['question']
+    assert result['iterations'][0]['design']['checks'] == payload['checks']

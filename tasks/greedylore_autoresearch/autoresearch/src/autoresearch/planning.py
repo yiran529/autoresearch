@@ -6,8 +6,6 @@ import time
 import uuid
 from pathlib import Path
 
-import yaml
-
 from coral.grader.trusted_writes import trusted_writes_lock
 
 
@@ -51,7 +49,7 @@ def release_owned(state, agent_id, token):
 
 def recover_registration(store, state):
     """A trusted Spec is the durable commit point if the following state save crashed."""
-    from .handover import _safe_file
+    from .node_records import initial_spec, spec_path
 
     lease = state.get('research_planning')
     if not lease:
@@ -59,11 +57,11 @@ def recover_registration(store, state):
     research = state['nodes'].get(lease['node_id'], {}).get('research', {})
     if research.get('status') != 'reserved' or research.get('agent_id') != lease['agent_id']:
         return False
-    relative = f"nodes/{lease['node_id']}/spec.md"
-    path = _safe_file(store.notes_root, relative)
+    path = spec_path(store.notes_root, lease['node_id'])
+    relative = path.relative_to(store.notes_root).as_posix()
     if not path.is_file():
         return False
-    spec = yaml.safe_load(path.read_text())
+    spec = initial_spec(store.notes_root, lease['node_id'])
     if (not isinstance(spec, dict) or spec.get('node_id') != lease['node_id']
             or not isinstance(spec.get('method_registration'), dict)
             or not spec['method_registration'].get('overlap_review')):
@@ -113,4 +111,4 @@ def planning_operation(store, operation, agent_id, payload, identity):
             lease['expires_at'] = time.time() + store.research_planning_lease_seconds
             store._save_unlocked(state)
         return {'status': 'acquired', 'token': lease['token'], 'expires_at': lease['expires_at'],
-                'registry_ref': 'tree.md', 'specs_glob': 'nodes/N*/spec.md'}
+                'registry_ref': 'tree.md', 'specs_glob': 'nodes/N*/research.json', 'legacy_specs_glob': 'nodes/N*/spec.md'}

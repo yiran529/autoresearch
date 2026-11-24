@@ -83,8 +83,10 @@ def _safe_artifact(notes_root: Path, relative: str) -> Path:
 
 def _validate_node_provenance(declaration: dict[str, Any], context: dict[str, Any]) -> None:
     notes_root = _notes_root(context)
-    spec_path = notes_root / "nodes" / declaration["node_id"] / "spec.md"
+    from .node_records import initial_spec
+    from .node_records import spec_path as initial_spec_path
     try:
+        spec_path = initial_spec_path(notes_root, declaration["node_id"])
         resolved_root = notes_root.resolve(strict=True)
         resolved_spec = spec_path.resolve(strict=True)
         if not resolved_spec.is_relative_to(resolved_root) or spec_path.is_symlink():
@@ -94,8 +96,8 @@ def _validate_node_provenance(declaration: dict[str, Any], context: dict[str, An
             if current.is_symlink():
                 raise OSError("spec traverses a symlink")
             current = current.parent
-        spec = yaml.safe_load(spec_path.read_text(encoding="utf-8"))
-    except (OSError, yaml.YAMLError) as exc:
+        spec = initial_spec(notes_root, declaration["node_id"])
+    except (OSError, ValueError, yaml.YAMLError) as exc:
         raise SubmissionError("canonical Node spec is unavailable or invalid") from exc
     required = {"node_id", "base_commit", "parent_commit", "analysis_refs"}
     if not isinstance(spec, dict) or not required.issubset(spec):

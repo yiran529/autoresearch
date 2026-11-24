@@ -46,7 +46,11 @@ def _publisher(store, node_id, generation):
                 raise WorkflowError("Analysis job evidence changed")
             if kind == "analysis":
                 document = json.loads(content)
-                validate_analysis(document, _artifact_evidence(document, evidence, store._context()))
+                if "version" in document:
+                    from .simple_analysis import validate_simple_analysis
+                    validate_simple_analysis(document, evidence, job['version'])
+                else:
+                    validate_analysis(document, _artifact_evidence(document, evidence, store._context()))
             path = store.notes_root / target
             if kind == "evaluation":
                 # The public projection includes Engineering, even when this Analyzer
@@ -55,7 +59,7 @@ def _publisher(store, node_id, generation):
                                                   store.island_root / "eval_logs")
             elif metadata.get("version") != job["version"]:
                 raise WorkflowError("Analysis version does not match its fixed job")
-            elif path.exists():
+            elif path.exists() and ("version" not in document or load_document(path).get("version") == document["version"]):
                 if load_document(path) != json.loads(content):
                     raise WorkflowError("immutable Analysis already exists")
                 publish_analysis(path, json.loads(content))
@@ -65,7 +69,7 @@ def _publisher(store, node_id, generation):
                 sealed = store.coral_dir / "private/analysis_outputs" / f"{node_id}.json"
                 atomic_write_text(sealed, content)
             if kind == "analysis":
-                publish_analysis(path, document)
+                publish_analysis(path, document, history_root=store.coral_dir / "private/analysis_history" / node_id)
             else:
                 atomic_write_text(path, content, mode=0o644)
         return {"path": target}
@@ -91,7 +95,8 @@ def run_worker(coral_dir: str, *, runner=run_fresh_codex,
             nodes = sorted(state["nodes"], key=lambda n: state["nodes"][n].get("ready_seq", float("inf")))
             # This projection is also refreshed while waiting for formal retries.
             for node_id in nodes:
-                if (store.notes_root / "nodes" / node_id / "spec.md").exists():
+                from .node_records import spec_path
+                if spec_path(store.notes_root, node_id).exists():
                     atomic_write_text(store.notes_root / "nodes" / node_id / "evaluation.md",
                                       refresh_node_evaluation(node_id, read_attempts(store.coral_dir, island_id=store.island_id, include_archived=True),
                                                               store.island_root / "eval_logs"), mode=0o644)
@@ -131,7 +136,7 @@ def _run_parallel(store, completed, runner, code_snapshotter, now, only_node):
                     job = state['nodes'][node_id].get('analysis')
                     if not job or job['status'] in {'completed', 'blocked'}:
                         continue
-                    path = store.notes_root / 'nodes' / node_id / f"research_analysis_v{job['version']}.md"
+                    path = store._analysis_path(node_id, "research", job["version"])
                     if now() >= job['next_retry_at'] or path.exists():
                         eligible.append(node_id)
             for node_id in eligible:
@@ -163,7 +168,7 @@ def _run_node(store, node_id, runner, code_snapshotter, now):
                 job = record.get("analysis")
                 if not job or job["status"] in {"completed", "blocked"}:
                     return {"status": "deferred", "completed": [], "errors": {}}
-                path = store.notes_root / "nodes" / node_id / f"research_analysis_v{job['version']}.md"
+                path = store._analysis_path(node_id, "research", job["version"])
                 if path.exists():
                     store._adopt_analysis_unlocked(node_id, job)
                     store._save_unlocked(state)

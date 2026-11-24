@@ -13,7 +13,7 @@ from .atomic import atomic_write_text
 
 _NODE = re.compile(r"^N([0-9]{3})$")
 _SHA = re.compile(r"^[0-9a-f]{40}$")
-_ANALYSIS = re.compile(r"^nodes/(N[0-9]{3})/research_analysis_v([1-9][0-9]*)\.md$")
+_ANALYSIS = re.compile(r"^nodes/(N[0-9]{3})/(?:research_analysis_v([1-9][0-9]*)\.md|analysis\.json)$")
 
 
 class NodeError(ValueError):
@@ -41,11 +41,11 @@ def _existing_reference(
     path = notes_root / value
     if not path.is_file():
         raise NodeError(f"referenced artifact does not exist: {value}")
-    return value, int(match.group(2))
+    return value, int(match.group(2) or 1)
 
 
-def create_node(request: Mapping[str, Any], evidence: Mapping[str, Any]) -> Path:
-    """Create one child spec with frozen parent evidence references."""
+def build_node_spec(request: Mapping[str, Any], evidence: Mapping[str, Any]) -> dict[str, Any]:
+    """Validate and freeze the initial definition without publishing a sidecar."""
     notes_root = Path(evidence["notes_root"])
     parent_node = evidence.get("parent_node")
     if not isinstance(parent_node, str) or not _NODE.fullmatch(parent_node):
@@ -97,6 +97,14 @@ def create_node(request: Mapping[str, Any], evidence: Mapping[str, Any]) -> Path
         spec["research_intent"] = intent
     if parent_handover is not None:
         spec["parent_handover"] = parent_handover
+    return spec
+
+
+def create_node(request: Mapping[str, Any], evidence: Mapping[str, Any]) -> Path:
+    """Historical standalone Spec publication."""
+    spec = build_node_spec(request, evidence)
+    notes_root = Path(evidence['notes_root'])
+    node_id = spec['node_id']
     content = yaml.safe_dump(spec, sort_keys=False)
     publisher = evidence.get("publish")
     if publisher is not None:

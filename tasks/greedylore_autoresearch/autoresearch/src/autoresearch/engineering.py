@@ -39,15 +39,19 @@ def _submit(store, agent_id: str, body: dict) -> dict:
         if not isinstance(worker, dict) or not worker.get('node_id'):
             raise WorkflowError('Engineering summary owner was not found')
         node_id = worker['node_id']
+        from .simple_analysis import is_simple_node, validate_simple_analysis
+        simple = is_simple_node(store.notes_root, node_id)
         previous = worker.get('analysis_submission')
         if previous:
             if previous['body'] != body:
                 raise WorkflowError('Engineering summary conflicts with frozen submission')
             return {'node_id': node_id, 'status': 'completed' if worker['status'] == 'completed' else 'finalizing',
-                    'analysis_ref': f"nodes/{node_id}/engineering_analysis_v{previous['version']}.md"}
+                    'analysis_ref': (f"nodes/{node_id}/engineering.json" if simple else
+                                     f"nodes/{node_id}/engineering_analysis_v{previous['version']}.md")}
         if worker['status'] != 'active':
             raise WorkflowError('Engineering summary owner is not active')
-        validate_authored_references(body, engineering=True)
+        if not simple:
+            validate_authored_references(body, engineering=True)
         store._terminal_engineering_unlocked(agent_id, node_id)
         attempts = tuple(
             a for a in read_attempts(store.coral_dir, island_id=store.island_id, include_archived=True)
@@ -64,18 +68,25 @@ def _submit(store, agent_id: str, body: dict) -> dict:
                                   attempts, store.island_root / 'eval_logs', store.repo_path or Path.cwd())
         evidence = resolve_evidence(node_id, 'engineering', context=context)
         authored = {key: body[key] for key in ('summary', 'findings', 'limitations')}
-        validate_analysis(seal_document(authored, evidence), evidence)
+        if not simple:
+            validate_analysis(seal_document(authored, evidence), evidence)
         # Known host provenance, not a newly measured scientific result.
         if isinstance(authored['limitations'], list):
             authored['limitations'] = [*authored['limitations'],
                                       f'Quality is inherited (provisional) from Research SHA {evidence.research_sha}; it was not remeasured.']
-        document = validate_analysis(seal_document(authored, evidence), evidence)
         versions = [int(p.stem.rsplit('_v', 1)[1]) for p in node.glob('engineering_analysis_v*.md')
                     if p.stem.rsplit('_v', 1)[1].isdigit()]
+        if simple and (node / 'engineering.json').exists():
+            versions = [json.loads((node / 'engineering.json').read_text())['version']]
         version = max(versions, default=0) + 1
+        document = (validate_simple_analysis(
+            {**authored, 'node_id': node_id, 'mode': 'engineering',
+             'research_sha': evidence.research_sha, 'version': version}, evidence, version)
+            if simple else validate_analysis(seal_document(authored, evidence), evidence))
         worker['analysis_submission'] = {'body': body, 'document': document, 'version': version,
                                          'author_agent_id': agent_id}
         worker['finish_requested'] = True
         store._save_unlocked(state)
         return {'node_id': node_id, 'status': 'finalizing',
-                'analysis_ref': f'nodes/{node_id}/engineering_analysis_v{version}.md'}
+                'analysis_ref': (f'nodes/{node_id}/engineering.json' if simple else
+                                 f'nodes/{node_id}/engineering_analysis_v{version}.md')}

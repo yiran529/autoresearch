@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import json
 from typing import Any
 
 _NODE = re.compile(r"^N[0-9]{3}$")
@@ -31,6 +32,15 @@ def validate_artifact(kind: str, content: str, context: dict[str, Any]) -> dict[
         elif kind == "analysis":
             if mode not in _MODES or not isinstance(version, int) or version < 1:
                 raise ValueError("analysis requires a valid mode and positive version")
+            try:
+                document = json.loads(content)
+            except ValueError:
+                document = {}
+            if isinstance(document, dict) and 'version' in document:
+                if any(document.get(key) != context[key] for key in ('node_id', 'mode', 'version')):
+                    raise ValueError('Analysis identity does not match publication target')
+                filename = 'analysis.json' if mode == 'research' else 'engineering.json'
+                return {'relative_path': f'nodes/{node_id}/{filename}', 'format': 'analysis-json'}
             relative = f"nodes/{node_id}/{mode}_{kind}_v{version}.md"
         else:
             raise ValueError(f"unsupported artifact kind: {kind}")

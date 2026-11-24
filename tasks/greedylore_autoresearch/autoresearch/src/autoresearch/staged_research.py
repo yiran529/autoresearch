@@ -63,6 +63,17 @@ class StagedResearch:
 
     def _save(self, value):
         _atomic_json(self.path, value)
+        from .execution_storage import ExecutionStorage
+        records = ExecutionStorage(self)
+        if records.unified:
+            jobs = list(value['jobs'].values())
+            for attempts in value.get('final_evaluation', {}).get('components', {}).values():
+                jobs.extend(attempts)
+            for job in jobs:
+                if job['kind'] == 'finish':
+                    continue
+                result = job.get('result')
+                records.write(job, result.get('status', job['status']) if result else job['status'], result)
 
     def validate_candidate(self, sha):
         from .submission import _git, validate_submission
@@ -396,10 +407,9 @@ class StagedResearch:
         self._save(state)
 
     def _failure_evidence(self, job):
-        suffix = '-transfer' if job['kind'] == 'transfer' else ''
-        sha = job.get('sha') or self.record.read()['iterations'][job['iteration'] - 1]['code_sha']
-        relative = f"eval_logs/{sha}/{job['request_id']}{suffix}"
-        return {'evidence_path': relative} if (self.store.coral_dir / 'public' / relative).exists() else {}
+        from .execution_storage import ExecutionStorage
+        records = ExecutionStorage(self)
+        return records.evidence(job) if records.public(job).exists() else {}
 
 
 def handle_action(store, owner, payload, context):
@@ -431,13 +441,15 @@ def _handle_action(store, owner, payload, context):
         else:
             from .research_origin import registration_from_origin
             registration, design, origin = registration_from_origin(node, data)
-        store.initialize_research(owner, node, registration, owner_identity=context,
+        initialized = store.initialize_research(owner, node, registration, owner_identity=context,
                                   origin_version=3 if origin is not None else None)
-        spec = yaml.safe_load((store.notes_root / 'nodes' / node / 'spec.md').read_text())
+        from .node_records import initial_spec
+        spec = initialized.get('initial_spec') or initial_spec(store.notes_root, node)
         result = host.record.initialize(spec, design, request_id, origin=origin)
         with trusted_writes_lock(store.coral_dir):
             state = store._load_unlocked()
             state['nodes'][node]['research']['protocol'] = 'staged-v2'
+            state['nodes'][node]['research'].pop('initial_spec', None)
             store._save_unlocked(state)
         return result
     if action == 'status':

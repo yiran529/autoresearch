@@ -247,6 +247,9 @@ def resolve_evidence(
     if mode not in {"research", "engineering"}:
         raise ValueError("mode must be research or engineering")
     ctx = context or _default_context()
+    from .simple_analysis import is_simple_node, resolve_simple_evidence
+    if is_simple_node(ctx.notes_root, node_id):
+        return resolve_simple_evidence(node_id, mode, ctx)
     node_root = ctx.notes_root / "nodes" / node_id
     spec_path = node_root / "spec.md"
     evaluation_path = node_root / "evaluation.md"
@@ -486,6 +489,9 @@ def _publish(
     )
     relative = result.get("path") if isinstance(result, dict) else None
     expected = f"nodes/{context_node(content)}/{mode}_{kind}_v{version}.md"
+    from .simple_analysis import is_simple_node
+    if kind == 'analysis' and is_simple_node(context.notes_root, context_node(content)):
+        expected = f"nodes/{context_node(content)}/{'analysis' if mode == 'research' else 'engineering'}.json"
     if relative != expected:
         raise ValueError("trusted publisher returned an unexpected Artifact target")
     return context.notes_root / relative
@@ -726,15 +732,25 @@ def analyze(
         raise ValueError("trusted publisher returned an unexpected evaluation target")
     evidence = resolve_evidence(node_id, mode, context=ctx)
     node_root = ctx.notes_root / "nodes" / node_id
+    from .simple_analysis import is_simple_node, validate_simple_analysis
+    simple = is_simple_node(ctx.notes_root, node_id)
     analysis_versions = _versions(node_root, mode, "analysis")
+    if simple:
+        canonical = node_root / 'analysis.json'
+        analysis_versions = {load_document(canonical)['version']} if canonical.exists() else set()
     version = max(analysis_versions, default=0) + 1 if revise else max(analysis_versions, default=1)
     analysis_path = node_root / f"{mode}_analysis_v{version}.md"
+    if simple:
+        analysis_path = node_root / 'analysis.json'
     durable = next((path for path in (analysis_path, analysis_path.with_suffix('.json'),
                                      analysis_path.with_suffix('.evidence.json')) if path.exists()), None)
     if durable is not None and not revise:
         analysis_document = load_document(durable)
-        evidence = _artifact_evidence(analysis_document, evidence, ctx)
-        analysis_document = validate_analysis(analysis_document, evidence)
+        if simple:
+            analysis_document = validate_simple_analysis(analysis_document, evidence, version)
+        else:
+            evidence = _artifact_evidence(analysis_document, evidence, ctx)
+            analysis_document = validate_analysis(analysis_document, evidence)
         if not analysis_path.exists():
             analysis_path = _publish(publish, ctx, 'analysis', mode, version,
                                      json.dumps(analysis_document, sort_keys=True, ensure_ascii=False) + '\n')
@@ -745,7 +761,8 @@ def analyze(
         from .diagnostics import create_task, remaining_budget
 
         diagnostic_evidence = evidence
-        evidence = with_public_context(evidence, ctx, version)
+        if not simple:
+            evidence = with_public_context(evidence, ctx, version)
         session_settings = settings(ctx.coral_dir)
         enabled = session_settings.get("analyzer_diagnostics", False)
         timeout = analyzer_timeout(ctx.coral_dir)
@@ -765,7 +782,8 @@ def analyze(
                 artifacts = RuntimeArtifacts(ctx.coral_dir)
                 artifacts.require_space(node_id)
                 analyzer_scratch = artifacts.path(node_id, f'analysis/{uuid.uuid4().hex}')
-            analyzer_snapshot = _prepare_evidence_snapshot(evidence, ctx, analyzer_scratch)
+            analyzer_snapshot = (ctx.coral_dir / 'public' if simple else
+                                 _prepare_evidence_snapshot(evidence, ctx, analyzer_scratch))
             analyzer_code = code_snapshotter(evidence, ctx, analyzer_scratch)
             analyzer_roots = [analyzer_code, analyzer_snapshot]
             from .checkpoints import discover_checkpoints
@@ -773,8 +791,18 @@ def analyze(
 
             checkpoint_roots, checkpoint_text = discover_checkpoints(evidence, ctx)
             analyzer_roots.extend(checkpoint_roots)
-            session_prompt = (_prompt(evidence, analyzer_snapshot) + render_context(evidence, analyzer_snapshot)
-                              + checkpoint_text)
+            if simple:
+                role_prompt = (_task_root() / 'prompts/research_analysis.md').read_text(encoding='utf-8')
+                session_prompt = (
+                    with_shared_research_goal(role_prompt, _task_root()) + '\n\n'
+                    f'Node: {node_id}; Analysis version: {version}; selected Research SHA: {evidence.research_sha}. '
+                    f'Public root: {analyzer_snapshot}. '
+                    f'Record guide: {ctx.notes_root / "toolkit/references/records.md"}. '
+                    f'Research record: {node_root / "research.json"}. '
+                    + checkpoint_text)
+            else:
+                session_prompt = (_prompt(evidence, analyzer_snapshot) + render_context(evidence, analyzer_snapshot)
+                                  + checkpoint_text)
             if validation_feedback:
                 session_prompt += ('\n## Previous publication validation error\n'
                                    + validation_feedback
@@ -819,12 +847,17 @@ def analyze(
             from .validation import validate_authored_references
 
             authored = load_document(output)
-            validate_authored_references(authored)
-            from .analysis_sources import seal_sources
+            if simple:
+                analysis_document = validate_simple_analysis(
+                    {**authored, 'node_id': node_id, 'mode': mode,
+                     'research_sha': evidence.research_sha, 'version': version}, evidence, version)
+            else:
+                validate_authored_references(authored)
+                from .analysis_sources import seal_sources
 
-            authored, evidence = seal_sources(authored, evidence, ctx, version,
-                                              diagnostic_evidence=diagnostic_evidence)
-            analysis_document = validate_analysis(seal_document(authored, evidence), evidence)
+                authored, evidence = seal_sources(authored, evidence, ctx, version,
+                                                  diagnostic_evidence=diagnostic_evidence)
+                analysis_document = validate_analysis(seal_document(authored, evidence), evidence)
             content = json.dumps(analysis_document, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
             analysis_path = _publish(publish, ctx, "analysis", mode, version, content)
 

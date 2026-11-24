@@ -340,7 +340,7 @@ def test_concise_analysis_seals_each_finding_and_derives_compatible_questions(co
     assert load_document(recovered.analysis_path) == doc
 
 
-@pytest.mark.parametrize('mutation', ['answer_string', 'empty_answer', 'extra_question',
+@pytest.mark.parametrize('mutation', ['answer_string', 'empty_answer',
                                     'unsupported_ref', 'authored_handover', 'dead_citation',
                                     'findings_null', 'questions_null', 'refs_null'])
 def test_concise_analysis_rejects_invalid_shape_and_unsealed_findings(context, mutation):
@@ -349,8 +349,6 @@ def test_concise_analysis_rejects_invalid_shape_and_unsealed_findings(context, m
         body['assessment']['answer'] = 'not a list'
     elif mutation == 'empty_answer':
         body['assessment']['answer'] = []
-    elif mutation == 'extra_question':
-        body['open_questions'] *= 3
     elif mutation == 'unsupported_ref':
         body['findings'][0]['evidence_refs'] = ['invented/results.json']
     elif mutation == 'authored_handover':

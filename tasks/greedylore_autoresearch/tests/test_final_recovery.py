@@ -23,7 +23,8 @@ def final_run(tmp_path, workload='llama60m_adamw', *, validated_cache=True):
         'dynamic_artifact_root': str(tmp_path / 'runtime'), 'dynamic_artifact_min_free_bytes': 0}}}))
     execution = Execution.__new__(Execution)
     execution.coral = coral
-    execution.host = SimpleNamespace(node_id='N001')
+    execution.host = SimpleNamespace(node_id='N001',
+        store=SimpleNamespace(coral_dir=coral), record=SimpleNamespace(read=lambda: {'version': 4}))
     execution.interval = 1000
     execution.artifacts = RuntimeArtifacts(coral)
     job = dict(kind='final_quality', sha='b' * 40, request_id='final-quality-one',

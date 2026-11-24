@@ -16,14 +16,15 @@ def node_relationship(notes_root: Path, node_id: str, record: dict) -> tuple[str
     """Project fixed Spec lineage and the host-assigned mode without guessing."""
     if node_id == 'N000':
         return 'Root', '—'
-    path = notes_root / 'nodes' / node_id / 'spec.md'
+    from .node_records import initial_spec, spec_path
+    path = spec_path(notes_root, node_id)
     spec = {}
     if path.is_file() and not path.is_symlink():
         try:
-            value = yaml.safe_load(path.read_text())
+            value = initial_spec(notes_root, node_id)
             if isinstance(value, dict):
                 spec = value
-        except (OSError, yaml.YAMLError):
+        except (OSError, ValueError, yaml.YAMLError):
             pass  # A derived index must not invent lineage from an unreadable Spec.
     parent = spec.get('parent_node')
     if not isinstance(parent, str) or not re.fullmatch(r'N[0-9]{3}', parent):
@@ -48,10 +49,14 @@ def rebuild_node_indexes(store, state: dict) -> None:
         selected_sha = record['research'].get('selected_sha')
         if selected_sha:
             lines.extend([f'Selected Research SHA: `{selected_sha}`', ''])
-        for name in ('spec.md', 'evaluation.md', 'handover.json'):
+        for name in ('research.json', 'spec.md', 'evaluation.md', 'handover.json'):
             if (node / name).is_file():
                 lines.append(f'- [{name}]({name})')
         for mode in ('research', 'engineering'):
+            canonical = node / ('analysis.json' if mode == 'research' else 'engineering.json')
+            if canonical.is_file():
+                lines.append(f'- Latest {mode} Analysis: [{canonical.name}]({canonical.name})')
+                continue
             versions = sorted((p for p in node.glob(f'{mode}_analysis_v*.md')
                                if p.stem.rsplit('_v', 1)[-1].isdigit()),
                               key=lambda p: int(p.stem.rsplit('_v', 1)[-1]))

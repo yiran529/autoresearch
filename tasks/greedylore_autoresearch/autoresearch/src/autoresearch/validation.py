@@ -124,6 +124,9 @@ def _common(document: dict[str, Any], evidence: Any) -> None:
 
 
 def validate_analysis(document: dict[str, Any], evidence: Any) -> dict[str, Any]:
+    if 'version' in document:
+        from .simple_analysis import validate_simple_analysis
+        return validate_simple_analysis(document, evidence)
     concise = "assessment" in document
     concise_fields = _COMMON_FIELDS | {"assessment", "findings", "open_questions", "handover"}
     if set(document) not in (_ANALYSIS_FIELDS, _ANALYSIS_FIELDS | {"handover"}, concise_fields):

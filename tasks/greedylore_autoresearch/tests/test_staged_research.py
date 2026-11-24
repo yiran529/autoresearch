@@ -311,7 +311,8 @@ def test_diagnostic_publishes_under_existing_protected_root_without_replacing_li
         'path': 'diagnostic-result.json', 'preserved': True,
         'sha256': hashlib.sha256(data).hexdigest(), 'size_bytes': len(data)}]}))
     backend = Execution.__new__(Execution)
-    backend.coral, backend.host = coral, SimpleNamespace(node_id='N001')
+    backend.coral, backend.host = coral, SimpleNamespace(node_id='N001',
+        store=SimpleNamespace(coral_dir=coral), record=SimpleNamespace(read=lambda: {'version': 4}))
     result = backend.publish_diagnostic({'request_id': 'probe'}, {
         'status': 'completed', 'exit_code': 0,
         'evidence_path': 'eval_logs/' + 'b'*40 + '/probe'})
@@ -345,7 +346,8 @@ def test_invalid_legacy_fallback_does_not_switch_to_normal_publication_root(tmp_
             foreign.mkdir()
         fallback.symlink_to(foreign)
     backend = Execution.__new__(Execution)
-    backend.coral, backend.host = coral, SimpleNamespace(node_id='N001')
+    backend.coral, backend.host = coral, SimpleNamespace(node_id='N001',
+        store=SimpleNamespace(coral_dir=coral), record=SimpleNamespace(read=lambda: {'version': 4}))
     result = backend.publish_diagnostic({'request_id': 'probe'}, {
         'status': 'completed', 'exit_code': 0,
         'evidence_path': 'eval_logs/' + 'b'*40 + '/probe'})

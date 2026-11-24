@@ -16,6 +16,7 @@ from coral.grader.trusted_writes import _atomic_json, trusted_writes_lock
 from coral.hub.attempts import read_attempt, write_attempt
 from coral.types import Attempt, ScoreBundle, Task
 
+from .execution_storage import ExecutionStorage
 from .runtime_artifacts import RuntimeArtifacts, safe_path, settings
 
 
@@ -30,6 +31,10 @@ class Execution:
             raise ValueError('research_checkpoint_interval_steps must be a positive integer')
         from .lease import ResearchLease
         self.lease = ResearchLease(self.coral, host.node_id)
+
+    @property
+    def records(self):
+        return ExecutionStorage(self.host)
 
     def _check(self):
         from greedylore_autoresearch_grader.gpu import InfraFailure
@@ -49,16 +54,26 @@ class Execution:
         self._check()
 
     def run(self, host, job):
+        self.records.write(job, 'running')
+        result = None
         try:
-            return self._execute(host, job)
+            result = self._execute(host, job)
+            if self.records.unified:
+                result.update(self.records.evidence(job))
+            return result
+        except Exception as exc:
+            from greedylore_autoresearch_grader.gpu import InfraFailure
+            result = {'status': 'infra_failed' if isinstance(exc, (InfraFailure, OSError)) else 'failed',
+                      'reason': f'{type(exc).__name__}: {exc}'}
+            if getattr(exc, 'phase', None):
+                result['phase'] = exc.phase
+            raise
         finally:
-            suffix = '-transfer' if job['kind'] == 'transfer' else ''
-            row = host.record.read()['iterations'][job['iteration'] - 1]
-            sha = job.get('sha') or row['code_sha']
-            run_id = job['request_id'] + suffix
-            work = safe_path(self.artifacts.namespace / 'nodes' / host.node_id / 'runs' / run_id)
+            work = safe_path(self.artifacts.namespace / 'nodes' / host.node_id / 'runs' / self.records.identity(job))
             if work.exists():
-                self._archive(work, self.coral / 'public/eval_logs' / sha / run_id)
+                self._archive(work, self.records.public(job))
+            if result is not None:
+                self.records.write(job, result['status'], result)
 
     def _execute(self, host, job):
         from greedylore_autoresearch_grader.contract import EvalContract
@@ -78,7 +93,7 @@ class Execution:
         _snapshot_commit(host.store.repo_path, sha, code, root)
         run_id = job['request_id'] + ('-transfer' if job['kind'] == 'transfer' else '')
         work = self.artifacts.path(host.node_id, f'runs/{run_id}')
-        public = self.coral / 'public/eval_logs' / sha / run_id
+        public = self.records.public(job)
         work.mkdir(parents=True, exist_ok=True)
         public.mkdir(parents=True, exist_ok=True)
         if job['kind'] != 'diagnostic':
@@ -194,10 +209,11 @@ class Execution:
             return self.publish_timing(job, result)
         work = self.artifacts.path(self.host.node_id, f"runs/{job['request_id']}")
         work.mkdir(parents=True, exist_ok=True)
-        public = self.coral / 'public/eval_logs' / job['sha'] / job['request_id']
-        result.setdefault('evidence_path', public.relative_to(self.coral / 'public').as_posix())
+        public = self.records.public(job)
+        result.update(self.records.evidence(job))
         _atomic_json(work / 'final-result.json', result, mode=0o644)
         self._archive(work, public)
+        self.records.write(job, result['status'], result)
 
     def _validate_final_quality(self, result, job, contract):
         if job['canonical']['contract_hash'] != contract.contract_hash:
@@ -246,7 +262,7 @@ class Execution:
             raise ValueError('external final process is incomplete or belongs to another run')
         payload = json.loads(result_path.read_text())
         self._validate_final_quality(payload, job, contract)
-        public = self.coral / 'public/eval_logs' / job['sha'] / job['request_id']
+        public = self.records.public(job)
         result = {**payload, 'run_id': job['request_id'],
                   'evidence_path': public.relative_to(self.coral / 'public').as_posix(), 'eligible': False}
         # Persist completed work before public projection, including when the
@@ -302,10 +318,11 @@ class Execution:
     def publish_timing(self, job, result):
         work = self.artifacts.path(self.host.node_id, f"runs/{job['request_id']}")
         work.mkdir(parents=True, exist_ok=True)
-        public = self.coral / 'public/eval_logs' / job['sha'] / job['request_id']
-        result.setdefault('evidence_path', public.relative_to(self.coral / 'public').as_posix())
+        public = self.records.public(job)
+        result.update(self.records.evidence(job))
         _atomic_json(work / 'timing-result.json', result, mode=0o644)
         self._archive(work, public)
+        self.records.write(job, result['status'], result)
 
     def _timing(self, job, code, work, public, contract):
         recovered = self.recover_timing(job)
@@ -512,7 +529,7 @@ class Execution:
             for job in state['jobs'].values():
                 candidate_sha = job.get('sha') or (document['iterations'][job['iteration'] - 1]['code_sha'] if job.get('iteration') else None)
                 if candidate_sha:
-                    relative = f"eval_logs/{candidate_sha}/{job['request_id']}"
+                    relative = self.records.evidence(job)['evidence_path']
                     if (self.coral / 'public' / relative).exists():
                         paths.append(relative)
             if state['transfer'].get('evidence_path'):
@@ -557,6 +574,11 @@ class Execution:
         """Retry only the small mirror, even after dynamic artifacts are cleaned."""
         from .artifact_paths import research_diagnostics_root
 
+        if self.records.unified:
+            result = {**result, **self.records.evidence(job),
+                      'publication': {'status': 'completed', **self.records.evidence(job)}}
+            self.records.write(job, result['status'], result)
+            return result
         try:
             public = safe_path(self.coral / 'public' / result['evidence_path'])
             target = safe_path(research_diagnostics_root(self.coral)
@@ -585,10 +607,8 @@ class Execution:
         """Read an authenticated durable execution result, without GPU execution."""
         from .artifact_paths import PathView
 
-        row = self.host.record.read()['iterations'][job['iteration'] - 1]
-        sha = job.get('sha') or row['code_sha']
-        relative = f"eval_logs/{sha}/{job['request_id']}"
-        public = safe_path(self.coral / 'public' / relative)
+        public = self.records.public(job)
+        relative = public.relative_to(self.coral / 'public').as_posix()
         saved = public / 'diagnostic-result.json'
         if not saved.is_file():
             return None

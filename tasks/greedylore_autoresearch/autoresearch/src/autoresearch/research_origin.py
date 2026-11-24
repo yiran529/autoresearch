@@ -30,8 +30,8 @@ def registration_from_origin(node_id, data):
     if not isinstance(origin, dict) or set(origin) != _ORIGIN_FIELDS:
         raise ValueError('origin has invalid fields')
     for key in _ORIGIN_FIELDS - {'problem_ref'}:
-        if not isinstance(origin[key], str) or not origin[key].strip() or len(origin[key]) > 4000:
-            raise ValueError(f'origin {key} must be nonempty text of at most 4000 characters')
+        if not isinstance(origin[key], str) or not origin[key].strip():
+            raise ValueError(f'origin {key} must be nonempty text')
     origin = {key: value.strip() if isinstance(value, str) else value for key, value in origin.items()}
     if not re.fullmatch(r'N[0-9]{3}', origin['parent_node']):
         raise ValueError('origin parent_node is invalid')
@@ -68,8 +68,8 @@ def _concise_registration(node_id, data):
     origin = {key: copy.deepcopy(data[key]) for key in _CONCISE_FIELDS}
     for key in ('parent_node', 'question', 'rationale'):
         value = origin[key]
-        if not isinstance(value, str) or not value.strip() or len(value) > 4000:
-            raise ValueError(f'origin {key} must be nonempty text of at most 4000 characters')
+        if not isinstance(value, str) or not value.strip():
+            raise ValueError(f'origin {key} must be nonempty text')
         origin[key] = value.strip()
     if not re.fullmatch(r'N[0-9]{3}', origin['parent_node']):
         raise ValueError('origin parent_node is invalid')

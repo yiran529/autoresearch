@@ -19,8 +19,8 @@ _BODY_FIELDS = {"mechanism_verdict", "practical_verdict", "evidence_refs",
 
 
 def _text(value, field):
-    if not isinstance(value, str) or not value.strip() or len(value) > 4000:
-        raise ValueError(f"handover {field} must be nonempty text of at most 4000 characters")
+    if not isinstance(value, str) or not value.strip():
+        raise ValueError(f"handover {field} must be nonempty text")
     return value
 
 
@@ -43,20 +43,17 @@ def validate_body(body):
             raise ValueError("handover evidence must use persistent evidence-relative paths")
     _texts(body["new_information"], "new_information")
     questions = body["follow_up_questions"]
-    if not isinstance(questions, list) or len(questions) > 2:
-        raise ValueError("handover follow_up_questions must contain at most two questions")
+    if not isinstance(questions, list):
+        raise ValueError("handover follow_up_questions must be a list")
     seen = set()
     for question in questions:
         if not isinstance(question, dict) or set(question) != {"id", "question", "importance", "discriminator"}:
             raise ValueError("handover follow_up_questions has an invalid schema")
-        if not isinstance(question["id"], str) or question["id"] not in {"Q1", "Q2"} or question["id"] in seen:
-            raise ValueError("handover follow_up_questions requires unique Q1/Q2 IDs")
+        if not isinstance(question["id"], str) or not re.fullmatch(r"Q[1-9][0-9]*", question["id"]) or question["id"] in seen:
+            raise ValueError("handover follow_up_questions requires unique Q IDs")
         seen.add(question["id"])
         for key in ("question", "importance", "discriminator"):
             _text(question[key], key)
-    if not body["evidence_refs"] and any(body[k] != "inconclusive" for k in
-                                         ("mechanism_verdict", "practical_verdict")):
-        raise ValueError("handover verdicts require evidence_refs")
     return body
 
 
@@ -74,16 +71,16 @@ def validate_concise(document):
         if not isinstance(assessment[key], str) or assessment[key] not in VERDICTS:
             raise ValueError(f'Analysis assessment.{key} is invalid')
     findings = document.get('findings')
-    if not isinstance(findings, list) or not findings:
-        raise ValueError('Analysis findings must be nonempty')
+    if not isinstance(findings, list):
+        raise ValueError('Analysis findings must be a list')
     for item in findings:
         if not isinstance(item, dict) or set(item) != {'text', 'evidence_refs'}:
             raise ValueError('Analysis finding has an invalid schema')
         _text(item['text'], 'finding.text')
         _texts(item['evidence_refs'], 'finding.evidence_refs')
     questions = document.get('open_questions')
-    if not isinstance(questions, list) or len(questions) > 2:
-        raise ValueError('Analysis open_questions must contain at most two questions')
+    if not isinstance(questions, list):
+        raise ValueError('Analysis open_questions must be a list')
     for item in questions:
         if not isinstance(item, dict) or set(item) != {'question', 'test'}:
             raise ValueError('Analysis open_question has an invalid schema')
@@ -93,7 +90,7 @@ def validate_concise(document):
 
 
 def derive_body(document):
-    """Derive saved-client handover fields and stable Q1/Q2 slots once."""
+    """Derive saved-client handover fields and stable question slots once."""
     validate_concise(document)
     body = {key: document['assessment'][key] for key in ('mechanism_verdict', 'practical_verdict')}
     body.update(evidence_refs=list(dict.fromkeys(ref for item in document['findings']
@@ -109,7 +106,11 @@ def validate_intent(value, parent, mode, *, allow_property_start=False):
     if not isinstance(value, dict) or set(value) != _INTENT_FIELDS:
         raise ValueError("research_intent has an invalid schema")
     for field in _INTENT_FIELDS - {"problem_ref"}:
-        _text(value[field], field)
+        if allow_property_start:
+            if not isinstance(value[field], str) or not value[field].strip():
+                raise ValueError(f'research_intent {field} must be nonempty text')
+        else:
+            _text(value[field], field)
     reference = value["problem_ref"]
     available = {f"{parent['node_id']}:current"}
     available.update(f"{parent['node_id']}:{q['id']}" for q in parent.get("follow_up_questions", []))
@@ -137,7 +138,18 @@ def freeze_parent(notes, parent_node, intent, mode, *, allow_property_start=Fals
     path = _safe_file(notes, relative)
     parent = {"node_id": parent_node, "legacy": True, "follow_up_questions": []}
     snapshot = None
-    if path.is_file():
+    analysis = _safe_file(notes, f"nodes/{parent_node}/analysis.json")
+    if analysis.is_file():
+        relative, path = analysis.relative_to(notes).as_posix(), analysis
+        content = path.read_bytes()
+        document = json.loads(content)
+        if document.get('node_id') != parent_node or document.get('mode') != 'research':
+            raise ValueError('parent Analysis identity does not match')
+        parent = {'node_id': parent_node, 'legacy': False,
+                  'follow_up_questions': [dict(id=f'Q{i}', **item)
+                                          for i, item in enumerate(document['open_questions'], 1)]}
+        snapshot = {'path': relative, 'sha256': hashlib.sha256(content).hexdigest()}
+    elif path.is_file():
         content = path.read_bytes()
         parent = json.loads(content)
         if not isinstance(parent, dict) or parent.get("node_id") != parent_node:
@@ -176,6 +188,8 @@ def publish_handovers(store, state):
                 or record.get("engineering_status") not in {"completed", "skipped"}):
             continue
         relative = analysis["analysis_ref"]
+        if relative == f"nodes/{node_id}/analysis.json":
+            continue  # Analysis itself is the handoff for new records.
         if not re.fullmatch(rf"nodes/{node_id}/research_analysis_v[1-9][0-9]*\.md", relative):
             raise ValueError("handover Analysis reference does not match Node")
         report_path = _safe_file(notes, relative)

@@ -19,10 +19,12 @@ def discover_checkpoints(evidence, context):
         relative = Path(record.path.removeprefix('eval_logs/'))
         if relative.name != 'manifest.json' or relative.parent.parent.name != 'checkpoints':
             continue
-        path = context.log_root / relative
+        evidence_root = (context.coral_dir / 'public' if record.path.startswith('notes/')
+                         else context.log_root)
+        path = evidence_root / relative
         root = path.parent
         if (relative.is_absolute() or '..' in relative.parts or root.is_symlink()
-                or not root.resolve().is_relative_to(context.log_root.resolve())
+                or not root.resolve().is_relative_to(evidence_root.resolve())
                 or any(parent.is_symlink() for parent in path.parents)):
             raise ArtifactValidationError('checkpoint path escapes fixed evaluation logs')
         try:

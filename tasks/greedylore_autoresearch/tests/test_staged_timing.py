@@ -273,13 +273,17 @@ def test_identified_ipc_infra_retains_phase_and_allows_bounded_same_sha_recovery
 
 @pytest.mark.parametrize('corruption', [None, 'sha', 'context', 'digest', 'bundle', 'contract', 'protocol', 'nonfinite', 'eligibility'])
 @pytest.mark.parametrize('phase', ['queued', 'running'])
-def test_executor_durable_timing_cache_recovers_without_gpu_reexecution(tmp_path, contract, corruption, phase):
+@pytest.mark.parametrize('version', [2, 5])
+def test_executor_durable_timing_cache_recovers_without_gpu_reexecution(tmp_path, contract, corruption, phase, version):
     import json
 
     from autoresearch.runtime_artifacts import RuntimeArtifacts
     from autoresearch.staged_execution import Execution
 
     h, r, _ = timing_host(tmp_path)
+    private = json.loads(r.private.read_text())
+    private['document']['version'] = version
+    r.private.write_text(json.dumps(private))
     (h.store.coral_dir / 'private/eval_contract.yaml').write_text(contract.path.read_text())
     h.validate_candidate = lambda sha: {'commit_hash': sha, 'contract_hash': contract.contract_hash,
                                       'timing_declaration': {'period_steps': 200}}
@@ -332,7 +336,11 @@ def test_executor_durable_timing_cache_recovers_without_gpu_reexecution(tmp_path
     if corruption:
         assert 'invalid durable timing cache' in r.read()['iterations'][0]['timings'][0]['result']['reason']
     else:
-        assert (h.store.coral_dir / 'public/eval_logs' / ('b'*40) / 'cached/timing-result.json').is_file()
+        assert (backend.records.public(job) / 'timing-result.json').is_file()
+    if version == 5:
+        saved = json.loads((backend.records.public(job).parent / 'execution.json').read_text())
+        assert saved['state'] == ('infra_failed' if corruption else 'completed')
+        assert not (h.store.coral_dir / 'public/eval_logs').exists()
 
 
 def test_work_directory_cannot_supply_authoritative_timing_result(tmp_path):

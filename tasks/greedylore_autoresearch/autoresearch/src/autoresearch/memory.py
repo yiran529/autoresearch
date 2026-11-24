@@ -26,7 +26,7 @@ _TARGETS = {'research_summary': 'research_summary.md',
             'engineering_summary': 'engineering_summary.md', 'wisdom': 'wisdom.md'}
 _KNOWLEDGE_VERSION = 2
 _REF = re.compile(
-    r"^nodes/(N[0-9]{3})/(research|engineering)_analysis_v[1-9][0-9]*\.md$"
+    r"^nodes/(N[0-9]{3})/(?:(research|engineering)_analysis_v[1-9][0-9]*\.md|(?:analysis|engineering)\.json)$"
 )
 
 
@@ -35,6 +35,7 @@ class MemoryGate:
     due: bool
     trigger_refs: frozenset[str]
     pending_nodes: tuple[str, ...] = ()
+    revision: str | None = None
 
 
 @dataclass(frozen=True)
@@ -75,7 +76,8 @@ def list_analysis_refs(notes_root: Path, mode: str | None = None) -> tuple[str, 
                 continue
             relative = path.relative_to(notes_root).as_posix()
             matched = _REF.fullmatch(relative)
-            if matched and (mode is None or matched.group(2) == mode):
+            report_mode = ("engineering" if path.name == "engineering.json" else "research") if path.name in {"analysis.json", "engineering.json"} else (matched.group(2) if matched else None)
+            if matched and (mode is None or report_mode == mode):
                 refs.append(relative)
     return tuple(sorted(refs))
 
@@ -148,10 +150,17 @@ def _completed_analysis_refs(notes_root: Path) -> dict[str, frozenset[str]]:
         research = (record.get("analysis") or {}).get("analysis_ref")
         if research not in refs:
             continue
-        if record.get("engineering_claims") and not any("/engineering_analysis_" in ref for ref in refs):
+        if record.get("engineering_claims") and not any("/engineering_analysis_" in ref or ref.endswith("/engineering.json") for ref in refs):
             continue
         result[node_id] = refs
     return result
+
+
+def _canonical_revision(notes_root, refs):
+    """Fixed report names need a content identity for incremental curation."""
+    values = {ref: hashlib.sha256((notes_root / ref).read_bytes()).hexdigest()
+              for ref in sorted(refs) if ref.endswith(('/analysis.json', '/engineering.json'))}
+    return hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest() if values else None
 
 
 def memory_due(notes_root: Path) -> MemoryGate:
@@ -169,14 +178,17 @@ def memory_due(notes_root: Path) -> MemoryGate:
         before = json.dumps(state, sort_keys=True)
         for node_id, refs in sorted(completed.items()):
             row = state["nodes"].get(node_id)
+            revision = _canonical_revision(notes_root, refs)
             legacy = row is not None and row.get('knowledge_version') != _KNOWLEDGE_VERSION
             if (row is None or row['analysis_refs'] != sorted(refs)
+                    or row.get('revision') != revision
                     or legacy and (refs <= processed or row['status'] == 'completed')):
-                covered_legacy = refs <= processed and (first_run or legacy)
+                covered_legacy = revision is None and refs <= processed and (first_run or legacy)
                 state["nodes"][node_id] = {
                     "status": "completed" if covered_legacy else "pending",
                     "knowledge_version": _KNOWLEDGE_VERSION if covered_legacy else None,
                     "analysis_refs": sorted(refs),
+                    "revision": revision,
                     "sequence": row["sequence"] if row else len(state["nodes"]),
                     "last_error": None,
                 }
@@ -187,15 +199,17 @@ def memory_due(notes_root: Path) -> MemoryGate:
              if row["status"] == "pending" and node in completed),
             key=lambda node: state["nodes"][node]["sequence"],
         ))
-        return MemoryGate(bool(pending), completed[pending[0]] if pending else frozenset(), pending)
+        return MemoryGate(bool(pending), completed[pending[0]] if pending else frozenset(), pending,
+                          state["nodes"][pending[0]].get("revision") if pending else None)
 
 
-def _record_memory_result(context, node_id, refs, error=None):
+def _record_memory_result(context, node_id, refs, error=None, revision=None):
     with trusted_writes_lock(context.coral_dir):
         path = context.coral_dir / "private/memory_state.json"
         state = json.loads(path.read_text())
         row = state["nodes"][node_id]
-        if row["analysis_refs"] == sorted(refs):
+        if (row["analysis_refs"] == sorted(refs) and row.get("revision") == revision
+                and _canonical_revision(context.notes_root, refs) == revision):
             row.update(status="pending" if error else "completed", last_error=error)
             if not error:
                 row['knowledge_version'] = _KNOWLEDGE_VERSION
@@ -212,6 +226,10 @@ def _host_publish(context: MemoryContext, kind: str, content: str) -> Path:
 
 def _stage_public_inputs(context: MemoryContext, scratch: Path, *, node_ids=None, evidence_refs=None, analysis_refs=None) -> tuple[Path, ...]:
     """Copy only public navigation/evidence files for the Memory session."""
+    # Canonical consumers browse the permitted public tree in place.
+    selected = tuple(analysis_refs or ())
+    if any(ref.endswith(("/analysis.json", "/engineering.json")) for ref in selected):
+        return context.notes_root, context.island_root
     staged_notes = scratch / "public" / "notes"
     staged_logs = scratch / "public" / "eval_logs"
     staged_notes.mkdir(parents=True)
@@ -348,12 +366,12 @@ def consolidate_memory(
                 _consolidate_node(context, gate, runner, publisher)
             except Exception as exc:
                 if node_id is not None:
-                    _record_memory_result(context, node_id, gate.trigger_refs, str(exc))
+                    _record_memory_result(context, node_id, gate.trigger_refs, str(exc), gate.revision)
                 raise
             if node_id is None:
                 return MemoryResult("published", context.notes_root / "research_summary.md",
                                     context.notes_root / "engineering_summary.md", context.notes_root / "wisdom.md")
-            _record_memory_result(context, node_id, gate.trigger_refs)
+            _record_memory_result(context, node_id, gate.trigger_refs, revision=gate.revision)
             published = True
 
 
@@ -409,6 +427,7 @@ def _consolidate_node(context, gate, runner, publisher):
         candidate = cached.get('document', {})
         if (cached.get('version') == _KNOWLEDGE_VERSION
                 and cached.get('trigger_refs') == sorted(gate.trigger_refs)
+                and cached.get('revision') == gate.revision
                 and isinstance(candidate, dict) and set(candidate) == set(_TARGETS)
                 and all(covered <= _parse_summary(candidate[kind]) for kind in _TARGETS)):
             document = candidate
@@ -418,11 +437,11 @@ def _consolidate_node(context, gate, runner, publisher):
             staged_nodes = {ref.split('/')[1] for ref in required_read}
             read_roots = _stage_public_inputs(context, scratch, node_ids=staged_nodes,
                                              evidence_refs=required_read, analysis_refs=covered)
-            task_path = read_roots[0] / 'memory_task.json'
+            task_path = scratch / 'memory_task.json'
             task_path.write_text(json.dumps(task_inputs, indent=2, sort_keys=True) + '\n', encoding='utf-8')
             inline = {key: value for key, value in task_inputs.items()
                       if key not in {'covered_refs', 'required_refs'}}
-            inline.update(task_file=str(task_path), covered_count=len(covered),
+            inline.update(task_file=str(task_path), notes_root=str(read_roots[0]), covered_count=len(covered),
                           required_count=len(required_read))
             if len(required_read) <= 8:
                 inline['required_refs'] = sorted(required_read)
@@ -433,7 +452,7 @@ def _consolidate_node(context, gate, runner, publisher):
             from .diagnostic_session import settings
 
             model_settings = settings(context.coral_dir)
-            output = runner(prompt, read_roots, schema_path, scratch,
+            output = runner(prompt, [*read_roots, task_path], schema_path, scratch,
                 **({'model': model_settings.get('memory_model'),
                     'reasoning_effort': model_settings.get('memory_reasoning_effort')}
                    if runner is run_fresh_codex else {}))
@@ -447,7 +466,7 @@ def _consolidate_node(context, gate, runner, publisher):
     if sealed is not None:
         with trusted_writes_lock(context.coral_dir):
             _atomic_json(sealed, {'version': _KNOWLEDGE_VERSION,
-                'trigger_refs': sorted(gate.trigger_refs), 'document': document})
+                'trigger_refs': sorted(gate.trigger_refs), 'revision': gate.revision, 'document': document})
     publish = publisher or (lambda kind, content: _host_publish(context, kind, content))
     for kind in _TARGETS:
         publish(kind, document[kind])

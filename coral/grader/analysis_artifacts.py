@@ -149,6 +149,8 @@ def analysis_sidecars(path: Path) -> tuple[Path, ...]:
     """Return validated fixed siblings that must travel with a reading view."""
     path = Path(path)
     document = load_analysis(path)
+    if path.name in {'analysis.json', 'engineering.json'}:
+        return ()
     record = path.with_suffix('.json')
     siblings = [record] if record.exists() else []
     if 'assessment' in document:
@@ -198,9 +200,29 @@ def _atomic_text(path: Path, text: str, *, mode: int = 0o600) -> None:
             os.unlink(temporary)
 
 
-def publish_analysis(path: Path, document: dict) -> Path:
+def publish_analysis(path: Path, document: dict, *, history_root: Path | None = None) -> Path:
     """Publish evidence first, then reading JSON and Markdown, without rewriting."""
     path = Path(path)
+    if path.name in {'analysis.json', 'engineering.json'}:
+        mode = 'research' if path.name == 'analysis.json' else 'engineering'
+        if (document.get('mode') != mode or path.parent.name != document.get('node_id')
+                or type(document.get('version')) is not int or document['version'] < 1):
+            raise ValueError('invalid Analysis identity')
+        _safe(path)
+        if path.exists():
+            previous = load_analysis(path)
+            if previous == document:
+                return path
+            if (history_root is None or document['version'] != previous['version'] + 1):
+                raise ValueError('immutable Analysis already exists')
+            backup = Path(history_root) / f"{mode}_v{previous['version']}.json"
+            _safe(backup)
+            if backup.exists() and load_analysis(backup) != previous:
+                raise ValueError('immutable Analysis history conflict')
+            if not backup.exists():
+                _atomic_text(backup, _serialized(previous))
+        _atomic_text(path, _serialized(document), mode=0o644)
+        return path
     text = render_analysis(document, path.name)
     if path.parent.name != document['node_id']:
         raise ValueError('Analysis target identity does not match Node')

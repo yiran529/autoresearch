@@ -19,19 +19,19 @@ from .runtime_artifacts import safe_path, settings
 def validate_design(design):
     if isinstance(design, dict) and set(design) == {'approach', 'checks'}:
         approach, checks = design['approach'], design['checks']
-        if not isinstance(approach, str) or not approach.strip() or len(approach) > 8000:
-            raise ValueError('design approach must be bounded nonempty text')
+        if not isinstance(approach, str) or not approach.strip():
+            raise ValueError('design approach must be nonempty text')
         if (not isinstance(checks, list) or not checks
-                or any(not isinstance(check, str) or not check.strip() or len(check) > 8000
+                or any(not isinstance(check, str) or not check.strip()
                        for check in checks)):
-            raise ValueError('design checks must be a nonempty list of bounded nonempty text')
+            raise ValueError('design checks must be a nonempty list of nonempty text')
         return copy.deepcopy(design)
     required = {'method', 'mechanism', 'predictions', 'tests'}
     if not isinstance(design, dict) or set(design) != required:
         raise ValueError('design requires approach and checks, or legacy method, mechanism, predictions and tests')
-    if any(not isinstance(value, str) or not value.strip() or len(value) > 8000
+    if any(not isinstance(value, str) or not value.strip()
            for value in design.values()):
-        raise ValueError('design fields must be bounded nonempty text')
+        raise ValueError('design fields must be nonempty text')
     return copy.deepcopy(design)
 
 
@@ -91,13 +91,19 @@ class ResearchRecord:
     def initialize(self, spec, design, request_id, *, origin=None):
         design = validate_design(design)
         unified = origin is not None
+        simple = unified and not (self.public.parent / "spec.md").exists()
         origin = copy.deepcopy(origin if unified else spec)
         if unified:
             origin['initial_design_sha256'] = hashlib.sha256(json.dumps(design, sort_keys=True).encode()).hexdigest()
             origin.update({key: copy.deepcopy(spec[key]) for key in (
                 'node_id', 'parent_commit', 'base_commit', 'research_mode',
                 'analysis_refs', 'parent_handover') if key in spec})
-        version = 4 if unified and 'rationale' in origin else 3 if unified else 2
+            if simple:
+                origin.update({key: copy.deepcopy(spec[key]) for key in (
+                    'research_origin_version', 'method_registration') if key in spec})
+        if simple and 'parent_handover' in origin:
+            origin['parent_handover'].pop('snapshot', None)
+        version = 5 if simple else 4 if unified and 'rationale' in origin else 3 if unified else 2
         document = {'version': version, 'node_id': self.node_id, 'agent_id': self.agent_id,
                     'question': origin['question'] if unified else (spec.get('research_intent') or {}).get('question', spec.get('hypothesis')),
                     'origin': origin, 'iterations': [], 'selected_iteration': None,
@@ -164,7 +170,8 @@ class ResearchRecord:
                 or not {'config', 'model_layout'} & checkpoint.keys()):
             return result
         relative = Path(evidence)
-        if relative.is_absolute() or '..' in relative.parts or relative.parts[:1] != ('eval_logs',):
+        if relative.is_absolute() or '..' in relative.parts or not (relative.parts[:1] == ('eval_logs',) or
+                relative.parts[:4] == ('notes', 'nodes', self.node_id, 'executions')):
             return result
         public = self.store.coral_dir / 'public'
         try:

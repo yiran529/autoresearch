@@ -62,7 +62,7 @@ _WORKFLOW_FIELDS = {
 }
 _SHA = re.compile(r"^[0-9a-f]{40}$")
 _NODE_ARTIFACT = re.compile(
-    r"^nodes/N[0-9]{3}/(?:spec|evaluation|(?:research|engineering)_(?:analysis|review)_v[1-9][0-9]*)\.md$"
+    r"^nodes/N[0-9]{3}/(?:(?:spec|evaluation|(?:research|engineering)_(?:analysis|review)_v[1-9][0-9]*)\.md|(?:analysis|engineering)\.json)$"
 )
 
 
@@ -1044,14 +1044,15 @@ class TrustedWriteService:
             target.parent.mkdir(parents=True, exist_ok=True)
             if not target.resolve().is_relative_to(resolved_root):
                 raise TrustedWriteError("artifact target escapes the notes tree")
-            if result.get("format") == "analysis-json-markdown":
+            if result.get("format") in {"analysis-json-markdown", "analysis-json"}:
                 from coral.grader.analysis_artifacts import publish_analysis
 
                 if (payload["kind"] != "analysis" or not re.fullmatch(
-                        r"(?:research|engineering)_analysis_v[1-9][0-9]*\.md", target.name)):
+                        r"(?:(?:research|engineering)_analysis_v[1-9][0-9]*\.md|(?:analysis|engineering)\.json)", target.name)):
                     raise TrustedWriteError("invalid Analysis format target")
                 try:
-                    publish_analysis(target, json.loads(content))
+                    publish_analysis(target, json.loads(content),
+                                     history_root=self.coral_dir / "private/analysis_history" / target.parent.name)
                 except (OSError, ValueError) as exc:
                     raise TrustedWriteError(str(exc)) from exc
                 return {"path": relative}

@@ -79,12 +79,19 @@ def _trim(value):
 def project_result(value, public_root, node_id, *, publish=False):
     """Project one public result, never a private job/authentication envelope."""
     result = _trim(value)
-    if result != value:
+    canonical_execution = any(
+        isinstance(value.get(key), str)
+        and Path(value[key]).parts[:4] == ('notes', 'nodes', node_id, 'executions')
+        and '..' not in Path(value[key]).parts
+        for key in ('execution_record', 'evidence_path')) if isinstance(value, dict) else False
+    if result != value and not canonical_execution:
         result['detail_ref'] = _archive(public_root, node_id, value, publish)
     return result
 
 
 def project_record(document, public_root, *, publish=False):
+    if document.get('version', 0) >= 5:
+        return _trim(document)
     result = copy.deepcopy(document)
     node = document['node_id']
     if 'origin' in result:
