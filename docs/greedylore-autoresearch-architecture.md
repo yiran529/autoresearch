@@ -34,6 +34,8 @@ Researcher 在一个 Node 内检验核心假设并迭代设计；Analyzer 在开
 
 研究共同目标是通过有学术新意的方法与科学认识改善质量—成本权衡。优先考虑低秩、稀疏化方向以及新的方法和机制；组合与自适应方法需说明互补性、决策依据、状态和成本。这些偏好不替代角色的独立判断，也不要求每个节点产生新发现。共同目标由 [shared_research_goal.md](../tasks/greedylore_autoresearch/prompts/shared_research_goal.md) 提供，角色规则由任务的 `roles/`、`prompts/` 和 `references/` 承担。
 
+角色指引按职责目标、输入与能力、必要执行约定和交付组织。研究路线、分析方法及发现／问题数量由 Agent 判断；固定代码锚点、托管命令、冻结、请求重试和提交接口保持明确。文件职责集中在 `references/records.md`，具体接口与恢复细节按操作查阅 command references。
+
 ## 2. Seed 与固定协议
 
 当前支持两个声明式 Seed：GreedyLoRE 和 ARC-TopK。二者使用共享模型、数据流、优化器、编排和评估协议；ARC-TopK 接入的是压缩算法及必要适配，不表示复现其上游训练配方，也不表示可接入任意原生仓库。

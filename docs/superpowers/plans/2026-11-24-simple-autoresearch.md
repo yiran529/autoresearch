@@ -12,10 +12,10 @@ Approved in conversation: simplify authoritative records and validations, keep w
 ## Tasks and checks
 - [x] Commit previously reviewed instructions after focused checks (39 passed, 1 skipped).
 - [x] Consolidate node specification and direct analysis handoff; registration, parent selection, recovery, and historical-read tests.
-- [ ] Consolidate execution records for all roles, formal Engineering timing and attachments; success/failure/replay tests.
+- [x] Consolidate execution records for all roles, formal Engineering timing and attachments; success/failure/replay tests.
 - [x] Simplify analysis publication, validation, and permitted-public-input access; publication/consumer/recovery tests.
 - [x] Update maintained architecture/workflow/artifact/reliability docs. Leave new agent-facing instructions unstaged.
-- [ ] Fresh CPU lifecycle through registration, experiments, authored Analysis, Engineering, Memory and successor registration; five independent Luna roles, up to two repair sessions, no GPU.
+- [x] Fresh CPU lifecycle through registration, experiments, authored Analysis, Engineering, Memory and successor registration; five independent Luna roles, up to two repair sessions, no GPU.
 - [x] Review full diff, commit independently runnable implementation steps, report remaining limitations.
 
 Implementation uses subagent-driven-development for bounded component work and root integration. Coordinate shared files explicitly. No changes to /home/wyr/CORAL or active experiment runs.
@@ -37,3 +37,13 @@ The previous completion statement covered only Researcher execution storage and 
 - Keep README.md and evaluation.md as host-derived navigation/summary views, not authored handoff protocols. List them in the actual node layout.
 - Commit implementation/tests by runnable steps; all pending prompt/role/template/reference instruction edits stay uncommitted for human review.
 - Model simulation uses fresh generated CPU data/control, actual role-authored code/requests/reports and normal host operations with explicit CPU execution seams. Each role gets fresh context and a bounded assignment; producer workspaces retire before consumers.
+
+## Unified implementation verification
+
+Native concise registration (`49c8080`), all-role node-local publication (`445cec2`), fresh CPU lifecycle harness (`a112e05`) and trusted Engineer CPU diagnostic simulation (`effd007`) are committed. Historical adapters remain separate from the new registration path. The working-tree instructions remain uncommitted.
+
+Final selected integration: 337 passed, 3 skipped; fresh full CPU lifecycle including successful Engineer diagnostics: 1 passed. Memory spill tests now use the actual MemoryGate and separately permitted task file. The restored historical workflow rules remain an uncommitted instruction file.
+
+Complexity is evaluated by protocol count, conversions, publication paths and consumer obligations. Production code has not decreased overall: native paths coexist with historical compatibility. This is not a claim of total code-size reduction.
+
+All five fresh Luna role sessions completed. Researcher/Analyzer/Engineer authored and published N001 artifacts; Memory independently curated N000 and N001; successor registered N002 against N001:Q1 after both producer worktrees were deleted. The simulation uncovered and fixed two test-harness issues (Engineer CPU executor routing and repeated Memory output reuse); actual unsuccessful diagnostic evidence remains in the run. See the maintained validation record for outputs and coverage.

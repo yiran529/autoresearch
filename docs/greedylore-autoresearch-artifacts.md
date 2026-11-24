@@ -49,6 +49,7 @@
             │   ├── evaluation.md        # 派生评估导航
             │   ├── analysis.json        # Research 判断与问题，直接交接
             │   ├── engineering.json     # Engineer 最终判断
+            │   ├── attachments/<agent>/<request>/ # 可选附件、manifest.json
             │   └── executions/<request-id>/
             │       ├── execution.json   # 代码、身份、状态及输出／日志引用
             │       └── outputs/         # 训练／timing／诊断适配器结果与日志

@@ -82,3 +82,8 @@ git show 64aa372:docs/greedylore-autoresearch-e2e-audit-20261026.md
 该模拟也暴露上下文控制不足：research.json 从 276,425 降为 61,255 字节，但角色与共享 prompt 增加 1,515 字节；模型仍整块输出 manifest、checkpoint 及诊断 batches 并遭截断。两段分别记录 51／45 次成功读取、约 1.91 MB／116 KB 的截断前 stdout，不能视为 token 用量或生产最少调用数。单次 instrumented reader 仅支持一个 pointer，且模型误用 JSON `--length` 读取 Python 文件，影响独立代码核验；事后按行读取成功，不能归因为源文件缺失。没有旧 prompt 模型对照，不证明整场上下文或研究质量提升。完整输入、输出、读取记录和验收在 `/home/wyr/coral-prompt-audit-20261105/luna-concise-records/report.md`；本次没有进一步修改待审 prompt、部署 Run 或运行 GPU 任务。
 
 随后按用户授权，仅加强共享读取指引的一段（较前次待审版本增加 366 字符），以 fresh GPT-6 Luna（high）复测。569 个输入文件核对后，仅 prompt 段落及会话路径不同，证据、schema、代码和单 pointer 读取器不变。独立分析截断前 stdout 从 1,910,324 降为 487,057 B，细节追问从 116,013 降为 13,750 B；三处 checkpoint 指定字段仍全部一致，首段 schema／handover 校验通过，14 个引用文件存在。但读取次数从 51／45 增至 141／68，首次至末次读取跨度也增加；首段仍有约 85 KB 子树输出及组合结果截断。这支持该样本输出量降低，不证明总耗时、真实 token 或科学判断质量改善。模型本次实际按行读取 hook／Muon 源码；完整报告在 `/home/wyr/coral-prompt-audit-20261105/luna-bounded-reading/report.md`。输入交付回归 67 passed、1 skipped；prompt 继续未提交，没有实施用户已撤回的 section 重组，也未新增 host 科学流程或部署 Run。
+
+
+2026-11-24，统一节点产物与原生精简注册：新节点注册直接保存研究起点，不再构造旧 Spec／research_intent；Researcher、Analyzer／Engineer 诊断及 Engineering 正式执行均发布到 `notes/nodes/<node>/executions/<id>/`，附件独立放在节点 `attachments/`，产物清单由共享函数生成。定向集成回归 **337 passed、3 skipped**；fresh CPU 生命周期回归 **1 passed**，包含真实可信命令入口、脚本执行、发布、退役、Analysis／Memory 和后继注册。跳过项是环境不可用的实际隔离检查。
+
+CPU 模拟器通过已有 diagnostic_handler 接口注入真实任务 handler 与 CPU executor，确保 Engineer diagnostic 不会意外转入缺少 bubblewrap 的正式 GPU executor；生产执行器不变。Memory 的旧测试使用真实 MemoryGate，并检查独立 task file 作为许可读路径传入。Ruff 与 diff 检查通过。后续模型生产者验证记录见 [精简记录验证](autoresearch-simple-records-validation-20261124.md)。
