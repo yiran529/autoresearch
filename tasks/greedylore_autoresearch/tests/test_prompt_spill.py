@@ -3,7 +3,6 @@
 import json
 import shutil
 from dataclasses import replace
-from types import SimpleNamespace
 
 from autoresearch.analysis import _prepare_evidence_snapshot, _prompt, resolve_evidence
 from autoresearch.checkpoints import discover_checkpoints
@@ -53,7 +52,7 @@ def test_checkpoint_guidance_once_and_all_checkpoint_metadata_retained(tmp_path)
 
 
 def test_memory_spills_coverage_without_losing_legacy_required_reading(tmp_path):
-    from autoresearch.memory import MemoryContext, _consolidate_node
+    from autoresearch.memory import MemoryContext, MemoryGate, _consolidate_node
     from test_memory import _analysis, _summary
 
     context = MemoryContext(tmp_path / '.coral')
@@ -64,7 +63,8 @@ def test_memory_spills_coverage_without_losing_legacy_required_reading(tmp_path)
     captured = []
 
     def runner(prompt, roots, schema, scratch):
-        task_file = roots[0] / 'memory_task.json'
+        task_file = scratch / 'memory_task.json'
+        assert task_file in roots
         assert task_file.is_file()
         task = json.loads(task_file.read_text())
         assert task['covered_refs'] == refs
@@ -78,7 +78,7 @@ def test_memory_spills_coverage_without_losing_legacy_required_reading(tmp_path)
             ('research_summary', 'engineering_summary', 'wisdom')}))
         return output
 
-    _consolidate_node(context, SimpleNamespace(pending_nodes=('N019',),
+    _consolidate_node(context, MemoryGate(due=True, pending_nodes=('N019',),
         trigger_refs=frozenset({refs[-1]})), runner, None)
     assert captured
 

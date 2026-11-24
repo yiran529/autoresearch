@@ -142,6 +142,20 @@ def test_fresh_cpu_lifecycle(tmp_path):
     harness.sim.git(ew, "add", "submission.yaml")
     harness.sim.git(ew, "commit", "-m", "Fresh CPU engineering fixture")
     esha = harness.sim.git(ew, "rev-parse", "HEAD")
+    scripts = ew / "cpu-probe"
+    scripts.mkdir()
+    (scripts / "probe.py").write_text(
+        "from pathlib import Path\nPath('results/engineer.txt').write_text('executed')\n"
+    )
+    assert harness.command(root, "engineer", [
+        "diagnostic", "run", "--scripts-dir", str(scripts),
+        "--request-id", "cpu-check", "--gpus", "1", "--timeout", "30",
+        "--", harness.sys.executable, "experiments/probe.py",
+    ]) == 0
+    diagnostic = list(outputs.glob("engineer-*/execution.json"))
+    assert len(diagnostic) == 1
+    assert json.loads(diagnostic[0].read_text())["status"] == "completed"
+    assert list(diagnostic[0].parent.rglob("engineer.txt"))[0].read_text() == "executed"
     assert (
         harness.command(
             root, "engineer", ["engineering", "timing", "--sha", esha, "--request-id", "measure"]

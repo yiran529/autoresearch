@@ -473,7 +473,13 @@ def command(root, role, args):
             )
         ],
     )
-    server = TrustedWriteServer(store.coral_dir, TrustedWriteService(store.coral_dir, cfg))
+    from autoresearch.diagnostics import handle_diagnostic
+
+    server = TrustedWriteServer(store.coral_dir, TrustedWriteService(
+        store.coral_dir, cfg,
+        diagnostic_handler=lambda payload, context: handle_diagnostic(
+            payload, context, executor=task_cpu_diagnostic),
+    ))
     stop = threading.Event()
     failures = []
 
