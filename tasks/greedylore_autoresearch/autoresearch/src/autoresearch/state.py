@@ -825,8 +825,8 @@ class WorkflowStore:
                         "research_mode": research.get("research_mode", "REFINE")}
             if self.research_planning_lease_seconds:
                 require_lease(state, agent_id, planning_token, owner_identity)
-                if not isinstance(overlap_review, str) or not overlap_review.strip() or len(overlap_review) > 4000:
-                    raise WorkflowError('overlap_review must explain differences from registered methods in at most 4000 characters')
+                if not isinstance(overlap_review, str) or not overlap_review.strip():
+                    raise WorkflowError('overlap_review must explain differences from registered methods')
             parent_node = request["parent_node"]
             parent = state["nodes"].get(parent_node)
             if not isinstance(parent, dict) or not self._node_completed_unlocked(state, parent_node):

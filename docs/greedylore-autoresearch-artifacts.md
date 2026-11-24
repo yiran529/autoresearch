@@ -68,6 +68,8 @@ v5 Contract 的 `seed` 声明包含 ID、Root 描述、上游仓库／commit 和
 
 节点研究档案位于 `<run>/.coral/public/notes/nodes/<Node>/research.json`，新注册采用 version-5 格式（档案格式版本），旧 v2/v3/v4 档案仍可读取。新 Research 子节点的初始定义统一保存在 `origin`，不发布独立 `spec.md`；内部初始定义读取接口优先读取新档案，兼容历史 Spec。`origin` 保存研究起点及来源；`iterations[]` 保存各轮设计 `design`、固定代码版本 `code_sha`、执行、观察、测时和决策；`selected_iteration` 记录最终选中的轮次，`selection_rationale` 记录选择理由，`final_evaluation` 追加冻结后的各项最终评估证据。旧设计、负结果和修正理由不覆盖。Agent 经托管命令请求宿主更新档案，不能直接编辑公开文件。
 
+当前精简注册直接校验并保存 `parent_node / problem_ref / question / rationale / approach / checks`，附加 Host 的固定 Parent SHA 和来源引用；不再先派生旧 Spec 或 `research_intent`。中断期间只保存待完成的原始注册请求，发布成功后清除。历史输入仍由兼容适配器读取。`README.md` 与 `evaluation.md` 保留为 Host 派生的导航／评估视图，不属于 Agent 交接协议。
+
 job 指一次训练、测时或诊断任务；journal 是宿主保存其请求、状态与结果的执行账本。它们与可计分的正式提交 Attempt 不一一对应，例如暂停训练或运行诊断都不等于完成正式评估。`research finish` 冻结候选后完成最终评估并发布相应正式结果，开发质量通过不等于最终评分成功。Root 的固定候选直接走正式评估。Engineering 只重新测效率，质量继承自固定 Research 代码版本，标为 `inherited (provisional)`，表示没有重新实测质量。
 
 新 v5 公开档案省去重复的 checkpoint `config / model_layout / files` 和完整 parent snapshot，不生成 `research_details` 副本；执行输出持有具体运行元数据，parent 关联保留路径和哈希。宿主私有状态保存请求去重及恢复所需信息。

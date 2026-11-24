@@ -22,6 +22,8 @@ def initial_spec(notes_root, node_id):
     if path.name == 'research.json':
         document = json.loads(path.read_text())
         origin = copy.deepcopy(document['origin'])
+        if origin.get('research_origin_version') == 5:
+            return origin
         from .research_origin import registration_from_origin
         if 'rationale' in origin:
             fields = ('parent_node', 'problem_ref', 'question', 'rationale', 'approach', 'checks')

@@ -106,8 +106,8 @@ class StagedResearch:
         # Candidate validation precedes reservation/budget mutation.
         canonical = self.validate_candidate(data['sha']) if kind in {'train', 'timing', 'finish'} and data.get('sha') else None
         if kind == 'timing' and 'repeat_reason' in data:
-            if not isinstance(data['repeat_reason'], str) or not data['repeat_reason'].strip() or len(data['repeat_reason']) > 4000:
-                raise ValueError('repeat_reason must be bounded nonempty text')
+            if not isinstance(data['repeat_reason'], str) or not data['repeat_reason'].strip():
+                raise ValueError('repeat_reason must be nonempty text')
         if kind == 'train':
             pause = data.get('pause_after_steps')
             if pause is not None and (type(pause) is not int or pause <= 0):
@@ -428,6 +428,9 @@ def _handle_action(store, owner, payload, context):
     if action == 'register':
         if not isinstance(request_id, str) or not re.fullmatch(r'[A-Za-z0-9_.-]{1,96}', request_id):
             raise ValueError('invalid research registration request ID')
+        from .registration import FIELDS, register
+        if isinstance(data, dict) and FIELDS <= data.keys():
+            return register(host, data, request_id, context)
         from .research_record import validate_design
         if isinstance(data, dict) and set(data) == {'registration', 'design'}:
             # Only replay an already-published old registration. Fresh Nodes

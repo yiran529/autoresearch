@@ -221,7 +221,7 @@ def concise_registration():
     }
 
 
-def test_concise_registration_derives_compatibility_and_preserves_authored_start(staged):
+def test_concise_registration_preserves_native_authored_start(staged):
     import hashlib
 
     from autoresearch.research_record import ResearchRecord
@@ -238,16 +238,13 @@ def test_concise_registration_derives_compatibility_and_preserves_authored_start
     digest = hashlib.sha256(json.dumps(initial, sort_keys=True).encode()).hexdigest()
     assert result['origin']['initial_design_sha256'] == digest
     spec = initial_spec(staged.notes_root, 'N001')
-    assert spec['hypothesis'] == payload['question']
-    assert spec['selection_rationale'] == payload['rationale']
-    assert spec['delta'] == payload['approach']
-    assert spec['research_intent']['question'] == payload['question']
-    assert spec['research_intent']['problem_ref'] == 'N000:Q1'
-    assert spec['parent_handover']['path'] == 'nodes/N000/handover.json'
-    for key in ('mechanism_test', 'practical_test'):
-        assert digest in spec['research_intent'][key]
-        assert 'approach' in spec['research_intent'][key]
-        assert 'checks' in spec['research_intent'][key]
+    assert spec['question'] == payload['question']
+    assert spec['rationale'] == payload['rationale']
+    assert spec['approach'] == payload['approach']
+    assert spec['problem_ref'] == 'N000:Q1'
+    assert 'research_intent' not in spec
+    assert 'parent_handover' not in spec
+    assert spec['analysis_refs']['parent_research'] == 'nodes/N000/research_analysis_v1.md'
 
 
 def test_concise_design_revision_preserves_question_first_design_and_replay(staged):

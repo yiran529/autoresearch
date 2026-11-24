@@ -76,7 +76,9 @@ class ResearchRecord:
                     raise ValueError('research request ID conflicts with previous payload')
                 _atomic_json(self.public, self.public_view(document, publish_details=True), mode=0o644)
                 return copy.deepcopy(document)
-            if owner.get('status') != 'active':
+            pending_initialization = (_already_locked and operation == 'initialize'
+                                      and owner.get('status') == 'reserved' and owner.get('pending_registration'))
+            if owner.get('status') != 'active' and not pending_initialization:
                 raise PermissionError('research assignment is not active')
             if document is None:
                 raise ValueError('research record is not initialized')
@@ -88,7 +90,7 @@ class ResearchRecord:
             _atomic_json(self.public, self.public_view(document, publish_details=True), mode=0o644)
             return copy.deepcopy(document)
 
-    def initialize(self, spec, design, request_id, *, origin=None):
+    def initialize(self, spec, design, request_id, *, origin=None, _already_locked=False):
         design = validate_design(design)
         unified = origin is not None
         simple = unified and not (self.public.parent / "spec.md").exists()
@@ -119,7 +121,7 @@ class ResearchRecord:
                 raise ValueError('research record is already initialized')
             value['iterations'].append(self._iteration(1, design))
 
-        return self._change(request_id, 'initialize', [origin, design], update, initial=document)
+        return self._change(request_id, 'initialize', [origin, design], update, initial=document, _already_locked=_already_locked)
 
     @staticmethod
     def _iteration(index, design):
