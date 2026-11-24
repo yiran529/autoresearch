@@ -1,6 +1,6 @@
 # CORAL AutoResearch 架构：GreedyLoRE 与 ARC-TopK Seed
 
-更新：2026-11-02，依据仓库实现 `64aa372`。本文介绍共享 AutoResearch 系统的职责和边界；任务目录仍名为 `tasks/greedylore_autoresearch/`。保存过的 Run 按自身配置、Contract 和代码快照解释，修改仓库不会自动更新正在运行的实验。
+更新：2026-11-24，依据当前仓库实现；不表示已部署到活动 Run。本文介绍共享 AutoResearch 系统的职责和边界；任务目录仍名为 `tasks/greedylore_autoresearch/`。保存过的 Run 按自身配置、Contract 和代码快照解释，修改仓库不会自动更新正在运行的实验。
 
 ## 阅读入口
 
@@ -50,13 +50,13 @@ v5 延续 v4 的固定训练与测时预算，增加 Seed 声明及受限方法�
 
 ## 3. 研究树与调度
 
-一个 Node 对应一个核心研究假设，开发轨迹和普通 Git commit 不各自创建 Node。普通节点用 `parent_node / problem_ref / question / rationale / approach / checks` 登记研究起点和初始设计，宿主生成兼容 Spec，固定一个 Parent、其 Research SHA、研究模式和证据；后续设计及观察追加到宿主管理的研究档案。核心假设改变需要另建 Node。Root `N000` 的来源和候选由 bootstrap 固定，不走普通选题与开发循环。
+一个 Node 对应一个核心研究假设，开发轨迹和普通 Git commit 不各自创建 Node。普通节点用 `parent_node / problem_ref / question / rationale / approach / checks` 登记研究起点和初始设计，宿主将初始定义写入 v5 `research.json`，固定一个 Parent、其 Research SHA、研究模式和来源引用；后续设计及观察追加到宿主管理的研究档案。核心假设改变需要另建 Node。Root `N000` 的来源和候选由 bootstrap 固定，不走普通选题与开发循环。
 
 Parent 必须已经完成 Research Analysis 和 Engineering，或按宿主规则明确跳过 Engineering。质量失败节点仍可产生有信息的 Analysis，完成后可供后续研究引用。Child 从 Parent 的固定 Research SHA 出发；Engineering SHA 和 Analysis 可供研究参考，不替换 Research 继承基点。当前没有集中式 MCTS/UCT 选点公式。
 
 当前任务以 `max_active_nodes: 2` 限制未完成 Node 数量。一个 Node 跨 Research、Analysis 和 Engineering 持有同一名额；Researcher 退休不释放名额，整个 Node 完成才释放。此模式下独立的 Researcher/Engineer 数量配置不再决定准入。恢复旧积压时优先推进较早的 Node，后续节点保留代码、会话和预算并等待。
 
-`WorkflowStore.reconcile()` 生成 assignment roster，CORAL Manager 据此启动、恢复或退休生产 Agent；可信 dispatch filter 在正式执行前再次核验准入。各 Node 的 Research Analysis 可并行，Memory 使用独立的串行队列。常规调度信任宿主记录的完成状态并检查 canonical 报告存在性，复用本次 reconcile 的准入结果；发布、Parent 选择、显式完成检查和 checkpoint 删除仍做完整证据校验。报告内容改动在这些边界检测，缺失或符号链接报告则继续占用名额。
+`WorkflowStore.reconcile()` 生成 assignment roster，CORAL Manager 据此启动、恢复或退休生产 Agent；可信 dispatch filter 在正式执行前再次核验准入。各 Node 的 Research Analysis 可并行，Memory 使用独立的串行队列。常规调度信任宿主记录的完成状态并检查 canonical 报告存在性，复用本次 reconcile 的准入结果；发布、Parent 选择、显式完成检查和 checkpoint 删除仍校验相应身份、结构和正式资格；新 Analysis 不逐条认证科学引用，旧格式保留原证据校验。缺失或符号链接报告则继续占用名额。
 
 Researcher／Engineer 的模型与推理强度由 `agents` 及各角色 assignment 配置；Analyzer 使用 `grader.args.analyzer_model`／`analyzer_reasoning_effort`，带诊断与只读入口均传递这些设置。Memory（Summary／Wisdom）单独使用 `memory_model`／`memory_reasoning_effort`，不继承 Analyzer 的强度。未配置时保留 CLI 默认行为。模型设置在会话启动时生效，修改活动 Run 后需停止并恢复相关会话；已发布 Analysis 不会因模型配置变化自动重写。
 
@@ -64,7 +64,7 @@ Researcher／Engineer 的模型与推理强度由 `agents` 及各角色 assignme
 
 ## 4. 执行、评估与可信发布
 
-生产 Agent 在独立 worktree 中工作，Codex 的任务入口写入生成的 `AGENTS.md`，链接角色文件和公开 toolkit。Researcher/Engineer 的进程恢复沿用原身份与会话；Analyzer 使用独立会话和固定代码/证据输入。当前任务关闭通用 heartbeat，动态工作流仅支持单岛。
+生产 Agent 在独立 worktree 中工作，Codex 的任务入口写入生成的 `AGENTS.md`，链接角色文件和公开 toolkit。Researcher/Engineer 的进程恢复沿用原身份与会话；Analyzer 使用独立会话、固定代码身份和允许访问的公开证据；新 v5 按需浏览公开根，历史协议保留冻结输入。当前任务关闭通用 heartbeat，动态工作流仅支持单岛。
 
 Agent 通过 `autoresearch` 与 `coral eval` 等既有入口请求操作。宿主根据已登记进程身份验证 assignment、阶段、候选 SHA、固定 anchor 和预算。私有状态、评分记录和正式产物由可信入口维护；生产 Agent 不直接改权威研究树。正式 grader 在固定 commit 的隔离 checkout 中运行；分阶段 Research 控制器管理开发训练、诊断和冻结后的最终组件，使用同一固定 Contract 与评估实现。
 
@@ -74,7 +74,9 @@ Researcher 持有的四卡 reservation 从 GPU 开发阶段延续至最终评估
 
 ## 5. 分析、记忆与可观测性
 
-Research Analysis 区分机制解释、竞争解释、实际收益及未知，形成有证据范围的认识和后续研究问题。Engineer 的最终 Analysis 覆盖本 assignment 的全部正式候选、语义检查、性能归因和停止原因；不再启动独立 Engineering Analyzer。Research Analyzer 只写 `assessment / findings / open_questions` 三部分：结论用列表表达，发现携带来源，后续问题不超过两个。宿主从这份输出派生兼容 handover 与 Q1/Q2，避免模型重复填写。新 Research Analysis 的阅读 JSON 与完整证据文件分开，Markdown 由宿主生成；Engineering 输出格式保持不变。
+Research Analysis 区分机制解释、竞争解释、实际收益及未知。新 Research 子节点的研究档案采用 v5（Root bootstrap 保留原格式）：`research.json` 包含初始规范和迭代，`analysis.json` 是直接交接，`engineering.json` 保存 Engineer 的最终判断；不再生成独立 Spec 或派生 handover。历史记录由兼容读取入口处理。Agent 提交 assessment/findings/open_questions，宿主仅检查基本结构、身份和版本，研究解释和证据充分性由 Agent 判断。
+
+Memory 对新报告使用公开目录的只读访问，按需浏览相关文件；旧格式保留历史输入兼容。执行结果以节点内 execution 记录关联代码、状态和输出，权限、预算、去重及正式评估约束仍由宿主负责。
 
 Node 完成后异步触发 Memory，串行更新 `research_summary.md`、`engineering_summary.md` 和 `wisdom.md`。Summary 提供结果导航，Wisdom 保存可复用认识、反例、适用边界及版本化来源。它们的覆盖记录不等于每次重新检查全部历史，Memory 发布不阻塞 Node 完成。
 

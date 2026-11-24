@@ -1,6 +1,6 @@
 # CORAL AutoResearch 运行时、诊断与资源访问
 
-更新：2026-11-02，依据仓库实现 `64aa372`。本文件保留历史路径以兼容既有设计引用，正文说明当前机制。整体分工、评估和产物分别见 [架构](greedylore-autoresearch-architecture.md)、[工作流](greedylore-autoresearch-workflow.md)、[产物说明](greedylore-autoresearch-artifacts.md)；历史测试结论见 [验证索引](greedylore-runtime-reliability-validation-20261029.md)。仓库已实现与活跃 Run 已部署是不同状态，本文不据此宣称任何历史 Run 已升级。
+更新：2026-11-24，依据当前仓库实现。本文件保留历史路径以兼容既有设计引用，正文说明当前机制。整体分工、评估和产物分别见 [架构](greedylore-autoresearch-architecture.md)、[工作流](greedylore-autoresearch-workflow.md)、[产物说明](greedylore-autoresearch-artifacts.md)；历史测试结论见 [验证索引](greedylore-runtime-reliability-validation-20261029.md)。仓库已实现与活跃 Run 已部署是不同状态，本文不据此宣称任何历史 Run 已升级。
 
 ## 1. 权威来源与身份
 
@@ -65,7 +65,9 @@ Engineer 首次 claim 返回 `/tmp/coral-engineer/<scratch_identity>/<engineer-i
 
 诊断在获准执行时冻结代码、脚本和必要输入，保存受管记录、stdout/stderr 和结果。Analyzer 的 `/workspace` 代码／证据只读，`experiments/` 与 `results/` 是工作区，`/workspace/records` 可读本任务记录。命令返回持久 `record_ref` 及有界日志尾部；应核对失败、修正和实际归档，不以工作文件仍存在代替发布。
 
-新 Analysis 的明确引用需对应冻结证据、固定 Git 文件或本任务终态受管诊断的持久归档。临时 `/workspace/results/...` 等未归档引用在封存前拒绝；确实缺失的证据可作为限制说明，不能暗示已核实。附件声明、实际受管执行和人工注入测试分别记录。发布与下游读取使用同一哈希规则；详细格式交给产物文档和代码维护。
+新 v5 Research 子节点将分阶段执行入口放在公开 `notes/nodes/<Node>/executions/<ID>/execution.json`，引用 `outputs/` 中实际日志与结果；私有请求 journal、认证及恢复缓存和外部 runtime tensor 仍由宿主管理。公开记录不替代请求去重、固定代码、预算和恢复检查。
+
+新 v5 Analysis 按需读取允许访问的公开根，发布校验结构、身份和版本，不逐条认证引用、不复制整个证据树。作者应引用持久执行记录、固定 Git 文件或本任务受管诊断归档，明确缺失和未核实证据；临时工作文件仍不能证明已执行或已归档。历史 Analysis 保留冻结证据、sidecar 哈希和临时引用拒绝规则。附件声明、实际受管执行和人工注入测试分别解释；具体格式与修订恢复规则见[产物文档](greedylore-autoresearch-artifacts.md)。
 
 ## 实现入口
 

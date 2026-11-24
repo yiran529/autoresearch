@@ -1,6 +1,6 @@
 # CORAL AutoResearch 产物：组织、内容与保存规则
 
-更新：2026-11-02，依据仓库实现 `64aa372`。本文适用于 GreedyLoRE 和 ARC-TopK 的单岛任务。先从 [架构](greedylore-autoresearch-architecture.md) 理解分工，从 [工作流](greedylore-autoresearch-workflow.md) 理解阶段；本文说明如何定位和解释实际记录。
+更新：2026-11-24，依据当前仓库实现；不表示已部署到活动 Run。本文适用于 GreedyLoRE 和 ARC-TopK 的单岛任务。先从 [架构](greedylore-autoresearch-architecture.md) 理解分工，从 [工作流](greedylore-autoresearch-workflow.md) 理解阶段；本文说明如何定位和解释实际记录。
 
 ## 1. 身份与证据层次
 
@@ -11,13 +11,13 @@
 | 设计轮次／轨迹 | Node 内的一份冻结设计及对应训练；暂停和原样续跑仍属同一轨迹 |
 | 候选 SHA／Attempt | SHA 是固定代码版本的 Git 提交标识，Attempt 保存正式提交及其评估历史；一个开发 Node 可有多个候选，最终只选一个 Research SHA |
 | 执行／请求 ID | 区分一次训练、timing、诊断或 grader 调用；分阶段任务使用显式请求 ID，普通 grader run 通常生成 UUID |
-| Analysis 版本 | 如 `research_analysis_v1`，与训练轮次、测速 repetition、执行 ID 分别编号 |
+| Analysis 版本 | 新报告为 `analysis.json`／`engineering.json` 内的 `version`，历史格式如 `research_analysis_v1`；与训练轮次、测速 repetition、执行 ID 分别编号 |
 
 `tree.md`、节点 README 和 `evaluation.md` 是导航或投影，不替代原始执行证据。公开研究档案记录设计、观察、决策和最终选择；Analysis 解释这些事实，Summary/Wisdom 汇总认识。核实结论时沿引用回到固定 SHA、Contract、执行记录和结果，不能只读摘要。
 
 ## 2. Run 布局
 
-以下为主要路径，文件在对应阶段产生，并非启动时全部存在：
+以下展示新 v5 Research 子节点的主要路径，文件在对应阶段产生，并非启动时全部存在。Root bootstrap 和历史节点仍保留各自原格式；研究档案 v5 与评估 Contract v5 是独立版本。
 
 ```text
 <run>/
@@ -31,7 +31,8 @@
     │   ├── root_bootstrap.json
     │   ├── autoresearch_state.json
     │   ├── research_records/<Node>.json  # 研究档案权威状态与请求身份
-    │   ├── research_staged/<Node>.json   # 分阶段任务 journal
+    │   ├── research_staged/<Node>.json   # 请求身份、预算与恢复 journal
+    │   ├── analysis_history/<Node>/     # canonical 报告修订前的历史版本
     │   ├── dynamic_artifacts.json
     │   ├── checkpoint_retention.json
     │   └── memory_state.json
@@ -44,19 +45,20 @@
             ├── tree.md
             ├── nodes/<Node>/
             │   ├── README.md            # 节点产物导航
-            │   ├── spec.md              # YAML，初始定义固定
-            │   ├── research.json        # 宿主发布的精简阅读视图
-            │   ├── research_details/<SHA256>.json # 被移出视图的精确内容
-            │   ├── evaluation.md
-            │   ├── research_analysis_v1.{json,md} # 阅读视图
-            │   ├── research_analysis_v1.evidence.json # 新格式的完整封存记录
-            │   ├── engineering_analysis_v1.{json,md}
-            │   └── handover.json
+            │   ├── research.json        # 初始定义、迭代及最终选择
+            │   ├── evaluation.md        # 派生评估导航
+            │   ├── analysis.json        # Research 判断与问题，直接交接
+            │   ├── engineering.json     # Engineer 最终判断
+            │   └── executions/<request-id>/
+            │       ├── execution.json   # 代码、身份、状态及输出／日志引用
+            │       └── outputs/         # 训练／timing／诊断适配器结果与日志
             ├── toolkit/                 # 角色操作参考及资源目录
             ├── research_summary.md
             ├── engineering_summary.md
             └── wisdom.md
 ```
+
+历史节点可能另含 `spec.md`、`handover.json`、`research_details/` 和带版本号的 Analysis JSON／Markdown／evidence sidecar；新子节点不生成这些兼容副本。Root 的固定定义仍使用 `spec.md`，普通 grader 和历史执行仍可能写 `eval_logs/`。
 
 Agent 通过运行时共享目录访问公开文件，如 `.codex/notes/`。返回的 `eval_logs/...`、`notes/...` 引用通常相对于本 Run 的 `.coral/public/`，不表示 worktree 中又存了一份结果。代码应通过 Run 的 Git 历史和固定 SHA 查找，不依赖已退休 Agent 的 `source_worktree` 路径。
 
@@ -64,17 +66,19 @@ v5 Contract 的 `seed` 声明包含 ID、Root 描述、上游仓库／commit 和
 
 ## 3. 研究档案与正式结果
 
-节点研究档案位于 `<run>/.coral/public/notes/nodes/<Node>/research.json`，新精简注册采用 version-4 格式（档案格式版本），旧 v2/v3 档案仍可读取。`origin` 保存研究起点及来源；`iterations[]` 保存各轮设计 `design`、固定代码版本 `code_sha`、执行、观察、测时和决策；`selected_iteration` 记录最终选中的轮次，`selection_rationale` 记录选择理由，`final_evaluation` 追加冻结后的各项最终评估证据。旧设计、负结果和修正理由不覆盖。Agent 经托管命令请求宿主更新档案，不能直接编辑公开文件。
+节点研究档案位于 `<run>/.coral/public/notes/nodes/<Node>/research.json`，新注册采用 version-5 格式（档案格式版本），旧 v2/v3/v4 档案仍可读取。新 Research 子节点的初始定义统一保存在 `origin`，不发布独立 `spec.md`；内部初始定义读取接口优先读取新档案，兼容历史 Spec。`origin` 保存研究起点及来源；`iterations[]` 保存各轮设计 `design`、固定代码版本 `code_sha`、执行、观察、测时和决策；`selected_iteration` 记录最终选中的轮次，`selection_rationale` 记录选择理由，`final_evaluation` 追加冻结后的各项最终评估证据。旧设计、负结果和修正理由不覆盖。Agent 经托管命令请求宿主更新档案，不能直接编辑公开文件。
 
 job 指一次训练、测时或诊断任务；journal 是宿主保存其请求、状态与结果的执行账本。它们与可计分的正式提交 Attempt 不一一对应，例如暂停训练或运行诊断都不等于完成正式评估。`research finish` 冻结候选后完成最终评估并发布相应正式结果，开发质量通过不等于最终评分成功。Root 的固定候选直接走正式评估。Engineering 只重新测效率，质量继承自固定 Research 代码版本，标为 `inherited (provisional)`，表示没有重新实测质量。
 
-公开阅读视图与私有研究档案分开：公开 `research.json` 省去 checkpoint 的 `config / model_layout / files` 及 `parent_handover.snapshot`，在受影响的 origin／observation／timing／Final 条目附上 `detail_ref`。宿主先将该条目的精确原内容保存为 `notes/nodes/<Node>/research_details/<SHA256>.json`，再发布视图；引用的文件确实存在，文件名按原始字节计算 SHA256。指标、失败原因、可比性、checkpoint 限制和研究判断保留。细节缺失或内容不匹配会阻止校验，不用空内容替代。Analyzer 冻结证据时携带这些文件，Engineer 仍读取同一路径，由宿主核对公开视图和完整记录。
+新 v5 公开档案省去重复的 checkpoint `config / model_layout / files` 和完整 parent snapshot，不生成 `research_details` 副本；执行输出持有具体运行元数据，parent 关联保留路径和哈希。宿主私有状态保存请求去重及恢复所需信息。
 
-私有档案和执行 journal 保持原有恢复、计数和幂等性职责。既有 observation 写入时对完全匹配 checkpoint manifest 的 `config / model_layout` 去重机制不变；其 `manifest_ref / manifest_sha256` 仍指向原证据。没有运行中档案的批量迁移；历史全量公开档案仍可校验，新代码更新／重发档案时才生成上述视图。Checkpoint 元数据存在不代表 tensor 仍被保留。
+历史 v2/v3/v4 公开阅读视图与私有研究档案分开：公开 `research.json` 省去 checkpoint 的 `config / model_layout / files` 及 `parent_handover.snapshot`，在受影响的 origin／observation／timing／Final 条目附上 `detail_ref`。宿主先将该条目的精确原内容保存为 `notes/nodes/<Node>/research_details/<SHA256>.json`，再发布视图；引用的文件确实存在，文件名按原始字节计算 SHA256。指标、失败原因、可比性、checkpoint 限制和研究判断保留。细节缺失或内容不匹配会阻止校验，不用空内容替代。Analyzer 冻结证据时携带这些文件，Engineer 仍读取同一路径，由宿主核对公开视图和完整记录。
+
+私有档案和执行 journal 保持原有恢复、计数和幂等性职责。既有 observation 写入时对完全匹配 checkpoint manifest 的 `config / model_layout` 去重机制不变；其 `manifest_ref / manifest_sha256` 仍指向原证据。没有运行中档案的批量迁移；历史全量公开档案仍可校验，历史协议档案更新／重发时仍按原协议生成其视图，新 v5 档案使用不含 detail sidecar 的视图。Checkpoint 元数据存在不代表 tensor 仍被保留。
 
 正式 Attempt 位于 `<run>/.coral/public/attempts/<SHA>.json`，保存状态、评分、反馈、候选归属及 `metadata.grader_runs` 等运行历史。普通 grader 的同 SHA 基础设施重试追加执行记录与日志目录，不抹去原失败。分阶段 job 的关联及恢复以请求 journal 和 `research.json` 为准；预算看宿主记录，不能按日志目录数量推算。
 
-定位测量时，先看节点目录中的 `research.json`／`evaluation.md` 及 Attempt 的证据引用。下面表格中的相对路径以 `<run>/.coral/public/eval_logs/<SHA>/<执行ID>/` 为父目录：`<run>` 是运行目录，`<SHA>` 是候选代码版本，`<执行ID>` 区分这份代码的具体执行或重试。在 Codex Agent 的 worktree 内，通常可通过 `.codex/eval_logs/<SHA>/<执行ID>/` 访问同一份公开证据。
+定位测量时，先看节点目录中的 `research.json`／`evaluation.md` 及 Attempt 的证据引用。新 v5 分阶段执行位于 `notes/nodes/<Node>/executions/<执行ID>/`；`execution.json` 记录状态、固定代码、预算信息及 stdout/stderr 的实际路径，适配器产物保存在 `outputs/`，不额外复制一棵 `eval_logs` 目录。下面表格列的是执行输出内可能出现的文件。普通 grader 和历史执行仍以 `eval_logs/<SHA>/<执行ID>/` 为证据根。所有引用以该次宿主返回路径为准；私有恢复缓存及外部大型 tensor 不搬入节点公开目录。
 
 | 内容 | 作用 |
 | --- | --- |
@@ -88,21 +92,19 @@ job 指一次训练、测时或诊断任务；journal 是宿主保存其请求�
 
 ## 4. Analysis、Handover 与全局记忆
 
-新 Research Analysis 作者提交 `assessment`（`answer` 列表、机制及实际收益 verdict）、`findings`（`text / evidence_refs` 列表）和 `open_questions`（零至两项 `question / test`）。结论的关键限制直接写在对应条目中，不另写重复 handover。宿主派生兼容 handover 和 Q1/Q2，既有来源校验、质量门槛与 Engineering schema 不变。
+新 v5 Research Analysis 作者提交 `assessment`（`answer` 列表、机制及实际收益 verdict）、`findings`（`text / evidence_refs` 列表）和 `open_questions`（`question / test` 列表）。宿主在单一 `analysis.json` 中补入 `node_id / mode / research_sha / version`；Engineer 的 `engineering.json` 保存同样的基本身份以及 `summary / findings / limitations`。新格式不生成 Markdown、evidence sidecar 或派生 handover，不对科学文字长度、finding 数量或后续问题数量设置任意配额；仍校验字段结构、类型、固定身份和发布版本。空 findings 可表达没有新发现，证据是否足以支持结论由作者与审阅者判断。
 
-新格式发布三份不可变文件：`.md` 与 `.json` 是精简阅读视图，`.evidence.json` 保存作者内容、派生 handover、Evaluation 快照、证据清单和哈希。阅读 JSON 的 `evidence_ref` 只允许精确匹配的同目录文件名和字节 SHA256；宿主读取时校验后还原完整文档。发布先保存证据，再写阅读 JSON／Markdown，证据已落盘但视图缺失时可恢复，无需重新调用模型。所有传递 Parent Analysis、公开研究上下文或 Memory 输入的路径会携带所需 sidecar，并沿用既有范围和容量限制；当前研究的 detail 文件也进入冻结清单。超出公开上下文／Memory 容量的原始证据仍可能不被复制，不能把未提供的细节当作已检查。
+当前公开文件保存最新版本。同一版本相同内容可幂等重发，冲突内容拒绝；合法递增修订先将旧 JSON 保存到宿主私有 `analysis_history/<Node>/`，再替换 canonical 报告。公开路径不等于永不变化的版本标识，引用应说明版本、SHA 和判断背景。模型 `output.json` 存在不表示正式发布完成；宿主封存输出和发布状态用于中断恢复，无需重复调用模型。
 
-Engineering 和旧 Research Analysis 保留原完整 `.json` 与 `.md` 结构；更早的 JSON-in-MD 仍可读取。不自动重写历史报告；修订使用新版本。模型 `output.json` 存在不表示正式发布完成。
+新 Analyzer 从本 Run 允许访问的公开根按需读取 `research.json`、Evaluation、执行结果及相关历史，并使用固定 Research SHA 的代码和受控 checkpoint 挂载；不逐文件复制整个研究树或生成引用认证清单。宿主保留冻结研究身份、执行预算和评估有效性约束，发布时不认证每条科学引用。持久执行／诊断记录仍是核实证据的入口，临时工作文件不能因此被当成已归档的执行事实。Engineering 同时产生的新结果不改变 Research Analysis 的固定研究身份。
 
-Analyzer 开场保留候选简表、选定 SHA、Contract、证据数量与缺失数量。完整输入 manifest 外置为会话只读 `evidence/evidence_manifest.json`，逐文件状态与路径在 `evidence/evidence_index.md`；二者由同一份固定证据生成，供导航与身份核对，不作为新增实验来源。先读索引，再检查 Spec、Evaluation、已提供的 research.json、全部候选及 Final 组件。历史资料按问题读取；引用仍指向原始固定证据路径。逐份 `evaluation_context.json` 保持完整并提供文件入口，比较或判断质量／成本前必须读取对应配置；宿主不自动推断可比性。Checkpoint 的共同恢复说明只输出一次，各项可用性、路径、步数与 world size 单独保留。
+新子节点直接读取父节点 `analysis.json` 的 `open_questions`，按顺序提供 Q1、Q2 等选题引用，不再生成 `handover.json`。父来源关联保留路径和哈希。Engineering 作者提交总结后由宿主发布，不另调用 Engineering Analyzer。
 
-`handover.json` 由宿主从 Analysis 生成，绑定来源文档与哈希，供后续选题导航。Engineering 作者提交的简短总结由宿主补入固定证据并封存，不另调用 Engineering Analyzer。修订使用新版本，不能覆盖已被引用的结论。
-
-引用来源包括固定 Git 文件、冻结输入证据及已完成的本任务受管诊断文本／脚本／日志。临时 `experiments/`、`results/`、`/workspace/...` 工作路径需先对应到持久归档；缺失证据应明确说明。文档哈希与 evidence manifest 哈希使用的 JSON 序列化规则不同，复核应使用 [共享规则](../tasks/greedylore_autoresearch/roles/workflow_rules.md) 和实现，不能互相套用。
+历史 Analysis 继续按原记录解释：包括 JSON-in-MD、完整 JSON＋Markdown，以及精简阅读 JSON／Markdown＋`.evidence.json` 的三文件格式。历史 handover、最多两项问题、引用清单／sidecar 哈希校验和冻结输入复制规则仅适用于对应旧协议；不会据新格式规则重写历史报告。旧 Analyzer 输入可能包含 `evidence_manifest.json`、`evidence_index.md` 和 detail 文件，容量限制可能使部分原始证据未复制，不能声称已检查未提供的细节。
 
 每个 Node 完成后异步排队 Memory，单 worker 发布三份文档：研究 Summary、工程 Summary、Wisdom；不是“累计三个节点才更新”。宿主维护三者的 `processed_analyses`，全部发布成功才确认本次整理。已封存的输出可用于中断恢复而不再调用模型。覆盖记录表示已纳入的 Analysis 版本，不保证每次读取全部历史；旧 Run 缺少 Wisdom 时可补入既有覆盖。
 
-Memory 的会话暂存 notes 根包含 `memory_task.json`，完整保存触发节点、触发引用、必读引用、累计覆盖及输出目标。开场保留触发信息和数量；必读引用不超过 8 项时同时内联，更长时从该文件读取。所有 `required_refs` 始终必读，包括旧 Run 的历史补读要求；`covered_refs` 仅代表累计覆盖，不要求每次全量重读。外置不改变原有封存输出恢复与发布协议。
+Memory 对包含新 `analysis.json` / `engineering.json` 的任务直接开放本 Run 的公开只读根，不逐文件复制或重新封装原始证据。任务描述 `memory_task.json` 位于会话 scratch，列出触发节点、待整理报告和累计覆盖；`notes_root` 明确引用基准。历史格式任务继续使用兼容准备路径。Agent 按当前问题读取相关历史和执行输出，覆盖列表不代表逐文件检查。
 
 ## 5. 诊断与补充证据
 
@@ -144,4 +146,4 @@ Analyzer 的进程会话日志与某次诊断的 stdout/stderr 是两层记录�
 
 ## 实现入口
 
-研究档案与执行：[research_record.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/research_record.py)、[staged_execution.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/staged_execution.py)。产物发布与导航：[artifacts.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/artifacts.py)、[navigation.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/navigation.py)、[validation.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/validation.py)。存储与清理：[runtime_artifacts.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/runtime_artifacts.py)、[checkpoint_retention.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/checkpoint_retention.py)、[node_cleanup.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/node_cleanup.py)。
+初始定义读取：[node_records.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/node_records.py)。研究档案与执行：[execution_storage.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/execution_storage.py)、[research_record.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/research_record.py)、[staged_execution.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/staged_execution.py)。产物发布与导航：[artifacts.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/artifacts.py)、[navigation.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/navigation.py)、[validation.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/validation.py)。存储与清理：[runtime_artifacts.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/runtime_artifacts.py)、[checkpoint_retention.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/checkpoint_retention.py)、[node_cleanup.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/node_cleanup.py)。

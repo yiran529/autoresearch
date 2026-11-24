@@ -1,6 +1,6 @@
 # CORAL AutoResearch 工作流与评估协议
 
-更新：2026-11-02，依据仓库实现 `64aa372`。本文描述 GreedyLoRE/ARC-TopK 的当前分阶段流程；各 Run 保存的 Contract、配置和代码快照是其权威依据。系统分工见 [架构](greedylore-autoresearch-architecture.md)，逐项命令与请求示例见 [Researcher 命令参考](../tasks/greedylore_autoresearch/references/research_commands.md) 和 [Engineer 命令参考](../tasks/greedylore_autoresearch/references/engineer_commands.md)。
+更新：2026-11-24，依据当前仓库实现；不表示已部署到活动 Run。本文描述 GreedyLoRE/ARC-TopK 的当前分阶段流程；各 Run 保存的 Contract、配置和代码快照是其权威依据。系统分工见 [架构](greedylore-autoresearch-architecture.md)，逐项命令与请求示例见 [Researcher 命令参考](../tasks/greedylore_autoresearch/references/research_commands.md) 和 [Engineer 命令参考](../tasks/greedylore_autoresearch/references/engineer_commands.md)。
 
 ## 1. 选择 Seed 与建立 Root
 
@@ -30,7 +30,7 @@
 
 Researcher 先通过 `autoresearch node planning acquire --wait` 获得选题锁，阅读登记方法、相关 Analysis、Wisdom 与工程经验，再提交精简注册字段及既有 `planning_token / overlap_review` 控制字段。锁租约默认 1800 秒，可续期或释放；注册原子地释放锁，不持锁等 GPU。宿主保证排他选题，不用字符串相似度代替研究者对方法重叠的判断。
 
-注册字段为 `parent_node`、`problem_ref`、`question`、`rationale`、`approach` 和非空字符串列表 `checks`。理由、方法与检验分别承载选题依据、机制及风险、预测与判别条件，无需重复填写独立 intent。宿主固定研究起点，生成兼容 Spec 和 version-4 `research.json`；追加设计只写 `approach / checks`。旧 `origin + design`、四字段设计和已有 v2/v3 档案仍按原协议读取。Spec 的 origin 兼容标记仍为 3，不改变原有准入与验证门槛。
+注册字段为 `parent_node`、`problem_ref`、`question`、`rationale`、`approach` 和非空字符串列表 `checks`。理由、方法与检验分别承载选题依据、机制及风险、预测与判别条件，无需重复填写独立 intent。宿主将研究起点与迭代记录统一写入 version-5 `research.json`，新 Research 子节点不再发布独立 `spec.md`（Root bootstrap 保留固定 Spec）；追加设计只写 `approach / checks`。初始定义通过统一读取接口供内部消费者使用，旧 `spec.md` 与 v2/v3/v4 档案保留历史读取能力。注册中断后从宿主私有状态恢复固定起点，公开档案成功发布后清除该临时快照；问题、方法和检验不设任意字符上限，仍检查字段结构、身份、代码及执行预算。
 
 `design`／`decision` 的 CLI 默认输出简短回执，`--full-output` 返回公开阅读视图；回执不代表训练执行。`status` 默认摘要，可用 `--full-output` 查看详细状态；完整私有执行上下文不发给 Agent。Engineer 仍使用原 `research.json` 入口和选定轮次，不增加交接层。一个 Node 使用一个代码 Parent；核心问题／假设改变另建 Node，固定自适应策略的正常动作变化不算修改设计。
 
@@ -87,7 +87,7 @@ timing 默认 warmup 101 步、测量 400 步，最多 800 步，需按声明周
 
 ## 6. Analysis、Engineering 与节点完成
 
-独立 Analyzer 读取冻结档案、最终结果、固定代码及封存证据，区分机制与实用结论、反例、未知和后续问题。可以按需进行有界受控诊断，不重开当前节点，也不规定下一代算法。没有新增 finding 是有效结果。
+独立 Analyzer 根据冻结的研究身份读取最终结果与固定代码；新 v5 按需浏览允许访问的公开记录，旧协议保留封存证据输入，区分机制与实用结论、反例、未知和后续问题。可以按需进行有界受控诊断，不重开当前节点，也不规定下一代算法。没有新增 finding 是有效结果。新 v5 发布单一 `analysis.json`，不额外派生交接文档或设置 finding／后续问题数量配额；后续选题直接读取其中的问题。修订及历史格式规则见[产物文档](greedylore-autoresearch-artifacts.md)。
 
 Engineer 从宿主绑定的选中 Research SHA 开始，不等 Research Analysis 才工作。正式运行上限为 **4 次成功／10 次总运行**；有效计分的退步算成功，失败及获准重试算总执行，pending 预留额度。达到上限只停止评测，仍需作者提交涵盖所有候选、语义检查、归因及停止原因的最终 Analysis。质量沿用固定 Research anchor，标为 `inherited (provisional)`。
 
