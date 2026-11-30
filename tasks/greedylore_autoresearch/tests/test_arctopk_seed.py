@@ -283,6 +283,11 @@ def test_prepare_entrypoint_freezes_real_config_and_root(tmp_path, monkeypatch, 
     assert yaml.safe_load(before)["schema_version"] == 5
     saved = yaml.safe_load((paths.coral_dir / "config.yaml").read_text())
     assert saved["grader"]["args"]["staged_research"] is True
+    import shlex
+
+    assert shlex.split(saved['workspace']['setup'][-1])[-1] == str(TASK / 'autoresearch')
+    assert any(shlex.split(command)[-1] == str(TASK.parent.parent)
+               for command in saved['grader']['setup'])
     assert (run_seed(paths.coral_dir) or {}).get("id", "greedylore") == identity
     root = yaml.safe_load((paths.coral_dir / "public/notes/nodes/N000/spec.md").read_text())
     assert ("ARC-TopK" if identity == "arctopk" else "GreedyLoRE") in root["hypothesis"]

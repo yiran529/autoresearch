@@ -209,7 +209,7 @@ def driver(output, scenario):
                 from coral.grader.daemon import process_pending_once
                 bind(identity)
                 spec_path = paths.coral_dir / f'public/notes/nodes/{target}/spec.md'
-                original_spec = spec_path.read_text()
+                original_spec = spec_path.read_text() if target == 'N000' else None
                 def tamper_root():
                     altered = yaml.safe_load(original_spec)
                     altered['hypothesis'] = 'SIMULATED tampered baseline policy'
@@ -321,7 +321,7 @@ def driver(output, scenario):
             design = dict(method='Synthetic history', mechanism='retain history',
                           predictions='less distortion', tests='matched-state probe')
             registered = json.loads(action('register', {'origin': origin, 'design': design}).stdout)
-            assert registered['version'] == 3 and 'research_intent' not in registered['origin']
+            assert registered['version'] == 5 and 'research_intent' not in registered['origin']
             sim.event('origin_registered', question=registered['question'],
                       initial_design_sha256=registered['origin']['initial_design_sha256'])
             sim.declaration(paths.coral_dir, node, 'research', sim.git(repo, 'rev-parse', 'HEAD'), 1)
@@ -415,11 +415,12 @@ def driver(output, scenario):
             assert ledger['nodes'][node]['cleaned'], final
             assert not Path(ledger['nodes'][node]['path']).exists()
             segments = [e for e in sim.events() if e['event'] == 'quality_segment']
-            analysis = list((store.notes_root / 'nodes' / node).glob('research_analysis_v*.json'))
-            sealed = json.loads(analysis[0].read_text())
-            records = sealed['evidence_manifest']['evidence_records']
-            assert any(item['path'] == f'notes/nodes/{node}/research.json' for item in records)
-            assert any(item['path'].startswith(f'research_diagnostics/{node}/probe/') for item in records)
+            node_dir = store.notes_root / 'nodes' / node
+            analysis = list(node_dir.glob('analysis.json'))
+            assert len(analysis) == 1
+            assert 'assessment' in json.loads(analysis[0].read_text())
+            assert (node_dir / 'research.json').is_file()
+            assert (node_dir / 'executions/probe/execution.json').is_file()
             timings = host.record.read()['iterations'][0]['timings']
             final_records = host.record.read().get('final_evaluation', {})
             language_results = final_records.get('llama60m_adamw', [])
@@ -428,7 +429,8 @@ def driver(output, scenario):
                     assert entry['result']['update_step'] == 5000
             timing_records = timings + final_records.get('timing', [])
             assert timing_records
-            assert all(any(item['path'].startswith(t['result']['evidence_path'] + '/') for item in records) for t in timing_records)
+            assert all((paths.coral_dir / 'public' / t['result']['execution_record']).is_file()
+                       for t in timing_records)
             assert not list((paths.coral_dir / 'public').rglob('*.pt'))
             assert sum(e['workload'] == 'llama130m_muon' for e in segments) == 2
             report = dict(simulated=True, scenario=scenario, authenticated_cli=True, staged_prompt_delivery=True,

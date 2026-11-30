@@ -50,6 +50,16 @@ def prepare_run(identity, output):
     raw["workspace"].update(
         repo_path=str(TASK / "seed"), results_dir=str(output.parent), run_dir=str(output)
     )
+    # Bind every installed task package to this source checkout/snapshot.
+    raw['workspace']['setup'] = [
+        'uv sync --frozen',
+        shlex.join(['uv', 'pip', 'install', '--python', '.venv/bin/python',
+                    '-e', str(TASK / 'autoresearch')]),
+    ]
+    raw['grader']['setup'] = [
+        shlex.join(['uv', 'pip', 'install', '-e', str(path)])
+        for path in (SOURCE, TASK / 'grader', TASK / 'autoresearch')
+    ]
     # Both identities intentionally use the same protocol seed directory. The
     # project's automatic seed overlay therefore preserves the imported ARC hook.
     config = CoralConfig.from_dict(raw)
@@ -109,6 +119,7 @@ def main():
     )
     args = parser.parse_args()
     paths = recover_run(args.output) if args.resume else prepare_run(args.seed, args.output)
+    from coral.workspace.grader_env import grader_python_path
     if args.diagnostic_python is not None:
         from autoresearch.diagnostic_runtime import prepare_diagnostics
 
@@ -118,7 +129,7 @@ def main():
             {
                 "run": str(paths.run_dir),
                 "coral_dir": str(paths.coral_dir),
-                "next_command": f"cd {shlex.quote(str(paths.run_dir))} && {shlex.quote(sys.executable)} -m coral.cli resume",
+                "next_command": f"cd {shlex.quote(str(paths.run_dir))} && {shlex.quote(str(grader_python_path(paths.coral_dir)))} -m coral.cli resume",
             }
         )
     )

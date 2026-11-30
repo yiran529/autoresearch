@@ -30,10 +30,6 @@
     }
   },
   "files": {
-    ".DS_Store": {
-      "seed_path": ".DS_Store",
-      "sha256": "925db89fbf0c8cf2cd651a491fe82e7d5865ef36100f8c53d37bf954ea29eebc"
-    },
     ".agents/skills/experiment-results-reporting/SKILL.md": {
       "seed_path": "docs/greedylore-skills/experiment-results-reporting/SKILL.md",
       "sha256": "273c61b7470a24d7f17e253a541fe576bfa9fbe6031dd0c993ee36f4b3e89689"
@@ -53,10 +49,6 @@
     "AGENTS.md": {
       "seed_path": "docs/greedylore-agent-guidance.md",
       "sha256": "5ab6a769fb4ea36237c414169b32cd00a4752777d62e7b78966a74545e2ee670"
-    },
-    "c4/.DS_Store": {
-      "seed_path": "c4/.DS_Store",
-      "sha256": "33f57e0de1f43923f81db0af152256affee107301b2374aa2645a2c5abd53af8"
     },
     "c4/__init__.py": {
       "seed_path": "c4/__init__.py",

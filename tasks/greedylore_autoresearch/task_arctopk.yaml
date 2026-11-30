@@ -43,7 +43,7 @@ grader:
     - id: c4
       path: /home/wyr/greedy_lore/c4/c4_en/en
       target_roots:
-      - /dev/shm/wyr_tmp/c4-half
+      - /dev/shm/wyr_tmp/c4
       view: /resources/c4
     - id: tokenizer
       path: /home/wyr/.cache/huggingface/hub/models--t5-base

@@ -277,7 +277,9 @@ def run_finalization(coral_dir: str):
 
 
 def declaration(coral_dir, node, mode, base, round_number):
-    spec = yaml.safe_load((coral_dir / f"public/notes/nodes/{node}/spec.md").read_text())
+    from autoresearch.node_records import initial_spec
+
+    spec = initial_spec(coral_dir / 'public/notes', node)
     body = {
         "mode": mode,
         "node_id": node,

@@ -9,6 +9,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import sys
 import time
 from pathlib import Path
@@ -83,7 +84,8 @@ def main() -> None:
         from autoresearch.memory import list_analysis_refs
 
         refs = list(list_analysis_refs(roots[0]))
-        record.update(role='memory', task_inputs=json.loads((roots[0] / 'memory_task.json').read_text()),
+        task_file = next(p for p in roots if p.name == 'memory_task.json')
+        record.update(role='memory', task_inputs=json.loads(task_file.read_text()),
                       analysis_refs=refs,
                       analysis_hashes={ref: hashlib.sha256((roots[0] / ref).read_bytes()).hexdigest()
                                        for ref in refs})
@@ -93,6 +95,26 @@ def main() -> None:
                    + '---\n# SIMULATED Summary\n\nWorkflow exercise only; no scientific conclusions.\n')
         output.write_text(json.dumps({'research_summary': summary, 'engineering_summary': summary,
             'wisdom': '# Wisdom\nSimulation only; no reusable scientific conclusion.'}))
+        return
+
+    current = re.search(r'Node: (N[0-9]{3}); Analysis version: ([0-9]+); selected Research SHA: ([0-9a-f]{40})', prompt)
+    if current:
+        node, _, sha = current.groups()
+        public = next(p for p in roots if (p / 'notes/nodes' / node / 'research.json').is_file())
+        if json.loads((public / 'notes/nodes' / node / 'research.json').read_text())['version'] != 5:
+            raise RuntimeError('expected current research record')
+        code = next(p for p in roots if p.name == 'code')
+        record.update(role='research_analyzer', node_id=node, research_sha=sha,
+                      code_hashes=_hash_files(code), code_shas=sorted(p.name for p in code.iterdir()))
+        _capture(record)
+        event('analyzer', node=node, mode='research', code_snapshots=[str(p) for p in code.iterdir()])
+        output.write_text(json.dumps({
+            'assessment': {'answer': ['SIMULATED workflow result.'],
+                           'mechanism_verdict': 'inconclusive', 'practical_verdict': 'inconclusive'},
+            'findings': [{'text': 'Synthetic execution completed.',
+                          'evidence_refs': [f'notes/nodes/{node}/research.json']}],
+            'open_questions': [{'question': 'Does the method help?', 'test': 'Matched comparison.'}],
+        }))
         return
 
     evidence_root = next(p for p in roots if (p / 'spec.md').is_file())

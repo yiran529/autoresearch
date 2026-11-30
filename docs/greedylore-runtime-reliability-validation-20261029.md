@@ -87,3 +87,6 @@ git show 64aa372:docs/greedylore-autoresearch-e2e-audit-20261026.md
 2026-11-24，统一节点产物与原生精简注册：新节点注册直接保存研究起点，不再构造旧 Spec／research_intent；Researcher、Analyzer／Engineer 诊断及 Engineering 正式执行均发布到 `notes/nodes/<node>/executions/<id>/`，附件独立放在节点 `attachments/`，产物清单由共享函数生成。定向集成回归 **337 passed、3 skipped**；fresh CPU 生命周期回归 **1 passed**，包含真实可信命令入口、脚本执行、发布、退役、Analysis／Memory 和后继注册。跳过项是环境不可用的实际隔离检查。
 
 CPU 模拟器通过已有 diagnostic_handler 接口注入真实任务 handler 与 CPU executor，确保 Engineer diagnostic 不会意外转入缺少 bubblewrap 的正式 GPU executor；生产执行器不变。Memory 的旧测试使用真实 MemoryGate，并检查独立 task file 作为许可读路径传入。Ruff 与 diff 检查通过。后续模型生产者验证记录见 [精简记录验证](autoresearch-simple-records-validation-20261124.md)。
+
+
+2026-11-30，ARC 新 Run 准备：seed 清单排除两份 Git 忽略的 `.DS_Store`；准备入口将 workspace AutoResearch 与 grader CORAL／任务包绑定到当前部署源，返回私有 grader Python 的恢复命令；ARC C4 诊断资源指向真实目录。Root／seed／ARC CPU-Gloo／诊断检查 37 项通过。修正旧模拟器对 v3、独立 Spec 和 Analysis evidence 包装的假设后，ARC staged 全流程 CPU 模拟 1 项通过（49.13 秒），走当前 v5 记录和直接 Analysis。该模拟使用脚本化角色，不调用真实模型或 GPU。Ruff、diff 检查通过。

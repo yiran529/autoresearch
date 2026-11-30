@@ -25,7 +25,10 @@ def test_manifest_covers_exact_tracked_source_files() -> None:
 
     assert manifest["source_commit"] == SOURCE_SHA
     assert manifest["locked_coral_commit"] == CORAL_SHA
-    assert sorted(manifest["files"]) == sorted(_tracked_source_files())
+    assert sorted(manifest["files"]) == sorted(
+        path for path in _tracked_source_files() if Path(path).name != '.DS_Store'
+    )
+    assert not any(Path(path).name == '.DS_Store' for path in manifest['files'])
     assert not (SEED_DIR / ".git").exists()
 
 
