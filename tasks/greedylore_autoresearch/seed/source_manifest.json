@@ -1,12 +1,12 @@
 {
   "adaptations": {
     "c4/run_llama_pretraining.py": {
-      "reason": "Offline tokenizer and formal quality evidence; opt-in staged checkpoints, deterministic C4 replay, pause/resume and local metrics; paired final diagnostic batches; retain configured ordered DataLoader workers; apply candidate-owned workload compression policy and permit CPU-only CLI parsing.",
-      "seed_sha256": "e2157f9ed7ee446e595d5709e48e2d39e1d10aedd95d29e9fb8b276bed4453ca"
+      "reason": "Offline tokenizer and formal quality evidence; opt-in staged checkpoints, deterministic C4 replay, pause/resume and local metrics; paired final diagnostic batches; retain configured ordered DataLoader workers; apply candidate-owned workload compression policy and permit CPU-only CLI parsing. Add opt-in host communication measurement around training updates, excluding setup, evaluation and checkpoint collectives.",
+      "seed_sha256": "ba6e6d39d274164097d91f609b18b4f9b46a0857488fe1ef8904f766b0cdf418"
     },
     "c4/table_v_timing.py": {
-      "reason": "Formal timing identity and hardware evidence; record actual periodic refresh events; apply candidate-owned workload policy; accept host source identity in exported snapshots; construct the same dense, GreedyLoRE or ARC hook as training before passive/strict timing wrappers.",
-      "seed_sha256": "1dedbdf8cfc055fae3eda010bd770e8342248e7935551642f667de1ac38ae7c9"
+      "reason": "Formal timing identity and hardware evidence; record actual periodic refresh events; apply candidate-owned workload policy; accept host source identity in exported snapshots; construct the same dense, GreedyLoRE or ARC hook as training before passive/strict timing wrappers. Count host-observed collectives only in the complete measured timing window.",
+      "seed_sha256": "d59ac3be6deb2a525b622be21e00645631194496b57b78fe64cc4b69130c7a5f"
     },
     "comm_hooks/subspace_hook.py": {
       "reason": " Record actual periodic refresh events for host-validated bounded-cycle timing, without changing compressor arithmetic.",
@@ -17,8 +17,8 @@
       "seed_sha256": "44b47fe7b601c8da59715402926e2f101174e5530877e5077cee29376f082142"
     },
     "pytorch-cifar/train_ddp.py": {
-      "reason": "Versioned offline final-evaluation runner with fixed stratified training/validation split, candidate workload policy and shared hook construction; parse ARC method fields; preserve actual compressor state and DDP bucket identity in external diagnostic checkpoints; report method-specific exclusions truthfully. Share the supported vision compressor list between CLI and post-policy main validation so ARC reaches training.",
-      "seed_sha256": "67d488b8eafbc991f64f6d01d305e87aa235b7f6e58b4524edd447096059a1cd"
+      "reason": "Versioned offline final-evaluation runner with fixed stratified training/validation split, candidate workload policy and shared hook construction; parse ARC method fields; preserve actual compressor state and DDP bucket identity in external diagnostic checkpoints; report method-specific exclusions truthfully. Share the supported vision compressor list between CLI and post-policy main validation so ARC reaches training. Add opt-in host communication measurement around training updates, excluding setup, evaluation and checkpoint collectives.",
+      "seed_sha256": "41425fd1fd69bad095ab7b6b632c9fac169e0557d0f925308b21f7858e4476b1"
     },
     "tests/test_c4_model_setup.py": {
       "reason": "quality entrypoint regression coverage",

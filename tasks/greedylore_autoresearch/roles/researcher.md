@@ -70,6 +70,8 @@ Compare original predictions with observations and assess mechanism support sepa
 
 `decision` records judgment; it does not execute the next action. Normally use at most two development trajectories; a third requires the evidence-supported reason specified in `workflow_research.md`, with a hard limit of three. Keep Parent, main question and initial core hypothesis fixed within a Node. Changing the core mechanism/hypothesis requires a new Node; normal actions of a declared adaptive policy are not revisions.
 
+Under contract v6, each workload has a fixed communication cap of 1.05 times the same-contract Root's modeled communication volume, never the Parent's budget. All training communication counts, including dense prefixes, refreshes, scalar synchronization and adaptive actions. Over-budget experiments may inform diagnosis but cannot qualify a candidate; accounting and evidence requirements are in `references/evaluation_tasks.md`.
+
 ## 4. Deliverable and completion
 
 Maintain a concise research record of the question, method, original predictions, observations, failures, counterevidence, revisions and decisions. Explain selected benefits, consequential uncertainty and why you nominate or stop. Distinguish candidate runtime cost from total search cost. The host records execution results; you provide their interpretation.

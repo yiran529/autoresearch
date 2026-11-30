@@ -2,12 +2,13 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from .process import ProcessSpec
 from .compression import compression_arguments
+from .process import ProcessSpec
 
 _MODEL_CONFIG = {
     "llama60m": "c4/configs/llama_60m_table_iv.json",
@@ -97,5 +98,13 @@ def build_quality_command(
         "OMP_NUM_THREADS": "4", "PYTHONPATH": str(candidate),
         "CORAL_WORKLOAD": str(profile['name']),
     }
+    if 'communication' in profile:
+        from .communication_meter import prepare_environment
+        meter_env = prepare_environment(
+            output / 'communication', f"{profile['contract_hash']}:{profile['name']}",
+            int(profile['gpu_count']),
+        )
+        meter_env['PYTHONPATH'] = os.pathsep.join((meter_env['PYTHONPATH'], env['PYTHONPATH']))
+        env.update(meter_env)
     return ProcessSpec(tuple(command), output.parent / f"{output.name}.process", env,
                        _ENV_ALLOWLIST, 24 * 60 * 60, cwd=candidate)

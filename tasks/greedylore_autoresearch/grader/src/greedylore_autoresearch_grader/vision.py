@@ -2,13 +2,14 @@
 from __future__ import annotations
 
 import math
+import os
 import re
 from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any
 
-from .process import ProcessSpec
 from .compression import compression_arguments
+from .process import ProcessSpec
 
 
 def build_vision_command(
@@ -21,7 +22,6 @@ def build_vision_command(
     if len(gpus) != count or len(set(gpus)) != count:
         raise ValueError('vision allocation must contain the requested number of distinct GPUs')
     compressor = profile.get('compressor', {'name': 'top_subspace'})
-    name = compressor['name'] if isinstance(compressor, Mapping) else compressor
     command = [
         'uv', 'run', '--frozen', '--project', str(candidate),
         'python', '-m', 'torch.distributed.run', '--standalone', '--nproc_per_node', str(count), '--',
@@ -52,6 +52,14 @@ def build_vision_command(
     env = {'CUDA_VISIBLE_DEVICES': ','.join(map(str, gpus)), 'WANDB_MODE': 'disabled',
            'OMP_NUM_THREADS': '2', 'PYTHONPATH': str(candidate),
            'CORAL_WORKLOAD': str(profile['name'])}
+    if 'communication' in profile:
+        from .communication_meter import prepare_environment
+        meter_env = prepare_environment(
+            output / 'communication', f"{profile['contract_hash']}:{profile['name']}",
+            int(profile['gpu_count']),
+        )
+        meter_env['PYTHONPATH'] = os.pathsep.join((meter_env['PYTHONPATH'], env['PYTHONPATH']))
+        env.update(meter_env)
     return ProcessSpec(tuple(command), output.parent / f'{output.name}.process', env,
                        tuple(env), 24 * 60 * 60, cwd=candidate)
 

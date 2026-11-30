@@ -28,7 +28,7 @@ def final_host(tmp_path):
                 result = timing_result(contract.contract_hash)
                 result['bundle']['metadata']['timing_protocol'] = job['timing_context']['plan']
                 return result
-            return {'status': 'completed', 'quality_pass': True, 'eligible': False,
+            return {'status': 'completed', 'quality_pass': True, 'communication_pass': True, 'eligible': False,
                     'final_eval_loss': 4.0 if job['kind']=='train' else 3.0,
                     'final_test_accuracy': 75.0, 'final_test_loss': 1.3}
         def release(self): self.calls.append(('release', None))

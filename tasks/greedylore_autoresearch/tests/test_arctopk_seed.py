@@ -35,7 +35,7 @@ SEED = dict(
 
 
 def arc_contract(tmp_path):
-    raw = yaml.safe_load((TASK / "taskdata/eval_contract.yaml").read_text())
+    raw = yaml.safe_load((TASK / "taskdata/eval_contract_v4.yaml").read_text())
     raw.update(schema_version=5, seed=copy.deepcopy(SEED), compressor=copy.deepcopy(ARC))
     for field in ("c4_path", "tokenizer_path"):
         path = tmp_path / field

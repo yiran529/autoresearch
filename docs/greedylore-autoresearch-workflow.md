@@ -6,7 +6,7 @@
 
 启动或接续运行时使用 [starting-coral-autoresearch](../.agents/skills/starting-coral-autoresearch/SKILL.md)：先确认启动范围、各角色模型与推理强度、Node 并行度和任务并行度，已明确的选择直接沿用。该操作指南不改变各 Run 保存的 Contract、评测预算或准入条件。
 
-在 CORAL 仓库中准备声明式 v5 Run：
+在 CORAL 仓库中准备声明式 v6 Run：
 
 ```bash
 .venv/bin/python tasks/greedylore_autoresearch/scripts/prepare_seed_run.py \
@@ -16,15 +16,15 @@
   --seed greedylore --output /absolute/path/to/new/greedy-run
 ```
 
-准备命令复制共享 seed，选择对应 task 和 v5 Contract，固定来源并创建 `N000` 与其待执行 Attempt；它不启动 worker 或申请 GPU。返回结果提供正式 `coral.cli resume` 命令。`prepare_seed_run.py --resume --output <existing-run>` 核验并复用已保存 Run，不重置 Root、Attempt 或预算，额外的 `--seed` 也不会改变已有 Run 的 Seed。
+准备命令复制共享 seed，选择对应 task 和 v6 Contract，固定来源并创建 `N000` 与其待执行 Attempt；它不启动 worker 或申请 GPU。返回结果提供正式 `coral.cli resume` 命令。`prepare_seed_run.py --resume --output <existing-run>` 核验并复用已保存 Run，不重置 Root、Attempt 或预算，额外的 `--seed` 也不会改变已有 Run 的 Seed。
 
 准备入口将 workspace 的 AutoResearch 包及 grader 的 CORAL／任务包绑定到入口所在源码目录；返回的恢复命令使用该 Run 的私有 grader Python，避免启动 Python 原有 editable 安装指向另一分支。长期 Run 应从固定部署快照准备。seed 来源清单排除 `.DS_Store` 系统元数据，不依赖被 Git 忽略的本地文件。ARC 模板的 C4 诊断目标声明使用实际目录 `/dev/shm/wyr_tmp/c4`，不使用其旧别名软链接；换机器或移动数据时核对实际目标。
 
 正式研究启动前，按启动 skill 的[诊断环境检查](../.agents/skills/starting-coral-autoresearch/SKILL.md#诊断环境检查)验证本 Run 的配置；机器路径保存在 Run 中，已验证配置优先复用并核实。需要补齐时，可用 `--diagnostic-python /absolute/path/to/public/.venv/bin/python`，与准备或 `--resume` 一起使用。该选项在真实 CPU 诊断沙箱中加载 ML 依赖，成功后才保存运行库挂载、诊断 PATH 和 Analyzer 的本地 socket 权限，不接触 Root 评测或预算。它不验证完整托管链路；首次正式启动或环境变化时，通过正常角色入口验证最小诊断的接收、执行与归档，遵循原有诊断预算并保存证据；同环境恢复可核验后复用。Root-only 不因此启动诊断角色。活动 Run 修改环境前先停止；具体隔离边界见[运行时说明](greedylore-runtime-reliability-design-20261029.md)。
 
-两份 v5 Contract 的 Dense reference 命名空间分别位于 `taskdata/arctopk/`、`taskdata/greedylore/`，当前随仓库交付的目录为空。解释正式成绩前需要实际建立同 Contract、同硬件协议的 Dense 参考。Root 从固定候选执行三项质量任务及正式 timing，不进行普通节点的选题、开发或候选选择；Root Analysis 与条件 Engineering 完成后才开放后续研究。
+两份 v6 Contract 的 Dense reference 命名空间分别位于 `taskdata/arctopk/`、`taskdata/greedylore/`，当前随仓库交付的目录为空。解释正式成绩前需要实际建立同 Contract、同硬件协议的 Dense 参考。Root 从固定候选执行三项质量任务及正式 timing，不进行普通节点的选题、开发或候选选择；Root Analysis 与条件 Engineering 完成后才开放后续研究。
 
-原 `task.yaml` 继续选择 GreedyLoRE v4。v5 在 v4 固定训练和 timing 上增加 Seed 身份及方法适配；保存的 v1–v4 Contract 保持原哈希和解释，不自动迁移或重标结果。
+默认 `task.yaml` 同样选择 GreedyLoRE v6。v5 在 v4 固定训练和 timing 上增加 Seed 身份及方法适配；v6 增加固定 Root 通信预算并收紧质量门槛；保存的 v1–v5 Contract 保持原哈希和解释，不自动迁移或重标结果。
 
 ## 2. 选题与注册
 
@@ -66,13 +66,13 @@ Researcher 自行实现、检查、提交代码，使用托管训练、按需 ti
 
 ## 5. 当前固定评估任务
 
-以下适用于当前 v4/v5 模板；完整字段以 [evaluation_tasks.md](../tasks/greedylore_autoresearch/references/evaluation_tasks.md) 及对应 [GreedyLoRE](../tasks/greedylore_autoresearch/taskdata/greedylore/eval_contract.yaml)／[ARC-TopK](../tasks/greedylore_autoresearch/taskdata/arctopk/eval_contract.yaml) Contract 为准。
+以下适用于当前 v6 模板；完整字段以 [evaluation_tasks.md](../tasks/greedylore_autoresearch/references/evaluation_tasks.md) 及对应 [GreedyLoRE](../tasks/greedylore_autoresearch/taskdata/greedylore/eval_contract.yaml)／[ARC-TopK](../tasks/greedylore_autoresearch/taskdata/arctopk/eval_contract.yaml) Contract 为准。
 
 | 阶段 | 固定任务 | 质量／有效性依据 |
 | --- | --- | --- |
-| 开发 | Llama130M + Muon，BF16，4000 updates；保留 20000 步 schedule | 完成时 validation loss ≤ 同 Contract Dense 的 1.05 倍 |
+| 开发 | Llama130M + Muon，BF16，4000 updates；保留 20000 步 schedule | 完成时 validation loss ≤ 同 Contract Dense 的 1.04 倍 |
 | 最终语言迁移 | Llama60M + AdamW，BF16，5000 updates；保留 8393 步 schedule | 同上，不使用训练 loss、历史最佳 loss 或 PPL 替代 |
-| 最终视觉 | ResNet18/CIFAR100 + Muon，FP32，40 epochs／14080 updates | 最终 epoch 的 validation accuracy 相对 Dense 默认最多下降 1.0 个百分点 |
+| 最终视觉 | ResNet18/CIFAR100 + Muon，FP32，40 epochs／14080 updates | 最终 epoch 的 validation accuracy 相对 Dense 默认最多下降 0.75 个百分点 |
 | timing | Llama350M + AdamW，BF16/FP32，4 GPU，每卡 batch 1 | 两轮反向顺序重复；完整周期、事件与硬件可比性检查 |
 
 CIFAR100 从官方训练集固定按类留出 5000 张作 validation，其余 45000 张训练；日常搜索不加载官方 test。搜索后由操作方冻结少量候选再做官方 test 确认，当前没有自动 campaign-test 阶段。最终评估用于考察开发所选方法的迁移与稳健性；被后续节点反复使用后，不再是整场研究独立的 held-out 证据。
@@ -84,6 +84,8 @@ CIFAR100 从官方训练集固定按类留出 5000 张作 validation，其余 45
 语言、视觉与 timing 的宿主命令在 `torchrun` 启动参数和训练脚本之间使用 `--`，确保 ARC 的 `--r` 等方法参数传给训练脚本，不被 launcher 的参数缩写规则误解析。分隔符不改变保存的 Contract、训练设置或指标解释。
 
 timing 默认 warmup 101 步、测量 400 步，最多 800 步，需按声明周期对齐，并保留各 rank 的实际事件。固定周期包含相互作用的维护动作；无固定周期时声明 `period_steps: null`。ARC 每压缩步采用新随机投影，使用 null，不伪造 refresh 事件。窗口外稀有动作的长期成本不由一次测量证明。正式速度使用匹配 Dense 的 BF16/FP32 几何平均 speedup；有效的速度退步仍是结果，不增加 speedup 大小晋级门槛。
+
+v6 每个 workload 的通信量最多为同 Contract Root 的 1.05 倍，不随 Parent 改变。宿主按标准 NCCL GPU collective 的操作、dtype／count 和 communicator 大小计算 collective-ring 模型字节，不宣称测量 NIC 流量。完整训练的 dense prefix、标量同步、refresh／basis 更新和自适应动作均计入；timing 按对应 Root cell 和完整窗口比较。超预算实验可用于诊断，但不能成为合格候选；缺失、不兼容或不完整计量不能证明合规。新 Contract 需要重新建立匹配 Dense／Root 证据，不能改写旧哈希复用。详见 [评估参考](../tasks/greedylore_autoresearch/references/evaluation_tasks.md)。
 
 辅助 utility 为 `U = S × exp(-mean(Lcandidate − LRoot))`：两项语言 loss 差等权、有符号，`S` 为相对阶段匹配 Root 的测时 speedup。Vision 单独设门槛，U 不决定选题、Parent 资格或候选选择。缺失或不兼容的证据返回 null 并说明原因；历史 v1/v2 的旧 U 语义保持不变。
 

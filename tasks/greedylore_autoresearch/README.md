@@ -35,12 +35,15 @@ the option to require the selection lock for their uninitialized Nodes.
 
 ## Evaluation and handover policy
 
-- Contract v4 requires language final loss / same-contract Dense final loss <= **1.05**,
-  and final-epoch ResNet18/CIFAR100 validation accuracy drop <= **1.0 percentage point**
+- Contract v6 requires language final loss / same-contract Dense final loss <= **1.04**,
+  and final-epoch ResNet18/CIFAR100 validation accuracy drop <= **0.75 percentage point**
   by default (operator configurable). See `references/evaluation_tasks.md` for fixed
-  task settings and candidate-owned compression policy. Historical v1/v2/v3 contracts,
+  task settings and candidate-owned compression policy. Historical v1–v5 contracts,
   Attempts and verdicts retain their original behavior. New matching dense/Root
   references are required; historical seed results are not authoritative new references.
+- Contract v6 also caps each workload at 1.05 times same-contract Root communication,
+  independent of Parent. Host-metered NCCL collective-ring byte accounting includes
+  all training traffic; see `references/evaluation_tasks.md` for scope and eligibility.
 - Timing uses Llama350M/AdamW for BF16 and FP32, batch 1 per GPU on four GPUs,
   with the existing complete-cycle and repetition policy. Saved v1/v2/v3 contracts
   retain Llama130M timing; new matching dense/Root references are required.
@@ -238,7 +241,7 @@ From the CORAL checkout, prepare a new run with the existing CORAL environment:
 ```
 
 Preparation uses `task_arctopk.yaml` or `task_greedylore.yaml`, copies the shared
-seed including the imported ARC hook, freezes the selected v5 contract in the
+seed including the imported ARC hook, freezes the selected v6 contract in the
 run's private directory, creates Root N000 and queues its fixed Attempt. It does
 not start workers or acquire GPUs. Normal project creation prepares the grader
 environment. The JSON response supplies a quoted `cd <run> && <python> -m
@@ -246,7 +249,7 @@ coral.cli resume` command to start normal execution. The run directory's standar
 `.coral_dir` breadcrumb lets CORAL find it outside `results/`. Use
 `prepare_seed_run.py --resume --output <existing-run>` to validate/reuse the saved
 run without resetting Root or Attempts; `--seed` does not change a resumed run.
-The original `task.yaml` still selects the historical v4 GreedyLoRE contract.
+The default `task.yaml` also selects GreedyLoRE v6.
 
 The v5 declaration records a seed id, Root description, upstream repository and
 commit, and imported-file hashes. Bootstrap checks those against the seed source
@@ -258,7 +261,7 @@ snapshot, ARC import at `c09d5588ddb0be3be77f33d4034220f0c1970e74`, original blo
 hash, adapted-file hash and adaptation reasons. The three upstream `.agents`
 reference files are delivered under `seed/docs/greedylore-skills/`, with original
 hashes and explicit relocations, so ignored skill directories do not lose them.
-Saved v1-v4 contracts remain readable and retain their original hashes.
+Saved v1-v5 contracts remain readable and retain their original hashes.
 
 ARC's initial setting is `group_topk`, projection width `r=4`, row retention
 ratio `0.2`, EF14, language dense prefix 1000 and vision prefix 4000; timing

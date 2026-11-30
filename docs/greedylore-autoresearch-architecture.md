@@ -42,13 +42,15 @@ Researcher 在一个 Node 内检验核心假设并迭代设计；Analyzer 在开
 
 | 入口 | Contract 与用途 |
 | --- | --- |
-| [task_greedylore.yaml](../tasks/greedylore_autoresearch/task_greedylore.yaml) | v5，显式声明 GreedyLoRE 身份、来源与初始方法 |
-| [task_arctopk.yaml](../tasks/greedylore_autoresearch/task_arctopk.yaml) | v5，声明 ARC-TopK 身份及导入来源 |
-| [task.yaml](../tasks/greedylore_autoresearch/task.yaml) | 保留原 GreedyLoRE v4 入口 |
+| [task_greedylore.yaml](../tasks/greedylore_autoresearch/task_greedylore.yaml) | v6，显式声明 GreedyLoRE 身份、来源与初始方法 |
+| [task_arctopk.yaml](../tasks/greedylore_autoresearch/task_arctopk.yaml) | v6，声明 ARC-TopK 身份及导入来源 |
+| [task.yaml](../tasks/greedylore_autoresearch/task.yaml) | GreedyLoRE v6 默认入口 |
 
-v5 延续 v4 的固定训练与测时预算，增加 Seed 声明及受限方法参数处理。语言、vision 和 timing 使用共同的 hook 构造入口，防止各任务执行不同方法。Seed 身份、Root 描述、Contract 和来源哈希在准备 Run 时固定；恢复及 Engineering 验证读取保存的私有 Contract。v1–v4 的历史哈希与解释保持原样，新 Seed 不能直接沿用旧 Contract 的 Dense/Root 分数。
+v5 延续 v4 的固定训练与测时预算，增加 Seed 声明及受限方法参数处理。语言、vision 和 timing 使用共同的 hook 构造入口，防止各任务执行不同方法。Seed 身份、Root 描述、Contract 和来源哈希在准备 Run 时固定；恢复及 Engineering 验证读取保存的私有 Contract。v6 在此基础上增加按 workload 固定的 Root 通信预算和更严格质量门槛；v1–v5 的历史哈希与解释保持原样，新 Seed 不能直接沿用旧 Contract 的 Dense/Root 分数。
 
 主要实现：[prepare_seed_run.py](../tasks/greedylore_autoresearch/scripts/prepare_seed_run.py)、[bootstrap.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/bootstrap.py)、[compression.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/compression.py)。
+
+v6 通信计量集中在宿主 [communication_meter.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/communication_meter.py) 与 NCCL interposer；Linux 启动环境需提供系统 C 编译器 `cc`，首次使用按源码哈希编译缓存，无新增常驻服务。支持锁定环境的标准 NCCL 调用，统计模型字节而非 NIC 流量；不支持其他传输或 CUDA graph replay，也不是防恶意原生代码的安全边界。[communication.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/communication.py) 聚合逐 rank 证据并执行独立于质量的预算检查；续训沿实际 checkpoint 来源累计，恢复缓存不重复计量。
 
 ## 3. 研究树与调度
 

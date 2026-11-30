@@ -191,3 +191,31 @@ def test_final_observation_compacts_checkpoint_without_changing_frozen_selection
     assert result['selected_iteration'] == 1 and result['frozen'] is True
     assert r.final_observe('vision', entry, 'final1.record') == result
     assert 'model_layout' in json.loads(path.read_text())
+
+
+@pytest.mark.parametrize('version, communication_pass, allowed', [
+    (5, None, True), (6, None, False), (6, False, False), (6, True, True),
+])
+def test_freeze_requires_v6_communication_evidence_without_development_timing(
+    tmp_path, version, communication_pass, allowed,
+):
+    r = record(tmp_path)
+    contract = {'schema_version': version, 'evaluation': {
+        'development': 'llama130m_muon',
+        'final_quality': ['llama60m_adamw', 'resnet18_cifar100_muon'],
+    }}
+    if version >= 6:
+        contract['communication'] = {'max_root_ratio': 1.05, 'accounting': 'collective-ring-bytes-v1'}
+    (r.store.coral_dir / 'private/eval_contract.yaml').write_text(yaml.safe_dump(contract))
+    initialize(r)
+    r.begin(1, 'b' * 40, 'run')
+    observation = {'status': 'completed', 'quality_pass': True}
+    if communication_pass is not None:
+        observation['communication_pass'] = communication_pass
+    r.observe(1, observation, 'observed')
+    if allowed:
+        assert r.freeze(1, 'completed development evidence', 'freeze')['selected_iteration'] == 1
+    else:
+        with pytest.raises(ValueError, match='eligible'):
+            r.freeze(1, 'completed development evidence', 'freeze')
+        assert r.read()['frozen'] is False

@@ -559,8 +559,10 @@ def prepare(*, contract_version=1, seed_identity=None):
     cfg.task_dir = TASK
     with patch("coral.workspace.grader_env.setup_grader_env", offline_grader_env):
         paths = create_project(cfg, config_dir=TASK)
-    if not seed_identity and contract_version in (1, 2, 3):
-        (paths.coral_dir / "private/eval_contract.yaml").write_text((TASK / f"taskdata/eval_contract_v{contract_version}.yaml").read_text())
+    # Compatibility simulations pin their requested historical protocol; the
+    # mutable active contract also changes gates, not just schema metadata.
+    historical = TASK / f"taskdata/eval_contract_v{contract_version}.yaml"
+    (paths.coral_dir / "private/eval_contract.yaml").write_text(historical.read_text())
     seed = git(paths.repo_dir, "rev-parse", "HEAD")
     frozen = yaml.safe_load((paths.coral_dir / 'private/eval_contract.yaml').read_text())
     bootstrap_root(paths.repo_dir, paths.repo_dir / "source_manifest.json", seed=run_seed(paths.coral_dir),

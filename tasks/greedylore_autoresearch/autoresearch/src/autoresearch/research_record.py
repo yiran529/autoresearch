@@ -304,6 +304,10 @@ class ResearchRecord:
                 from .staged_timing import eligible
                 development_ok = (row['status'] == 'completed' and row['observations']
                     and row['observations'][-1].get('quality_pass'))
+                contract_path = self.store.coral_dir / 'private/eval_contract.yaml'
+                contract = yaml.safe_load(contract_path.read_text()) if contract_path.exists() else {}
+                if contract.get('schema_version', 1) >= 6:
+                    development_ok = development_ok and row['observations'][-1].get('communication_pass') is True
                 if not (development_ok if value.get('evaluation_stages') else eligible(row)):
                     raise ValueError('selected iteration must have completed eligible 130M evidence')
             value.update(selected_iteration=selected, selection_rationale=reason, frozen=True)

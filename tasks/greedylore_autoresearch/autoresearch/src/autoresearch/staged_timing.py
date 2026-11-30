@@ -70,7 +70,8 @@ def eligible(row):
     if 'quality_pass' not in observation:  # Previously frozen legacy evidence.
         return bool(observation.get('eligible'))
     timing = latest_timing(row)
-    return bool(observation['quality_pass'] and timing and timing['result'].get('performance_eligible'))
+    return bool(observation['quality_pass'] and observation.get('communication_pass', True)
+                and timing and timing['result'].get('performance_eligible'))
 
 
 def check_budget(host, state, sha):
