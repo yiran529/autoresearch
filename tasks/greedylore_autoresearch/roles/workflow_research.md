@@ -6,7 +6,7 @@ This supplement specifies registration, budget counting, code-version binding an
 
 - The current staged protocol uses `autoresearch research`. Report an unavailable protocol or configuration mismatch; do not switch to `coral eval`, legacy initialization/finish entry points or independent GPU work.
 - Renew before expiry with `autoresearch node planning renew --token <token>`. Release an abandoned topic with `autoresearch node planning release --token <token>`. Failed registration retains the lease. After loss or expiry, reacquire it and reread the registry.
-- The host generates the Spec and compatible handover fields from registration. No separate research intent is required.
+- The host saves the initial specification in `research.json` from registration. No separate Spec or handover is authored.
 
 ## Budgets and counting
 

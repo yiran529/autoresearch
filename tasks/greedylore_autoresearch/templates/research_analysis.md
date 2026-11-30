@@ -1,6 +1,6 @@
 # Research Analysis — <node_id> / vN
 
-The Analyzer returns JSON matching `analysis.schema.json`; the host renders this reading view and derives handover questions. Do not fill a second report.
+The Analyzer returns JSON matching `analysis.schema.json`; the host publishes `analysis.json`, which is also the handoff. Do not fill a second report.
 
 ## Assessment
 
@@ -19,4 +19,4 @@ The Analyzer returns JSON matching `analysis.schema.json`; the host renders this
 - Q1: <Remaining question and why its answer could change research direction.>
   Test: <Smallest discriminating comparison.>
 
-Use zero to two questions. The host assigns IDs and keeps provenance in the linked evidence document.
+Keep questions focused on decisions that matter. Source paths belong in findings; no separate handover or evidence document is required for new nodes.

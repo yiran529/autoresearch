@@ -183,8 +183,8 @@ def _run_diagnostic_codex_once(prompt, read_roots, output_schema, scratch, task,
                 '- Diagnostic commands use the same /workspace paths.\n'
                 '- For single-node IPv4 DDP, use python /run/coral-ipv4-launch.py '
                 '--nproc-per-node 2 --port 0 experiments/probe.py; port 0 selects a free local port.\n'
-                '- Read returned logs/results under /workspace/records/<request-id>/; records are read-only.\n'
-                '- Cite record_ref or records/<request-id>/... in the final document.\n\n'
+                '- Read returned log/result paths; evidence is read-only.\n'
+                '- Cite record_ref or public-relative paths in the final document.\n\n'
                 + describe_resources(resources) + '\n\nFixed read roots:\n' + '\n'.join(str(path) for path in read_roots)
             )
             _stdout, stderr = process.communicate(view.rewrite_text(prompt + location),

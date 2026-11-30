@@ -448,7 +448,7 @@ def _consolidate_node(context, gate, runner, publisher):
             prompt = (role_prompt + '\n\nRead the task file below, then every Analysis in its required_refs '
                       'before curation, including any legacy bootstrap requirements. The file also retains '
                       'the full covered_refs as provenance, not a rereading requirement; consult other history as relevant. References are relative '
-                      'to the staged notes root containing that file.\n\n' + json.dumps(inline, sort_keys=True))
+                      'to notes_root in the task context.\n\n' + json.dumps(inline, sort_keys=True))
             from .diagnostic_session import settings
 
             model_settings = settings(context.coral_dir)
