@@ -90,3 +90,5 @@ CPU 模拟器通过已有 diagnostic_handler 接口注入真实任务 handler �
 
 
 2026-11-30，ARC 新 Run 准备：seed 清单排除两份 Git 忽略的 `.DS_Store`；准备入口将 workspace AutoResearch 与 grader CORAL／任务包绑定到当前部署源，返回私有 grader Python 的恢复命令；ARC C4 诊断资源指向真实目录。Root／seed／ARC CPU-Gloo／诊断检查 37 项通过。修正旧模拟器对 v3、独立 Spec 和 Analysis evidence 包装的假设后，ARC staged 全流程 CPU 模拟 1 项通过（49.13 秒），走当前 v5 记录和直接 Analysis。该模拟使用脚本化角色，不调用真实模型或 GPU。Ruff、diff 检查通过。
+
+同日完成实际准备（未启动）：`/home/wyr/coral-experiments/arctopk-root-20261130` 使用独立固定部署源 `/home/wyr/coral-deployments/arctopk-20261130`（`faa2209`）。新 Root `f20d4bffbf75c184c70bed9c99f2a773139d429c` 仅登记为 pending，grader invocation 为 0，无 agent 工作目录。私有 grader Python 的 CORAL／AutoResearch／grader 导入全部指向该部署源；新 repo venv 在真实诊断命名空间中加载 PyTorch 2.4.0+cu121 成功。旧 Dense 参考按文件哈希原样复制，并通过正式参考和 monitoring 校验；复用说明保存原测量 A0、合同、代码比较与数据路径检查。相对原测量 A0，唯一 seed Python 差异是 vision 接受 group_topk，Dense none 路径不变；58 个历史数据逻辑路径及大小一致，历史记录没有内容哈希。未启动 Manager、评测 worker、模型或 GPU 作业，模型／并行度／运行范围留待启动前确定。准备说明及结果位于 Run 的 `STARTUP.md`、`startup-readiness.json` 和 `preparation.log`。
