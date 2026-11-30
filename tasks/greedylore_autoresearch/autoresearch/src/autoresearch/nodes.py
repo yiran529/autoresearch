@@ -80,19 +80,13 @@ def build_node_spec(request: Mapping[str, Any], evidence: Mapping[str, Any]) -> 
     }
     if "research_origin_version" in evidence:
         spec["research_origin_version"] = evidence["research_origin_version"]
-    if "research_mode" in evidence:
-        mode = evidence["research_mode"]
-        if mode not in {"REFINE", "EXPLORE"}:
-            raise NodeError("invalid host research mode")
-        spec["research_mode"] = mode
     if 'method_registration' in evidence:
         spec['method_registration'] = evidence['method_registration']
     from .handover import freeze_parent
 
     intent = request.get("research_intent")
     parent_handover = freeze_parent(
-        notes_root, parent_node, intent, spec.get("research_mode", "REFINE"),
-        allow_property_start=spec.get("research_origin_version") == 3)
+        notes_root, parent_node, intent)
     if intent is not None:
         spec["research_intent"] = intent
     if parent_handover is not None:

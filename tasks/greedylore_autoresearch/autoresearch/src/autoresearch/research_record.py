@@ -98,8 +98,11 @@ class ResearchRecord:
         if unified:
             origin['initial_design_sha256'] = hashlib.sha256(json.dumps(design, sort_keys=True).encode()).hexdigest()
             origin.update({key: copy.deepcopy(spec[key]) for key in (
-                'node_id', 'parent_commit', 'base_commit', 'research_mode',
+                'node_id', 'parent_commit', 'base_commit',
                 'analysis_refs', 'parent_handover') if key in spec})
+            # Keep historical registration digests stable without imposing a mode.
+            if 'research_mode' in spec:
+                origin['research_mode'] = copy.deepcopy(spec['research_mode'])
             if simple:
                 origin.update({key: copy.deepcopy(spec[key]) for key in (
                     'research_origin_version', 'method_registration') if key in spec})

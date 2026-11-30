@@ -45,7 +45,7 @@ Registration example (replace example text and token with actual values):
   "overlap_review": "Methods inspected and substantive differences"
 }
 ```
-Follow the host-assigned mode: REFINE builds on the Parent method/mechanism; EXPLORE uses a substantively different mechanism. Handover is navigation, not a required source of ideas; property/mechanism starts are valid in both modes. The host freezes the initial design hash before publication, so recovery cannot substitute a different design.
+Researcher chooses the direction and one eligible code Parent. Handover is navigation, not a required source of ideas; desired properties and mechanism hypotheses are also valid starting points. The host freezes the initial design hash before publication, so recovery cannot substitute a different design.
 ## 2. Optional timing at any development stage
 After implementing, checking and committing a design, write `/tmp/timing1.json`:
 ```json

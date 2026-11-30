@@ -325,21 +325,8 @@ def test_dynamic_resume_uses_saved_sessions_not_old_worktree_roster(tmp_path, mo
     assert events == ["grader", ("reconcile", {"research-N001": "session-1"})]
 
 
-def test_trusted_research_mode_reaches_spec_and_generated_instructions(tmp_path):
-    roster = DynamicAssignmentClient(tmp_path / '.coral', request=lambda *_: {'assignments': [{
-        'agent_id': 'research-N001', 'role': 'research', 'node_id': 'N001', 'status': 'reserved',
-        'research_mode': 'EXPLORE',
-    }]}).reconcile()
-    spec = spec_for_assignment(_config(), roster[0])
-    assert spec.research_mode == 'EXPLORE'
-    content = generate_coral_md(_config(), spec.agent_id, workflow_role=spec.workflow_role,
-                                node_id=spec.node_id, research_mode=spec.research_mode)
-    assert 'EXPLORE' in content
-    assert 'pinned' in content
-
-
-@pytest.mark.parametrize('mode', ['explore', 'UNBOUNDED', None, {'runtime_options': {}}])
-def test_dynamic_roster_rejects_invalid_research_mode(tmp_path, mode):
+@pytest.mark.parametrize('mode', ['REFINE', 'EXPLORE', None, {'runtime_options': {}}])
+def test_dynamic_roster_rejects_removed_research_mode_field(tmp_path, mode):
     client = DynamicAssignmentClient(tmp_path / '.coral', request=lambda *_: {'assignments': [{
         'agent_id': 'research-N001', 'role': 'research', 'node_id': 'N001', 'status': 'reserved',
         'research_mode': mode,
@@ -374,8 +361,8 @@ def test_staged_startup_delegates_protocol_to_reachable_role_and_workflow(resumi
         assert 'autoresearch node complete --mode research' not in content
     assert '.codex/notes/toolkit/workflow_rules.md' in instructions
     assert '.codex/notes/toolkit/workflow_research.md' in instructions
-    assert '.codex/notes/nodes/N001/README.md' in instructions
-    assert 'REFINE' in instructions
+    assert '.codex/notes/nodes/N001/' in instructions
+    assert '.codex/notes/toolkit/references/records.md' in instructions
     assert 'AGENTS.md' in startup
 
 
@@ -392,29 +379,17 @@ def test_staged_role_selection_uses_only_trusted_config_and_consumes_override():
     assert 'staged_role_file' not in options
 
 
-@pytest.mark.parametrize('mode,expected', [(None, 'REFINE'), ('REFINE', 'REFINE'), ('EXPLORE', 'EXPLORE')])
-def test_staged_mode_and_feedback_survive_resume(mode, expected):
+def test_staged_feedback_survives_resume():
     from coral.agent.dynamic import DynamicAssignment
 
     config = _config()
     config.grader.args['staged_research'] = True
-    instructions = generate_coral_md(config, 'research-N001', shared_dir='.codex',
-                                     workflow_role='research', node_id='N001', research_mode=mode)
-    assert f'`{expected}`' in instructions
-    spec = spec_for_assignment(config, DynamicAssignment('research-N001', 'research', 'N001', 'active', expected))
+    spec = spec_for_assignment(config, DynamicAssignment('research-N001', 'research', 'N001', 'active'))
     startup = prompt_for_assignment(spec, instruction_file='AGENTS.md', shared_dir='.codex',
                                     resuming=True, staged_research=True, feedback='Preserve saved request probe-1.')
     assert 'Preserve saved request probe-1.' in startup
     assert 'N001' in startup and 'AGENTS.md' in startup
     assert 'autoresearch research wait --node N001 --request-id <saved-id>' in startup
-
-
-@pytest.mark.parametrize('mode', ['explore', 'UNBOUNDED'])
-def test_staged_generated_instructions_reject_invalid_modes(mode):
-    config = _config()
-    config.grader.args['staged_research'] = True
-    with pytest.raises(ValueError, match='invalid trusted research mode'):
-        generate_coral_md(config, 'research-N001', workflow_role='research', node_id='N001', research_mode=mode)
 
 
 @pytest.mark.parametrize('resuming', [False, True])

@@ -152,9 +152,7 @@ def test_node_index_distinguishes_tune_and_archived_attempts(engineering_ready):
     assert '| tune | archived |' in row
 
 
-@pytest.mark.parametrize('draw,expected_mode', [(0.0, 'EXPLORE'), (0.99, 'REFINE')])
-def test_tree_and_node_index_show_parent_without_inventing_reserved_parent(root_run, monkeypatch, draw, expected_mode):
-    monkeypatch.setattr('autoresearch.state.random.random', lambda: draw)
+def test_tree_and_node_index_show_parent_without_inventing_reserved_parent(root_run):
     store = _store(root_run)
     assigned, reserved = store.reconcile(2, 0)
     store.initialize_research(assigned.agent_id, assigned.node_id, _research_request())
@@ -163,21 +161,20 @@ def test_tree_and_node_index_show_parent_without_inventing_reserved_parent(root_
     store.reconcile(2, 0)
 
     tree = store.tree_path.read_text()
-    assert '| Node | Parent | Research mode |' in tree
+    assert '| Node | Parent |' in tree
     row = next(line for line in tree.splitlines() if f'[{assigned.node_id}]' in line)
-    assert f'| [N000](nodes/N000/README.md) | {expected_mode} |' in row
+    assert '| [N000](nodes/N000/README.md) |' in row
     pending = next(line for line in tree.splitlines() if f'[{reserved.node_id}]' in line)
-    assert f'| Not selected | {expected_mode} |' in pending
+    assert '| Not selected |' in pending
     root = next(line for line in tree.splitlines() if line.startswith('| [N000]'))
-    assert '| Root | — |' in root
+    assert '| Root |' in root
     index = (node / 'README.md').read_text()
     assert '[N000](../N000/README.md)' in index
-    assert f'Research mode: {expected_mode}' in index
     assert (node / '../N000/README.md').resolve().is_file()
     assert (node / 'spec.md').read_bytes() == original_spec
 
 
-def test_lineage_uses_actual_parent_and_does_not_guess_legacy_mode(engineering_ready):
+def test_lineage_uses_actual_parent(engineering_ready):
     from autoresearch.lifecycle import run_worker
 
     store, node, body = _engineer_with_attempts(engineering_ready)
@@ -191,12 +188,6 @@ def test_lineage_uses_actual_parent_and_does_not_guess_legacy_mode(engineering_r
     assert '| [N001](nodes/N001/README.md) |' in row
     assert '[N001](../N001/README.md)' in (
         store.notes_root / 'nodes' / assigned.node_id / 'README.md').read_text()
-    # N001's legacy Spec/state deliberately have no research_mode field.
-    state = store._load_unlocked()
-    state['nodes']['N001']['research'].pop('research_mode', None)
-    store._save_unlocked(state)
-    legacy = next(line for line in store.tree_path.read_text().splitlines() if line.startswith('| [N001]'))
-    assert '| Unknown |' in legacy
 
 
 @pytest.mark.parametrize('reference', [

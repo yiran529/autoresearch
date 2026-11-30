@@ -310,12 +310,11 @@ def driver(output, scenario):
                 assert '.codex/notes/toolkit/workflow_research.md' in capture['instructions']
                 assert 'autoresearch research register' in capture['role_text']
             sim.git(repo, 'reset', '--hard', store._terminal_research_unlocked('N000').commit_hash)
-            mode = store._load_unlocked()['nodes'][node]['research']['research_mode']
             origin = dict(parent_node='N000', hypothesis='SIMULATED history helps',
                 selection_rationale='Synthetic Root', delta='Synthetic marker', risk='Synthetic only',
                 falsification_criteria='Workflow fails',
                 question='SIMULATED history mechanism question',
-                problem_ref=None if mode == 'EXPLORE' else 'N000:Q1',
+                problem_ref=None if node == 'N001' else 'N000:Q1',
                 parent_response='Investigate synthetic Root mechanism.',
                 engineering_review='Read synthetic parent Engineering handover.')
             design = dict(method='Synthetic history', mechanism='retain history',

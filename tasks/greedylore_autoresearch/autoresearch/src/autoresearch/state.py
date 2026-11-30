@@ -5,7 +5,6 @@ from __future__ import annotations
 import copy
 import json
 import math
-import random
 import shutil
 import subprocess
 from collections.abc import Mapping
@@ -69,7 +68,6 @@ class WorkflowAssignment:
     role: str
     node_id: str | None
     status: str
-    research_mode: str | None = None
 
 
 class WorkflowStore:
@@ -79,7 +77,6 @@ class WorkflowStore:
         self, coral_dir: str | Path, island_id: str | None = None,
         *, repo_path: str | Path | None = None,
         max_engineering_runs_per_node: int = 1,
-        p_explore: float | None = None,
     ) -> None:
         self.max_engineering_runs_per_node = max_engineering_runs_per_node
         if type(max_engineering_runs_per_node) is not int or max_engineering_runs_per_node != 1:
@@ -110,11 +107,6 @@ class WorkflowStore:
         if (type(self.research_planning_lease_seconds) is not int
                 or self.research_planning_lease_seconds < 0):
             raise WorkflowError('research_planning_lease_seconds must be a non-negative integer')
-        if p_explore is None:
-            p_explore = config.get("grader", {}).get("args", {}).get("p_explore", 0.20)
-        if type(p_explore) not in (int, float) or not math.isfinite(p_explore) or not 0 <= p_explore <= 1:
-            raise WorkflowError("p_explore must be a finite probability between 0 and 1")
-        self.p_explore = p_explore
 
     def _verify_root(self) -> None:
         node_root = self.notes_root / "nodes" / "N000"
@@ -198,9 +190,6 @@ class WorkflowStore:
             or not isinstance(state.get("next_ready_seq"), int)
         ):
             raise WorkflowError("workflow state is invalid")
-        for record in state["nodes"].values():
-            if record["research"].get("research_mode", "REFINE") not in {"REFINE", "EXPLORE"}:
-                raise WorkflowError("workflow state has an invalid research mode")
         return state
 
     def _save_unlocked(self, state: dict[str, Any], *, admitted: set[str] | None = None) -> None:
@@ -215,8 +204,8 @@ class WorkflowStore:
         publish_handovers(self, state)
         rebuild_node_indexes(self, state)
         rows = ["# Research Tree", "", "Open a Node's index for its code SHAs, reports and persistent evidence.", "",
-                "| Node | Parent | Research mode | Research | Analysis | Engineering | Node status |",
-                "| --- | --- | --- | --- | --- | --- | --- |"]
+                "| Node | Parent | Research | Analysis | Engineering | Node status |",
+                "| --- | --- | --- | --- | --- | --- |"]
         if admitted is None:
             admitted = self._admitted_node_ids_unlocked(state)
         for node_id, record in sorted(state["nodes"].items()):
@@ -229,10 +218,10 @@ class WorkflowStore:
                 status = 'waiting_for_node_slot'
             if record.get("error"):
                 status = "error"
-            parent, research_mode = node_relationship(self.notes_root, node_id, record)
+            parent = node_relationship(self.notes_root, node_id, record)
             if parent in state['nodes']:
                 parent = f'[{parent}](nodes/{parent}/README.md)'
-            rows.append(f"| [{node_id}](nodes/{node_id}/README.md) | {parent} | {research_mode} | {record['research']['status']} | {analysis} | {engineering} | {status} |")
+            rows.append(f"| [{node_id}](nodes/{node_id}/README.md) | {parent} | {record['research']['status']} | {analysis} | {engineering} | {status} |")
         atomic_write_text(self.tree_path, "\n".join(rows) + "\n", mode=0o644)
 
     @staticmethod
@@ -356,8 +345,7 @@ class WorkflowStore:
             WorkflowAssignment(record["research"]["agent_id"], "research", node_id,
                                "waiting" if node_id not in admitted else
                                "finalizing" if record["research"].get("finish_requested")
-                               else record["research"]["status"],
-                               research_mode=record["research"].get("research_mode", "REFINE"))
+                               else record["research"]["status"])
             for node_id, record in sorted(state["nodes"].items())
             if node_id != "N000" and record["research"]["status"] in {"reserved", "active"}
         ]
@@ -578,8 +566,7 @@ class WorkflowStore:
                 state["nodes"][node_id] = {
                     "research": {"agent_id": f"research-{node_id}", "status": "reserved",
                                  "spec_ref": None,
-                                 "iterative": True,
-                                 "research_mode": "EXPLORE" if random.random() < self.p_explore else "REFINE"},
+                                 "iterative": True},
                     "engineering_claims": [], "engineering_status": "blocked", "analysis": None,
                 }
                 state["next_node_seq"] = sequence + 1
@@ -821,8 +808,7 @@ class WorkflowStore:
                 if state != before:
                     self._save_unlocked(state)
                 return {"agent_id": agent_id, "node_id": node_id, "status": "active",
-                        "spec_ref": spec_ref, "initial_spec": fixed, "base_commit": fixed["base_commit"],
-                        "research_mode": research.get("research_mode", "REFINE")}
+                        "spec_ref": spec_ref, "initial_spec": fixed, "base_commit": fixed["base_commit"]}
             if self.research_planning_lease_seconds:
                 require_lease(state, agent_id, planning_token, owner_identity)
                 if not isinstance(overlap_review, str) or not overlap_review.strip():
@@ -867,9 +853,6 @@ class WorkflowStore:
                     'reviewed_specs': [spec_path(self.notes_root, other).relative_to(self.notes_root).as_posix()
                                        for other in sorted(state['nodes'])
                                        if other != node_id and spec_path(self.notes_root, other).is_file()]}
-            # Do not rewrite an immutable pre-upgrade Spec just to add mode metadata.
-            if not target.exists() or "research_mode" in yaml.safe_load(target.read_text()):
-                evidence["research_mode"] = research.get("research_mode", "REFINE")
             if origin_version is not None:
                 from .nodes import build_node_spec
                 research['initial_spec'] = build_node_spec({**request, 'node_id': node_id}, evidence)
@@ -882,8 +865,7 @@ class WorkflowStore:
             return {"agent_id": agent_id, "node_id": node_id,
                     "status": "active", "spec_ref": spec_ref,
                     "initial_spec": research.get("initial_spec"),
-                    "base_commit": parent_attempt.commit_hash,
-                    "research_mode": research.get("research_mode", "REFINE")}
+                    "base_commit": parent_attempt.commit_hash}
 
     def complete_assignment(self, agent_id: str, mode: str) -> dict[str, Any]:
         if mode not in {"research", "engineering"}:

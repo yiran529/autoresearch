@@ -210,13 +210,9 @@ class SyntheticGrader(TaskGrader):
 
 
 def workflow_handler(operation, payload, context):
-    from itertools import cycle
-
     from autoresearch.state import handle_workflow
 
-    # Fixed host draws exercise both modes without changing production policy.
-    with patch("autoresearch.state.random.random", side_effect=cycle((0.1, 0.8))):
-        return handle_workflow(operation, payload, context)
+    return handle_workflow(operation, payload, context)
 
 
 def analysis_runner(prompt, read_roots, schema, scratch):
@@ -340,22 +336,21 @@ def agent(coral_dir: Path, aid: str):
             summary_available = engineering_summary.is_file()
             if summary_available and not engineering_summary.read_text():
                 raise RuntimeError('available Engineering Summary is empty')
-            state = read_state(coral_dir)
-            mode = state['nodes'][node]['research']['research_mode']
+            independent_question = node == 'N001'
             intent_path = root() / f'{aid}-intent.json'
             template = json.loads(Path('.codex/notes/toolkit/templates/research_intent.json').read_text())
             if not Path('.codex/notes/toolkit/README.md').read_text():
                 raise RuntimeError('timing/telemetry instructions were not delivered')
             template.update({
-                'problem_ref': None if mode == 'EXPLORE' else 'N000:Q1',
+                'problem_ref': None if independent_question else 'N000:Q1',
                 'question': 'SIMULATED mechanism question; no algorithm discovery claim.',
                 'mechanism_test': 'SIMULATED matched comparison of a communication state transition.',
                 'practical_test': 'SIMULATED quality gate and complete-cycle runtime comparison.',
-                'handover_response': 'Exercise independent EXPLORE or linked REFINE without score gating.',
+                'handover_response': 'Exercise independent or linked questions without score gating.',
                 'engineering_review': f'Inspected {parent_engineering}; synthetic report, no optimization conclusion.',
             })
             intent_path.write_text(json.dumps(template))
-            event('handover_read', node=node, engineering_ref=parent_engineering, mode=mode,
+            event('handover_read', node=node, engineering_ref=parent_engineering, independent_question=independent_question,
                   engineering_summary_read=summary_available)
             cli(
                 "autoresearch.cli",

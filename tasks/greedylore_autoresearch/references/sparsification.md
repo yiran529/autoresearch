@@ -1,58 +1,24 @@
-# Sparsification Communication: Diagnosis and Mechanism Analysis
+# Sparsification communication
 
-**Use for:** Top-k, Random-k, threshold selection, block sparse communication, DGC, sparse EF/momentum. Read `common.md`. Focus on **coordinate selection, residual history, multi-worker aggregation and effective sparse representation constraints**.
+Sparse methods transmit coordinates, blocks or coefficients in an atomic representation. Use [common](common.md) for the actual input, aggregation and residual definitions.
 
-## 1. Landscape
+## Mechanisms and tradeoffs
 
-| Mechanism | Why / how | Principal limitation to investigate |
-|---|---|---|
-| Top-k | Transmit highest-magnitude coordinates to retain L2 energy | Cross-step support variation, local/global top-k mismatch |
-| Random-k | Select random coordinates; some scaled variants can be unbiased | High variance and possible long waiting time for important coordinates |
-| DGC | Extreme sparsity with momentum correction, clipping/masking/warmup | Mechanism interaction with momentum and masking |
-| Sparse EF | Carry omitted information into later sparse messages | Coordinate age, residual reset, optimizer behavior |
-| Structured sparse | Send blocks/rows or shared masks | Extra representation restriction vs. unstructured sparsity |
+Exact Top-k retains the largest coordinate magnitudes. For a fixed vector and k nonzeros it minimizes squared reconstruction error, with the discarded squared-energy tail as the residual. This is a coordinate-wise oracle, not a training optimum or an equal-byte optimum across different encodings. Structured blocks or reused masks restrict the feasible support; approximate thresholds exchange selection accuracy for compute savings.
 
-## 2. Initial recipes
+Random-k selects coordinates without deterministic magnitude competition. Under uniform sampling of k out of d coordinates, scaling retained entries by d/k yields an unbiased reconstruction; the unscaled version has different bias and contraction properties. Waiting time and variance depend on the actual sampling rule. ATOMO generalizes randomized selection to atomic decompositions, whose atom descriptions and decoding costs differ from coordinate indices.
 
-### SP-01 — Same-input sparse representation (D1)
-**Inputs:** Actual sparse-compression object `H`, transmitted support and values, effective k, index encoding and local/global definition. **Run:** Compare true sparse reconstruction against the best k-sparse L2 oracle (exact top-k after vectorization); report retained energy, density, value quantiles and declared sparse representation constraints. **Interpretation:** Exact top-k is an oracle for **that sparse reconstruction objective**, not final model quality. If the algorithm itself implements exact top-k on the same H, an approximately zero oracle gap is expected.
+Sparse EF carries omitted input forward. Coordinate age, eventual transmission and residual growth describe delayed information, but long delay is not permanent loss or evidence of quality harm. DGC couples sparsity with momentum correction, clipping, masking and warmup; those components change the state program and cannot be interpreted as independent plug-ins.
 
-### SP-02 — Cross-step support behavior and EF (D2)
-**Inputs:** Support sets on the same parameter coordinate system over several steps, residuals, thresholds and inputs. **Run:** Measure support overlap, number of skipped steps since last transmission, EF carryover and residual dynamics, aligned across workers. **Interpretation:** Different minibatches naturally produce different supports; a long delay may or may not affect realized updates.
+## Selection, aggregation and useful comparisons
 
-### SP-03 — Aggregation and optimizer effect (D3/D4)
-**Inputs:** Per-worker inputs/supports/values and aggregate at a matched sync event. **Run:** Compare worker support unions/intersections and globally reconstructed sparse vs dense mean; measure global update difference; check index/value alignment and use a full-state optimizer shadow if relevant. **Interpretation:** Good local reconstructions do not imply good global approximation.
+Compare the actual reconstruction with exact top-k on the same compressor input and effective k. A zero gap is expected when the implementation already computes that oracle; a large tail then measures capacity under that coordinate family. A nonzero gap may instead reflect grouped supports, stale masks, approximate selection, precision or a mismatched input.
 
-## 3. Symptom → diagnosis cards
+Worker-local Top-k differs from Top-k of the global aggregate because gradients can cancel and supports can disagree. Support union/intersection describes coordination, but true weighted aggregate error is the relevant fidelity quantity. Global selection through sketches or candidate exchange has its own payload and stages; see [sketching](sketching.md). Duplicate indices, coalescing, worker weights and value/index alignment determine the decoded result. Sparse output cardinality alone does not measure wire size: AllGather and sparse AllReduce have different communication costs.
 
-### SP-CAPACITY — Even best k-sparse reconstruction loses much energy
-- **Alternatives:** Flat coordinate energy distribution, small relative budget, nonrepresentative large-gradient layers/batches.
-- **Discriminator:** Stratified oracle retained-energy distribution at matched k and dimension, then check relevance to realized updates.
-- **Limit:** A small coordinate is not necessarily useless noise.
+Cross-step support measurements need a stable parameter coordinate system and the actual EF/momentum units. Comparing local residual norms with the norm of the weighted mean exposes cancellation. For a quality claim, the resulting optimizer update or training trajectory matters beyond retained energy. EF guarantees require the real recurrence and compressor assumptions, not simply a buffer named residual.
 
-### SP-SELECT — Actual result is noticeably worse than best k-sparse oracle
-- **Alternatives:** Actual method is not exact top-k of the current H; reused/grouped masks; approximate threshold/sorting or numerical mistakes.
-- **Discriminator:** Same H and k, compare exact top-k, actual mask and threshold/indices, and verify true compressor input.
-- **Limit:** More accurate reconstruction does not automatically improve training.
-
-### SP-AGING — Some coordinates remain unsent or EF spikes
-- **Alternatives:** Repeated competition with larger coordinates, normal delayed EF, reset, gradient-scale drift.
-- **Discriminator:** Track coordinate age, residual and eventual transmission with global-average residual and actual recurrence across stages.
-- **Limit:** Delay is not permanent loss; large residual alone is not a quality root cause.
-
-### SP-WORKER — Local quality high but global update poor
-- **Alternatives:** Disjoint worker supports, local gradient cancellation, wrong index coalescing or weighted mean.
-- **Discriminator:** Construct matched dense and sparse worker inputs/aggregates with exact weights and index alignment; record both local and global error.
-- **Limit:** Support overlap is only a proxy; actual global update is the target.
-
-## 4. Conditional mathematical tools
-
-- Exact top-k for a fixed vector minimizes L2 reconstruction error at k nonzeros; the tail squared-energy sum is the oracle residual.
-- Random-k can be unbiased after a **specific** sampling-and-scaling rule. Check sampling probabilities and scaling.
-- EF theory requires the exact residual recurrence and compressor assumptions; feedback does not guarantee every sparse optimizer converges.
-- Local compression errors cannot be assumed independent across workers when estimating global errors.
-
-## 5. Paper cards
+## Sources and scope
 
 1. **[Deep Gradient Compression: Reducing the Communication Bandwidth for Distributed Training](https://arxiv.org/abs/1712.01887)** (Lin et al., ICLR 2018). **Why:** Sparse communication in low-bandwidth distributed training. **How:** aggressive sparsity plus momentum correction, gradient clipping, masking and warmup. **Limits:** interconnected components, masking and optimizer-state interactions, workload dependence; attribute ablation effects carefully.
 2. **[Sparsified SGD with Memory](https://proceedings.neurips.cc/paper/2018/hash/b440509a0106086a67bc2ea9df0a1dab-Abstract.html)** (Stich et al., NeurIPS 2018). **Why:** Understand convergence with sparse communication and residual memory. **How:** top-k/random-k sparsified SGD and memory. **Limits:** SGD-specific assumptions, not arbitrary Adam/residual resets or inconsistent aggregation.
@@ -61,14 +27,3 @@
 5. **[Sketched-SGD](https://papers.nips.cc/paper/2019/hash/75da5036f659fe64b53f3d9b39412967-Abstract.html)** (Ivkin et al., NeurIPS 2019). **Why:** coordinate choices may need global information. **How:** shared linear sketches and sparse/heavy-hitter-oriented recovery. **Limits:** candidate discovery and recovery consume messages and compute.
 6. **[ScaleCom](https://proceedings.nips.cc/paper_files/paper/2020/hash/9d58963592071dbf38a0fa114269959c-Abstract.html)** (Chen et al., NeurIPS 2020). **Why:** sparse compression needs aggregation mechanisms that scale with worker count. **How:** coordinated/worker-aware sparsification. **Limits:** compression and communication structure are intertwined.
 7. **[ATOMO](https://papers.nips.cc/paper_files/paper/2018/hash/33b3214d792caf311e1f00fd22b392c5-Abstract.html)** (Wang et al., NeurIPS 2018). **Why:** coordinate sparsity is only one possible atomic decomposition. **How:** randomized atomic sparsification with variance-aware probabilities. **Limits:** alternative atoms have different encoding and recovery costs.
-
-## 6. Additional mechanism contrasts (optional gap-discovery lenses)
-
-| Contrast | Question to examine | Boundary |
-| --- | --- | --- |
-| Worker-local vs. global support | Does the union of local nominations cover the true global high-utility coordinates when worker inputs cancel? | A shared support requires its own communication/estimation protocol; see `sketching.md` |
-| Greedy magnitude vs. coverage | Does the actual EF/state recurrence defer coordinates repeatedly, and in what units? | A long untransmitted age is not proven optimization damage |
-| Coordinate support vs. another atomic basis | Could a different representation improve the intended quantity under **real** equal bytes? | Exact Top-k remains optimal only for its defined coordinate-wise L2 problem |
-| Local sparse encoding vs. mergeable global message | Are support indices, duplicate aggregation and worker weights transmitted/handled consistently? | Sparse output cardinality is not the wire size; an AllGather baseline differs from sparse AllReduce |
-
-**Transferable insight:** the global **selection target**, the representation atoms, and the delayed-information state may be changed independently or together. A large Top-k residual does not prescribe one remedy; support quality, communication feasibility and optimizer impact are distinct questions.

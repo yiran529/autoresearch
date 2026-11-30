@@ -29,7 +29,7 @@ def design(name='first'):
 
 def initialize(r):
     return r.initialize({'parent_node': 'N000', 'base_commit': 'a' * 40,
-                         'hypothesis': 'history helps', 'research_mode': 'REFINE'}, design(), 'init')
+                         'hypothesis': 'history helps'}, design(), 'init')
 
 
 def test_immutable_designs_append_only_history_and_idempotency(tmp_path):

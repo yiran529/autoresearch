@@ -90,7 +90,7 @@ def register(host, data, request_id, identity):
             engineering_ref = (store._validated_analysis_ref_unlocked(parent, 'engineering')
                                if state['nodes'][parent].get('engineering_status') == 'completed' else None)
             metadata = {'node_id': node, 'parent_commit': anchor.commit_hash, 'base_commit': anchor.commit_hash,
-                        'research_mode': row.get('research_mode', 'REFINE'), 'research_origin_version': 5,
+                        'research_origin_version': 5,
                         'analysis_refs': {'parent_research': research_ref, 'parent_engineering': engineering_ref}}
             if overlap is not None:
                 metadata['method_registration'] = {'overlap_review': overlap}

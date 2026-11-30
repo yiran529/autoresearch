@@ -1,53 +1,54 @@
-# Common measurement semantics and evidence rules
+# Shared communication and evidence semantics
 
-**Use:** shared definitions and valid comparisons across communication algorithms. Experiment recipes belong in `initial_diagnostics.md`; symptom investigations belong in route refs. This is not a checklist to execute in full. Wall-clock, kernel/collective latency, overlap and runtime attribution belong to `engineer_runtime.md`, not the Research Analyzer.
+Use these definitions across the family references. Runtime measurement and attribution belong to [Engineer runtime](engineer_runtime.md); correctness criteria belong to [semantic criteria](semantic_criteria.md).
 
-## 1. Determine the actual communication semantics
+## Communication objects and state
 
-| Axis | Question |
-|---|---|
-| When | every iteration, after H inner steps, event-triggered, stale, and actual dependencies |
-| What | gradient, momentum, parameters, local model delta, optimizer statistics or mixture |
-| How | dense, rank-r, quantized, sparse, composed representation; excluded tensors |
-| Memory | EF, basis, momentum history, inner/outer optimizer state, worker replicas |
-| Merge | all-reduce mean/sum, parameter averaging, outer optimizer, asynchronous apply |
+An algorithm is defined by its actual communicated object, event, representation, persistent state, and merge/update rule. A per-step gradient reduction, a momentum message, and a model delta after several local steps are different operations even if they use the same codec.
 
-Infer these from actual code, not an algorithm's name. For example, a DiLoCo outer step is not a per-step gradient All-Reduce. A low-rank module could compress accumulated model deltas rather than current gradients.
+| Symbol | Meaning |
+| --- | --- |
+| $g_{i,t}$ | Local gradient at the actual hook stage; accumulation, clipping and unscaling affect its meaning |
+| $h_{i,t}$ | Actual compressor input, possibly including residual or momentum |
+| $q_{i,t}$ | Local decoded message used for residual writeback |
+| $\bar h_t=\sum_iw_i h_{i,t}$ | Target weighted aggregate, with $w_i\geq0$, $\sum_iw_i=1$ |
+| $c_t$ | Actual optimizer-visible aggregate; a multi-stage protocol need not equal a merge of independent encodings |
+| $e_{i,t}$ | Residual state in declared units |
+| $x_{i,t},\Delta_{i,t}$ | Worker parameters and accumulated model delta, with delta sign explicitly defined |
+| $u_t$ | Actual parameter update, including the optimizer's state and scaling |
 
-## 2. Unambiguous tensors and state
+Local, shared-identical, and optimizer-owned state have different availability and synchronization semantics. Generally $\sum_iw_i C_i(h_i)\ne C(\bar h)$. For a common linear map $S$, however, $\sum_iw_i Sh_i=S\bar h$; nonlinear selection or decoding does not inherit this identity.
 
-- `g_i,t`: raw local gradient at the relevant hook stage (clipping/unscale/accumulation matter); `gbar_t`: matching dense aggregate.
-- `h_i,t`: actual local compressor input, potentially including EF/momentum; `C_i(h_i,t)`: local reconstruction; `cbar_t`: optimizer-visible global aggregate.
-- `e_i,t`: residual state; `d_i,t`: actual tensor subtracted on local residual writeback; `x_i,t` and `Delta_i,t`: local weights and accumulated model delta.
-- `u_t`: **actual** optimizer parameter update, not a synonym for gradient.
+## Error feedback accounting
 
-Only under `h=g+e, e_next=h-C(h)` does standard EF satisfy `C(h)-g=e-e_next`. Handle dense refresh, skipped layers, zero/inherited residual, and local/global variants separately. Generally `mean_i C_i(h_i) != C(mean_i h_i)`.
+Classical local EF obeys
 
-## 3. Six comparison-validity checks
+$$
+h_{i,t}=g_{i,t}+e_{i,t},\qquad q_{i,t}=C_i(h_{i,t}),\qquad
+ e_{i,t+1}=h_{i,t}-q_{i,t}.
+$$
 
-1. Same object, shape, normalization, and the matching constraint (rank / support / real bit budget).
-2. Same pre-step model, optimizer, EF, randomness, batch and hook iteration; if state is deliberately changed, label it.
-3. Explicit worker-local/global, layer/bucket, ordinary/refresh/outer phase; never subtract incompatible errors.
-4. State the actual representation constraints, including effective rank/bit budget/support/metadata where necessary for fair representation comparisons.
-5. Match tokens/batches/schedules; separate inner training steps from outer synchronization rounds.
-6. Multiple minibatches from one checkpoint are not independent training seeds; report ranges and uncertainty.
+Consequently $q_{i,t}-g_{i,t}=e_{i,t}-e_{i,t+1}$, and over consecutive events without hidden resets,
 
-## 4. Separate evidence types
+$$
+\sum_{t=0}^{T-1}q_{i,t}=\sum_{t=0}^{T-1}g_{i,t}+e_{i,0}-e_{i,T}.
+$$
 
-| Evidence | Directly supports | Does not automatically imply |
-|---|---|---|
-| Geometry | same-input representation/error difference | downstream training loss |
-| Controlled mechanism | intervention changes an observation | universal efficacy |
-| Optimizer local | same-state update or probe change | long-horizon convergence |
-| Closed-loop training | quality change in the tested run | other tasks/topologies |
+The decoded local message, not the global optimizer input, enters this identity. Dense refresh, skipped layers, reset/inherited buffers, changing units and outer steps need the recurrence actually used in those branches. Telescoping establishes accounting, not bounded residuals or convergence of an arbitrary optimizer. See [classical EF](https://proceedings.mlr.press/v97/karimireddy19a.html) and [EF21](https://arxiv.org/abs/2106.05203) for distinct residual and tracking constructions.
 
-Synthetic matrices, mathematical counterexamples and empirical tests are useful but apply to different scopes. No observed problem is not proof of none; correlation is not causation.
+## Comparable evidence
 
-## 5. Minimal evidence entry
+A representation comparison uses the same input, shape, normalization and feasible family: rank, coordinate/block support, or real bit budget including metadata. Normalized error $\|H-\hat H\|^2/\|H\|^2$ is undefined at zero input; report absolute error there. Offline oracles establish representation limits, not deployable protocols.
 
-`question → comparator/scope → actual measurement and source ID → competing causes → controlled test → support/counterevidence → downstream level → unresolved limit`. `No supported gap` / `inconclusive` are valid. Do not rewrite experiment predictions after results.
+A causal replay uses matched pre-step model, optimizer, compressor state, batch and randomness except for the declared intervention. Mark worker/local/global scope and ordinary/refresh/outer phase. Adjacent minibatches are not matched inputs. Multiple batches from one checkpoint are not independent training seeds; sample coverage and uncertainty remain specific to their provenance.
 
-## 6. Foundation
+Local fidelity does not determine global fidelity: errors can cancel or align, and independent $1/N$ variance reduction requires independence assumptions. Compare training at matched tokens, batches and schedules, distinguishing inner steps from synchronization rounds. Saved-gradient replay studies response to external inputs; closed-loop branches recompute gradients after their parameters diverge.
 
-- [Error Feedback Fixes SignSGD, ICML 2019](https://proceedings.mlr.press/v97/karimireddy19a.html): classic biased compression and EF; check the exact recurrence and assumptions.
-- [EF21, 2021](https://arxiv.org/abs/2106.05203): alternative feedback/tracking view, not an identical plug-in formula.
+| Evidence | What it establishes directly | Further evidence needed for |
+| --- | --- | --- |
+| Algebra or synthetic counterexample | Identity or failure under stated assumptions | Reachability/frequency in training |
+| Same-input geometry | Representation or selection error | Optimizer relevance |
+| Controlled state/update intervention | Local response to the changed mechanism | Long-run training benefit |
+| Closed-loop training | Quality in the tested regime | Transfer to other tasks, seeds or topologies |
+
+Keep predictions and their revisions distinguishable in the research record. A negative result may reject the tested explanation without excluding other mechanisms; an unresolved comparison remains inconclusive.

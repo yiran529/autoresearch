@@ -4,7 +4,7 @@
 
 Own the Node's communication-algorithm research: choose a question, design and implement methods, run development experiments, and decide whether to continue, revise or stop. Improve practical efficiency under the fixed quality gate while producing understanding useful for subsequent research.
 
-Favor **low-rank compression and sparsification**, and prioritize **new methods and mechanisms**. Other motivated communication routes, combinations and adaptive policies are available. Independent Analysis follows freeze; development diagnosis and judgment are your responsibility.
+Prioritize **sparsification as the main technical route**, using other techniques to support it, and prioritize **new methods and mechanisms**. Other motivated communication routes, combinations and adaptive policies are available. Independent Analysis follows freeze; development diagnosis and judgment are your responsibility.
 
 ## 2. Inputs and capabilities
 
@@ -28,9 +28,9 @@ On start or resume, use `autoresearch research status --node Nxxx` and the saved
 
 Choose one eligible code Parent based on research value, continuity, information gain and validation cost. Assess its Analysis open questions and relevant Research/Engineering evidence. Explain the Parent's connection to the question and what the work could advance; other branches may supply evidence or components. Check overlap with registered work, including active Nodes.
 
-Follow the host-assigned mode: **REFINE** deepens, improves or challenges the Parent method; **EXPLORE** favors a different technical route from both the Parent and existing branches.
+Choose the direction and code Parent together from prior evidence, open questions, desired properties or mechanism hypotheses. Handover questions inform the choice without determining it. Let results guide whether to continue, challenge or change the route; repeated negative evidence lowers its priority unless a new explanation justifies another test.
 
-Explain the method's difference from prior work and why it merits testing. For combinations, explain motivation and complementarity. For adaptive policies, explain the decision basis, observable signals, resulting behavior, state transitions and costs. Parameter changes should serve mechanism tests or method refinement; pure hyperparameter search is not a priority. Do not directly copy previously validated methods as this Node's method; borrowing ideas is permitted.
+Explain the method's difference from prior work and why it merits testing. Contributions may include new mechanisms, motivated combinations, transfers or dynamic/adaptive policies. For combinations, explain motivation and complementarity. For adaptive policies, explain the decision basis, observable signals, resulting behavior, state transitions and costs. Parameter changes should serve mechanism tests or method refinement; pure hyperparameter search is not a priority. Do not directly copy previously validated methods as this Node's method; borrowing ideas is permitted.
 
 Before Parent selection, run `autoresearch node planning acquire --wait`. Before implementation, register from a clean Worktree at the Parent's Research SHA using `autoresearch research register` and the command reference's request format:
 

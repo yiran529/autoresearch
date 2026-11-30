@@ -52,9 +52,9 @@ v5 延续 v4 的固定训练与测时预算，增加 Seed 声明及受限方法�
 
 ## 3. 研究树与调度
 
-一个 Node 对应一个核心研究假设，开发轨迹和普通 Git commit 不各自创建 Node。普通节点用 `parent_node / problem_ref / question / rationale / approach / checks` 登记研究起点和初始设计，宿主将初始定义写入 v5 `research.json`，固定一个 Parent、其 Research SHA、研究模式和来源引用；后续设计及观察追加到宿主管理的研究档案。核心假设改变需要另建 Node。Root `N000` 的来源和候选由 bootstrap 固定，不走普通选题与开发循环。
+一个 Node 对应一个核心研究假设，开发轨迹和普通 Git commit 不各自创建 Node。普通节点用 `parent_node / problem_ref / question / rationale / approach / checks` 登记研究起点和初始设计，宿主将初始定义写入 v5 `research.json`，固定一个 Parent、其 Research SHA 和来源引用；后续设计及观察追加到宿主管理的研究档案。核心假设改变需要另建 Node。Root `N000` 的来源和候选由 bootstrap 固定，不走普通选题与开发循环。
 
-Parent 必须已经完成 Research Analysis 和 Engineering，或按宿主规则明确跳过 Engineering。质量失败节点仍可产生有信息的 Analysis，完成后可供后续研究引用。Child 从 Parent 的固定 Research SHA 出发；Engineering SHA 和 Analysis 可供研究参考，不替换 Research 继承基点。当前没有集中式 MCTS/UCT 选点公式。
+Parent 必须已经完成 Research Analysis 和 Engineering，或按宿主规则明确跳过 Engineering。质量失败节点仍可产生有信息的 Analysis，完成后可供后续研究引用。Child 从 Parent 的固定 Research SHA 出发；Engineering SHA 和 Analysis 可供研究参考，不替换 Research 继承基点。研究方向与代码 Parent 由 Researcher 结合选择，宿主不分配研究类别。当前没有集中式 MCTS/UCT 选点公式。
 
 当前任务以 `max_active_nodes: 2` 限制未完成 Node 数量。一个 Node 跨 Research、Analysis 和 Engineering 持有同一名额；Researcher 退休不释放名额，整个 Node 完成才释放。此模式下独立的 Researcher/Engineer 数量配置不再决定准入。恢复旧积压时优先推进较早的 Node，后续节点保留代码、会话和预算并等待。
 

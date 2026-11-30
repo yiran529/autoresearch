@@ -34,7 +34,6 @@ grader:
     trusted_diagnostic_handler: autoresearch.diagnostics:handle_diagnostic
     analyzer_diagnostics: true
     engineer_diagnostics: true
-    p_explore: 0.2
     research_planning_lease_seconds: 1800
     max_active_nodes: 2
     analyzer_allow_unix_sockets: false
