@@ -152,16 +152,17 @@ def run_process_group(spec: ProcessSpec, *, check_cancelled: Callable | None = N
                 except ProcessLookupError:
                     pass
             process.wait()
+            # The registered job still needs its lease for the final checks.
+            if infra_failure is None:
+                try:
+                    if check_cancelled:
+                        check_cancelled()
+                    if monitor is not None:
+                        monitor(process.pid)
+                except Exception as exc:
+                    infra_failure = str(exc)
             if on_finish:
                 on_finish(process.pid)
-        if infra_failure is None:
-            try:
-                if check_cancelled:
-                    check_cancelled()
-                if monitor is not None:
-                    monitor(process.pid)
-            except Exception as exc:
-                infra_failure = str(exc)
     with stderr_path.open("rb") as stream:
         stream.seek(0, os.SEEK_END)
         size = stream.tell()
