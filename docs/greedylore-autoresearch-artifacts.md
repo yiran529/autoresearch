@@ -75,6 +75,8 @@ job 指一次训练、测时或诊断任务；journal 是宿主保存其请求�
 
 新 v5 公开档案省去重复的 checkpoint `config / model_layout / files` 和完整 parent snapshot，不生成 `research_details` 副本；执行输出持有具体运行元数据，parent 关联保留路径和哈希。宿主私有状态保存请求去重及恢复所需信息。
 
+有 canonical `execution_record` 入口的测速结果，在公开 `research.json` 和命令返回视图中省去 `bundle.metadata` 下的 `hardware_comparison / evidence_paths / evaluation_policy / contract_hash / source_commit`。完整字段保留在所引用 `execution.json` 的 `result` 中；默认视图仍保留指标、波动、可比性、警告、失败原因和计时协议。没有该入口的记录保持完整，不新增详情文件。此前已发布的 v5 视图仍可校验，重新发布时采用精简格式。
+
 历史 v2/v3/v4 公开阅读视图与私有研究档案分开：公开 `research.json` 省去 checkpoint 的 `config / model_layout / files` 及 `parent_handover.snapshot`，在受影响的 origin／observation／timing／Final 条目附上 `detail_ref`。宿主先将该条目的精确原内容保存为 `notes/nodes/<Node>/research_details/<SHA256>.json`，再发布视图；引用的文件确实存在，文件名按原始字节计算 SHA256。指标、失败原因、可比性、checkpoint 限制和研究判断保留。细节缺失或内容不匹配会阻止校验，不用空内容替代。Analyzer 冻结证据时携带这些文件，Engineer 仍读取同一路径，由宿主核对公开视图和完整记录。
 
 私有档案和执行 journal 保持原有恢复、计数和幂等性职责。既有 observation 写入时对完全匹配 checkpoint manifest 的 `config / model_layout` 去重机制不变；其 `manifest_ref / manifest_sha256` 仍指向原证据。没有运行中档案的批量迁移；历史全量公开档案仍可校验，历史协议档案更新／重发时仍按原协议生成其视图，新 v5 档案使用不含 detail sidecar 的视图。Checkpoint 元数据存在不代表 tensor 仍被保留。

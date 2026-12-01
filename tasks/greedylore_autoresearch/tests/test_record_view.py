@@ -108,3 +108,49 @@ def test_agent_response_keeps_results_but_not_private_job_context(tmp_path, monk
     detail = json.loads(verify_detail(r.store.coral_dir / 'public', result['result']['detail_ref']))
     assert detail == original['result']
     assert job == original
+
+
+def test_v5_timing_view_keeps_decisions_and_existing_execution_details(tmp_path):
+    from autoresearch.record_view import project_record, validate_record_view
+    ref = 'notes/nodes/N002/executions/timing1/execution.json'
+    metadata = {
+        'hardware_comparison': {'gpu_uuids': ['gpu-a', 'gpu-b']},
+        'evidence_paths': ['logs/a', 'logs/b'],
+        'evaluation_policy': {'quality_gate': 1.05},
+        'contract_hash': 'a' * 64, 'source_commit': 'b' * 40,
+        'comparability': 'cross_topology', 'failure_class': None,
+        'timing_protocol': {'measured_iterations': 400},
+        'unknown_future_field': {'keep': True},
+    }
+    result = {'execution_record': ref, 'status': 'completed',
+              'bundle': {'metadata': metadata, 'scores': {'bf16_timing_mean': {'value': 0.14}},
+                         'feedback': 'cross topology warning'}}
+    path = tmp_path / ref
+    path.parent.mkdir(parents=True)
+    path.write_text(json.dumps({'result': result}))
+    doc = {'version': 5, 'node_id': 'N002',
+           'origin': {'rationale': 'keep scientific explanation'},
+           'iterations': [{'timings': [{'result': result}]}],
+           'final_evaluation': {'timing': [{'result': copy.deepcopy(result)}]}}
+    before = copy.deepcopy(doc)
+    view = project_record(doc, tmp_path)
+    for entry in [view['iterations'][0]['timings'][0], view['final_evaluation']['timing'][0]]:
+        slim = entry['result']
+        assert set(slim['bundle']['metadata']) == {
+            'comparability', 'failure_class', 'timing_protocol', 'unknown_future_field'}
+        assert slim['bundle']['scores'] == result['bundle']['scores']
+        assert json.loads((tmp_path / slim['execution_record']).read_text())['result'] == result
+    assert doc == before
+    assert view['origin'] == doc['origin']
+    validate_record_view(view, doc, tmp_path)
+    validate_record_view(before, doc, tmp_path)
+    from autoresearch.record_view import project_response
+    assert project_response({'result': result}, tmp_path, 'N002')['result'] == view['iterations'][0]['timings'][0]['result']
+    # Deployment must also accept earlier views that already trimmed checkpoint detail.
+    doc['diagnostic_checkpoint'] = {'config': {'layers': 12}, 'status': 'complete'}
+    old_view = copy.deepcopy(doc)
+    old_view['diagnostic_checkpoint'].pop('config')
+    validate_record_view(old_view, doc, tmp_path)
+    # Without a canonical execution entry, keep all metadata directly available.
+    del doc['iterations'][0]['timings'][0]['result']['execution_record']
+    assert project_record(doc, tmp_path)['iterations'][0]['timings'][0]['result']['bundle']['metadata'] == metadata
