@@ -13,7 +13,10 @@ import yaml
 
 _SHA = re.compile(r"^[0-9a-f]{40}$")
 _NODE = re.compile(r"^N[0-9]{3}$")
-_EVIDENCE_REF = re.compile(r"^nodes/N[0-9]{3}/(?:research|engineering)_analysis_v[1-9][0-9]*\.md$")
+_EVIDENCE_REF = re.compile(
+    r"^nodes/N[0-9]{3}/(?:(?:analysis|engineering)\.json|"
+    r"(?:research|engineering)_analysis_v[1-9][0-9]*\.md)$"
+)
 _FIELDS = {
     "mode",
     "node_id",
