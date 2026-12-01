@@ -101,7 +101,7 @@ job 指一次训练、测时或诊断任务；journal 是宿主保存其请求�
 
 新 Analyzer 从本 Run 允许访问的公开根按需读取 `research.json`、Evaluation、执行结果及相关历史，并使用固定 Research SHA 的代码和受控 checkpoint 挂载；不逐文件复制整个研究树或生成引用认证清单。宿主保留冻结研究身份、执行预算和评估有效性约束，发布时不认证每条科学引用。持久执行／诊断记录仍是核实证据的入口，临时工作文件不能因此被当成已归档的执行事实。Engineering 同时产生的新结果不改变 Research Analysis 的固定研究身份。
 
-新子节点直接读取父节点 `analysis.json` 的 `open_questions`，按顺序提供 Q1、Q2 等选题引用，不再生成 `handover.json`。父来源关联保留路径和哈希。Engineering 作者提交总结后由宿主发布，不另调用 Engineering Analyzer。
+新子节点直接读取父节点 `analysis.json` 的 `open_questions`，按顺序提供 Q1、Q2 等选题引用，不再生成 `handover.json`。父来源关联保留路径和哈希。训练准入接受注册时固定的新版 JSON 引用及历史版本化 Markdown 引用，并检查文件存在、路径位于 notes 根内且不经过符号链接。Engineering 作者提交总结后由宿主发布，不另调用 Engineering Analyzer。
 
 历史 Analysis 继续按原记录解释：包括 JSON-in-MD、完整 JSON＋Markdown，以及精简阅读 JSON／Markdown＋`.evidence.json` 的三文件格式。历史 handover、最多两项问题、引用清单／sidecar 哈希校验和冻结输入复制规则仅适用于对应旧协议；不会据新格式规则重写历史报告。旧 Analyzer 输入可能包含 `evidence_manifest.json`、`evidence_index.md` 和 detail 文件，容量限制可能使部分原始证据未复制，不能声称已检查未提供的细节。
 

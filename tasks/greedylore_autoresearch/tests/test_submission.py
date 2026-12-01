@@ -217,10 +217,11 @@ def test_validator_requires_existing_fixed_analysis_refs(tmp_path):
         )
 
 
-def test_validator_accepts_fixed_parent_analysis_without_review(tmp_path):
+@pytest.mark.parametrize("filename", ["research_analysis_v1.md", "engineering_analysis_v2.md", "analysis.json", "engineering.json"])
+def test_validator_accepts_fixed_parent_analysis_without_review(tmp_path, filename):
     repo, base = _repo(tmp_path)
     declaration = _submission(base)
-    reference = "nodes/N000/research_analysis_v1.md"
+    reference = f"nodes/N000/{filename}"
     declaration["analysis_refs"] = {
         "parent_research": reference,
         "parent_engineering": None,
