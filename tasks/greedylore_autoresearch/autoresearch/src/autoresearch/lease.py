@@ -96,10 +96,13 @@ class ResearchLease:
     def _read(self):
         return json.loads(safe_path(self.path).read_text()) if self.path.exists() else None
 
-    def _active(self, context):
+    def _active(self, context, *, job_worker=None):
         if settings(self.coral_dir).get('staged_research') is not True:
             return False
-        if not _identity(context.get('agent_root_pid'), context.get('agent_start_time')):
+        if job_worker is not None:
+            if not _identity(job_worker.get('pid'), job_worker.get('start_time')):
+                return False
+        elif not _identity(context.get('agent_root_pid'), context.get('agent_start_time')):
             return False
         if not _identity(context.get('host_pid'), context.get('host_start_time')):
             return False
@@ -126,6 +129,9 @@ class ResearchLease:
             row = self._read()
             if self._live(row):
                 if row['context'] != context:
+                    if not self._active(row['context'], job_worker=row.get('job_worker')):
+                        # Let the stale keeper release its locks before the new binding reserves.
+                        return False
                     raise PermissionError('research lease belongs to another process binding')
                 if row.get('release_requested'):
                     return False
@@ -145,7 +151,8 @@ class ResearchLease:
     def check(self):
         row = self._read()
         return bool(row and row['status'] == 'ready' and not row.get('release_requested')
-                    and self._live(row) and self._active(row['context']))
+                    and self._live(row)
+                    and self._active(row['context'], job_worker=row.get('job_worker')))
 
     def borrow(self):
         with self._locked():
@@ -161,18 +168,25 @@ class ResearchLease:
                 devices.append(GpuDevice(**value))
             return GpuReservation(tuple(devices), [], row['topology'])
 
-    def register_job(self, pid):
+    def register_job(self, pid, retain_on_agent_exit=False):
         with self._locked():
-            if not self.check():
+            row = self._read()
+            if (not row or row['status'] != 'ready' or row.get('release_requested')
+                    or not self._live(row) or not self._active(row['context'])):
                 raise InfraFailure('research GPU lease is not ready')
             identity = ProcessIdentity.read(pid)
             if (identity is None or identity.uid != os.getuid()
                     or identity.pgid != pid or identity.session_id != pid):
                 raise PermissionError('research job must be a live same-UID new session')
-            row = self._read()
             if row.get('job') and row['job'] != asdict(identity):
                 raise InfraFailure('research GPU lease already has a registered job')
             row['job'] = asdict(identity)
+            if retain_on_agent_exit:
+                # The host worker owns the running segment through its final checks.
+                worker = ProcessIdentity.read(os.getpid())
+                if worker is None:
+                    raise InfraFailure('research job worker identity is unavailable')
+                row['job_worker'] = asdict(worker)
             _atomic_json(self.path, row)
 
     def clear_job(self, pid):
@@ -180,6 +194,7 @@ class ResearchLease:
             row = self._read()
             if row and (row.get('job') or {}).get('pid') == pid:
                 row['job'] = None
+                row.pop('job_worker', None)
                 _atomic_json(self.path, row)
 
     def release(self):
@@ -235,7 +250,7 @@ def _keeper(coral_dir, node_id, token):
         if row and row['token'] == token:
             owned.update(_job_members(row.get('job')))
         if (cancelled or not row or row['token'] != token or row.get('release_requested')
-                or not lease._active(row['context'])):
+                or not lease._active(row['context'], job_worker=row.get('job_worker'))):
             raise InfraFailure('research GPU lease cancelled')
         return row
 

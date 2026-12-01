@@ -29,6 +29,8 @@
 
 Researcher/Engineer 用 Manager 已有 Session resume 和退出恢复机制；Analyzer/Memory 独立模型任务有各自的私有恢复记录。每 Node 的 Analysis 使用独立锁，可并行推进，状态变更与发布只持短共享锁。例行 worker 恢复与全局停止使用不同标志，不能因为轮换 Analyzer 释放其他 Researcher 的 reservation。
 
+开发训练登记进程后，reservation 由该次执行的宿主 worker 保持到进程清理和最终运行检查结束。Researcher 会话退出后用原请求 ID 查看同一次执行。排队和空闲 reservation 仍绑定 Researcher 进程。取消分配、全局停止或宿主 worker 消失时，keeper 回收对应资源。
+
 当前 Agent `timeout: 10800` 是无输出 watchdog，不是总运行时限；正式 grader `timeout: 0`，pending 评估有 176400 秒 watchdog 豁免。GPU 队列、诊断执行和客户端等待仍有各自期限，见 [GPU_COORDINATION.md](../tasks/greedylore_autoresearch/GPU_COORDINATION.md)。保持原请求可避免重复执行与无意义短轮询。
 
 ## 4. 数据与 checkpoint 的可读视图

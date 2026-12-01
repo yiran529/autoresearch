@@ -99,7 +99,7 @@ def test_workflow_rotation_preserves_research_lease_and_job(lease_env, monkeypat
     ready(lease, context)
     job = subprocess.Popen(['sleep', '30'], start_new_session=True)
     try:
-        lease.register_job(job.pid)
+        lease.register_job(job.pid, True)
         original = trusted_worker._stop_record
 
         def inspect_during_recovery(record, **kwargs):
@@ -211,6 +211,42 @@ def test_keeper_survives_request_process_return(lease_env):
     lease.release()
     wait_until(lambda: ProcessIdentity.read(keeper['pid']) is None)
     assert can_reserve(locks)
+
+
+def test_registered_training_finishes_after_researcher_exits(lease_env, tmp_path):
+    import sys
+
+    from greedylore_autoresearch_grader.process import ProcessSpec, run_process_group
+    from greedylore_autoresearch_grader.runtime import InfraFailure
+
+    lease, context, locks, _ = lease_env
+    with subprocess.Popen(['sleep', '30']) as researcher:
+        identity = ProcessIdentity.read(researcher.pid)
+        context.update(agent_root_pid=identity.pid, agent_start_time=identity.start_time)
+        try:
+            ready(lease, context)
+
+            def start(pid):
+                lease.register_job(pid, True)
+                researcher.terminate()
+                researcher.wait()
+
+            def check():
+                if not lease.check():
+                    raise InfraFailure('lease ended')
+
+            result = run_process_group(
+                ProcessSpec((sys.executable, '-c', 'import time; time.sleep(0.5)'),
+                            tmp_path / 'logs', {}, (), 5),
+                check_cancelled=check, on_start=start, on_finish=lease.clear_job,
+            )
+            assert researcher.poll() is not None
+            assert result.returncode == 0 and result.infra_failure is None
+            wait_until(lambda: can_reserve(locks))
+            assert not lease.check()
+        finally:
+            if researcher.poll() is None:
+                researcher.terminate()
 
 
 def test_clear_job_is_idempotent(lease_env):

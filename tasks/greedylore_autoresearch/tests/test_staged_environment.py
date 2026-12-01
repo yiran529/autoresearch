@@ -13,7 +13,8 @@ def execution(tmp_path):
     h, _, _ = host(tmp_path)
     external=tmp_path/'external'
     (h.store.coral_dir/'config.yaml').write_text(yaml.safe_dump({'grader': {'args': {
-        'dynamic_artifact_root': str(external), 'research_uv_cache_dir': str(tmp_path/'shared-cache')}}}))
+        'staged_research': True, 'dynamic_artifact_root': str(external),
+        'research_uv_cache_dir': str(tmp_path/'shared-cache')}}}))
     return Execution(h)
 
 
@@ -48,6 +49,54 @@ def test_setup_only_retry_does_not_require_nonexistent_checkpoint(tmp_path):
     row={'runs':[{'request_id':'one.begin'},{'request_id':'two.begin'}],
          'observations':[{'status':'infra_failed','phase':'environment_setup'}]}
     assert backend._resume(row,'llama130m_muon') is None
+
+
+@pytest.mark.parametrize(('socket_conflict', 'recorded_step'), [(True, False), (True, True), (False, False)])
+def test_only_rendezvous_port_conflict_before_training_is_retryable(
+    tmp_path, monkeypatch, socket_conflict, recorded_step,
+):
+    from types import SimpleNamespace
+
+    from autoresearch import engineer_diagnostics
+    from greedylore_autoresearch_grader import process
+
+    backend = execution(tmp_path)
+    h = backend.host
+    h.store.repo_path = tmp_path
+    h.backend = backend
+    backend.lease = SimpleNamespace(borrow=lambda: SimpleNamespace(
+        indices=(0, 1, 2, 3), check_exclusive=lambda *_: None),
+        register_job=lambda *_: None, clear_job=lambda *_: None)
+    monkeypatch.setattr(backend, '_ready', lambda _: None)
+    monkeypatch.setattr(backend, '_prepare_environment', lambda *_: None)
+    monkeypatch.setattr(engineer_diagnostics, '_snapshot_commit', lambda *_: None)
+    calls = []
+
+    def run(spec, **_kwargs):
+        calls.append(spec.command)
+        if recorded_step:
+            Path(spec.command[spec.command.index('--training_metrics') + 1]).write_text('{"update_step":1}\n')
+        stderr = ('  File "/venv/torch/distributed/rendezvous.py", line 185, in _create_c10d_store\n'
+                  '    return TCPStore(\n'
+                  'RuntimeError: The server socket has failed to listen on any local network address. '
+                  'code: -98, name: EADDRINUSE, message: address already in use' if socket_conflict else
+                  'RuntimeError: candidate error mentions EADDRINUSE')
+        return process.ProcessResult(spec.command, {}, 1, '', '', False, (), '', '', stderr)
+
+    monkeypatch.setattr(process, 'run_process_group', run)
+    payload = {'iteration': 1, 'sha': 'b' * 40}
+    h.enqueue('train', payload, 'first', {})
+    h.drain()
+    first = h.wait('first')['result']
+    assert len(calls) == 1, first
+    if socket_conflict and not recorded_step:
+        assert first['status'] == 'infra_failed' and first['phase'] == 'distributed_init', first
+        h.enqueue('train', payload, 'retry', {})
+        h.drain()
+        assert len(calls) == 2 and '--resume_checkpoint' not in calls[1]
+        assert h.wait('retry')['result']['phase'] == 'distributed_init'
+    else:
+        assert first['status'] == 'failed' and 'candidate training failed' in first['reason']
 
 
 def test_runtime_preflight_failure_is_infra_before_gpu_launch(tmp_path):

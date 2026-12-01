@@ -157,7 +157,16 @@ class Execution:
             result = run_process_group(spec, check_cancelled=self._check,
                 monitor=reservation.check_exclusive,
                 monitor_interval=ResourceOptions.from_args(self.options).monitor_interval,
-                on_start=self.lease.register_job, on_finish=self.lease.clear_job)
+                on_start=lambda pid: self.lease.register_job(pid, job['kind'] == 'train'),
+                on_finish=self.lease.clear_job)
+            if (job['kind'] == 'train' and result.returncode and not result.timed_out
+                    and not result.infra_failure and not (work / 'training_metrics.jsonl').exists()
+                    and '/torch/distributed/rendezvous.py"' in result.stderr_tail
+                    and 'in _create_c10d_store' in result.stderr_tail
+                    and any('RuntimeError: The server socket has failed to listen' in line
+                            and 'EADDRINUSE' in line for line in result.stderr_tail.splitlines())):
+                result = replace(result, infra_failure='PyTorch rendezvous port already in use (EADDRINUSE)',
+                                 failure_phase='distributed_init')
             _atomic_json(work / 'process.json', {
                 'command': list(spec.command), 'returncode': result.returncode,
                 'timed_out': result.timed_out, 'infra_failure': result.infra_failure,
@@ -494,8 +503,9 @@ class Execution:
                     roots.append((value['update_step'], path.parent))
         if roots:
             return max(roots, key=lambda item: item[0])[1]
+        setup_phases = {'environment_setup', 'runtime_preflight', 'before_launch', 'distributed_init'}
         setup_only = row.get('observations') and all(
-            observation.get('status') == 'infra_failed' and observation.get('phase') in {'environment_setup', 'runtime_preflight', 'before_launch'}
+            observation.get('status') == 'infra_failed' and observation.get('phase') in setup_phases
             for observation in row['observations'])
         if len(row['runs']) > 1 and not setup_only:
             raise InfraFailure('no complete checkpoint remains for exact continuation; stop and redesign')
