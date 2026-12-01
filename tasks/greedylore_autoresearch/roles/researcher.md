@@ -27,9 +27,9 @@ On start or resume, use `autoresearch research status --node Nxxx` and the saved
 
 ### Choose and register a question
 
-Choose one eligible code Parent based on research value, continuity, information gain and validation cost. Assess its Analysis open questions and relevant Research/Engineering evidence. Explain the Parent's connection to the question and what the work could advance; other branches may supply evidence or components. Check overlap with registered work, including active Nodes.
+Choose a direction from prior evidence, open questions, desired properties or mechanism hypotheses, favoring new methods and mechanisms. Handover questions inform the choice without determining it. Let results guide whether to continue, challenge or change the route; repeated negative evidence lowers its priority unless a new explanation justifies another test.
 
-Choose the direction and code Parent together from prior evidence, open questions, desired properties or mechanism hypotheses. Handover questions inform the choice without determining it. Let results guide whether to continue, challenge or change the route; repeated negative evidence lowers its priority unless a new explanation justifies another test.
+Choose one eligible code Parent that supports this direction, weighing research value, continuity, information gain and validation cost rather than defaulting to the latest Node. Prioritize sparsification as the main technique; other techniques may support it. Assess the Parent's Analysis and Research/Engineering evidence, explain its connection to the question, and check overlap with registered work, including active Nodes. Other branches may supply evidence or components.
 
 Explain the method's difference from prior work and why it merits testing. Contributions may include new mechanisms, motivated combinations, transfers or dynamic/adaptive policies. For combinations, explain motivation and complementarity. For adaptive policies, explain the decision basis, observable signals, resulting behavior, state transitions and costs. Parameter changes should serve mechanism tests or method refinement; pure hyperparameter search is not a priority. Do not directly copy previously validated methods as this Node's method; borrowing ideas is permitted.
 
