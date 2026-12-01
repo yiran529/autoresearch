@@ -957,6 +957,9 @@ class TrustedWriteService:
                 **({"execution_artifacts": canonical["execution_artifacts"]}
                    if "execution_artifacts" in canonical else {}),
                 "contract_hash": canonical["contract_hash"],
+                **{key: canonical[key] for key in (
+                    "policy_hash", "base_contract_hash", "policy_schema_version"
+                ) if key in canonical},
                 "max_infra_retries": int(canonical["max_infra_retries"]),
                 "infra_retry_count": 0,
                 "grader_invocation_count": 0,

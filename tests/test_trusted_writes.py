@@ -156,6 +156,61 @@ def test_submit_reads_canonical_metadata_and_writes_attempt(tmp_path):
     assert len(read_attempts(coral_dir)) == 1
 
 
+@pytest.mark.parametrize("mode", ["research", "engineering"])
+@pytest.mark.parametrize("with_policy", [False, True])
+def test_submit_preserves_trusted_policy_identity(tmp_path, monkeypatch, mode, with_policy):
+    from coral.config import CoralConfig
+    from coral.grader import daemon
+
+    coral_dir = tmp_path / ".coral"
+    repo, _ = _init_repo(tmp_path / "agent")
+    commit, parent = _commit(repo, mode)
+    binding = AgentBinding(
+        "engineer-0" if mode == "engineering" else "researcher-0",
+        os.getpid(), process_start_time(os.getpid()), str(repo), None,
+    )
+    identity = {
+        "policy_hash": "p" * 64,
+        "base_contract_hash": "contract-v1",
+        "policy_schema_version": 1,
+    }
+    canonical = {**_canonical(), "mode": mode}
+    if with_policy:
+        canonical.update(identity)
+    service = _service(coral_dir, binding)
+    service.submission_validator = lambda *_args: canonical
+
+    result = service.handle(
+        "submit_attempt", _payload(binding, commit, parent), os.getpid()
+    )
+    saved = read_attempt(coral_dir, commit)
+    for key, value in identity.items():
+        if with_policy:
+            assert result["metadata"][key] == value
+            assert saved.metadata[key] == value
+        else:
+            assert key not in result["metadata"]
+            assert key not in saved.metadata
+
+    received = {}
+
+    def grade(_config_path, _coral_dir, _checkout, tasks, **_kwargs):
+        received.update(tasks[0].metadata)
+        return SimpleNamespace(aggregated=0.9, metadata={}, scores={})
+
+    monkeypatch.setattr(daemon, "_repo_dir", lambda _: repo)
+    monkeypatch.setattr(daemon, "_add_isolated_worktree", lambda *_: None)
+    monkeypatch.setattr(daemon, "_remove_worktree", lambda *_: None)
+    monkeypatch.setattr(daemon, "_run_grader", grade)
+    config = CoralConfig.from_dict({"task": {"name": "test", "description": "test"}})
+    finalized = daemon._grade_one(saved, coral_dir / "config.yaml", coral_dir, config)
+
+    assert finalized.score == 0.9
+    assert {key: received[key] for key in identity if key in received} == (
+        identity if with_policy else {}
+    )
+
+
 def test_research_uniqueness_check_and_write_share_one_lock(tmp_path):
     coral_dir = tmp_path / ".coral"
     repo, base = _init_repo(tmp_path / "repo")
