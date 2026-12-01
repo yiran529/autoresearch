@@ -59,9 +59,9 @@ def _archive(public_root, node_id, value, publish):
     return ref
 
 
-def _trim(value):
+def _trim(value, *, timing_details=False):
     if isinstance(value, list):
-        return [_trim(child) for child in value]
+        return [_trim(child, timing_details=timing_details) for child in value]
     if not isinstance(value, dict):
         return value
     result = {}
@@ -72,13 +72,24 @@ def _trim(value):
         elif key == 'parent_handover' and isinstance(child, dict):
             result[key] = {k: copy.deepcopy(v) for k, v in child.items() if k != 'snapshot'}
         else:
-            result[key] = _trim(child)
+            result[key] = _trim(child, timing_details=timing_details)
+    # The canonical execution remains the full, directly readable result.
+    ref = value.get('execution_record')
+    bundle = result.get('bundle')
+    if (timing_details and isinstance(ref, str)
+            and re.fullmatch(r'notes/nodes/N[0-9]{3}/executions/[A-Za-z0-9_.-]+/execution\.json', ref)
+            and isinstance(bundle, dict)
+            and 'bf16_timing_mean' in bundle.get('scores', {})
+            and isinstance(bundle.get('metadata'), dict)):
+        for key in ('hardware_comparison', 'evidence_paths', 'evaluation_policy',
+                    'contract_hash', 'source_commit'):
+            bundle['metadata'].pop(key, None)
     return result
 
 
 def project_result(value, public_root, node_id, *, publish=False):
     """Project one public result, never a private job/authentication envelope."""
-    result = _trim(value)
+    result = _trim(value, timing_details=True)
     canonical_execution = any(
         isinstance(value.get(key), str)
         and Path(value[key]).parts[:4] == ('notes', 'nodes', node_id, 'executions')
@@ -91,7 +102,7 @@ def project_result(value, public_root, node_id, *, publish=False):
 
 def project_record(document, public_root, *, publish=False):
     if document.get('version', 0) >= 5:
-        return _trim(document)
+        return _trim(document, timing_details=True)
     result = copy.deepcopy(document)
     node = document['node_id']
     if 'origin' in result:
@@ -112,6 +123,8 @@ def validate_record_view(public, document, public_root):
         raise ValueError('invalid host research record')
     if public == document:
         return
+    if document.get('version', 0) >= 5 and public == _trim(document):
+        return  # Previously published v5 views remain valid during deployment.
     if public != project_record(document, public_root):
         raise ValueError('research reading view differs from host record')
 
