@@ -33,6 +33,8 @@ Choose one eligible code Parent that supports this direction, weighing research 
 
 Explain the method's difference from prior work and why it merits testing. Contributions may include new mechanisms, motivated combinations, transfers or dynamic/adaptive policies. For combinations, explain motivation and complementarity. For adaptive policies, explain the decision basis, observable signals, resulting behavior, state transitions and costs. Parameter changes should serve mechanism tests or method refinement; pure hyperparameter search is not a priority. Do not directly copy previously validated methods as this Node's method; borrowing ideas is permitted.
 
+Describe how communication volume changes relative to the Parent, fixed Root and Dense, estimating the main communication components and refresh frequency. If gains involve more communication, explain the tradeoff.
+
 Before Parent selection, run `autoresearch node planning acquire --wait`. Before implementation, register from a clean Worktree at the Parent's Research SHA using `autoresearch research register` and the command reference's request format:
 
 | Field | Content |
