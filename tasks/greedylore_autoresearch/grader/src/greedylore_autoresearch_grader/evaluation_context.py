@@ -44,6 +44,7 @@ def publish_context(contract, reference, root: Path, mode: str, timing_protocol=
     path = root / 'evaluation_context.json'
     value = {
         'version': 1, 'contract_hash': contract.contract_hash, 'mode': mode,
+        **(dict(contract.policy_identity) if contract.policy_identity else {}),
         'evaluation_policy': {'version': 'quality-gated-efficiency-v2',
                               'utility_is_advisory': True},
         'quality': {

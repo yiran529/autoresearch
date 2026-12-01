@@ -27,3 +27,7 @@ The host meters supported standard NCCL GPU collectives and models bytes from co
 
 ## Advisory utility
 Contracts v3–v6 use `U = S * exp(-mean(candidate_loss - Root_loss over the two language tasks))`, version `mean-log-ppl-ratio-v2`. Changes are signed: language improvements raise U and regressions lower it. S keeps its existing stage-matched Root timing reference. Vision validation accuracy stays outside U and retains its independent quality gate. U is advisory, never a promotion/selection gate. Saved v1/v2 contracts keep `worst-ppl-discount-v1`; historical Attempts are never rewritten.
+
+## Existing-Run prospective policies
+
+A host-installed quality-only prospective policy can tighten language loss ratio to 1.04 and vision accuracy drop to 0.75 percentage points while preserving the saved v5 workload contract hash and original Dense references. `notes/toolkit/evaluation_policy.json` publishes the active policy hash, thresholds, `communication_enabled: false` and grandfathered Node IDs; their historical rules remain unchanged. New results carry an explicit policy hash and base contract hash. This migrated v5 policy does **not** enable communication accounting, a communication gate, runner instrumentation or a Root replay. The v6 communication protocol above applies only when the workload contract itself enables it.

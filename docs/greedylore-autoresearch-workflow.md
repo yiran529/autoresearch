@@ -104,3 +104,7 @@ Research Analysis 已发布且 Engineering 完成或因质量失败／终态不�
 Contract 版本、研究档案版本和工作流状态版本是不同概念。旧 Contract 可读取不代表当前工作区具备运行每个旧协议的所有资产；现有 legacy 角色文件删除会影响依赖它们的初始化测试。工作流状态 v1 不自动迁移为 v2，恢复需使用匹配的运行时和保存配置。不得通过替换哈希、改门槛或改默认 Seed 重解释历史结果。旧 assignment 和冻结 Spec 中的研究类别元数据保持原样，当前运行时忽略这些元数据及旧概率配置，新指令、Spec 和导航不再生成研究类别；恢复不重写冻结 Spec。本次源代码更新不部署活动 Run。
 
 CPU/Gloo、脚本化工作流与隔离行为检查分别验证其覆盖的执行边界；通过这些检查不证明真实 GPU 质量、性能或算法创新。历史证据与限制集中在 [验证索引](greedylore-runtime-reliability-validation-20261029.md)。
+
+### 已有 v5 Run 的前瞻质量策略
+
+宿主可在 `private/prospective_policy.json` 固定既有 Node 集合，并仅对之后的新 Node 应用语言 loss 比值 ≤ 1.04、视觉准确率下降 ≤ 0.75 个百分点。原始 v5 合约文件和 hash、Dense 参照、旧 Node 的证据与门槛保持原义；新结果携带独立 `policy_hash` 与 `base_contract_hash`。该质量策略不启用通信计量、通信门槛或 Root 重跑。reconcile 发布 `notes/toolkit/evaluation_policy.json`，角色先按该 Run 的策略判断适用范围，再阅读通用 v6 文档。部署代码本身不安装策略或迁移运行中的任务。

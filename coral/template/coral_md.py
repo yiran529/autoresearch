@@ -56,6 +56,8 @@ def generate_coral_md(
             f"`{shared_dir}/roles/{agent_id}.md`.\n\n{scope}\n\n"
             "## Inputs and execution protocol\n\n"
             f"Read `{shared_dir}/notes/toolkit/references/records.md` for file responsibilities. "
+            f"If present, `{shared_dir}/notes/toolkit/evaluation_policy.json` declares this Run’s active "
+            "quality policy and grandfathered Nodes; use it before applying generic contract defaults. "
             f"Your Node records are under `{shared_dir}/notes/nodes/{node_id}/`; "
             f"the Tree and summaries are under `{shared_dir}/notes/`. Read "
             f"`{shared_dir}/notes/toolkit/workflow_rules.md` before operating, and check interfaces and contracts "

@@ -19,7 +19,7 @@ def score_results(
     max_relative_eval_loss=1.05, hardware_comparison=None,
     utility_reference=None, inherited_quality=None,
     timing_protocol=None, performance_eligible=True, ineligibility_reasons=(),
-    quality_profiles=None, communication=None,
+    quality_profiles=None, communication=None, policy_identity=None,
     utility_version='mean-log-ppl-ratio-v2',
 ):
     scores = {}
@@ -137,6 +137,7 @@ def score_results(
                                       *([] if comparable else ["incomparable_hardware"]),
                                       *([] if quality_ok else ["quality_gate_failed"])],
             "failure_class": failure_class, "contract_hash": contract_hash,
+            **(dict(policy_identity) if policy_identity else {}),
             "comparability": (hardware_comparison["status"] if hardware_comparison
                               else "comparable" if comparable else "incomparable_hardware"),
             **({"hardware_comparison": hardware_comparison} if hardware_comparison else {}),
@@ -331,9 +332,11 @@ class Grader(TaskGrader):
             reserve_idle_gpus,
             validate_efficiency_comparability,
         )
+        from .prospective_policy import apply, require_identity
         from .resources import ResourceJournal, ResourceOptions, validate_monitoring_reference
         from .results import TimingRepetition, aggregate_timing_cell
-
+        contract, _ = apply(Path(self.private_dir).parent, self.tasks[0].metadata.get('node_id'), contract)
+        require_identity(self.tasks[0].metadata, contract)
         idle = contract.raw["hardware"]["idle_gpu"]
         policy = IdleGpuPolicy(
             int(idle["compute_processes"]), int(idle["max_memory_used_mib"]),
@@ -580,6 +583,7 @@ class Grader(TaskGrader):
                 Path(self.private_dir).parent, mode=mode,
                 node_id=self.tasks[0].metadata.get('node_id'),
                 commit_hash=self.tasks[0].metadata.get('commit_hash')),
+            policy_identity=contract.policy_identity,
             utility_version=contract.utility_version,
         )
 
@@ -606,6 +610,9 @@ class Grader(TaskGrader):
                     metadata={"failure_class": None, "contract_hash": contract.contract_hash},
                 )
             metadata = self.tasks[0].metadata if self.tasks else {}
+            from .prospective_policy import apply, require_identity
+            contract, _ = apply(Path(self.private_dir).parent, metadata.get('node_id'), contract)
+            require_identity(metadata, contract)
             mode = str(metadata.get("mode", ""))
             self.workloads_for(mode)
             if metadata.get("contract_hash") != contract.contract_hash:

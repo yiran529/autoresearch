@@ -363,6 +363,7 @@ def test_staged_startup_delegates_protocol_to_reachable_role_and_workflow(resumi
     assert '.codex/notes/toolkit/workflow_research.md' in instructions
     assert '.codex/notes/nodes/N001/' in instructions
     assert '.codex/notes/toolkit/references/records.md' in instructions
+    assert '.codex/notes/toolkit/evaluation_policy.json' in instructions
     assert 'AGENTS.md' in startup
 
 

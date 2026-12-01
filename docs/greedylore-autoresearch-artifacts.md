@@ -151,3 +151,7 @@ Analyzer 的进程会话日志与某次诊断的 stdout/stderr 是两层记录�
 ## 实现入口
 
 初始定义读取：[node_records.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/node_records.py)。研究档案与执行：[execution_storage.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/execution_storage.py)、[research_record.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/research_record.py)、[staged_execution.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/staged_execution.py)。产物发布与导航：[artifacts.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/artifacts.py)、[navigation.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/navigation.py)、[validation.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/validation.py)。存储与清理：[runtime_artifacts.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/runtime_artifacts.py)、[checkpoint_retention.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/checkpoint_retention.py)、[node_cleanup.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/node_cleanup.py)。
+
+### 前瞻质量策略身份
+
+`private/prospective_policy.json` 由宿主保存固定的 grandfathered Node IDs、原始合约 hash 和新质量阈值；`notes/toolkit/evaluation_policy.json` 是 reconcile 发布的只读说明。新 Node 的提交元数据、执行结果、Final 缓存及 timing context 绑定 `policy_hash` / `base_contract_hash`，防止跨策略复用证据。该身份不替代既有合约身份，也不重写旧记录。质量策略不生成通信参照或计量文件。

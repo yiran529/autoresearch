@@ -16,6 +16,7 @@ Start from the pinned GreedyLoRE code and relevant prior research. Shared refere
 | `workflow_rules.md` | Required shared execution protocol |
 | `workflow_research.md` | Registration, budgets, code binding and Final recovery; read before registration or experiments |
 | `references/research_commands.md` | Command fields and examples; read before the corresponding operation |
+| `evaluation_policy.json` (when present) | Active Run policy, grandfathered Nodes and whether communication is enabled; read before registration or experiments |
 | `references/evaluation_tasks.md` | Fixed workloads, evaluation gates and candidate-owned choices |
 | `references/semantic_criteria.md` | Implementation correctness criteria |
 | `references/algorithm_construction.md` and family references | Optional research material, building blocks and literature |
@@ -69,6 +70,8 @@ Compare original predictions with observations and assess mechanism support sepa
 - `stop`: end a trajectory and record why.
 
 `decision` records judgment; it does not execute the next action. Normally use at most two development trajectories; a third requires the evidence-supported reason specified in `workflow_research.md`, with a hard limit of three. Keep Parent, main question and initial core hypothesis fixed within a Node. Changing the core mechanism/hypothesis requires a new Node; normal actions of a declared adaptive policy are not revisions.
+
+For a migrated v5 Run with a quality-only prospective policy, communication accounting and the communication cap are **not enabled**: do not add metering, instrument inherited runners, or replay Root for this policy. Existing Nodes keep their saved gates; new Nodes use language loss ratio <= 1.04 and vision accuracy drop <= 0.75 percentage points. The host publishes applicable policy identity and grandfathered Nodes.
 
 Under contract v6, each workload has a fixed communication cap of 1.05 times the same-contract Root's modeled communication volume, never the Parent's budget. All training communication counts, including dense prefixes, refreshes, scalar synchronization and adaptive actions. Over-budget experiments may inform diagnosis but cannot qualify a candidate; accounting and evidence requirements are in `references/evaluation_tasks.md`.
 

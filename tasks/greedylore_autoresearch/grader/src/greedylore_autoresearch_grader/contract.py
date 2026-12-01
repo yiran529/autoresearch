@@ -190,6 +190,7 @@ class EvalContract:
     data: DataPaths
     hardware: HardwareContract
     raw: Mapping[str, Any]
+    policy_identity: Mapping[str, Any] | None = None
 
     @property
     def development_workload(self):
@@ -215,7 +216,7 @@ class EvalContract:
             "gpu_count": self.hardware.gpu_count,
             "compressor": self.raw["compressor"],
         }
-        if self.raw['schema_version'] >= 6:
+        if 'communication' in self.raw:
             common['communication'] = self.raw['communication']
         workloads = {
             name: {"name": name, **dict(workload), **common}
@@ -226,7 +227,7 @@ class EvalContract:
             workloads[vision['name']] = {**vision, 'contract_hash': self.contract_hash,
                 'seed': self.raw['training']['seed'], 'gpu_count': self.hardware.gpu_count,
                 'compressor': (self.raw['compressor'] if self.raw['schema_version'] >= 5 else {'name': self.raw['compressor']['name']})}
-        if self.raw['schema_version'] >= 6:
+        if 'communication' in self.raw:
             workloads[vision['name']]['communication'] = self.raw['communication']
         return _freeze(workloads)
 
@@ -248,7 +249,7 @@ class EvalContract:
             "gpu_count": self.hardware.gpu_count,
             "compressor": self.raw["compressor"],
         }
-        if self.raw['schema_version'] >= 6:
+        if 'communication' in self.raw:
             shared['communication'] = self.raw['communication']
         cells = _freeze({
             name: {"name": name, **dict(cell), **shared}
