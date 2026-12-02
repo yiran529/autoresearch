@@ -280,12 +280,20 @@ def test_prepare_entrypoint_freezes_real_config_and_root(tmp_path, monkeypatch, 
     paths = entrypoint.prepare_run(identity, tmp_path / identity)
     frozen = paths.coral_dir / "private/eval_contract.yaml"
     before = frozen.read_bytes()
-    assert yaml.safe_load(before)["schema_version"] == 5
+    assert yaml.safe_load(before)["schema_version"] == yaml.safe_load(
+        (TASK / "taskdata" / identity / "eval_contract.yaml").read_text()
+    )["schema_version"]
     saved = yaml.safe_load((paths.coral_dir / "config.yaml").read_text())
     assert saved["grader"]["args"]["staged_research"] is True
     import shlex
 
-    assert shlex.split(saved['workspace']['setup'][-1])[-1] == str(TASK / 'autoresearch')
+    task_wheel = Path(shlex.split(saved['workspace']['setup'][-1])[-1])
+    coral_wheel = Path(saved['workspace']['coral_package'])
+    assert task_wheel.is_file() and task_wheel.name.startswith('greedylore_autoresearch-')
+    assert coral_wheel.is_file() and coral_wheel.name.startswith('coral-')
+    assert task_wheel.suffix == coral_wheel.suffix == '.whl'
+    assert task_wheel.parent == coral_wheel.parent == paths.coral_dir / 'private/role-wheels'
+    assert '-e' not in shlex.split(saved['workspace']['setup'][-1])
     assert any(shlex.split(command)[-1] == str(TASK.parent.parent)
                for command in saved['grader']['setup'])
     assert (run_seed(paths.coral_dir) or {}).get("id", "greedylore") == identity

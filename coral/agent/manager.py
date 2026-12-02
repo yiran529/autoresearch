@@ -657,7 +657,10 @@ class AgentManager:
             setup_git_exclude(worktree_path)
 
             # Run workspace.setup (uv sync, npm ci, etc.) ONCE during initial provisioning
-            setup_worktree_env(worktree_path, self.config.workspace.setup)
+            setup_worktree_env(
+                worktree_path, self.config.workspace.setup,
+                coral_package=self.config.workspace.coral_package,
+            )
 
             # Write .coral_dir breadcrumb (used by workspace guard hook)
             write_coral_dir(worktree_path, self.paths.coral_dir)

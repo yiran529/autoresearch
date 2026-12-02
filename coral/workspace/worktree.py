@@ -728,7 +728,9 @@ def setup_cursor_settings(
     (rules_dir / "coral.mdc").write_text(rules_md, encoding="utf-8")
 
 
-def setup_worktree_env(worktree_path: Path, setup_commands: list[str]) -> None:
+def setup_worktree_env(
+    worktree_path: Path, setup_commands: list[str], *, coral_package: str = ""
+) -> None:
     """Run setup commands and install coral in a worktree's venv.
 
     After creating a worktree, we need to:
@@ -753,12 +755,13 @@ def setup_worktree_env(worktree_path: Path, setup_commands: list[str]) -> None:
     venv_python = resolve_venv_python(worktree_venv)
     if venv_python.exists() and shutil.which("uv"):
         coral_root = Path(__file__).resolve().parent.parent.parent
-        if (coral_root / "pyproject.toml").exists():
-            logger.info(f"Installing coral into worktree venv from {coral_root}")
+        if coral_package or (coral_root / "pyproject.toml").exists():
+            requirement = [coral_package] if coral_package else ["-e", str(coral_root)]
+            logger.info("Installing coral into worktree venv from %s", requirement[-1])
             env = _clean_env()
             env.update(env_override)
             result = subprocess.run(
-                ["uv", "pip", "install", "--python", str(venv_python), "-e", str(coral_root)],
+                ["uv", "pip", "install", "--python", str(venv_python), *requirement],
                 cwd=str(worktree_path),
                 capture_output=True,
                 text=True,

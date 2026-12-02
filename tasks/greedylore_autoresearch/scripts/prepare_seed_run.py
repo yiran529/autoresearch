@@ -10,8 +10,10 @@ import argparse
 import hashlib
 import json
 import shlex
+import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 import yaml
@@ -50,11 +52,19 @@ def prepare_run(identity, output):
     raw["workspace"].update(
         repo_path=str(TASK / "seed"), results_dir=str(output.parent), run_dir=str(output)
     )
-    # Bind every installed task package to this source checkout/snapshot.
+    # Build outside the role sandbox and reuse this exact snapshot in every worktree.
+    wheels = output / '.coral/private/role-wheels'
+    with tempfile.TemporaryDirectory() as staging:
+        for package in (SOURCE, TASK / 'autoresearch'):
+            subprocess.run(['uv', 'build', '--wheel', '--out-dir', staging, str(package)], check=True)
+        shutil.copytree(staging, wheels)
+    coral_wheel, = wheels.glob('coral-*.whl')
+    task_wheel, = wheels.glob('greedylore_autoresearch-*.whl')
+    raw['workspace']['coral_package'] = str(coral_wheel)
     raw['workspace']['setup'] = [
         'uv sync --frozen',
         shlex.join(['uv', 'pip', 'install', '--python', '.venv/bin/python',
-                    '-e', str(TASK / 'autoresearch')]),
+                    str(task_wheel)]),
     ]
     raw['grader']['setup'] = [
         shlex.join(['uv', 'pip', 'install', '-e', str(path)])

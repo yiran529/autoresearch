@@ -90,11 +90,12 @@ agents:
     - '*.openai.com'
     - '*.chatgpt.com'
 workspace:
+  coral_package: /home/wyr/CORAL
   results_dir: ./results
   repo_path: ./tasks/greedylore_autoresearch/seed
   setup:
   - uv sync --frozen
-  - uv pip install --python .venv/bin/python -e /home/wyr/CORAL/tasks/greedylore_autoresearch/autoresearch
+  - uv pip install --python .venv/bin/python /home/wyr/CORAL/tasks/greedylore_autoresearch/autoresearch
 run:
   verbose: false
   ui: false

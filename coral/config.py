@@ -358,6 +358,7 @@ class WorkspaceConfig:
     # Ignored if results_dir is set
     base_dir: str = ""
     run_dir: str = ""  # if set, use this exact run directory instead of generating one
+    coral_package: str = ""  # Optional non-editable CORAL distribution for role environments
 
 
 @dataclass
