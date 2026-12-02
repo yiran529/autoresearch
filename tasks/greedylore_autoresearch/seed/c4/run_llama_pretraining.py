@@ -576,10 +576,22 @@ def main(args):
     else:
         batches = iter(batch_factory())
 
+    communication = None
+    if os.environ.get('CORAL_COMMUNICATION_DIR'):
+        from greedylore_autoresearch_grader import communication_meter as communication
+    communication_active = False
+
+    def finish_communication():
+        nonlocal communication_active
+        if communication_active:
+            communication.end(update_step)
+            communication_active = False
+
     def save_staged_checkpoint(terminal=False):
         nonlocal checkpoint_status, checkpoint_path
         if checkpoint_schedule is None or not checkpoint_schedule.due(update_step, terminal=terminal):
             return
+        finish_communication()
         root = checkpoint_schedule.path(update_step)
         checkpoint_status = save_final_checkpoint(
             root, model, optimizer, scheduler, hook_state, config=checkpoint_config,
@@ -603,6 +615,9 @@ def main(args):
         except StopIteration:
             break
 
+        if communication is not None and not communication_active:
+            communication.begin('quality', start_step=update_step)
+            communication_active = True
         global_step += 1
         local_step += 1
 
@@ -679,6 +694,7 @@ def main(args):
 
         # evaluation
         if update_step % args.eval_every == 0 or update_step == 1:
+            finish_communication()
             logger.info(f"Eval Every Step: {args.eval_every}")
             logger.info(f"Performing evaluation at step {update_step}")
             model.eval()
@@ -735,6 +751,7 @@ def main(args):
     # ##############################
     # END of training loop
     # ##############################
+    finish_communication()
     require_training_budget(update_step, target_steps)
     logger.info("Training finished")
     if global_rank == 0: pbar.close()

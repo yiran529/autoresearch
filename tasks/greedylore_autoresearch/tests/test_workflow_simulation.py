@@ -110,7 +110,7 @@ def _check_problem_handover(root, report):
             assert snapshot["node_id"] == "N000"
             assert intent["engineering_review"]
             assert spec["analysis_refs"]["parent_engineering"].startswith("nodes/N000/engineering_analysis_")
-            if spec["research_mode"] == "EXPLORE":
+            if node == "N001":
                 assert intent["problem_ref"] is None
             else:
                 assert intent["problem_ref"] == "N000:Q1"
@@ -136,7 +136,7 @@ def _check_problem_handover(root, report):
     assert {e["node"] for e in reads} == {"N001", "N002", "N003"}
     assert all(type(e["engineering_summary_read"]) is bool for e in reads)
     checks = ["structured handover publication and frozen parent snapshots",
-              "linked REFINE and independent EXPLORE through actual CLI/trusted service",
+              "linked and independent questions through actual CLI/trusted service",
               "parent Engineering report pre-read and available Summary pre-read",
               "timing declaration transported from committed submission to grader",
               "real advisory scoring; low-U candidate still receives Engineering",
@@ -155,12 +155,12 @@ def _check_artifact_handoff(root, report, timeline):
     public = root / 'run/.coral/public'
     tree = (public / 'notes/tree.md').read_text()
     state = json.loads((root / 'run/.coral/private/autoresearch_state.json').read_text())
-    assert '| Node | Parent | Research mode |' in tree
+    assert '| Node | Parent |' in tree
     for node_id, record in state['nodes'].items():
         row = next(line for line in tree.splitlines() if line.startswith(f'| [{node_id}]'))
         index = public / f'notes/nodes/{node_id}/README.md'
         if node_id == 'N000':
-            assert '| Root | — |' in row
+            assert '| Root |' in row
             continue
         spec = index.parent / 'spec.md'
         if not spec.exists():
@@ -168,7 +168,7 @@ def _check_artifact_handoff(root, report, timeline):
             assert 'Parent: Not selected' in index.read_text()
             continue
         parent = yaml.safe_load(spec.read_text())['parent_node']
-        assert f'| [{parent}](nodes/{parent}/README.md) | {record["research"]["research_mode"]} |' in row
+        assert f'| [{parent}](nodes/{parent}/README.md) |' in row
         assert f'Parent: [{parent}](../{parent}/README.md)' in index.read_text()
     archived = [e for e in timeline if e.get('event') == 'supporting_evidence_archived']
     assert len(archived) == 6  # Three Researchers and three Engineers.
@@ -282,8 +282,6 @@ def _check_delivered_prompts(root, scenario):
             assert capture['resources'][f'references/{ref}.md'] == (task / f'references/{ref}.md').read_text()
         if expected_role == 'researcher':
             node = aid.removeprefix('research-')
-            mode = state['nodes'][node]['research'].get('research_mode', 'REFINE')
-            assert f'`{mode}`' in capture['instructions']
             assert f'`{node}`' in capture['instructions']
             assert '3 successful scored formal Research runs' in capture['instructions']
             assert 'autoresearch node complete --mode research' in capture['instructions']
@@ -298,8 +296,8 @@ def _check_delivered_prompts(root, scenario):
             assert 'One improved candidate alone is insufficient reason to stop.' in capture['role_text']
             assert '--analysis-file /absolute/scratch/final.json' in capture['instructions']
             assert 'Write the final Engineering Analysis yourself.' in capture['role_text']
-    assert {state['nodes'][p['agent_id'].removeprefix('research-')]['research']['research_mode']
-            for p in producers if p['role'] == 'researcher'} == {'REFINE', 'EXPLORE'}
+    assert {p['agent_id'].removeprefix('research-')
+            for p in producers if p['role'] == 'researcher'} >= {'N001', 'N002', 'N003'}
     analyzers = [p for p in captures if p['role'] == 'research_analyzer']
     assert {p['node_id'] for p in analyzers} >= {'N000', 'N001', 'N002', 'N003'}
     for capture in analyzers:
@@ -361,7 +359,7 @@ def _check_delivered_prompts(root, scenario):
         '# Prompt delivery audit: PASS\n\n'
         'Captured at the substituted Codex executable boundary using the actual CodexRuntime '
         'and one-shot launcher. Checked initial/resumed Researcher and Engineer instructions, '
-        'pinned REFINE/EXPLORE modes, all task references, Research Analyzer role/schema/frozen '
+        'bound Node identities, all task references, Research Analyzer role/schema/frozen '
         'evidence, and Memory role/schema/staged sources. No independent Engineering Analyzer.\n\n'
         'This verifies application input delivery, not live Codex instruction loading, model '
         'compliance, OS isolation or scientific effectiveness. Full inputs are in adjacent JSON files.\n\n'

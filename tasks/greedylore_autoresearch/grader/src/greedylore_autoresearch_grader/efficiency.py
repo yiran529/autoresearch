@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
+import os
 from collections.abc import Iterator, Mapping, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
+from .compression import compression_arguments
 from .contract import EfficiencyPlan
 from .process import ProcessSpec
-from .compression import compression_arguments
 
 _ENV_ALLOWLIST = (
     "CUDA_VISIBLE_DEVICES", "NCCL_P2P_DISABLE", "NCCL_SHM_DISABLE",
@@ -77,6 +78,14 @@ def build_timing_command(
         "CORAL_WORKLOAD": str(cell['name']),
         "CORAL_CODE_SHA": str(cell.get('code_sha') or ''),
     }
+    if 'communication' in cell:
+        from .communication_meter import prepare_environment
+        meter_env = prepare_environment(
+            output / 'communication', f"{cell['contract_hash']}:{cell['name']}",
+            int(cell['gpu_count']),
+        )
+        meter_env['PYTHONPATH'] = os.pathsep.join((meter_env['PYTHONPATH'], env['PYTHONPATH']))
+        env.update(meter_env)
     startup_timeout = cell.get('startup_timeout_seconds', 600)
     if type(startup_timeout) not in (int, float) or not 0 < startup_timeout <= 7200:
         raise ValueError('timing startup timeout must be positive and at most 7200 seconds')

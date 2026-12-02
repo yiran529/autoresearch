@@ -42,19 +42,21 @@ Researcher 在一个 Node 内检验核心假设并迭代设计；Analyzer 在开
 
 | 入口 | Contract 与用途 |
 | --- | --- |
-| [task_greedylore.yaml](../tasks/greedylore_autoresearch/task_greedylore.yaml) | v5，显式声明 GreedyLoRE 身份、来源与初始方法 |
-| [task_arctopk.yaml](../tasks/greedylore_autoresearch/task_arctopk.yaml) | v5，声明 ARC-TopK 身份及导入来源 |
-| [task.yaml](../tasks/greedylore_autoresearch/task.yaml) | 保留原 GreedyLoRE v4 入口 |
+| [task_greedylore.yaml](../tasks/greedylore_autoresearch/task_greedylore.yaml) | v6，显式声明 GreedyLoRE 身份、来源与初始方法 |
+| [task_arctopk.yaml](../tasks/greedylore_autoresearch/task_arctopk.yaml) | v6，声明 ARC-TopK 身份及导入来源 |
+| [task.yaml](../tasks/greedylore_autoresearch/task.yaml) | GreedyLoRE v6 默认入口 |
 
-v5 延续 v4 的固定训练与测时预算，增加 Seed 声明及受限方法参数处理。语言、vision 和 timing 使用共同的 hook 构造入口，防止各任务执行不同方法。Seed 身份、Root 描述、Contract 和来源哈希在准备 Run 时固定；恢复及 Engineering 验证读取保存的私有 Contract。v1–v4 的历史哈希与解释保持原样，新 Seed 不能直接沿用旧 Contract 的 Dense/Root 分数。
+v5 延续 v4 的固定训练与测时预算，增加 Seed 声明及受限方法参数处理。语言、vision 和 timing 使用共同的 hook 构造入口，防止各任务执行不同方法。Seed 身份、Root 描述、Contract 和来源哈希在准备 Run 时固定；恢复及 Engineering 验证读取保存的私有 Contract。v6 在此基础上增加按 workload 固定的 Root 通信预算和更严格质量门槛；v1–v5 的历史哈希与解释保持原样，新 Seed 不能直接沿用旧 Contract 的 Dense/Root 分数。
 
 主要实现：[prepare_seed_run.py](../tasks/greedylore_autoresearch/scripts/prepare_seed_run.py)、[bootstrap.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/bootstrap.py)、[compression.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/compression.py)。
 
+v6 通信计量集中在宿主 [communication_meter.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/communication_meter.py) 与 NCCL interposer；Linux 启动环境需提供系统 C 编译器 `cc`，首次使用按源码哈希编译缓存，无新增常驻服务。支持锁定环境的标准 NCCL 调用，统计模型字节而非 NIC 流量；不支持其他传输或 CUDA graph replay，也不是防恶意原生代码的安全边界。[communication.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/communication.py) 聚合逐 rank 证据并执行独立于质量的预算检查；续训沿实际 checkpoint 来源累计，恢复缓存不重复计量。
+
 ## 3. 研究树与调度
 
-一个 Node 对应一个核心研究假设，开发轨迹和普通 Git commit 不各自创建 Node。普通节点用 `parent_node / problem_ref / question / rationale / approach / checks` 登记研究起点和初始设计，宿主将初始定义写入 v5 `research.json`，固定一个 Parent、其 Research SHA、研究模式和来源引用；后续设计及观察追加到宿主管理的研究档案。核心假设改变需要另建 Node。Root `N000` 的来源和候选由 bootstrap 固定，不走普通选题与开发循环。
+一个 Node 对应一个核心研究假设，开发轨迹和普通 Git commit 不各自创建 Node。普通节点用 `parent_node / problem_ref / question / rationale / approach / checks` 登记研究起点和初始设计，宿主将初始定义写入 v5 `research.json`，固定一个 Parent、其 Research SHA 和来源引用；后续设计及观察追加到宿主管理的研究档案。核心假设改变需要另建 Node。Root `N000` 的来源和候选由 bootstrap 固定，不走普通选题与开发循环。
 
-Parent 必须已经完成 Research Analysis 和 Engineering，或按宿主规则明确跳过 Engineering。质量失败节点仍可产生有信息的 Analysis，完成后可供后续研究引用。Child 从 Parent 的固定 Research SHA 出发；Engineering SHA 和 Analysis 可供研究参考，不替换 Research 继承基点。当前没有集中式 MCTS/UCT 选点公式。
+Parent 必须已经完成 Research Analysis 和 Engineering，或按宿主规则明确跳过 Engineering。质量失败节点仍可产生有信息的 Analysis，完成后可供后续研究引用。Child 从 Parent 的固定 Research SHA 出发；Engineering SHA 和 Analysis 可供研究参考，不替换 Research 继承基点。研究方向与代码 Parent 由 Researcher 结合选择，宿主不分配研究类别。当前没有集中式 MCTS/UCT 选点公式。
 
 当前任务按 Run 配置中的 `max_active_nodes` 接纳 Node。正整数上限调低时，已获准的节点继续到完成，空位按原顺序补入；上调在下一次协调时生效。正式评测的 `grader.parallel.max_workers` 独立生效，daemon 检测到变化后等待所有已派发的评测结束，再按新上限派发。一个 Node 跨 Research、Analysis 和 Engineering 持有同一名额；Researcher 退休不释放名额，整个 Node 完成才释放。此模式下独立的 Researcher/Engineer 数量配置不再决定准入。恢复旧积压时优先推进较早的 Node，后续节点保留代码、会话和预算并等待。
 

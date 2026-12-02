@@ -252,7 +252,10 @@ def validate_submission(commit_hash: str, context: dict[str, Any]) -> dict[str, 
     from .simple_analysis import is_simple_node
     unified = mode == 'engineering' and is_simple_node(_notes_root(context), node_id)
 
+    from greedylore_autoresearch_grader.prospective_policy import load
+    policy = load(context['coral_dir'], node_id, contract_hash=contract_hash)
     return {
+        **(policy.identity if policy else {}),
         **({"execution_artifacts": "node-local-v1"} if unified else {}),
         **({"timing_declaration": timing} if timing is not None else {}),
         "mode": mode,

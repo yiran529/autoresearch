@@ -299,7 +299,19 @@ def main(args=None):
     checkpoint = None
     evaluation_split = args.evaluation_split
 
+    communication = None
+    if os.environ.get('CORAL_COMMUNICATION_DIR'):
+        from greedylore_autoresearch_grader import communication_meter as communication
+    communication_active = False
+
+    def finish_communication():
+        nonlocal communication_active
+        if communication_active:
+            communication.end(update_step)
+            communication_active = False
+
     def save_diagnostic():
+        finish_communication()
         return save_final_checkpoint(
             Path(args.checkpoint_root) / f'step-{update_step:08d}',
             model, optimizer, scheduler, hook.inner_state, config=config,
@@ -311,6 +323,9 @@ def main(args=None):
         stats = torch.zeros(3, device=device, dtype=torch.float64)
         lrs = [group['lr'] for group in optimizer.param_groups]
         for batch_idx, (inputs, targets) in enumerate(trainloader):
+            if communication is not None and not communication_active:
+                communication.begin('quality', start_step=update_step)
+                communication_active = True
             inputs, targets = inputs.to(device, non_blocking=True), targets.to(device, non_blocking=True)
             optimizer.zero_grad(set_to_none=True)
             predictions = model(inputs)
@@ -341,6 +356,7 @@ def main(args=None):
             if args.smoke_steps and update_step >= args.smoke_steps:
                 break
         dist.all_reduce(stats)
+        finish_communication()
         # Canonical rank-0 BatchNorm buffers, and exact, unpadded test partition.
         for buffer in model.module.buffers():
             dist.broadcast(buffer, src=0)

@@ -118,6 +118,10 @@ class StagedResearch:
             if request_id in state['jobs']:
                 if state['jobs'][request_id]['digest'] != digest:
                     raise ValueError('research request ID conflicts')
+                saved_canonical = state['jobs'][request_id].get('canonical')
+                if canonical and any((saved_canonical or {}).get(key) != canonical.get(key)
+                                     for key in ('policy_hash', 'base_contract_hash')):
+                    raise ValueError('research request policy identity changed')
                 return copy.deepcopy(state['jobs'][request_id])
             document = self.record.read()
             if owner.get('status') != 'active' or state['transfer_terminal']:

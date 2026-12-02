@@ -38,6 +38,21 @@ def final_run(tmp_path, workload='llama60m_adamw', *, validated_cache=True):
     spec = build_quality_command(profile, code, output, [0, 1, 2, 3],
         checkpoint_root=work / 'checkpoints' / workload, checkpoint_interval_steps=1000,
         training_metrics=work / 'training_metrics.jsonl')
+    # Host records the actual from-scratch launch before children write meter
+    # segments at complete update/checkpoint boundaries.
+    (work / 'communication-resume.json').write_text(json.dumps({'checkpoint': None}))
+    for rank in range(profile['gpu_count']):
+        rows = []
+        for start in range(0, profile['stop_after_steps'], 1000):
+            end = min(start + 1000, profile['stop_after_steps'])
+            rows.append(json.dumps({
+                'metadata': {'accounting_version': 'collective-ring-bytes-v1',
+                    'measurement_id': f'{contract.contract_hash}:{workload}',
+                    'rank': rank, 'world_size': profile['gpu_count'], 'phase': 'quality',
+                    'start_step': start, 'end_step': end},
+                'sent_bytes': (end - start) * 150_000_000, 'valid': True,
+            }))
+        (output / 'communication' / f'rank-{rank}.jsonl').write_text('\n'.join(rows) + '\n')
     process = dict(command=list(spec.command), returncode=0, timed_out=False,
                    infra_failure=None, stdout_log='train.stdout.log', stderr_log='train.stderr.log')
     (work / 'process.json').write_text(json.dumps(process))
@@ -64,6 +79,9 @@ def test_completed_external_result_is_promoted_without_training(tmp_path, worklo
     assert result['run_id'] == 'final-quality-one'
     assert result['evidence_path'] == f"eval_logs/{job['sha']}/final-quality-one"
     assert result['eligible'] is False
+    assert result['communication']['modeled_bytes'] == result['update_step'] * 4 * 150_000_000
+    assert result['communication']['start_step'] == 0
+    assert result['communication']['end_step'] == result['update_step']
     saved = json.loads(execution._final_cache(job).read_text())
     assert saved['result'] == result
     assert result_path.read_bytes() == original
@@ -137,12 +155,36 @@ def test_missing_process_record_is_not_proof_of_completion(tmp_path):
 
 
 def test_validated_result_remains_durable_when_public_archive_fails(tmp_path, monkeypatch):
+    from greedylore_autoresearch_grader.gpu import InfraFailure
+
     execution, job, _, _, _ = final_run(tmp_path)
     def fail_archive(*args):
         raise OSError('interrupted publication')
     with monkeypatch.context() as scoped:
         scoped.setattr(execution, '_archive', fail_archive)
-        with pytest.raises(OSError, match='interrupted publication'):
+        with pytest.raises(InfraFailure, match='interrupted publication'):
             execution.recover_final(job)
     assert execution._final_cache(job).exists()
     assert execution.recover_final(job)['status'] == 'completed'
+
+
+@pytest.mark.parametrize('fault', ['missing_resume', 'missing_rank', 'foreign', 'invalid'])
+def test_final_recovery_rejects_missing_or_invalid_native_communication(tmp_path, fault):
+    from greedylore_autoresearch_grader.gpu import InfraFailure
+
+    execution, job, work, _, _ = final_run(tmp_path)
+    meter_file = work / 'quality' / job['workload'] / 'communication/rank-0.jsonl'
+    if fault == 'missing_resume':
+        (work / 'communication-resume.json').unlink()
+    elif fault == 'missing_rank':
+        meter_file.unlink()
+    else:
+        rows = [json.loads(line) for line in meter_file.read_text().splitlines()]
+        if fault == 'foreign':
+            rows[0]['metadata']['measurement_id'] = 'other-contract:other-workload'
+        else:
+            rows[0]['valid'] = False
+        meter_file.write_text('\n'.join(json.dumps(row) for row in rows) + '\n')
+    with pytest.raises(InfraFailure):
+        execution.recover_final(job)
+    assert not execution._final_cache(job).exists()

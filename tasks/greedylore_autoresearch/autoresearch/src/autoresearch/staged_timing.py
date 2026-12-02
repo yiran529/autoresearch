@@ -17,7 +17,11 @@ def timing_context(host, canonical):
     plan = plan_timing(canonical.get('timing_declaration', {'period_steps': contract['compressor'].get('timing_period_steps', contract['compressor'].get('update_gap'))}),
         minimum=efficiency['measured_iterations'], maximum=efficiency.get('max_measured_iterations', 800),
         override=options.get('timing_measured_iterations'))
-    return {'contract_hash': canonical.get('contract_hash'), 'plan': plan,
+    from greedylore_autoresearch_grader.prospective_policy import load
+    policy = load(host.store.coral_dir, host.node_id, contract_hash=canonical.get('contract_hash'))
+    if policy and any(canonical.get(k) != v for k, v in policy.identity.items()):
+        raise ValueError('timing request policy mismatch')
+    return {**(policy.identity if policy else {}), 'contract_hash': canonical.get('contract_hash'), 'plan': plan,
             'monitor_interval_seconds': ResourceOptions.from_args(options).monitor_interval}
 
 
@@ -44,6 +48,8 @@ def validate_result(result, context):
         raise ValueError('timing result must be completed')
     bundle = ScoreBundle.from_dict(result['bundle'])
     metadata = bundle.metadata
+    if any(metadata.get(key) != context.get(key) for key in ('policy_hash', 'base_contract_hash')):
+        raise ValueError('timing result policy mismatch')
     if metadata.get('contract_hash') != context['contract_hash']:
         raise ValueError('timing result contract mismatch')
     if type(result.get('performance_eligible')) is not bool or result['performance_eligible'] != metadata.get('performance_eligible'):
@@ -70,7 +76,8 @@ def eligible(row):
     if 'quality_pass' not in observation:  # Previously frozen legacy evidence.
         return bool(observation.get('eligible'))
     timing = latest_timing(row)
-    return bool(observation['quality_pass'] and timing and timing['result'].get('performance_eligible'))
+    return bool(observation['quality_pass'] and observation.get('communication_pass', True)
+                and timing and timing['result'].get('performance_eligible'))
 
 
 def check_budget(host, state, sha):

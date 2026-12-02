@@ -448,6 +448,9 @@ def main():
     step_seconds, losses = [], []
     hook_step_seconds, bucket_counts, bucket_bytes = [], [], []
     window_start = None
+    communication = None
+    if os.environ.get('CORAL_COMMUNICATION_DIR'):
+        from greedylore_autoresearch_grader import communication_meter as communication
     for step in range(args.warmup_iterations + args.measured_iterations):
         if step == args.warmup_iterations:
             dist.barrier()
@@ -455,6 +458,8 @@ def main():
             torch.cuda.reset_peak_memory_stats()
             if rank == 0:
                 print(f'MEASUREMENT_START step={step + 1}', flush=True)
+            if communication is not None:
+                communication.begin('timing', start_step=args.warmup_iterations)
             window_start = time.perf_counter()
         iteration_start = time.perf_counter()
         if timing_hook_state is not None:
@@ -490,6 +495,8 @@ def main():
             if rank == 0:
                 print(f'WARMUP step={step+1} loss={loss.item():.6f}', flush=True)
     elapsed = iteration_end - window_start
+    if communication is not None:
+        communication.end(args.warmup_iterations + args.measured_iterations)
     local_losses = torch.stack(losses).float().cpu().tolist()
     if not all(math.isfinite(value) for value in local_losses):
         raise RuntimeError('Nonfinite loss during measurement')

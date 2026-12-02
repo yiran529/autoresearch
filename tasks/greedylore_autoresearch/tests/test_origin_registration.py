@@ -33,7 +33,7 @@ def origin():
 @pytest.fixture
 def staged(root_run):
     (root_run / 'config.yaml').write_text(yaml.safe_dump({'grader': {'args': {
-        'staged_research': True, 'p_explore': 0,
+        'staged_research': True,
     }}}))
     report = root_run / 'public/notes/nodes/N000/research_analysis_v1.md'
     document = json.loads(report.read_text())

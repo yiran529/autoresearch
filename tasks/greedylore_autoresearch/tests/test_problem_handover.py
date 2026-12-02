@@ -35,20 +35,18 @@ def parent_handover():
     return {"node_id": "N001", "legacy": False, **body()}
 
 
-def test_refine_requires_an_existing_problem_and_explicit_engineering_review():
-    assert validate_intent(intent(), parent_handover(), "REFINE")["problem_ref"] == "N001:Q1"
+def test_linked_question_requires_an_existing_problem_and_explicit_engineering_review():
+    assert validate_intent(intent(), parent_handover())["problem_ref"] == "N001:Q1"
     with pytest.raises(ValueError, match="problem_ref"):
-        validate_intent(intent("N001:Q9"), parent_handover(), "REFINE")
+        validate_intent(intent("N001:Q9"), parent_handover())
     missing = intent()
     missing["engineering_review"] = ""
     with pytest.raises(ValueError, match="engineering_review"):
-        validate_intent(missing, parent_handover(), "REFINE")
+        validate_intent(missing, parent_handover())
 
 
-def test_explore_can_start_an_independent_question_without_fabricating_a_parent_gap():
-    assert validate_intent(intent(None), parent_handover(), "EXPLORE")["problem_ref"] is None
-    with pytest.raises(ValueError, match="problem_ref"):
-        validate_intent(intent(None), parent_handover(), "REFINE")
+def test_independent_question_does_not_need_a_fabricated_parent_gap():
+    assert validate_intent(intent(None), parent_handover())["problem_ref"] is None
 
 
 def test_handover_separates_mechanism_and_practical_verdicts_and_bounds_questions():
@@ -72,8 +70,7 @@ def test_child_freezes_handover_snapshot_even_after_parent_index_changes(tmp_pat
     (parent / "research_analysis_v1.md").write_text("fixed report")
     (parent / "handover.json").write_text(json.dumps(parent_handover()))
     evidence = {"notes_root": notes, "parent_node": "N001", "parent_commit": "a" * 40,
-                "base_commit": "a" * 40, "analysis_ref": "nodes/N001/research_analysis_v1.md",
-                "research_mode": "REFINE"}
+                "base_commit": "a" * 40, "analysis_ref": "nodes/N001/research_analysis_v1.md"}
     request = {"node_id": "N002", "hypothesis": "Reuse directions",
                "selection_rationale": "Discriminate quality costs", "delta": "Reuse indices",
                "risk": "Stale indices", "falsification_criteria": "Reject on quality failure",
@@ -164,7 +161,7 @@ def test_parent_handover_cannot_escape_notes_through_a_symlink(tmp_path):
     outside.write_text(json.dumps(parent_handover()))
     (node / "handover.json").symlink_to(outside)
     with pytest.raises(ValueError, match="escapes"):
-        freeze_parent(notes, "N001", intent(), "REFINE")
+        freeze_parent(notes, "N001", intent())
 
 
 def test_real_trusted_entry_accepts_intent_and_publishes_it_in_canonical_spec(root_run):
@@ -172,7 +169,7 @@ def test_real_trusted_entry_accepts_intent_and_publishes_it_in_canonical_spec(ro
 
     from coral.grader.trusted_writes import AgentBinding, TrustedWriteService
 
-    store = WorkflowStore(root_run, p_explore=0)
+    store = WorkflowStore(root_run)
     assignment = store.reconcile(1, 0)[0]
     service = TrustedWriteService(root_run, SimpleNamespace(grader=SimpleNamespace(args={})),
                                   workflow_handler=handle_workflow)
@@ -193,7 +190,7 @@ def test_initialize_retry_keeps_a_preupgrade_spec_byte_for_byte(root_run):
     from autoresearch.state import WorkflowStore
     from test_workflow_state import _research_request
 
-    store = WorkflowStore(root_run, p_explore=0)
+    store = WorkflowStore(root_run)
     assignment = store.reconcile(1, 0)[0]
     request = _research_request()
     store.initialize_research(assignment.agent_id, assignment.node_id, request)
@@ -214,6 +211,6 @@ def test_researcher_receives_intent_template_and_timing_contract_in_shared_toolk
     toolkit = store.notes_root / "toolkit"
     template = json.loads((toolkit / "templates/research_intent.json").read_text())
     template.update(intent("N000:current"))
-    assert validate_intent(template, {"node_id": "N000", "legacy": True}, "REFINE")
+    assert validate_intent(template, {"node_id": "N000", "legacy": True})
     assert (toolkit / "templates/submission.yaml").is_file()
     assert (toolkit / "README.md").is_file()

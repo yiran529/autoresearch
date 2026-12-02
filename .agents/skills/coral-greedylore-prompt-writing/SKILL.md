@@ -18,7 +18,7 @@ Introduce each role through its background, responsibility, problem, and deliver
 
 Explain the purposes of code, research records, evidence, and reference material, and identify authoritative sources. Important conclusions should trace to original evidence; operational instructions should match actual interfaces, permissions, and the current contract.
 
-- Consult research references as needed rather than turning a resource catalog into a mandatory research route.
+- Consult research references as needed rather than turning a resource catalog into a mandatory research route. Keep references as explanations of methodology, domain tools and examples; do not add research-selection rules or mandatory routes.
 - Identify source versions, scope, and accessibility; do not require unavailable or inaccessible material.
 
 ## 3. Preserve research preferences and their strength
@@ -27,7 +27,7 @@ Explicitly retain user preferences concerning problem selection, inheritance, ex
 
 The following content must currently be retained:
 
-- Parent selection favors low-rank and sparsification directions.
+- Researcher chooses the research direction together with one eligible code Parent. Sparsification is the primary technical preference; other techniques may support it. Express direction and Parent guidance in two short, precise paragraphs without host-assigned categories. Direction responds to results, including repeated negative evidence; Parent selection does not default to the latest Node and carries the sparsification preference.
 - Research favors new methods and mechanisms.
 - Retain supplementary guidance for combination/adaptive methods: combination methods explain their motivation and complementarity; adaptive methods explain the basis for adaptation, resulting behavior, and relevant state and costs.
 

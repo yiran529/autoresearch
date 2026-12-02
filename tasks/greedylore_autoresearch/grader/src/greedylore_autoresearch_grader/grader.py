@@ -19,10 +19,18 @@ def score_results(
     max_relative_eval_loss=1.05, hardware_comparison=None,
     utility_reference=None, inherited_quality=None,
     timing_protocol=None, performance_eligible=True, ineligibility_reasons=(),
-    quality_profiles=None,
+    quality_profiles=None, communication=None, policy_identity=None,
     utility_version='mean-log-ppl-ratio-v2',
 ):
     scores = {}
+    communication_required = any('communication' in profile for profile in (quality_profiles or {}).values())
+    if communication_required or communication is not None:
+        communication = communication or {'passed': False, 'checks': [], 'measurements': {}}
+        passed = communication.get('passed') is True
+        scores['communication_gate'] = Score(float(passed), 'communication_gate')
+        if not passed:
+            performance_eligible = False
+            ineligibility_reasons = [*ineligibility_reasons, 'communication_gate_failed']
     quality_ok = True
     workload_labels = {
         "llama60m_adamw": "llama60m",
@@ -115,18 +123,21 @@ def score_results(
         feedback=("Warning [cross_topology]: " + " ".join(hardware_comparison["warnings"])
                   if hardware_comparison and hardware_comparison["warnings"] else ""),
         metadata={
-            "evaluation_policy": {"version": "quality-gated-efficiency-v2",
+            "evaluation_policy": {"version": ("quality-and-communication-gated-efficiency-v3"
+                                               if communication is not None else "quality-gated-efficiency-v2"),
                                   "max_relative_eval_loss": max_relative_eval_loss,
                                   **({"workload_policies": quality_policies(
                                       quality_profiles, max_relative_eval_loss)}
                                      if 'resnet18_cifar100_muon' in (quality_profiles or {}) else {})},
             "utility": utility,
+            **({'communication': communication} if communication is not None else {}),
             "timing_protocol": timing_protocol,
             "performance_eligible": bool(comparable and performance_eligible and quality_ok),
             "ineligibility_reasons": [*ineligibility_reasons,
                                       *([] if comparable else ["incomparable_hardware"]),
                                       *([] if quality_ok else ["quality_gate_failed"])],
             "failure_class": failure_class, "contract_hash": contract_hash,
+            **(dict(policy_identity) if policy_identity else {}),
             "comparability": (hardware_comparison["status"] if hardware_comparison
                               else "comparable" if comparable else "incomparable_hardware"),
             **({"hardware_comparison": hardware_comparison} if hardware_comparison else {}),
@@ -321,9 +332,11 @@ class Grader(TaskGrader):
             reserve_idle_gpus,
             validate_efficiency_comparability,
         )
+        from .prospective_policy import apply, require_identity
         from .resources import ResourceJournal, ResourceOptions, validate_monitoring_reference
         from .results import TimingRepetition, aggregate_timing_cell
-
+        contract, _ = apply(Path(self.private_dir).parent, self.tasks[0].metadata.get('node_id'), contract)
+        require_identity(self.tasks[0].metadata, contract)
         idle = contract.raw["hardware"]["idle_gpu"]
         policy = IdleGpuPolicy(
             int(idle["compute_processes"]), int(idle["max_memory_used_mib"]),
@@ -338,6 +351,8 @@ class Grader(TaskGrader):
         validate_monitoring_reference(reference["efficiency"], options,
                                       Path(self.private_dir) / "dense_references")
         quality_results = {}
+        communication_measurements = {'quality': {}, 'timing': {name: [] for name in contract.efficiency.cells}}
+        from .communication import collect_measurement, evaluate_communication
         timing_repetitions = {name: [] for name in contract.efficiency.cells}
         from .evaluation_context import publish_context
         from .timing_policy import plan_timing, reference_for_window, validate_cycle_evidence
@@ -395,6 +410,15 @@ class Grader(TaskGrader):
                             training_metrics=output / 'training_metrics.jsonl')
                     spec = build_quality_command(profile, candidate, output, reservation.indices, **checkpoint_options)
                     payload = self._completed_json(spec, output)
+                    if 'communication' in profile:
+                        try:
+                            measured = collect_measurement([output / 'communication'],
+                                contract_hash=contract.contract_hash, workload=name, phase='quality',
+                                start_step=0, end_step=profile['stop_after_steps'], world_size=contract.hardware.gpu_count)
+                        except ValueError as exc:
+                            raise CandidateError(str(exc)) from exc
+                        payload['communication'] = measured
+                        communication_measurements['quality'][name] = measured
                     if profile['model'] == 'resnet18':
                         from .vision import validate_vision_result
                         try:
@@ -484,6 +508,16 @@ class Grader(TaskGrader):
                             cell, repetition, candidate, output, reservation.indices, hardware
                         )
                         payload = self._completed_json(spec, output)
+                        if 'communication' in cell:
+                            try:
+                                measured = collect_measurement([output / 'communication'],
+                                    contract_hash=contract.contract_hash, workload=name, phase='timing',
+                                    start_step=cell['warmup_iterations'],
+                                    end_step=cell['warmup_iterations'] + cell['measured_iterations'],
+                                    world_size=contract.hardware.gpu_count)
+                            except ValueError as exc:
+                                raise CandidateError(str(exc)) from exc
+                            communication_measurements['timing'][name].append(measured)
                         reservation.check_exclusive()
                         if (payload.get("contract_hash") != contract.contract_hash
                                 or payload.get("measured_steps") != cell["measured_iterations"]
@@ -545,6 +579,11 @@ class Grader(TaskGrader):
             timing_protocol=timing_protocol, performance_eligible=not reasons,
             ineligibility_reasons=reasons,
             quality_profiles=contract.quality,
+            communication=evaluate_communication(contract, communication_measurements,
+                Path(self.private_dir).parent, mode=mode,
+                node_id=self.tasks[0].metadata.get('node_id'),
+                commit_hash=self.tasks[0].metadata.get('commit_hash')),
+            policy_identity=contract.policy_identity,
             utility_version=contract.utility_version,
         )
 
@@ -571,6 +610,9 @@ class Grader(TaskGrader):
                     metadata={"failure_class": None, "contract_hash": contract.contract_hash},
                 )
             metadata = self.tasks[0].metadata if self.tasks else {}
+            from .prospective_policy import apply, require_identity
+            contract, _ = apply(Path(self.private_dir).parent, metadata.get('node_id'), contract)
+            require_identity(metadata, contract)
             mode = str(metadata.get("mode", ""))
             self.workloads_for(mode)
             if metadata.get("contract_hash") != contract.contract_hash:

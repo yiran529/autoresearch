@@ -16,7 +16,7 @@ from coral.config import GraderConfig
 from coral.types import Task
 
 
-def root_grader(tmp_path, monkeypatch, *, invalid_vision=False):
+def root_grader(tmp_path, monkeypatch, *, invalid_vision=False, missing_communication=False):
     _, contract, _, reference_root = references(tmp_path)
     devices = tuple(GpuDevice(i, f'GPU-{i}', 'A100', 0, 0, (), 0) for i in range(4))
     nccl = {'NCCL_P2P_DISABLE': '1', 'NCCL_SHM_DISABLE': '0', 'NCCL_DEBUG': 'INFO'}
@@ -67,6 +67,19 @@ def root_grader(tmp_path, monkeypatch, *, invalid_vision=False):
                     topology_fingerprint=topology, mean_iteration_seconds=.1,
                     first_measured_update=102, last_measured_update=501,
                     timing_cycle={'period_steps': 200, 'rank_event_steps': [[301, 501]]*4})
+            if not missing_communication:
+                from greedylore_autoresearch_grader.communication import ACCOUNTING
+                directory = Path(spec.env['CORAL_COMMUNICATION_DIR'])
+                directory.mkdir(parents=True, exist_ok=True)
+                timing = 'c4/table_v_timing.py' in command
+                start = int(value('--warmup_iterations')) if timing else 0
+                end = start + int(value('--measured_iterations')) if timing else int(value('--stop_after_steps'))
+                for rank in range(int(spec.env['CORAL_COMMUNICATION_WORLD_SIZE'])):
+                    row = dict(accounting_version=ACCOUNTING,
+                        measurement_id=spec.env['CORAL_COMMUNICATION_ID'],
+                        rank=rank, world_size=4, phase='timing' if timing else 'quality',
+                        start_step=start, end_step=end, sent_bytes=1000, valid=True)
+                    (directory / f'rank-{rank}.jsonl').write_text(json.dumps(row) + '\n')
             (output / 'all_results.json').write_text(json.dumps(payload))
             return SimpleNamespace(timed_out=False, returncode=0, stderr_tail='', infra_failure=None)
 
@@ -84,6 +97,9 @@ def test_root_runs_current_language_budgets_vision_and_fresh_formal_timing(tmp_p
     bundle = grader.evaluate()
     assert bundle.metadata['failure_class'] is None
     assert bundle.scores['quality_gate'].value == 1
+    assert bundle.scores['communication_gate'].value == 1
+    assert bundle.metadata['communication']['passed'] is True
+    assert bundle.metadata['communication']['reference']['bootstrap'] is True
     assert bundle.scores['resnet18_quality_pass'].value == 1
     language = [cmd for cmd in grader.commands if 'c4/run_llama_pretraining.py' in cmd]
     budgets = {Path(cmd[cmd.index('--model_config')+1]).name:
@@ -154,3 +170,11 @@ def test_staged_root_checkpoints_use_external_artifact_root(tmp_path, monkeypatc
         assert Path(cmd[cmd.index(flag) + 1]).is_relative_to(external)
         interval = '--checkpoint_interval_steps' if '--checkpoint_interval_steps' in cmd else '--checkpoint-interval-steps'
         assert cmd[cmd.index(interval) + 1] == '1000'
+
+
+def test_root_missing_communication_sidecars_fails_closed(tmp_path, monkeypatch):
+    grader = root_grader(tmp_path, monkeypatch, missing_communication=True)
+    bundle = grader.evaluate()
+    assert bundle.metadata['failure_class'] == 'candidate'
+    assert bundle.aggregated is None
+    assert 'incomplete communication evidence' in bundle.feedback

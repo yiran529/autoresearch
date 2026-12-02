@@ -36,4 +36,4 @@ These default limits support research planning. The current run follows host rec
 - Final infrastructure recovery defaults to at most 2 retries per component. Preserve other completed components; reuse within a component is only for recovery of the same frozen evaluation. Vision retries start from scratch.
 - Failed components and components that exhaust retries retain their terminal states. Other mandatory components must still finish or be explicitly skipped.
 - Parent eligibility requires published Research Analysis and Engineering either completed or explicitly skipped by the host for quality failure/unavailability.
-- U is advisory only. It does not determine research mode, Parent selection or candidate nomination.
+- U is advisory only. It does not determine research direction, Parent selection or candidate nomination.

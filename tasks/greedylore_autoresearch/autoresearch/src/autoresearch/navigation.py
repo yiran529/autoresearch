@@ -12,10 +12,10 @@ from coral.hub.attempts import read_attempts
 from .atomic import atomic_write_text
 
 
-def node_relationship(notes_root: Path, node_id: str, record: dict) -> tuple[str, str]:
-    """Project fixed Spec lineage and the host-assigned mode without guessing."""
+def node_relationship(notes_root: Path, node_id: str, record: dict) -> str:
+    """Project fixed Spec lineage without guessing."""
     if node_id == 'N000':
-        return 'Root', '—'
+        return 'Root'
     from .node_records import initial_spec, spec_path
     path = spec_path(notes_root, node_id)
     spec = {}
@@ -30,8 +30,7 @@ def node_relationship(notes_root: Path, node_id: str, record: dict) -> tuple[str
     if not isinstance(parent, str) or not re.fullmatch(r'N[0-9]{3}', parent):
         parent = ('Not selected' if not path.exists()
                   and record['research']['status'] in {'reserved', 'cancelled'} else 'Unavailable')
-    mode = record['research'].get('research_mode', spec.get('research_mode'))
-    return parent, mode if isinstance(mode, str) and mode in {'REFINE', 'EXPLORE'} else 'Unknown'
+    return parent
 
 
 def rebuild_node_indexes(store, state: dict) -> None:
@@ -39,12 +38,12 @@ def rebuild_node_indexes(store, state: dict) -> None:
     public = store.island_root
     for node_id, record in sorted(state['nodes'].items()):
         node = store.notes_root / 'nodes' / node_id
-        parent, research_mode = node_relationship(store.notes_root, node_id, record)
+        parent = node_relationship(store.notes_root, node_id, record)
         if parent in state['nodes']:
             parent = f'[{parent}](../{parent}/README.md)'
         lines = [f'# {node_id} artifact index', '',
                  'Start here. Links point to persistent shared files; producer worktrees may have retired.', '',
-                 f'Parent: {parent}', '', f'Research mode: {research_mode}', '',
+                 f'Parent: {parent}', '',
                  '## Reports', '']
         selected_sha = record['research'].get('selected_sha')
         if selected_sha:

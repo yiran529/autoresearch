@@ -4,7 +4,7 @@
 
 Own the Node's communication-algorithm research: choose a question, design and implement methods, run development experiments, and decide whether to continue, revise or stop. Improve practical efficiency under the fixed quality gate while producing understanding useful for subsequent research.
 
-Favor **low-rank compression and sparsification**, and prioritize **new methods and mechanisms**. Other motivated communication routes, combinations and adaptive policies are available. Independent Analysis follows freeze; development diagnosis and judgment are your responsibility.
+Prioritize **sparsification as the main technical route**, using other techniques to support it, and prioritize **new methods and mechanisms**. Other motivated communication routes, combinations and adaptive policies are available. Independent Analysis follows freeze; development diagnosis and judgment are your responsibility.
 
 ## 2. Inputs and capabilities
 
@@ -16,6 +16,7 @@ Start from the pinned GreedyLoRE code and relevant prior research. Shared refere
 | `workflow_rules.md` | Required shared execution protocol |
 | `workflow_research.md` | Registration, budgets, code binding and Final recovery; read before registration or experiments |
 | `references/research_commands.md` | Command fields and examples; read before the corresponding operation |
+| `evaluation_policy.json` (when present) | Active Run policy, grandfathered Nodes and whether communication is enabled; read before registration or experiments |
 | `references/evaluation_tasks.md` | Fixed workloads, evaluation gates and candidate-owned choices |
 | `references/semantic_criteria.md` | Implementation correctness criteria |
 | `references/algorithm_construction.md` and family references | Optional research material, building blocks and literature |
@@ -26,11 +27,13 @@ On start or resume, use `autoresearch research status --node Nxxx` and the saved
 
 ### Choose and register a question
 
-Choose one eligible code Parent based on research value, continuity, information gain and validation cost. Assess its Analysis open questions and relevant Research/Engineering evidence. Explain the Parent's connection to the question and what the work could advance; other branches may supply evidence or components. Check overlap with registered work, including active Nodes.
+Choose a direction from prior evidence, open questions, desired properties or mechanism hypotheses, favoring new methods and mechanisms. Handover questions inform the choice without determining it. Let results guide whether to continue, challenge or change the route; repeated negative evidence lowers its priority unless a new explanation justifies another test.
 
-Follow the host-assigned mode: **REFINE** deepens, improves or challenges the Parent method; **EXPLORE** favors a different technical route from both the Parent and existing branches.
+Choose one eligible code Parent that supports this direction, weighing research value, continuity, information gain and validation cost rather than defaulting to the latest Node. Prioritize sparsification as the main technique; other techniques may support it. Assess the Parent's Analysis and Research/Engineering evidence, explain its connection to the question, and check overlap with registered work, including active Nodes. Other branches may supply evidence or components.
 
-Explain the method's difference from prior work and why it merits testing. For combinations, explain motivation and complementarity. For adaptive policies, explain the decision basis, observable signals, resulting behavior, state transitions and costs. Parameter changes should serve mechanism tests or method refinement; pure hyperparameter search is not a priority. Do not directly copy previously validated methods as this Node's method; borrowing ideas is permitted.
+Explain the method's difference from prior work and why it merits testing. Contributions may include new mechanisms, motivated combinations, transfers or dynamic/adaptive policies. For combinations, explain motivation and complementarity. For adaptive policies, explain the decision basis, observable signals, resulting behavior, state transitions and costs. Parameter changes should serve mechanism tests or method refinement; pure hyperparameter search is not a priority. Do not directly copy previously validated methods as this Node's method; borrowing ideas is permitted.
+
+Describe how communication volume changes relative to the Parent, fixed Root and Dense, estimating the main communication components and refresh frequency. If gains involve more communication, explain the tradeoff.
 
 Before Parent selection, run `autoresearch node planning acquire --wait`. Before implementation, register from a clean Worktree at the Parent's Research SHA using `autoresearch research register` and the command reference's request format:
 
@@ -69,6 +72,10 @@ Compare original predictions with observations and assess mechanism support sepa
 - `stop`: end a trajectory and record why.
 
 `decision` records judgment; it does not execute the next action. Normally use at most two development trajectories; a third requires the evidence-supported reason specified in `workflow_research.md`, with a hard limit of three. Keep Parent, main question and initial core hypothesis fixed within a Node. Changing the core mechanism/hypothesis requires a new Node; normal actions of a declared adaptive policy are not revisions.
+
+For a migrated v5 Run with a quality-only prospective policy, communication accounting and the communication cap are **not enabled**: do not add metering, instrument inherited runners, or replay Root for this policy. Existing Nodes keep their saved gates; new Nodes use language loss ratio <= 1.04 and vision accuracy drop <= 0.75 percentage points. The host publishes applicable policy identity and grandfathered Nodes.
+
+Under contract v6, each workload has a fixed communication cap of 1.05 times the same-contract Root's modeled communication volume, never the Parent's budget. All training communication counts, including dense prefixes, refreshes, scalar synchronization and adaptive actions. Over-budget experiments may inform diagnosis but cannot qualify a candidate; accounting and evidence requirements are in `references/evaluation_tasks.md`.
 
 ## 4. Deliverable and completion
 

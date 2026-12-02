@@ -31,11 +31,11 @@ def test_parent_questions_use_analysis_without_handover(tmp_path):
                                    for i in range(4)]}
     path = node / 'analysis.json'
     path.write_text(json.dumps(document))
-    snapshot = freeze_parent(tmp_path, 'N001', intent('N001:Q4'), 'REFINE')
+    snapshot = freeze_parent(tmp_path, 'N001', intent('N001:Q4'))
     assert snapshot['path'] == 'nodes/N001/analysis.json'
     assert 'snapshot' not in snapshot
     with pytest.raises(ValueError, match='parent question'):
-        freeze_parent(tmp_path, 'N001', intent('N001:Q5'), 'REFINE')
+        freeze_parent(tmp_path, 'N001', intent('N001:Q5'))
     from types import SimpleNamespace
     publish_handovers(SimpleNamespace(notes_root=tmp_path), {'nodes': {'N001': {
         'analysis': {'status': 'completed', 'analysis_ref': 'nodes/N001/analysis.json'},

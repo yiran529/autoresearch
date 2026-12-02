@@ -1,4 +1,4 @@
-schema_version: 4
+schema_version: 6
 source:
   coral_commit: 0123dfb939b35228cf2c1fde224cd0561e727408
   greedylore_commit: d2c38bc2062e06fdfd73185c508e7cc652933de6
@@ -33,7 +33,7 @@ compressor:
   error_inherit: 0.0
   quality_start_step: 1000
 quality:
-  max_relative_eval_loss: 1.05
+  max_relative_eval_loss: 1.04
   require_all_workloads: true
   reference_kind: same_contract_dense
   workloads:
@@ -105,7 +105,18 @@ vision:
   matrix_learning_rate: 0.02
   scalar_learning_rate: 0.0005
   weight_decay: 0.0005
-  max_accuracy_drop_pp: 1.0
+  max_accuracy_drop_pp: 0.75
   evaluation_split: validation
   validation_per_class: 50
   split_seed: 1243
+seed:
+  version: 1
+  id: greedylore
+  upstream_repository: greedy_lore
+  upstream_commit: d2c38bc2062e06fdfd73185c508e7cc652933de6
+  imported_files:
+    comm_hooks/subspace_hook.py: b340f97e01dcd7a160c5b12f80e0ef57c803f93ece59b15498f4f5f0c1e02b5f
+  root_hypothesis: Provided GreedyLoRE r32/EF14 baseline.
+communication:
+  max_root_ratio: 1.05
+  accounting: collective-ring-bytes-v1

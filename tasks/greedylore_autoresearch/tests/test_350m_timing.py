@@ -11,7 +11,7 @@ from test_final_contract import TASK, final_contract
 
 def test_default_timing_runs_use_350m_and_preserve_protocol(tmp_path):
     contract = final_contract(tmp_path)
-    assert contract.raw['schema_version'] == 4
+    assert contract.raw['schema_version'] == 6
     runs = list(iter_timing_runs(contract.efficiency, tmp_path, tmp_path / 'out', (0, 1, 2, 3)))
     assert [r.cell_name for r in runs] == ['350m_adamw_bf16', '350m_adamw_fp32', '350m_adamw_fp32', '350m_adamw_bf16']
     for run in runs:

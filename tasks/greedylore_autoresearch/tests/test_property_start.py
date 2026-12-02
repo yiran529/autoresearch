@@ -1,20 +1,15 @@
 """A motivated desired property need not already be a parent handover question."""
 # ruff: noqa: S101
-import json
 
 import pytest
-import yaml
+from autoresearch.node_records import initial_spec
 from test_origin_registration import origin, register
 from test_origin_registration import staged as staged  # noqa: F401
 from test_research_record import design
 from test_workflow_state import root_run as root_run  # noqa: F401
 
 
-@pytest.mark.parametrize('mode', ['REFINE', 'EXPLORE'])
-def test_unified_origin_accepts_property_start_without_inventing_parent_question(staged, mode):
-    state = json.loads(staged.state_path.read_text())
-    state['nodes']['N001']['research']['research_mode'] = mode
-    staged.state_path.write_text(json.dumps(state))
+def test_unified_origin_accepts_property_start_without_inventing_parent_question(staged):
     start = origin()
     start.update(problem_ref=None,
         question='Can the method require fewer sequential communication stages?',
@@ -22,9 +17,9 @@ def test_unified_origin_accepts_property_start_without_inventing_parent_question
     result = register(staged, {'origin': start, 'design': design()})
     assert result['origin']['problem_ref'] is None
     assert result['origin']['question'] == start['question']
-    spec = yaml.safe_load((staged.notes_root / 'nodes/N001/spec.md').read_text())
+    spec = initial_spec(staged.notes_root, 'N001')
     assert spec['research_intent']['problem_ref'] is None
-    assert spec['parent_handover']['snapshot']['node_id'] == 'N000'
+    assert spec['parent_handover']['path'] == 'nodes/N000/handover.json'
 
 
 def test_property_start_still_rejects_an_invented_parent_question(staged):

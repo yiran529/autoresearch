@@ -82,15 +82,20 @@ def _finite_positive(value: Any, field: str) -> float:
 
 
 def _validate_values(raw: dict[str, Any]) -> None:
-    if type(raw['schema_version']) is not int or raw['schema_version'] not in (1, 2, 3, 4, 5):
+    if type(raw['schema_version']) is not int or raw['schema_version'] not in (1, 2, 3, 4, 5, 6):
         raise ContractError('unsupported contract schema_version')
-    if raw['schema_version'] == 5:
+    if raw['schema_version'] >= 5:
         from .compression import compression_arguments, validate_seed
         try:
             validate_seed(raw['seed'], raw['compressor'])
             compression_arguments(raw['compressor'], raw['compressor']['quality_start_step'])
         except ValueError as exc:
             raise ContractError(str(exc)) from exc
+    if raw['schema_version'] >= 6:
+        communication = raw['communication']
+        _finite_positive(communication['max_root_ratio'], 'communication.max_root_ratio')
+        if communication['accounting'] != 'collective-ring-bytes-v1':
+            raise ContractError('unsupported communication.accounting')
     _positive_int(raw["hardware"]["gpu_count"], "hardware.gpu_count")
     _positive_int(raw["data"]["dataloader_workers"], "data.dataloader_workers")
     _positive_int(raw["training"]["seed"], "training.seed")
@@ -151,7 +156,8 @@ try:
     _SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.read_text()))
     _LEGACY_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v1.yaml').read_text()))
     _V4_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v4.yaml').read_text()))
-    _V5_SCHEMA = _schema(yaml.safe_load((_TEMPLATE_PATH.parent / 'arctopk/eval_contract.yaml').read_text()))
+    _V5_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v5.yaml').read_text()))
+    _V6_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v6.yaml').read_text()))
     _V3_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v3.yaml').read_text()))
     _V2_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v2.yaml').read_text()))
 except OSError:
@@ -184,6 +190,7 @@ class EvalContract:
     data: DataPaths
     hardware: HardwareContract
     raw: Mapping[str, Any]
+    policy_identity: Mapping[str, Any] | None = None
 
     @property
     def development_workload(self):
@@ -209,6 +216,8 @@ class EvalContract:
             "gpu_count": self.hardware.gpu_count,
             "compressor": self.raw["compressor"],
         }
+        if 'communication' in self.raw:
+            common['communication'] = self.raw['communication']
         workloads = {
             name: {"name": name, **dict(workload), **common}
             for name, workload in self.raw["quality"]["workloads"].items()
@@ -218,6 +227,8 @@ class EvalContract:
             workloads[vision['name']] = {**vision, 'contract_hash': self.contract_hash,
                 'seed': self.raw['training']['seed'], 'gpu_count': self.hardware.gpu_count,
                 'compressor': (self.raw['compressor'] if self.raw['schema_version'] >= 5 else {'name': self.raw['compressor']['name']})}
+        if 'communication' in self.raw:
+            workloads[vision['name']]['communication'] = self.raw['communication']
         return _freeze(workloads)
 
     @property
@@ -238,6 +249,8 @@ class EvalContract:
             "gpu_count": self.hardware.gpu_count,
             "compressor": self.raw["compressor"],
         }
+        if 'communication' in self.raw:
+            shared['communication'] = self.raw['communication']
         cells = _freeze({
             name: {"name": name, **dict(cell), **shared}
             for name, cell in raw["cells"].items()
@@ -255,8 +268,8 @@ class EvalContract:
             raise ContractError("contract must be a mapping")
         if _SCHEMA is None:
             raise ContractError("fixed contract schema is unavailable")
-        selected_schema = {1: _LEGACY_SCHEMA, 2: _V2_SCHEMA, 3: _V3_SCHEMA, 4: _V4_SCHEMA, 5: _V5_SCHEMA}.get(loaded.get('schema_version'), _SCHEMA)
-        if loaded.get('schema_version') == 5 and loaded.get('compressor', {}).get('name') != 'group_topk':
+        selected_schema = {1: _LEGACY_SCHEMA, 2: _V2_SCHEMA, 3: _V3_SCHEMA, 4: _V4_SCHEMA, 5: _V5_SCHEMA, 6: _V6_SCHEMA}.get(loaded.get('schema_version'), _SCHEMA)
+        if loaded.get('schema_version') in (5, 6) and loaded.get('compressor', {}).get('name') != 'group_topk':
             selected_schema = {**selected_schema, 'compressor': _V4_SCHEMA['compressor']}
         _check_keys(loaded, selected_schema)
         raw = copy.deepcopy(loaded)

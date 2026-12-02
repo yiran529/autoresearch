@@ -35,12 +35,15 @@ the option to require the selection lock for their uninitialized Nodes.
 
 ## Evaluation and handover policy
 
-- Contract v4 requires language final loss / same-contract Dense final loss <= **1.05**,
-  and final-epoch ResNet18/CIFAR100 validation accuracy drop <= **1.0 percentage point**
+- Contract v6 requires language final loss / same-contract Dense final loss <= **1.04**,
+  and final-epoch ResNet18/CIFAR100 validation accuracy drop <= **0.75 percentage point**
   by default (operator configurable). See `references/evaluation_tasks.md` for fixed
-  task settings and candidate-owned compression policy. Historical v1/v2/v3 contracts,
+  task settings and candidate-owned compression policy. Historical v1–v5 contracts,
   Attempts and verdicts retain their original behavior. New matching dense/Root
   references are required; historical seed results are not authoritative new references.
+- Contract v6 also caps each workload at 1.05 times same-contract Root communication,
+  independent of Parent. Host-metered NCCL collective-ring byte accounting includes
+  all training traffic; see `references/evaluation_tasks.md` for scope and eligibility.
 - Timing uses Llama350M/AdamW for BF16 and FP32, batch 1 per GPU on four GPUs,
   with the existing complete-cycle and repetition policy. Saved v1/v2/v3 contracts
   retain Llama130M timing; new matching dense/Root references are required.
@@ -86,9 +89,10 @@ the option to require the selection lock for their uninitialized Nodes.
   in the first `design`. The host generates compatibility Spec/handover fields
   without a separately authored intent object. New Nodes
   prioritize mechanisms; rank/width/gap sweeps refine a mechanism within its budget.
-- Either mode may begin from an observation, desired property or mechanism hypothesis.
-  REFINE builds on the Parent method/mechanism; EXPLORE uses a substantively
-  different mechanism. Reference a real parent problem when directly addressing
+- Researcher chooses the direction together with one eligible code Parent,
+  prioritizing sparsification, with other techniques available in support. The
+  question may begin from an observation, desired property or mechanism hypothesis.
+  Reference a real parent problem when directly addressing
   it; otherwise use null and explain the motivation/connection, without inventing a gap. The host freezes the parent handover snapshot
   and pins available Engineering Analysis alongside Research Analysis.
 - Analyzer returns separate mechanism/practical verdicts, persistent evidence
@@ -203,18 +207,17 @@ Memory returns three Markdown bodies: `research_summary`, `engineering_summary`,
 Each call requires only the trigger Node's Analyses, plus historical coverage missing from wisdom during migration. Previously covered Analyses remain available for relevant lookup; only required Nodes supply Specs/Evaluations. Raw evidence is staged only when named in a required Analysis's frozen manifest and its bytes match the recorded SHA-256. Allowed sources are public evaluation logs, diagnostic text and referenced research records. Missing hashes, mismatches, symlinks, scripts and binary tensors are omitted. Limits are 1 MB per file, 256 files and 8 MB total across raw evidence; omissions mean unavailable evidence, not negative findings.
 
 
-## Host-assigned research modes
+## Research direction and compatibility
 
-The host draws a mode once when reserving a Research assignment, using trusted `grader.args.p_explore` (initially `0.20`). It persists the result in private workflow state, sends it through the authenticated roster and generated Agent instructions, and records it in new Node Specs. Resumes, same-SHA retries and duplicate reconcile/initialize requests retain the original mode even if the configured probability changes. Pre-upgrade assignments missing a mode use `REFINE`; existing immutable Specs are not rewritten.
+Researcher chooses the research direction together with one eligible code Parent; the host assigns Node identity and enforces Parent eligibility, registration, budgets and evaluation. New assignments, generated instructions, Specs and navigation contain no host-assigned research category.
 
-`REFINE` deepens or challenges the Parent method/mechanism, starting from evidence, a desired property or a testable mechanism; a listed handover problem is not required. `EXPLORE` prioritizes another communication mechanism or a falsifiable cross-mechanism interaction that the current evaluation contract can fairly evaluate; it may also start from a desired property rather than an existing finding. It does not relax the contract or quality gate. Researcher cannot set the mode in `node initialize`, draw it locally, or use multiple code Parents. The host-assigned mode is part of assignment context, not an additional Research initialization field.
-
+Historical saved assignment metadata and frozen Specs retain their original contents. The current runtime ignores the old category metadata and probability setting; it does not rewrite frozen Specs on resume. Source changes do not deploy existing runs.
 
 ## Prompt delivery audit
 
-`tests/test_workflow_simulation.py` runs normal and fault/recovery scenarios through the actual `CodexRuntime` launcher and the actual one-shot Analyzer/Memory launcher. A test-only `codex` executable records argv/stdin, then runs the scripted agents or supplies synthetic JSON. The host's random draws are fixed in the test handler to exercise both REFINE and EXPLORE. No live model or GPU workload is started.
+`tests/test_workflow_simulation.py` runs normal and fault/recovery scenarios through the actual `CodexRuntime` launcher and the actual one-shot Analyzer/Memory launcher. A test-only `codex` executable records argv/stdin, then runs the scripted agents or supplies synthetic JSON. No live model or GPU workload is started.
 
-Every run writes `prompt_audit/*.json` alongside its `report.json`. Producer captures include their startup/resume text, generated `AGENTS.md`, exact role content and task resource snapshots. Analyzer/Memory captures include their final stdin, supplied Schema, staged evidence paths and identities. The tests verify mode pinning, resume arguments and instruction-file continuity, role/reference delivery, full code-snapshot hashes against the fixed Git commit, staged evidence hashes against the manifest (including parent Analysis), Memory Analysis hashes against published sources and trigger coverage and absence of independent Engineering Analyzer calls. `prompt_audit/CHECKS.md` is written only after the delivery assertions pass.
+Every run writes `prompt_audit/*.json` alongside its `report.json`. Producer captures include their startup/resume text, generated `AGENTS.md`, exact role content and task resource snapshots. Analyzer/Memory captures include their final stdin, supplied Schema, staged evidence paths and identities. The tests verify resume arguments and instruction-file continuity, role/reference delivery, full code-snapshot hashes against the fixed Git commit, staged evidence hashes against the manifest (including parent Analysis), Memory Analysis hashes against published sources and trigger coverage and absence of independent Engineering Analyzer calls. `prompt_audit/CHECKS.md` is written only after the delivery assertions pass.
 
 The diagnostic-enabled Analyzer has an additional final-input test at the namespace/process boundary, checking the 10-success/20-total diagnostic limits and 600-second execution limit, separate 3600-second queue wait, fixed roots, writable scratch and JSON Schema. That test substitutes namespace/process execution, so it does not establish OS isolation or GPU execution.
 
@@ -238,7 +241,7 @@ From the CORAL checkout, prepare a new run with the existing CORAL environment:
 ```
 
 Preparation uses `task_arctopk.yaml` or `task_greedylore.yaml`, copies the shared
-seed including the imported ARC hook, freezes the selected v5 contract in the
+seed including the imported ARC hook, freezes the selected v6 contract in the
 run's private directory, creates Root N000 and queues its fixed Attempt. It does
 not start workers or acquire GPUs. Normal project creation prepares the grader
 environment. The JSON response supplies a quoted `cd <run> && <python> -m
@@ -246,7 +249,7 @@ coral.cli resume` command to start normal execution. The run directory's standar
 `.coral_dir` breadcrumb lets CORAL find it outside `results/`. Use
 `prepare_seed_run.py --resume --output <existing-run>` to validate/reuse the saved
 run without resetting Root or Attempts; `--seed` does not change a resumed run.
-The original `task.yaml` still selects the historical v4 GreedyLoRE contract.
+The default `task.yaml` also selects GreedyLoRE v6.
 
 The v5 declaration records a seed id, Root description, upstream repository and
 commit, and imported-file hashes. Bootstrap checks those against the seed source
@@ -258,7 +261,7 @@ snapshot, ARC import at `c09d5588ddb0be3be77f33d4034220f0c1970e74`, original blo
 hash, adapted-file hash and adaptation reasons. The three upstream `.agents`
 reference files are delivered under `seed/docs/greedylore-skills/`, with original
 hashes and explicit relocations, so ignored skill directories do not lose them.
-Saved v1-v4 contracts remain readable and retain their original hashes.
+Saved v1-v5 contracts remain readable and retain their original hashes.
 
 ARC's initial setting is `group_topk`, projection width `r=4`, row retention
 ratio `0.2`, EF14, language dense prefix 1000 and vision prefix 4000; timing

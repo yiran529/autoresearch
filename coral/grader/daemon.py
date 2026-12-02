@@ -464,6 +464,7 @@ def _grade_one(
                 for key in (
                     "mode", "node_id", "node_type", "base_commit",
                     "quality_anchor", "contract_hash", "submission_hash", "timing_declaration", "execution_artifacts",
+                    "policy_hash", "base_contract_hash", "policy_schema_version",
                 )
                 if key in attempt.metadata
             },

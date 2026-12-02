@@ -98,8 +98,11 @@ class ResearchRecord:
         if unified:
             origin['initial_design_sha256'] = hashlib.sha256(json.dumps(design, sort_keys=True).encode()).hexdigest()
             origin.update({key: copy.deepcopy(spec[key]) for key in (
-                'node_id', 'parent_commit', 'base_commit', 'research_mode',
+                'node_id', 'parent_commit', 'base_commit',
                 'analysis_refs', 'parent_handover') if key in spec})
+            # Keep historical registration digests stable without imposing a mode.
+            if 'research_mode' in spec:
+                origin['research_mode'] = copy.deepcopy(spec['research_mode'])
             if simple:
                 origin.update({key: copy.deepcopy(spec[key]) for key in (
                     'research_origin_version', 'method_registration') if key in spec})
@@ -301,7 +304,16 @@ class ResearchRecord:
                 from .staged_timing import eligible
                 development_ok = (row['status'] == 'completed' and row['observations']
                     and row['observations'][-1].get('quality_pass'))
-                if not (development_ok if value.get('evaluation_stages') else eligible(row)):
+                contract_path = self.store.coral_dir / 'private/eval_contract.yaml'
+                contract = yaml.safe_load(contract_path.read_text()) if contract_path.exists() else {}
+                from greedylore_autoresearch_grader.prospective_policy import load
+                policy = load(self.store.coral_dir, self.node_id)
+                if policy:
+                    if not row['observations'] or any(row['observations'][-1].get(k) != v for k, v in policy.identity.items()):
+                        raise ValueError('selected iteration policy mismatch')
+                if contract.get('schema_version', 1) >= 6:
+                    development_ok = development_ok and row['observations'][-1].get('communication_pass') is True
+                if not (development_ok if value.get('evaluation_stages') or policy else eligible(row)):
                     raise ValueError('selected iteration must have completed eligible 130M evidence')
             value.update(selected_iteration=selected, selection_rationale=reason, frozen=True)
 
