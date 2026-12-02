@@ -209,6 +209,13 @@ Project-local skills live under `.claude/skills/`. Claude Code loads them on dem
 
 ### Scope discipline
 
+Make all project changes on a named branch in the original CORAL repository
+or one of its worktrees. Before editing, confirm the target branch with the
+user. If the user has already named it for the task, use that branch.
+Changes specifically requested for an actual run may be made in its run or
+deployment directory. For changes that also belong in CORAL, apply them to
+the confirmed project branch as well.
+
 **Human approval is required before expanding scope.** When modifying this
 repository, stay within the user's authorized objective and constraints. Make
 only changes directly needed for that outcome, including relevant verification
