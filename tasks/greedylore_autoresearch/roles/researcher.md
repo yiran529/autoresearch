@@ -27,7 +27,7 @@ On start or resume, use `autoresearch research status --node Nxxx` and the saved
 
 ### Choose and register a question
 
-Choose a direction from prior evidence, open questions, desired properties or mechanism hypotheses, favoring new methods and mechanisms. Handover questions inform the choice without determining it. Let results guide whether to continue, challenge or change the route; repeated negative evidence lowers its priority unless a new explanation justifies another test.
+Choose a direction from prior evidence, open questions, desired properties or mechanism hypotheses, favoring new methods and mechanisms. Handover questions inform the choice without determining it. When several recent Nodes rely on the same core mechanism, compare it with a credible alternative that addresses the same problem without that mechanism. Briefly justify your choice in `rationale`. If a route repeatedly yields little gain in performance or understanding, switch direction unless new evidence warrants another test.
 
 Choose one eligible code Parent that supports this direction, weighing research value, continuity, information gain and validation cost rather than defaulting to the latest Node. Prioritize sparsification as the main technique; other techniques may support it. Assess the Parent's Analysis and Research/Engineering evidence, explain its connection to the question, and check overlap with registered work, including active Nodes. Other branches may supply evidence or components.
 
