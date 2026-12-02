@@ -32,12 +32,15 @@ your workflow counts, it does — read on.
 
 ## 2. Scope discipline
 
-Make all project changes on a named branch in the original CORAL repository
-or one of its worktrees. Before editing, confirm the target branch with the
-user. If the user has already named it for the task, use that branch.
-Changes specifically requested for an actual run may be made in its run or
-deployment directory. For changes that also belong in CORAL, apply them to
-the confirmed project branch as well.
+- Make project changes on a named branch in the original CORAL repository or
+  its worktrees. Use the branch the user named, or ask before editing.
+- Edit `coral/`, reusable task code, default prompts and templates only on that
+  branch. Keep run-specific configuration, launch and recovery changes in the run.
+- For a requested run fix, test and commit shared changes first, then sync
+  them from that commit to the specified deployment. Preserve and report any
+  conflicting local edits before proceeding. Project-only requests end at the branch.
+- Verify deployed additions, edits and deletions against the source commit.
+  Report the source branch, commit and deployment path after verification.
 
 **Human approval is required before expanding scope.** When modifying this
 repository, stay within the user's authorized objective and constraints. Make
