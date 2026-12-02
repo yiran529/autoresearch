@@ -56,7 +56,7 @@ v5 延续 v4 的固定训练与测时预算，增加 Seed 声明及受限方法�
 
 Parent 必须已经完成 Research Analysis 和 Engineering，或按宿主规则明确跳过 Engineering。质量失败节点仍可产生有信息的 Analysis，完成后可供后续研究引用。Child 从 Parent 的固定 Research SHA 出发；Engineering SHA 和 Analysis 可供研究参考，不替换 Research 继承基点。当前没有集中式 MCTS/UCT 选点公式。
 
-当前任务以 `max_active_nodes: 2` 限制未完成 Node 数量。一个 Node 跨 Research、Analysis 和 Engineering 持有同一名额；Researcher 退休不释放名额，整个 Node 完成才释放。此模式下独立的 Researcher/Engineer 数量配置不再决定准入。恢复旧积压时优先推进较早的 Node，后续节点保留代码、会话和预算并等待。
+当前任务按 Run 配置中的 `max_active_nodes` 接纳 Node。正整数上限调低时，已获准的节点继续到完成，空位按原顺序补入；上调在下一次协调时生效。正式评测的 `grader.parallel.max_workers` 独立生效，daemon 检测到变化后等待所有已派发的评测结束，再按新上限派发。一个 Node 跨 Research、Analysis 和 Engineering 持有同一名额；Researcher 退休不释放名额，整个 Node 完成才释放。此模式下独立的 Researcher/Engineer 数量配置不再决定准入。恢复旧积压时优先推进较早的 Node，后续节点保留代码、会话和预算并等待。
 
 `WorkflowStore.reconcile()` 生成 assignment roster，CORAL Manager 据此启动、恢复或退休生产 Agent；可信 dispatch filter 在正式执行前再次核验准入。各 Node 的 Research Analysis 可并行，Memory 使用独立的串行队列。常规调度信任宿主记录的完成状态并检查 canonical 报告存在性，复用本次 reconcile 的准入结果；发布、Parent 选择、显式完成检查和 checkpoint 删除仍校验相应身份、结构和正式资格；新 Analysis 不逐条认证科学引用，旧格式保留原证据校验。缺失或符号链接报告则继续占用名额。
 

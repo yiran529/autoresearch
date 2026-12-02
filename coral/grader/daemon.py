@@ -70,6 +70,7 @@ def _run_grader(
     codebase_path: str,
     tasks: list,
     island_id: str | int | None = None,
+    *, execution_limit: int | None = None,
 ) -> Any:
     """Resolve the entrypoint grader and run one grade() call.
 
@@ -84,6 +85,8 @@ def _run_grader(
     grader's ``self.island_id`` defaults to None in that case.
     """
     config = CoralConfig.from_yaml(config_path)
+    if execution_limit is not None:
+        config.grader.parallel.max_workers = execution_limit
     grade_kwargs: dict[str, Any] = {}
     if island_id is not None:
         grade_kwargs["island_id"] = island_id
@@ -495,6 +498,7 @@ def _grade_one(
                 str(checkout_path),
                 [task],
                 island_id=grading_island_id,
+                execution_limit=config.grader.parallel.max_workers,
             )
             score = bundle.aggregated
             feedback = _build_feedback(bundle)
@@ -841,12 +845,32 @@ def _serve_resource_pending(
     """
     capacity = config.grader.parallel.max_workers + config.grader.parallel.max_waiting_workers
     finalized: list[Attempt] = []
-    with ThreadPoolExecutor(max_workers=capacity) as pool:
+    pool = ThreadPoolExecutor(max_workers=capacity)
+    config_mtime = None
+    desired = config.grader.parallel.max_workers
+    try:
         in_flight = {}
         while True:
             stopping = should_stop()
             candidates = []
-            if not stopping:
+            if not once and not stopping:
+                try:
+                    mtime = config_path.stat().st_mtime_ns
+                    if mtime != config_mtime:
+                        config_mtime = mtime
+                        updated = CoralConfig.from_yaml(config_path).grader.parallel.max_workers
+                        if type(updated) is not int or updated < 1:
+                            raise ValueError("max_workers must be a positive integer")
+                        desired = updated
+                except Exception as exc:
+                    logger.warning("Could not reload grader capacity: %s", exc)
+            if not in_flight and desired != config.grader.parallel.max_workers and not stopping:
+                pool.shutdown()
+                config.grader.parallel.max_workers = desired
+                capacity = desired + config.grader.parallel.max_waiting_workers
+                pool = ThreadPoolExecutor(max_workers=capacity)
+                logger.info("Updated grader execution limit to %d", desired)
+            if not stopping and desired == config.grader.parallel.max_workers:
                 try:
                     pending = _find_pending(coral_dir)
                 except Exception:
@@ -887,6 +911,8 @@ def _serve_resource_pending(
                 result = future.result()
                 if once and result is not None:
                     finalized.append(result)
+    finally:
+        pool.shutdown()
     return finalized
 
 

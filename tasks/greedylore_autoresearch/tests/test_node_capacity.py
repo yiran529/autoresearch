@@ -267,3 +267,22 @@ def test_all_entrypoints_release_slots_after_pinned_code_analysis(engineering_re
         assert filter_dispatch(candidates=[{'commit_hash': 'f' * 40, 'island_id': None}],
                                context={'coral_dir': str(root)}) == {'eligible_hashes': ['f' * 40]}
     assert hashlib.sha256(store.state_path.read_bytes()).hexdigest() == before
+
+
+def test_live_capacity_change_drains_admitted_slots_before_admitting_backlog(root_run):
+    store = backlog(root_run)
+    assert runnable(store.reconcile(2, 0)) == ['N001', 'N002']
+
+    def capacity(n):
+        (root_run / 'config.yaml').write_text(yaml.safe_dump({
+            'grader': {'args': {'max_active_nodes': n}},
+        }))
+        return WorkflowStore(root_run)
+
+    store = capacity(1)
+    assert runnable(store.reconcile(1, 1)) == ['N001', 'N002']
+    state = store._load_unlocked()
+    state['nodes']['N001']['research']['status'] = 'cancelled'
+    store.state_path.write_text(json.dumps(state))
+    assert runnable(store.reconcile(1, 1)) == ['N002']
+    assert runnable(capacity(2).reconcile(1, 1)) == ['N002', 'N003']

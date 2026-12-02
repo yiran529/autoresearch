@@ -1707,3 +1707,36 @@ def test_engineering_execution_migrates_original_outputs(tmp_path):
     assert (target / 'stdout.log').read_text() == 'original evidence'
     assert (target.parent / 'execution.json').is_file()
     assert not source.parent.exists()
+
+
+@pytest.mark.parametrize(('initial', 'updated'), [(1, 2), (2, 1)])
+def test_live_resize_waits_for_active_batch(tmp_path, monkeypatch, initial, updated):
+    import threading
+    from coral.grader import daemon
+
+    repo = _init_repo_and_coral(tmp_path)
+    root = repo / '.coral'
+    _set_config(repo, parallel={'max_workers': initial}, max_pending_per_agent=0)
+    _submit_n(repo, initial + updated)
+    config = CoralConfig.from_yaml(root / 'config.yaml')
+    second = threading.Barrier(updated)
+    stop = threading.Event()
+    limits = []
+
+    def grade(attempt, path, coral_dir, config):
+        limit = config.grader.parallel.max_workers
+        limits.append(limit)
+        if limit == initial:
+            first.wait(timeout=5)
+        else:
+            second.wait(timeout=5)
+        attempt.status = 'improved'
+        write_attempt(str(root), attempt)
+        if len(limits) == initial + updated:
+            stop.set()
+
+    first = threading.Barrier(initial, action=lambda: _set_config(repo, parallel={'max_workers': updated}))
+    monkeypatch.setattr(daemon, '_POLL_INTERVAL_SEC', 0.01)
+    monkeypatch.setattr(daemon, '_safe_grade_one', grade)
+    daemon._serve_resource_pending(root / 'config.yaml', root, config, should_stop=stop.is_set)
+    assert limits == [initial] * initial + [updated] * updated

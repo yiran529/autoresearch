@@ -334,10 +334,18 @@ class WorkflowStore:
                 unfinished.append(node_id)
         return unfinished
 
-    def _admitted_node_ids_unlocked(self, state: dict) -> set[str]:
+    def _admitted_node_ids_unlocked(self, state: dict, unfinished=None) -> set[str]:
         if not self.max_active_nodes:
             return set(state['nodes'])
-        return set(self._unfinished_node_ids_unlocked(state)[:self.max_active_nodes])
+        if unfinished is None:
+            unfinished = self._unfinished_node_ids_unlocked(state)
+        # Keep previously admitted Nodes through completion even after a live reduction.
+        admitted = set(state.get('admitted_nodes', ())).intersection(unfinished)
+        for node_id in unfinished:
+            if len(admitted) >= self.max_active_nodes:
+                break
+            admitted.add(node_id)
+        return admitted
 
     def _require_node_slot_unlocked(self, state: dict, node_id: str) -> None:
         if node_id not in self._admitted_node_ids_unlocked(state):
@@ -553,7 +561,7 @@ class WorkflowStore:
             state = self._load_unlocked()
             self._advance_unlocked(state)
             unfinished = self._unfinished_node_ids_unlocked(state) if self.max_active_nodes else []
-            admitted = set(unfinished[:self.max_active_nodes]) if self.max_active_nodes else set(state['nodes'])
+            admitted = self._admitted_node_ids_unlocked(state, unfinished)
             live_research = sum(
                 record["research"]["status"] in {"reserved", "active"}
                 for node_id, record in state["nodes"].items()
@@ -616,6 +624,9 @@ class WorkflowStore:
                 ensure_scratch_identity(state["engineering_workers"][agent_id])
                 state["next_engineer_seq"] = sequence + 1
                 live_engineers += 1
+                changed = True
+            if self.max_active_nodes and state.get('admitted_nodes') != sorted(admitted):
+                state['admitted_nodes'] = sorted(admitted)
                 changed = True
             if changed:
                 self._save_unlocked(state, admitted=admitted)

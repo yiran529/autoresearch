@@ -157,14 +157,14 @@ def test_duplicate_node_worker_does_not_interrupt_or_repeat_training(nodes):
 
 
 @pytest.mark.parametrize('only_node', [None, 'N002'])
-def test_worker_respects_node_admission_when_capacity_is_reduced(nodes, only_node):
+def test_worker_keeps_admitted_nodes_when_capacity_is_reduced(nodes, only_node):
     from autoresearch.staged_research import run_worker
 
     store, hosts, _ = nodes
     (store.coral_dir / 'config.yaml').write_text(yaml.safe_dump({'grader': {'args': {
         'staged_research': True, 'max_active_nodes': 1}}}))
     run_worker(str(store.coral_dir), only_node=only_node)
-    assert hosts['N002'].wait('train')['status'] == 'queued'
+    assert hosts['N002'].wait('train')['status'] == 'completed'
 
 
 @pytest.mark.parametrize('node_id', ['../N001', 'N0001', '', 1])
