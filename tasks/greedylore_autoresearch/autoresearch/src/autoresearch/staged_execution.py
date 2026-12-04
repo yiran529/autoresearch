@@ -146,7 +146,7 @@ class Execution:
             payload = json.loads(cache.read_text())
             require_identity(payload, contract)
         else:
-            resume = self._resume(row, name) if job['kind'] == 'train' else None
+            resume = self._resume(row, name, target) if job['kind'] == 'train' else None
             if meter_quality:
                 _atomic_json(work / 'communication-resume.json', {'checkpoint': str(resume) if resume else None})
             spec = build_quality_command(profile, code, output, self.lease.borrow().indices,
@@ -531,7 +531,7 @@ class Execution:
         records = self.artifacts.preserve_small(self.host.node_id, work, public)
         _atomic_json(public / 'artifact_inventory.json', {'files': records}, mode=0o644)
 
-    def _resume(self, row, name):
+    def _resume(self, row, name, target):
         # Only private host-produced checkpoint roots are considered. A partial
         # save cannot replace an older complete optimizer boundary.
         from greedylore_autoresearch_grader.gpu import InfraFailure
@@ -543,8 +543,14 @@ class Execution:
                 value = json.loads(safe_path(path).read_text())
                 if value.get('status') == 'complete':
                     roots.append((value['update_step'], path.parent))
-        if roots:
-            return max(roots, key=lambda item: item[0])[1]
+        earlier = max((item for item in roots if item[0] < target),
+                      key=lambda item: item[0], default=None)
+        if earlier is not None:
+            return earlier[1]
+        if any(step == target for step, _ in roots):
+            # The runner needs a nonempty training segment to produce the result.
+            # With only an endpoint checkpoint, rerun under the accepted retry.
+            return None
         setup_phases = {'environment_setup', 'runtime_preflight', 'before_launch', 'distributed_init'}
         setup_only = row.get('observations') and all(
             observation.get('status') == 'infra_failed' and observation.get('phase') in setup_phases

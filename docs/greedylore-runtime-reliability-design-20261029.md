@@ -31,6 +31,8 @@ Researcher/Engineer 用 Manager 已有 Session resume 和退出恢复机制；An
 
 开发训练登记进程后，reservation 由该次执行的宿主 worker 保持到进程清理和最终运行检查结束。Researcher 会话退出后用原请求 ID 查看同一次执行。排队和空闲 reservation 仍绑定 Researcher 进程。取消分配、全局停止或宿主 worker 消失时，keeper 回收对应资源。
 
+开发训练优先复用已完成的结果缓存。缓存缺失时，宿主从严格早于本次目标步数的最近完整 checkpoint 恢复。若只有到达目标步数的完整 checkpoint 且结果尚未写出，则在该次已获准的重试中从头运行。续训通信量按实际保留的 checkpoint 前缀与重跑区间累计。
+
 当前 Agent `timeout: 10800` 是无输出 watchdog，不是总运行时限；正式 grader `timeout: 0`，pending 评估有 176400 秒 watchdog 豁免。GPU 队列、诊断执行和客户端等待仍有各自期限，见 [GPU_COORDINATION.md](../tasks/greedylore_autoresearch/GPU_COORDINATION.md)。保持原请求可避免重复执行与无意义短轮询。
 
 ## 4. 数据与 checkpoint 的可读视图

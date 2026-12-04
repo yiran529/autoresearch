@@ -48,7 +48,7 @@ def test_setup_only_retry_does_not_require_nonexistent_checkpoint(tmp_path):
     backend=execution(tmp_path)
     row={'runs':[{'request_id':'one.begin'},{'request_id':'two.begin'}],
          'observations':[{'status':'infra_failed','phase':'environment_setup'}]}
-    assert backend._resume(row,'llama130m_muon') is None
+    assert backend._resume(row, 'llama130m_muon', 4000) is None
 
 
 @pytest.mark.parametrize(('socket_conflict', 'recorded_step'), [(True, False), (True, True), (False, False)])

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
@@ -234,3 +235,100 @@ def test_staged_development_retains_quality_when_communication_evidence_is_missi
     assert result['quality_pass'] is True
     assert result['communication_pass'] is False
     assert result['communication_budget']['reason'] == 'invalid_or_missing_candidate_evidence'
+
+
+@pytest.mark.parametrize('has_earlier_checkpoint', [True, False])
+def test_development_retry_replays_terminal_segment_and_excludes_discarded_bytes(
+    tmp_path, monkeypatch, has_earlier_checkpoint,
+):
+    from autoresearch import engineer_diagnostics
+    from greedylore_autoresearch_grader import process
+    from greedylore_autoresearch_grader.contract import EvalContract
+
+    execution, job, interrupted, result_path, _ = final_run(
+        tmp_path, workload='llama130m_muon', first_hit=True,
+    )
+    result_path.unlink()
+    (interrupted / 'process.json').unlink()
+    workload = job['workload']
+    profile = EvalContract.load(execution.coral / 'private/eval_contract.yaml').quality[workload]
+    target = profile['stop_after_steps']
+    policy_hash = profile['communication_first_hit']['policy_hash']
+    identity = dict(accounting_version='collective-ring-bytes-v1', world_size=4,
+                    measurement_id=f"{profile['contract_hash']}:{workload}", phase='quality',
+                    policy_hash=policy_hash)
+    interrupted_id = job['request_id']
+    job.update(kind='train', iteration=1, context={}, request_id='endpoint-retry')
+    runs = [{'request_id': f'{request_id}.begin'} for request_id in (interrupted_id, job['request_id'])]
+    row = dict(code_sha=job['sha'], runs=runs, observations=[{'status': 'infra_failed'}])
+    execution.host.store.repo_path = tmp_path
+    execution.host.record.read = lambda: {'version': 4, 'iterations': [row]}
+    execution.options = {}
+    execution.lease = SimpleNamespace(borrow=lambda: SimpleNamespace(
+        indices=(0, 1, 2, 3), check_exclusive=lambda: None),
+        register_job=lambda *_: None, clear_job=lambda: None)
+    monkeypatch.setattr(engineer_diagnostics, '_snapshot_commit', lambda *_: None)
+    monkeypatch.setattr(execution, '_prepare_environment', lambda *_: None)
+    monkeypatch.setattr(execution, '_ready', lambda *_: None)
+    monkeypatch.setattr(execution, '_grader', lambda *_: SimpleNamespace(_load_references=lambda _: {
+        'quality': {'workloads': {workload: {'final_eval_loss': 3.0}}}}))
+
+    def write_meter(directory, segments, losses):
+        (directory / 'validation').mkdir(parents=True, exist_ok=True)
+        for rank in range(4):
+            (directory / f'rank-{rank}.jsonl').write_text(''.join(json.dumps({
+                'metadata': {**identity, 'rank': rank, 'start_step': start, 'end_step': end},
+                'sent_bytes': amount, 'valid': True,
+            }) + '\n' for start, end, amount in segments))
+        for step, loss in losses.items():
+            (directory / 'validation' / f'step-{step:08d}.json').write_text(
+                json.dumps({**identity, 'rank': 0, 'step': step, 'loss': loss}))
+
+    assert target == 4000
+    for step in ([3000, 4000] if has_earlier_checkpoint else [4000]):
+        checkpoint = interrupted / 'checkpoints' / workload / f'step-{step:08d}'
+        checkpoint.mkdir(parents=True)
+        (checkpoint / 'manifest.json').write_text(json.dumps({'status': 'complete', 'update_step': step}))
+    prefix = [1, 500, 1000, 1500, 2000, 2500, 3000]
+    prefix_segments = [(start, end, 11) for start, end in zip([0, *prefix], prefix)]
+    write_meter(interrupted / 'quality' / workload / 'communication',
+                [*prefix_segments, (3000, 3500, 999), (3500, 4000, 999)],
+                {**dict.fromkeys(prefix, 4.0), 3500: 3.4})
+
+    calls = []
+
+    def run(spec, **_kwargs):
+        calls.append(spec.command)
+        if has_earlier_checkpoint:
+            resume = Path(spec.command[spec.command.index('--resume_checkpoint') + 1])
+            assert resume == interrupted / 'checkpoints' / workload / 'step-00003000'
+            start, steps = 3000, [3500, 4000]
+        else:
+            assert '--resume_checkpoint' not in spec.command
+            start, steps = 0, [*prefix, 3500, 4000]
+        output = Path(spec.command[spec.command.index('--output_dir') + 1])
+        write_meter(output / 'communication',
+                    [(a, b, 23) for a, b in zip([start, *steps], steps)],
+                    {**dict.fromkeys(steps, 4.0), 4000: 3.0})
+        (output / 'all_results.json').write_text(json.dumps(dict(
+            status='completed', contract_hash=profile['contract_hash'],
+            world_size=4, update_step=4000, final_eval_loss=3.0)))
+        return SimpleNamespace(returncode=0, timed_out=False, infra_failure=None,
+                               stdout_log='train.stdout.log', stderr_log='train.stderr.log')
+
+    monkeypatch.setattr(process, 'run_process_group', run)
+    result = execution._execute(execution.host, job)
+    assert result['status'] == 'completed'
+    assert result['final_eval_loss'] == 3.0
+    expected_bytes = 492 if has_earlier_checkpoint else 828
+    assert result['communication']['modeled_bytes'] == expected_bytes
+    assert result['communication']['first_hit'] == {
+        'step': 4000, 'loss': 3.0, 'modeled_bytes': expected_bytes,
+    }
+
+    next_job = {**job, 'request_id': 'endpoint-replay'}
+    runs.append({'request_id': 'endpoint-replay.begin'})
+    replay = execution._execute(execution.host, next_job)
+    assert len(calls) == 1
+    assert replay['final_eval_loss'] == result['final_eval_loss']
+    assert replay['communication'] == result['communication']
