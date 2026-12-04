@@ -22,7 +22,7 @@ class TimingRepetition:
     seconds_per_iteration: float
     contract_hash: str
     bucket_layout: str
-    hardware_fingerprint: str
+    hardware_fingerprint: str | None = None
 
 
 def quality_gate(candidate_loss: float, dense_loss: float, *, max_relative: float = 1.05) -> bool:
@@ -53,10 +53,7 @@ def aggregate_timing_cell(repetitions: Sequence[TimingRepetition]) -> TimingSumm
     if len(repetitions) != 2:
         raise ResultError("timing cell requires exactly two repetitions")
     first = repetitions[0]
-    expected = (first.contract_hash, first.bucket_layout, first.hardware_fingerprint)
-    if any(
-        (item.contract_hash, item.bucket_layout, item.hardware_fingerprint) != expected
-        for item in repetitions[1:]
-    ):
+    expected = (first.contract_hash, first.bucket_layout)
+    if any((item.contract_hash, item.bucket_layout) != expected for item in repetitions[1:]):
         raise ResultError("timing repetition metadata mismatch")
     return timing_summary([item.seconds_per_iteration for item in repetitions])

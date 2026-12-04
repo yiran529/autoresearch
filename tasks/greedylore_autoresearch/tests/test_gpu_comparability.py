@@ -13,13 +13,12 @@ def test_efficiency_accepts_same_gpu_set():
     assert validate_efficiency_comparability(env(), env()).valid
 
 
-def test_efficiency_warns_on_different_topology():
+def test_efficiency_treats_different_topologies_as_comparable():
     candidate = env(("gpu-a", "gpu-c", "gpu-d", "gpu-f"), "different-links")
     result = validate_efficiency_comparability(env(), candidate)
     assert result.valid
-    assert result.status == "cross_topology"
+    assert result.status == "comparable"
     assert "topology_fingerprint" in result.differences
-    assert result.warnings
 
 
 def test_topology_fingerprint_is_order_stable():
@@ -56,14 +55,13 @@ def test_same_uuid_set_still_requires_unique_cards_and_matching_environment():
     assert not validate_efficiency_comparability(dense, changed_nccl).valid
 
 
-def test_numa_differences_and_unknown_numa_warn_without_rejecting():
+def test_numa_differences_and_unknown_numa_remain_comparable():
     from dataclasses import replace
 
-    for numa in ((2, 2, 3, 3), (None,) * 4):
+    for numa in ((2, 2, 3, 3), (None,) * 4, ()):
         result = validate_efficiency_comparability(env(), replace(env(), numa_nodes=numa))
         assert result.valid
-        assert result.status == 'cross_topology'
-        assert result.warnings
+        assert result.status == 'comparable'
 
 
 def test_gpu_model_and_count_still_reject():

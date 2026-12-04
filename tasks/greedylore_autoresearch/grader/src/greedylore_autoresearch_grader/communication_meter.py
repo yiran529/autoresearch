@@ -9,6 +9,7 @@ from __future__ import annotations
 import ctypes
 import hashlib
 import json
+import math
 import os
 import subprocess
 import tempfile
@@ -16,14 +17,17 @@ from pathlib import Path
 
 ACCOUNTING_VERSION = 'collective-ring-bytes-v1'
 _current: tuple[str, int] | None = None
+_last_completed: tuple[str, int] | None = None
 
 
-def prepare_environment(directory, measurement_id, world_size, *, build_directory=None):
+def prepare_environment(directory, measurement_id, world_size, *, build_directory=None, policy_hash=None):
     """Compile the small interposer once and return environment additions."""
     if not isinstance(measurement_id, str) or not measurement_id:
         raise ValueError('communication measurement requires an identity')
     if type(world_size) is not int or world_size < 1:
         raise ValueError('invalid communication world size')
+    if policy_hash is not None and (not isinstance(policy_hash, str) or not policy_hash):
+        raise ValueError('invalid communication policy identity')
     source = Path(__file__).with_suffix('.c')
     digest = hashlib.sha256(source.read_bytes()).hexdigest()[:20]
     cache = Path(build_directory or Path(tempfile.gettempdir()) / f'coral-communication-{os.getuid()}')
@@ -45,6 +49,7 @@ def prepare_environment(directory, measurement_id, world_size, *, build_director
         'CORAL_COMMUNICATION_ID': measurement_id,
         'CORAL_COMMUNICATION_WORLD_SIZE': str(world_size),
         'CORAL_COMMUNICATION_LIBRARY': str(library),
+        **({'CORAL_COMMUNICATION_POLICY_HASH': policy_hash} if policy_hash is not None else {}),
         'LD_PRELOAD': ':'.join(filter(None, (str(library), os.environ.get('LD_PRELOAD')))),
         'PYTHONPATH': os.pathsep.join(filter(None, (str(source.parents[1]), os.environ.get('PYTHONPATH')))),
     }
@@ -74,7 +79,7 @@ def begin(phase, start_step=0):
 
 
 def end(end_step):
-    global _current
+    global _current, _last_completed
     if not os.environ.get('CORAL_COMMUNICATION_DIR'):
         return
     if _current is None or type(end_step) is not int or end_step < _current[1]:
@@ -88,11 +93,39 @@ def end(end_step):
                 'measurement_id': os.environ['CORAL_COMMUNICATION_ID'],
                 'rank': rank, 'world_size': world_size, 'phase': phase,
                 'start_step': start, 'end_step': end_step}
+    policy_hash = os.environ.get('CORAL_COMMUNICATION_POLICY_HASH')
+    if policy_hash:
+        metadata['policy_hash'] = policy_hash
     path = Path(os.environ['CORAL_COMMUNICATION_DIR']) / f'rank-{rank}.jsonl'
     result = _library().coral_comm_end(os.fsencode(path), json.dumps(metadata).encode())
     _current = None
     if result:
         raise RuntimeError('communication accounting is invalid')
+    _last_completed = (phase, end_step)
+
+
+def record_validation(step, loss):
+    """Record the globally reduced loss after closing this training interval."""
+    policy_hash = os.environ.get('CORAL_COMMUNICATION_POLICY_HASH')
+    if not policy_hash or os.environ.get('RANK') != '0':
+        return
+    if _current is not None or _last_completed != ('quality', step):
+        raise ValueError('quality communication must end at the validation step')
+    if type(loss) not in (int, float) or not math.isfinite(loss) or loss <= 0:
+        raise ValueError('invalid validation loss for communication evidence')
+    directory = Path(os.environ['CORAL_COMMUNICATION_DIR']) / 'validation'
+    directory.mkdir(exist_ok=True)
+    fd, temporary = tempfile.mkstemp(dir=directory)
+    try:
+        with os.fdopen(fd, 'w') as stream:
+            json.dump({'accounting_version': ACCOUNTING_VERSION,
+                       'measurement_id': os.environ['CORAL_COMMUNICATION_ID'],
+                       'policy_hash': policy_hash, 'rank': 0, 'phase': 'quality',
+                       'world_size': int(os.environ['CORAL_COMMUNICATION_WORLD_SIZE']),
+                       'step': step, 'loss': loss}, stream)
+        os.replace(temporary, directory / f'step-{step:08d}.json')
+    finally:
+        Path(temporary).unlink(missing_ok=True)
 
 
 def checkpoint(end_step):

@@ -1,5 +1,5 @@
 # Evaluation tasks and compression policy
-The recorded evaluation contract is authoritative. Contract v6 retains the separation of **Development experiments** from **Final evaluation**; saved v1–v5 runs retain their original behavior and references. Never relabel historical results or invent reference hashes. New-contract scoring requires newly established matching dense/Root evidence; historical seed results are not authoritative references.
+The recorded evaluation contract and applicable Run policy are authoritative. The staged workflow separates **Development experiments** from **Final evaluation**. The v6 default and opt-in v7 use different communication objectives. Saved contracts and results retain their original behavior and references. Establish new, matching Dense and Root evidence for a new contract.
 ## Fixed training tasks
 | Phase/task | Fixed training settings | Quality evidence |
 | --- | --- | --- |
@@ -16,17 +16,34 @@ The host meters supported standard NCCL GPU collectives and models bytes from co
 
 ## Candidate-owned method adaptation
 - Commit `method_policy.py` with `configure_compression(args, workload)` and implement the method through the shared communication hook. Define the per-workload compression settings/mapping, including any state-dependent policy, before Final evaluation; verify support for matrix and convolution gradients.
+- The runner passes the exact workload or timing-cell name from the active contract to `configure_compression`. Verify the dispatched compression settings in each measured workload, including both timing cells.
 - Stock GreedyLoRE vision rank 64, dense prefix 4000 updates and refresh gap 1200 are method defaults only. They are not fixed constraints on candidate rank, compression start, refresh, communication or adaptive policy. Declare candidate choices and effective timing cycles/events consistently.
 - The policy receives compression parameters only; returning training fields is rejected. Dense references keep compression disabled. Candidate policy must not change fixed data, training budget, optimizer, seed, precision or evaluation settings.
 ## Final evaluation and recovery
 - `research finish` requires completed passing development validity/quality/resource evidence only. Development timing remains optional. Freeze the selected SHA/design/policy/workload mapping first; run fresh mandatory final timing and both final quality tasks afterward, without reopening development or tuning from feedback.
-- Fixed timing uses Llama350M/AdamW, BF16 and FP32, four GPUs, batch 1 per GPU, the contract’s repetitions and complete-cycle policy. Preserve timing validity, event and hardware-comparability checks. Timing magnitude introduces no new promotion gate. Saved v1/v2/v3 contracts retain Llama130M timing; never reuse their timing as a 350M reference.
+- Fixed timing uses Llama350M/AdamW, BF16 and FP32, four GPUs, batch 1 per GPU, the contract’s repetitions and complete-cycle policy. Match the measurement window, GPU count and models, and NCCL settings. Each run needs distinct GPU UUIDs. Timing remains comparable across topology and NUMA placements when those checks pass. Timing magnitude introduces no new promotion gate. Saved v1/v2/v3 contracts retain Llama130M timing; never reuse their timing as a 350M reference.
 - Optional development timing has cumulative limits of 5 completed / 15 total executions. Mandatory final timing is separate and cannot reuse development measurements. Completed final-component results may be reused only to recover that same frozen evaluation.
-- Default infrastructure retry limit is 2 per final component; retain other completed components. Vision retries start from scratch, with no exact checkpoint-resume claim. Retain failures and all measured results. All final components must be terminal or explicitly skipped before independent Analysis and quality-gated Engineering start.
+- Default infrastructure retry limit is 2 per final component; retain other completed components. Vision retries start from scratch, with no exact checkpoint-resume claim. Retain failures and all measured results. All final components must be terminal or explicitly skipped before independent Analysis starts. Engineering also requires eligible Final evidence under the saved policy.
 - Final results describe transfer/robustness of a development-selected method. Their reuse by later Nodes makes them available research evidence rather than independent campaign-level held-out evidence.
 
 ## Advisory utility
-Contracts v3–v6 use `U = S * exp(-mean(candidate_loss - Root_loss over the two language tasks))`, version `mean-log-ppl-ratio-v2`. Changes are signed: language improvements raise U and regressions lower it. S keeps its existing stage-matched Root timing reference. Vision validation accuracy stays outside U and retains its independent quality gate. U is advisory, never a promotion/selection gate. Saved v1/v2 contracts keep `worst-ppl-discount-v1`; historical Attempts are never rewritten.
+Contracts v3–v6 use `U = S * exp(-mean(candidate_loss - Root_loss over the two language tasks))`, version `mean-log-ppl-ratio-v2`. Changes are signed: language improvements raise U and regressions lower it. S uses the stage-matched Root timing reference. Vision validation accuracy has its own quality gate. This U is advisory. Saved v1/v2 contracts keep `worst-ppl-discount-v1`.
+
+## Fixed-Root utility (opt-in v7)
+
+The `root-loss-bytes-timing-v1` objective compares a frozen candidate with the fixed, evaluated Root under the same contract. It reports `U = exp(log U)`, with arithmetic means over the relevant language workloads or timing cells.
+
+| Component of `log U` | Comparison |
+| --- | --- |
+| `-7 × mean(L_candidate − L_Root)` | Final validation loss on Llama130M/Muon and Llama60M/AdamW |
+| `-0.30 × mean(log(B_candidate / B_Root))` | Collective-ring bytes from the start of each language training run through the first scheduled validation that meets its frozen loss target |
+| `+0.10 × mean(log(T_Root / T_candidate))` | Comparable mean step times for the fixed 350M/AdamW BF16 and FP32 timing cells |
+
+Each language workload requires final loss at most `1.04` times its same-contract Dense final loss and a bytes-to-target ratio at most `1.05` against the fixed Root. CIFAR100 final validation accuracy may be at most `0.75` percentage points below Dense. The bytes gate applies to each language workload individually. Vision and timing have no communication-ratio gate under this objective. Parent changes leave the Root references fixed.
+
+For each language workload, use the first observed scheduled validation with loss at or below the frozen target. Both Root and candidate need compatible evidence, including complete cumulative training communication from step zero. The target must first be reached after compression starts in the Root run. Candidates receive credit for their first observed attainment at any scheduled validation. The template schedules validation at the first update, every 500 updates and the terminal update, with each scheduled update evaluated once. Set both `utility.communication.targets.<workload>.target_loss` values before contract activation. Each `eval_every` must schedule at least one validation after the Root compression onset and before the terminal update. Earlier v6 and migrated v5 measurements do not establish the v7 targets or an eligible v7 Root. Measure validation overhead separately from communication-metering overhead.
+
+Official U requires passed quality and bytes-to-target gates plus complete, comparable evidence. A qualifying Root evaluated against itself has U = 1. Missing or incompatible evidence leaves the `root_utility` score unavailable. U does not add a magnitude threshold for research advancement. Engineering continues to report its implementation timing evidence and inherited, provisional quality separately.
 
 ## Existing-Run prospective policies
 

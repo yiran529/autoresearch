@@ -1,8 +1,8 @@
 {
   "adaptations": {
     "c4/run_llama_pretraining.py": {
-      "reason": "Offline tokenizer and formal quality evidence; opt-in staged checkpoints, deterministic C4 replay, pause/resume and local metrics; paired final diagnostic batches; retain configured ordered DataLoader workers; apply candidate-owned workload compression policy and permit CPU-only CLI parsing. Add opt-in host communication measurement around training updates, excluding setup, evaluation and checkpoint collectives.",
-      "seed_sha256": "ba6e6d39d274164097d91f609b18b4f9b46a0857488fe1ef8904f766b0cdf418"
+      "reason": "Offline tokenizer and formal quality evidence; opt-in staged checkpoints, deterministic C4 replay, pause/resume and local metrics; paired final diagnostic batches; retain configured ordered DataLoader workers; apply candidate-owned workload compression policy and permit CPU-only CLI parsing. Meter training updates, exclude setup, validation and checkpoint collectives, and record scheduled validation losses at metered training endpoints under the first-hit policy.",
+      "seed_sha256": "6e082a2f2e30d5f59879ea21c5e5655ce4a2c3dbfc88e07fee8e2db962f4bd6a"
     },
     "c4/table_v_timing.py": {
       "reason": "Formal timing identity and hardware evidence; record actual periodic refresh events; apply candidate-owned workload policy; accept host source identity in exported snapshots; construct the same dense, GreedyLoRE or ARC hook as training before passive/strict timing wrappers. Count host-observed collectives only in the complete measured timing window.",

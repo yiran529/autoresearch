@@ -13,6 +13,8 @@ import yaml
 
 from coral.types import Attempt
 
+from .research import comparable_status
+
 
 class EvaluationConsistencyError(ValueError):
     pass
@@ -116,7 +118,6 @@ def refresh_node_evaluation(
     if len(research) > 1 or frozen_sha:
         selection = f"Selected Research SHA: `{anchor}`" if anchor else "Selected Research SHA: pending Research finish."
         lines[2:2] = [selection, ""]
-    warnings = []
     rendered = 0
     for attempt in ordered:
         mode = attempt.metadata.get("mode")
@@ -134,7 +135,7 @@ def refresh_node_evaluation(
             run_summaries.append(f"{run_id}:{status}{suffix}")
         run_ids = ", ".join(run_summaries) or "—"
         evidence = _result_links(root, attempt)
-        comparable = attempt.metadata.get("comparability", attempt.metadata.get("comparable"))
+        comparable = comparable_status(attempt.metadata.get("comparability", attempt.metadata.get("comparable")))
         lines.append(
             "| "
             + " | ".join(
@@ -152,15 +153,11 @@ def refresh_node_evaluation(
             )
             + " |"
         )
-        for warning in attempt.metadata.get("hardware_comparison", {}).get("warnings", []):
-            warnings.append(f"- `{attempt.commit_hash}`: {warning}")
         rendered += 1
-    if warnings:
-        lines.extend(("", "Hardware comparison warnings (cross_topology / 跨拓扑比较):", "", *warnings))
     if rendered == 0:
         lines.extend(("", "No formal evaluations recorded."))
     utilities = [(a.commit_hash, a.metadata["utility"]) for a in ordered
-                 if isinstance(a.metadata.get("utility"), dict)]
+                 if isinstance(a.metadata.get("utility"), dict) and a.metadata["utility"].get("advisory_only") is not False]
     if utilities:
         lines.extend(("", "Advisory utility (optional; never a selection or exploration gate):", "",
                       "| commit | U | S | worst loss increase | reference | quality source | unavailable reason |",
@@ -170,6 +167,35 @@ def refresh_node_evaluation(
             fields = (sha, value.get("value"), value.get("speedup"), value.get("loss_penalty"),
                       ref.get("commit_hash"), value.get("quality_source"), value.get("reason"))
             lines.append("| " + " | ".join(_display(item) for item in fields) + " |")
+    official = [a for a in ordered if isinstance(a.metadata.get('utility'), dict)
+                and a.metadata['utility'].get('advisory_only') is False]
+    if official:
+        lines.extend(('', 'Root-normalized Research utility', '',
+                      '| commit | eligible | U | log U | loss term | bytes term | timing term | N000 Research | quality source | eligibility reasons |',
+                      '| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |'))
+        for attempt in official:
+            value = attempt.metadata['utility']
+            terms = value.get('log_terms', {})
+            reference = value.get('reference') or {}
+            fields = (attempt.commit_hash, value.get('eligible'), value.get('value'), value.get('log_value'),
+                      terms.get('quality'), terms.get('communication'), terms.get('timing'),
+                      reference.get('commit_hash'), value.get('quality_source'),
+                      ', '.join(value.get('reasons', [])))
+            lines.append('| ' + ' | '.join(_display(item) for item in fields) + ' |')
+        checks = [(a.commit_hash, check) for a in official
+                  for check in (a.metadata.get('communication') or {}).get('checks', [])]
+        if checks:
+            lines.extend(('', 'Modeled training bytes through the first scheduled validation hit', '',
+                          '| commit | workload | target loss | hit step | candidate bytes | Root hit step | Root bytes | bytes ratio | passed | reason |',
+                          '| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- |'))
+            for sha, check in checks:
+                hit = check.get('candidate_hit') or {}
+                root_hit = check.get('root_hit') or {}
+                ratios = check.get('ratios') or [None]
+                fields = (sha, check['workload'], check.get('target_loss'), hit.get('step'), hit.get('modeled_bytes'),
+                          root_hit.get('step'), root_hit.get('modeled_bytes'), ratios[0], check.get('passed'),
+                          check.get('reason'))
+                lines.append('| ' + ' | '.join(_display(item) for item in fields) + ' |')
     lines.extend(("", "Evidence labels are relative to the public state directory; links resolve from this Node. "
                   "Open the Attempt JSON for the complete evidence inventory and the run directory for raw results. "
                   "Analysis JSON records preserve their frozen evidence manifests."))

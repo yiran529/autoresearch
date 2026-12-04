@@ -61,6 +61,25 @@ def test_root_without_analysis_enters_pipeline_and_blocks_researchers(root_run):
     assert _state(root_run)["nodes"]["N000"]["analysis"]["status"] == "pending"
 
 
+def test_noniterative_root_passes_end_quality_but_needs_official_utility_for_engineering(root_run):
+    from greedylore_autoresearch_grader.first_hit_utility import unavailable_utility
+
+    attempt = read_attempts(root_run)[0]
+    attempt.score = None
+    attempt.status = 'crashed'
+    attempt.metadata.update(failure_class='candidate', performance_eligible=False,
+                            utility=unavailable_utility('communication_gate_failed'))
+    attempt.metadata['scores']['quality_gate']['value'] = 1
+    write_attempt(root_run, attempt)
+    (root_run / 'public/notes/nodes/N000/research_analysis_v1.md').unlink()
+
+    _store(root_run).reconcile(0, 1)
+
+    root = _state(root_run)['nodes']['N000']
+    assert root['engineering_status'] == 'skipped'
+    assert root['engineering_skip_reason'] == 'communication_gate_failed'
+
+
 def test_quality_failure_requires_analysis_before_node_completes(root_run):
     store, item = _active_research(root_run)
     _publish_research_evidence(root_run, item.node_id, 0.0)

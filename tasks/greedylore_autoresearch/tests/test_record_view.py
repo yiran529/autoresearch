@@ -124,7 +124,7 @@ def test_v5_timing_view_keeps_decisions_and_existing_execution_details(tmp_path)
     }
     result = {'execution_record': ref, 'status': 'completed',
               'bundle': {'metadata': metadata, 'scores': {'bf16_timing_mean': {'value': 0.14}},
-                         'feedback': 'cross topology warning'}}
+                         'feedback': 'Warning [cross_topology]: topology_fingerprint differs'}}
     path = tmp_path / ref
     path.parent.mkdir(parents=True)
     path.write_text(json.dumps({'result': result}))
@@ -139,6 +139,8 @@ def test_v5_timing_view_keeps_decisions_and_existing_execution_details(tmp_path)
         assert set(slim['bundle']['metadata']) == {
             'comparability', 'failure_class', 'timing_protocol', 'unknown_future_field'}
         assert slim['bundle']['scores'] == result['bundle']['scores']
+        assert slim['bundle']['metadata']['comparability'] == 'comparable'
+        assert slim['bundle']['feedback'] == ''
         assert json.loads((tmp_path / slim['execution_record']).read_text())['result'] == result
     assert doc == before
     assert view['origin'] == doc['origin']
@@ -153,4 +155,5 @@ def test_v5_timing_view_keeps_decisions_and_existing_execution_details(tmp_path)
     validate_record_view(old_view, doc, tmp_path)
     # Without a canonical execution entry, keep all metadata directly available.
     del doc['iterations'][0]['timings'][0]['result']['execution_record']
-    assert project_record(doc, tmp_path)['iterations'][0]['timings'][0]['result']['bundle']['metadata'] == metadata
+    expected = {**metadata, 'comparability': 'comparable'}
+    assert project_record(doc, tmp_path)['iterations'][0]['timings'][0]['result']['bundle']['metadata'] == expected

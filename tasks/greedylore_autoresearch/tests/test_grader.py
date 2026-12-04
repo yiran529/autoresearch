@@ -358,8 +358,8 @@ def test_formal_stages_reserve_separately_and_validate_before_scoring(
         if fault in {"missing_monitoring", "wrong_model"}:
             assert not any("c4/table_v_timing.py" in command for command in grader.commands)
         if fault == 'cross_interference':
-            assert bundle.metadata['comparability'] == 'cross_topology'
-            assert 'cross_topology' in bundle.feedback
+            assert bundle.metadata['comparability'] == 'comparable'
+            assert 'cross_topology' not in bundle.feedback
         if fault in {"interference", "cross_interference"}:
             assert "interference" in bundle.feedback
         return
@@ -380,11 +380,11 @@ def test_formal_stages_reserve_separately_and_validate_before_scoring(
     assert comparison == bundle.metadata['hardware_comparison']
     assert comparison['status'] == bundle.metadata['comparability']
     if fault == 'incomparable':
-        assert comparison['status'] == 'cross_topology'
+        assert comparison['status'] == 'comparable'
         assert 'topology_fingerprint' in comparison['differences']
         assert comparison['baseline']['topology_fingerprint'] == topology
         assert comparison['candidate']['topology_fingerprint'] != topology
-        assert 'cross_topology' in bundle.feedback
+        assert not bundle.feedback
     else:
         assert comparison['status'] == 'comparable'
     assert context['contract_hash'] == contract.contract_hash

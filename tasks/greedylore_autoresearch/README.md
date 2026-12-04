@@ -44,10 +44,18 @@ the option to require the selection lock for their uninitialized Nodes.
 - Contract v6 also caps each workload at 1.05 times same-contract Root communication,
   independent of Parent. Host-metered NCCL collective-ring byte accounting includes
   all training traffic; see `references/evaluation_tasks.md` for scope and eligibility.
+- Opt-in contract v7 compares final language loss, language bytes to a shared
+  validation target, and comparable step time with the fixed Root. Each language
+  workload has its own `1.05` bytes-to-target limit. Set both frozen target losses
+  before starting a new Run and establish matching Dense and Root evidence. The
+  grader aggregates eligible Research Attempts by official U. Dense-relative
+  efficiency remains a timing comparison and the Engineering score, and it is
+  the default Research score under v6. See `references/evaluation_tasks.md`
+  for the objective and eligibility rules.
 - Timing uses Llama350M/AdamW for BF16 and FP32, batch 1 per GPU on four GPUs,
   with the existing complete-cycle and repetition policy. Saved v1/v2/v3 contracts
   retain Llama130M timing; new matching dense/Root references are required.
-- Attempts retain optional advisory `utility`: `U = S * exp(-d)`, where `S` is
+- Legacy v3–v6 Attempts retain optional advisory `utility`, `U = S * exp(-d)`, where `S` is
   the geometric mean BF16/FP32 speedup over a fixed, stage-matched N000 reference,
   and `d = mean(candidate minus baseline loss over the two language workloads)`.
   Signed changes reward improvements and penalize regressions; equivalently this
@@ -123,7 +131,7 @@ Candidates define per-workload compression mapping in committed `method_policy.p
 
 Saved configurations retain their recorded protocol. Explicit non-staged configurations select the retained compatibility role/rules; new Researcher instructions contain only the staged workflow. No running experiment is automatically migrated.
 
-Formal timing still requires matching GPU counts/models and NCCL settings, with unique GPU UUIDs. Topology fingerprint differences, NUMA differences, and unavailable NUMA information produce a `cross_topology` warning and allow scoring and candidate selection. The host records baseline/candidate hardware and differences in `evaluation_context.json` and Attempt metadata, includes a feedback warning, and displays the status and warning in `evaluation.md`.
+Formal timing requires matching GPU counts and models, NCCL settings and measurement windows, with unique GPU UUIDs. Runs that meet those checks are comparable across topology and NUMA placements. The host retains topology and NUMA details in the hardware evidence for each run.
 
 The task sets `grader.args.max_active_nodes: 2`: at most two unfinished Nodes advance concurrently. Each Node keeps one slot across Research, Research Analysis and Engineering; Researcher retirement does not release it. Full completion releases one slot immediately, without waiting for the other Node. The oldest waiting Node resumes before another is created. Node admission is the only task concurrency limit: separate `agents.dynamic.max_researchers` and `max_engineers` values are ignored while `max_active_nodes` is positive. Either admitted Node can be researching or engineering, and its Research Analysis can run alongside Engineering. On resume with an older backlog, later Nodes retain their Spec, code, worktree, session and consumed budgets while their Agents, Analyses and pending formal evaluations wait. The trusted dispatch filter rechecks admission before recording a grader invocation, so deferral does not spend a formal run or finalize an interrupted Attempt. Missing or zero `max_active_nodes` retains legacy unlimited-Node scheduling; enabled runs also configure `trusted_dispatch_filter: autoresearch.state:filter_dispatch`.
 
@@ -131,7 +139,7 @@ Routine admission trusts host-recorded completion and checks that the canonical 
 
 Research Analyses for admitted Nodes run concurrently. A single workflow supervisor keeps dispatch idempotent, while each Node has its own session lock; a slow Analyzer does not hold up another Node's ready job or retry. State changes and publication use short shared locks. Every model session has a separate private recovery record, so stopping or recovering the run also stops all parallel Analyzer models; legacy single-model recovery records remain supported.
 
-A Node is an eligible Parent only after Research Analysis is published and Engineering is completed, or explicitly skipped because quality failed or was unavailable in a terminal failure. For iterative Research, missing or invalid authoritative quality/score evidence cannot qualify a candidate for Engineering. Researcher retirement alone does not complete the Node. Children still start from the Parent's Research SHA, not its Engineering commit.
+A Node is an eligible Parent only after Research Analysis is published and Engineering is completed or explicitly skipped. Iterative Research needs valid authoritative Final quality and scoring evidence to proceed to Engineering, including the v7 bytes-to-target checks when applicable. Nomination takes place before Final and uses completed development evidence. Children start from the Parent's Research SHA.
 
 Active iterative Research retains tensor payloads for its current best candidate and in-flight runs. Other terminal candidates' payloads are pruned with a private cleanup ledger; original manifests, configurations, logs and Attempt records remain available. After freezing, only the selected candidate's terminal checkpoint set is retained for Analysis. If no candidate qualifies, a deterministic failure representative is retained; archived Attempts can serve only as the last-resort failure representative and cannot enable Engineering.
 
@@ -202,7 +210,7 @@ After each Node (including Root) completes Research, Research Analysis, and comp
 
 Memory returns three Markdown bodies: `research_summary`, `engineering_summary`, and `wisdom`. The host publishes them to `notes/` and supplies cumulative `processed_analyses` frontmatter. All three publications must succeed before acknowledging a Node. Coverage records incorporated Analysis versions, not a claim that all history was reread. Existing runs with only two summaries bootstrap wisdom once; old two-document cached responses are regenerated.
 
-`wisdom.md` contains a small set of reusable findings, applicability limits/counterexamples, design implications and exact versioned Analysis sources. New evidence updates an existing finding; contrary evidence narrows or retracts it. No new insight means the body may remain unchanged. Research and Engineering Summaries provide progress/results navigation to wisdom and original Analyses. Researcher and Engineer read wisdom within its evidence limits and consult the source before relying on it.
+`wisdom.md` keeps a concise, current view of the research, including reusable findings, their scope, open questions and promising directions. New evidence revises the view. Researcher reads it before choosing a direction. Research and Engineering Summaries provide progress and results linked to original Analyses. Use those sources to verify consequential claims.
 
 Each call requires only the trigger Node's Analyses, plus historical coverage missing from wisdom during migration. Previously covered Analyses remain available for relevant lookup; only required Nodes supply Specs/Evaluations. Raw evidence is staged only when named in a required Analysis's frozen manifest and its bytes match the recorded SHA-256. Allowed sources are public evaluation logs, diagnostic text and referenced research records. Missing hashes, mismatches, symlinks, scripts and binary tensors are omitted. Limits are 1 MB per file, 256 files and 8 MB total across raw evidence; omissions mean unavailable evidence, not negative findings.
 

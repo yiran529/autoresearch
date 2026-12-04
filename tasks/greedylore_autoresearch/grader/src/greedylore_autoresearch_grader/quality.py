@@ -22,6 +22,31 @@ _ENV_ALLOWLIST = (
 def _value(value: Any) -> str:
     return str(value).lower() if isinstance(value, bool) else str(value)
 
+
+def quality_validation_steps(profile, *, start_step, end_step):
+    cadence = profile['communication_first_hit'].get('eval_every', profile['scheduler_steps'])
+    interval = range((start_step // cadence + 1) * cadence, end_step + 1, cadence)
+    steps = set(interval)
+    if start_step < 1 <= end_step:
+        steps.add(1)
+    if end_step == profile['stop_after_steps']:
+        steps.add(end_step)
+    return sorted(steps)
+
+
+def collect_quality_communication(directory, profile, *, start_step, end_step):
+    from .communication import collect_first_hit, collect_measurement
+
+    identity = dict(contract_hash=profile['contract_hash'], workload=profile['name'],
+                    start_step=start_step, end_step=end_step, world_size=profile['gpu_count'])
+    if 'communication_first_hit' in profile:
+        policy = profile['communication_first_hit']
+        return collect_first_hit(directory, **identity,
+            policy_hash=policy['policy_hash'], target_loss=policy['target_loss'],
+            validation_steps=quality_validation_steps(profile, start_step=start_step, end_step=end_step))
+    return collect_measurement([directory], phase='quality', **identity)
+
+
 def build_quality_command(
     profile: Mapping[str, Any], candidate: str | Path, output: str | Path,
     gpus: Sequence[int], *, checkpoint_root: str | Path | None = None,
@@ -39,6 +64,8 @@ def build_quality_command(
     output = Path(output).resolve()
     compressor = profile["compressor"]
     count = int(profile["gpu_count"])
+    first_hit = profile.get('communication_first_hit')
+    eval_every = first_hit.get('eval_every', profile['scheduler_steps']) if first_hit else profile['scheduler_steps']
     command = [
         "uv", "run", "--frozen", "--project", str(candidate),
         "python", "-m", "torch.distributed.run", "--standalone",
@@ -53,7 +80,7 @@ def build_quality_command(
         "--num_training_steps", str(profile["scheduler_steps"]),
         "--stop_after_steps", str(profile["stop_after_steps"]),
         "--warmup_steps", str(1000 if profile["model"] == "llama60m" else 2000),
-        "--eval_every", str(profile["scheduler_steps"]),
+        "--eval_every", str(eval_every),
         "--save_every", str(int(profile["scheduler_steps"]) + 1),
         "--workers", str(profile["workers"]), "--seed", str(profile["seed"]),
         "--optimizer", str(profile["optimizer"]),
@@ -98,11 +125,11 @@ def build_quality_command(
         "OMP_NUM_THREADS": "4", "PYTHONPATH": str(candidate),
         "CORAL_WORKLOAD": str(profile['name']),
     }
-    if 'communication' in profile:
+    if 'communication' in profile or first_hit is not None:
         from .communication_meter import prepare_environment
         meter_env = prepare_environment(
             output / 'communication', f"{profile['contract_hash']}:{profile['name']}",
-            int(profile['gpu_count']),
+            int(profile['gpu_count']), **({'policy_hash': first_hit['policy_hash']} if first_hit is not None else {}),
         )
         meter_env['PYTHONPATH'] = os.pathsep.join((meter_env['PYTHONPATH'], env['PYTHONPATH']))
         env.update(meter_env)

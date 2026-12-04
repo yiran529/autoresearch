@@ -87,7 +87,7 @@ def test_inventory_parses_processes_topology_and_numa(tmp_path):
     assert found.topology == "GPU0 X\n"
 
 
-def test_inventory_fails_closed_when_compute_query_or_topology_fails(tmp_path):
+def test_inventory_fails_closed_when_compute_query_fails(tmp_path):
     def runner(command, **_kwargs):
         joined = " ".join(command)
         if "--query-gpu" in joined:
@@ -96,6 +96,24 @@ def test_inventory_fails_closed_when_compute_query_or_topology_fails(tmp_path):
 
     with pytest.raises(InfraFailure, match="inventory evidence"):
         GpuInventory.from_nvidia_smi(runner=runner, sysfs_root=tmp_path)
+
+
+@pytest.mark.parametrize('topology_probe', ['failed', 'empty', 'timed_out'])
+def test_inventory_keeps_devices_when_topology_is_unavailable(tmp_path, topology_probe):
+    def runner(command, **kwargs):
+        if command[1].startswith('--query-gpu'):
+            return SimpleNamespace(returncode=0, stdout='0, GPU-a, A100, 0000:65:00.0, 0, 0\n')
+        if command[1].startswith('--query-compute-apps'):
+            return SimpleNamespace(returncode=0, stdout='GPU-a, 4321\n')
+        if topology_probe == 'timed_out':
+            raise subprocess.TimeoutExpired(command, kwargs['timeout'])
+        return SimpleNamespace(returncode=int(topology_probe == 'failed'), stdout='')
+
+    found = GpuInventory.from_nvidia_smi(runner=runner, sysfs_root=tmp_path)
+    assert found.topology == ''
+    assert found.devices[0].uuid == 'GPU-a'
+    assert found.devices[0].compute_pids == (4321,)
+    assert found.devices[0].numa_node is None
 
 
 def test_sharing_prefers_idle_and_rejects_own_or_unknown_processes(tmp_path):

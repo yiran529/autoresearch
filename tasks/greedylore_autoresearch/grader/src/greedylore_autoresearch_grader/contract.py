@@ -14,6 +14,8 @@ from typing import Any
 
 import yaml
 
+FIRST_HIT_UTILITY_VERSION = 'root-loss-bytes-timing-v1'
+
 
 class ContractError(ValueError):
     pass
@@ -82,7 +84,7 @@ def _finite_positive(value: Any, field: str) -> float:
 
 
 def _validate_values(raw: dict[str, Any]) -> None:
-    if type(raw['schema_version']) is not int or raw['schema_version'] not in (1, 2, 3, 4, 5, 6):
+    if type(raw['schema_version']) is not int or raw['schema_version'] not in range(1, 8):
         raise ContractError('unsupported contract schema_version')
     if raw['schema_version'] >= 5:
         from .compression import compression_arguments, validate_seed
@@ -91,11 +93,29 @@ def _validate_values(raw: dict[str, Any]) -> None:
             compression_arguments(raw['compressor'], raw['compressor']['quality_start_step'])
         except ValueError as exc:
             raise ContractError(str(exc)) from exc
-    if raw['schema_version'] >= 6:
+    if raw['schema_version'] == 6:
         communication = raw['communication']
         _finite_positive(communication['max_root_ratio'], 'communication.max_root_ratio')
         if communication['accounting'] != 'collective-ring-bytes-v1':
             raise ContractError('unsupported communication.accounting')
+    if raw['schema_version'] == 7:
+        utility = raw['utility']
+        communication = utility['communication']
+        if utility['version'] != FIRST_HIT_UTILITY_VERSION:
+            raise ContractError('unsupported utility.version')
+        if (communication['accounting'] != 'collective-ring-bytes-v1'
+                or communication['max_root_ratio'] != 1.05):
+            raise ContractError('utility.communication requires collective-ring-bytes-v1 and max_root_ratio 1.05')
+        if raw['quality']['max_relative_eval_loss'] != 1.04 or raw['vision']['max_accuracy_drop_pp'] != 0.75:
+            raise ContractError('utility requires the 1.04 Dense loss and 0.75 pp CIFAR accuracy gates')
+        onset = raw['compressor']['quality_start_step']
+        for name, target in communication['targets'].items():
+            field = f'utility.communication.targets.{name}'
+            _finite_positive(target['target_loss'], f'{field}.target_loss')
+            cadence = _positive_int(target['eval_every'], f'{field}.eval_every')
+            end = _positive_int(raw['quality']['workloads'][name]['stop_after_steps'], f'quality.workloads.{name}.stop_after_steps')
+            if (onset // cadence + 1) * cadence >= end:
+                raise ContractError(f'{field}.eval_every must schedule validation after compression starts and before training ends')
     _positive_int(raw["hardware"]["gpu_count"], "hardware.gpu_count")
     _positive_int(raw["data"]["dataloader_workers"], "data.dataloader_workers")
     _positive_int(raw["training"]["seed"], "training.seed")
@@ -158,6 +178,7 @@ try:
     _V4_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v4.yaml').read_text()))
     _V5_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v5.yaml').read_text()))
     _V6_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v6.yaml').read_text()))
+    _V7_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v7.yaml').read_text()))
     _V3_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v3.yaml').read_text()))
     _V2_SCHEMA = _schema(yaml.safe_load(_TEMPLATE_PATH.with_name('eval_contract_v2.yaml').read_text()))
 except OSError:
@@ -191,6 +212,7 @@ class EvalContract:
     hardware: HardwareContract
     raw: Mapping[str, Any]
     policy_identity: Mapping[str, Any] | None = None
+    utility_policy_hash: str | None = None
 
     @property
     def development_workload(self):
@@ -202,6 +224,8 @@ class EvalContract:
 
     @property
     def utility_version(self):
+        if 'utility' in self.raw:
+            return self.raw['utility']['version']
         return 'mean-log-ppl-ratio-v2' if self.raw['schema_version'] >= 3 else 'worst-ppl-discount-v1'
 
     @property
@@ -222,6 +246,11 @@ class EvalContract:
             name: {"name": name, **dict(workload), **common}
             for name, workload in self.raw["quality"]["workloads"].items()
         }
+        if 'utility' in self.raw:
+            for name, policy in self.raw['utility']['communication']['targets'].items():
+                workloads[name]['communication_first_hit'] = {
+                    **policy, 'policy_hash': self.utility_policy_hash,
+                }
         if self.raw['schema_version'] >= 2:
             vision = dict(self.raw['vision'])
             workloads[vision['name']] = {**vision, 'contract_hash': self.contract_hash,
@@ -268,8 +297,9 @@ class EvalContract:
             raise ContractError("contract must be a mapping")
         if _SCHEMA is None:
             raise ContractError("fixed contract schema is unavailable")
-        selected_schema = {1: _LEGACY_SCHEMA, 2: _V2_SCHEMA, 3: _V3_SCHEMA, 4: _V4_SCHEMA, 5: _V5_SCHEMA, 6: _V6_SCHEMA}.get(loaded.get('schema_version'), _SCHEMA)
-        if loaded.get('schema_version') in (5, 6) and loaded.get('compressor', {}).get('name') != 'group_topk':
+        selected_schema = {1: _LEGACY_SCHEMA, 2: _V2_SCHEMA, 3: _V3_SCHEMA, 4: _V4_SCHEMA,
+                           5: _V5_SCHEMA, 6: _V6_SCHEMA, 7: _V7_SCHEMA}.get(loaded.get('schema_version'), _SCHEMA)
+        if loaded.get('schema_version') in (5, 6, 7) and loaded.get('compressor', {}).get('name') != 'group_topk':
             selected_schema = {**selected_schema, 'compressor': _V4_SCHEMA['compressor']}
         _check_keys(loaded, selected_schema)
         raw = copy.deepcopy(loaded)
@@ -299,4 +329,5 @@ class EvalContract:
             DataPaths(Path(raw["data"]["c4_path"]), Path(raw["data"]["tokenizer_path"])),
             HardwareContract(int(raw["hardware"]["gpu_count"]), str(raw["hardware"]["selection"])),
             _freeze(raw),
+            utility_policy_hash=hashlib.sha256(_canonical(raw['utility'])).hexdigest() if 'utility' in raw else None,
         )

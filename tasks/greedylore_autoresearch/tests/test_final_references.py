@@ -35,6 +35,17 @@ def test_dense_vision_complete_matching_result_accepted(tmp_path):
     assert grader._load_references(contract.contract_hash)['quality']['workloads']['resnet18_cifar100_muon']['compressor'] == 'none'
 
 
+def test_dense_timing_environment_accepts_missing_topology_provenance(tmp_path):
+    grader, contract, _, root = references(tmp_path)
+    path = root / 'efficiency.json'
+    efficiency = json.loads(path.read_text())
+    efficiency['environment'].pop('numa_nodes')
+    efficiency['environment'].pop('topology_fingerprint')
+    path.write_text(json.dumps(efficiency))
+
+    assert grader._load_references(contract.contract_hash)['efficiency'] == efficiency
+
+
 @pytest.mark.parametrize('mutation', ['historical_metrics', 'incomplete', 'other_recipe', 'compressed'])
 def test_dense_vision_rejects_relabelled_metrics_or_wrong_recipe(tmp_path, mutation):
     from greedylore_autoresearch_grader.gpu import InfraFailure

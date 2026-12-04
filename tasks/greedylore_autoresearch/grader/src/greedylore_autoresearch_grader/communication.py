@@ -15,6 +15,12 @@ def collect_measurement(directories, *, contract_hash, workload, phase, start_st
     Checkpoint prefixes survive interruption. A later segment at the same start
     replaces discarded work; retries/cache replay never add a prefix twice.
     """
+    result, _ = _measure(directories, contract_hash=contract_hash, workload=workload, phase=phase,
+                         start_step=start_step, end_step=end_step, world_size=world_size)
+    return result
+
+
+def _measure(directories, *, contract_hash, workload, phase, start_step, end_step, world_size, policy_hash=None):
     intervals = {}
     for directory in dict.fromkeys(map(Path, directories)):
         groups = {}
@@ -36,6 +42,7 @@ def collect_measurement(directories, *, contract_hash, workload, phase, start_st
                         or row.get('measurement_id') != f'{contract_hash}:{workload}'
                         or row.get('rank') != rank or row.get('world_size') != world_size
                         or row.get('phase') != phase or row.get('valid') is not True
+                        or (policy_hash is not None and row.get('policy_hash') != policy_hash)
                         or type(begin) is not int or type(end) is not int or not 0 <= begin < end
                         or type(amount) not in (int, float) or not math.isfinite(amount) or amount < 0):
                     raise ValueError('invalid communication evidence identity or counters')
@@ -55,16 +62,46 @@ def collect_measurement(directories, *, contract_hash, workload, phase, start_st
             if len(ranks) == world_size:
                 intervals[begin] = (end, sum(ranks.values()))
     cursor, total = start_step, 0
+    cumulative_bytes = {}
     while cursor < end_step:
         if cursor not in intervals:
             raise ValueError(f'incomplete communication evidence at step {cursor}')
         cursor, amount = intervals[cursor]
         total += amount
+        cumulative_bytes[cursor] = total
     if cursor != end_step:
         raise ValueError('mismatched communication window')
-    return dict(accounting=ACCOUNTING, contract_hash=contract_hash, workload=workload,
-                phase=phase, start_step=start_step, end_step=end_step,
-                world_size=world_size, modeled_bytes=total)
+    return (dict(accounting=ACCOUNTING, contract_hash=contract_hash, workload=workload,
+                 phase=phase, start_step=start_step, end_step=end_step,
+                 world_size=world_size, modeled_bytes=total), cumulative_bytes)
+
+
+def collect_first_hit(directory, *, contract_hash, workload, start_step, end_step, world_size,
+                      policy_hash, target_loss, validation_steps):
+    """Pair the first observed target crossing with the exact training prefix."""
+    result, cumulative_bytes = _measure([directory], contract_hash=contract_hash, workload=workload,
+        phase='quality', start_step=start_step, end_step=end_step, world_size=world_size,
+        policy_hash=policy_hash)
+    expected = {'accounting_version': ACCOUNTING, 'measurement_id': f'{contract_hash}:{workload}',
+                'phase': 'quality', 'rank': 0, 'world_size': world_size, 'policy_hash': policy_hash}
+    first_hit = end_validation_loss = None
+    for step in validation_steps:
+        path = Path(directory) / 'validation' / f'step-{step:08d}.json'
+        try:
+            row = json.loads(path.read_text())
+        except (OSError, ValueError) as exc:
+            raise ValueError(f'missing or malformed communication validation at step {step}') from exc
+        loss = row.get('loss') if isinstance(row, dict) else None
+        if (type(loss) not in (int, float) or not math.isfinite(loss) or loss <= 0
+                or row.get('step') != step or any(row.get(key) != value for key, value in expected.items())
+                or step not in cumulative_bytes):
+            raise ValueError(f'communication validation evidence does not match step {step}')
+        if first_hit is None and loss <= target_loss:
+            first_hit = {'step': step, 'loss': loss, 'modeled_bytes': cumulative_bytes[step]}
+        if step == end_step:
+            end_validation_loss = loss
+    return {**result, 'policy_hash': policy_hash, 'target_loss': target_loss,
+            'first_hit': first_hit, 'end_validation_loss': end_validation_loss}
 
 
 def budget_report(policy, measurements, reference, *, expected, root_identity=None):

@@ -10,12 +10,23 @@ import yaml
 from test_final_contract import final_contract
 
 
-def final_run(tmp_path, workload='llama60m_adamw', *, validated_cache=True):
+def final_run(tmp_path, workload='llama60m_adamw', *, validated_cache=True, first_hit=False):
     from autoresearch.runtime_artifacts import RuntimeArtifacts
     from autoresearch.staged_execution import Execution
     from greedylore_autoresearch_grader.quality import build_quality_command
 
     contract = final_contract(tmp_path)
+    if first_hit:
+        from greedylore_autoresearch_grader.contract import EvalContract
+
+        raw = yaml.safe_load(contract.path.read_text())
+        raw.pop('communication')
+        raw.update(schema_version=7, utility={'version': 'root-loss-bytes-timing-v1',
+            'communication': {'accounting': 'collective-ring-bytes-v1', 'max_root_ratio': 1.05,
+                'targets': {name: {'target_loss': 3.5, 'eval_every': 500}
+                            for name in raw['quality']['workloads']}}})
+        contract.path.write_text(yaml.safe_dump(raw))
+        contract = EvalContract.load(contract.path)
     coral = tmp_path / '.coral'
     (coral / 'private').mkdir(parents=True)
     (coral / 'private/eval_contract.yaml').write_text(contract.path.read_text())
@@ -188,3 +199,38 @@ def test_final_recovery_rejects_missing_or_invalid_native_communication(tmp_path
     with pytest.raises(InfraFailure):
         execution.recover_final(job)
     assert not execution._final_cache(job).exists()
+
+
+def test_first_hit_recovery_retains_completed_quality_with_missing_communication_evidence(tmp_path):
+    execution, job, work, result_path, _ = final_run(tmp_path, validated_cache=False, first_hit=True)
+    (work / 'quality' / job['workload'] / 'communication' / 'rank-0.jsonl').unlink()
+    result = execution.recover_final(job)
+    assert result['status'] == 'completed'
+    assert result['final_eval_loss'] == 3.0
+    assert result['communication'] is None
+    assert result['communication_error']
+    assert result['eligible'] is False
+    result_path.unlink()
+    assert execution.recover_final(job) == result
+
+
+def test_staged_development_retains_quality_when_communication_evidence_is_missing(tmp_path, monkeypatch):
+    from autoresearch import engineer_diagnostics
+
+    execution, job, work, _, _ = final_run(tmp_path, workload='llama130m_muon', first_hit=True)
+    job.update(kind='train', iteration=1, context={})
+    execution.host.store.repo_path = tmp_path
+    execution.host.record.read = lambda: {'version': 4, 'iterations': [{'code_sha': job['sha']}]}
+    monkeypatch.setattr(engineer_diagnostics, '_snapshot_commit', lambda *args: None)
+    monkeypatch.setattr(execution, '_prepare_environment', lambda *args: None)
+    monkeypatch.setattr(execution, '_ready', lambda *args: None)
+    monkeypatch.setattr(execution, '_grader', lambda *args: SimpleNamespace(_load_references=lambda _: {
+        'quality': {'workloads': {job['workload']: {'final_eval_loss': 3.0}}}}))
+    (work / 'quality' / job['workload'] / 'communication' / 'rank-0.jsonl').unlink()
+
+    result = execution._execute(execution.host, job)
+    assert result['status'] == 'completed'
+    assert result['final_eval_loss'] == 3.0
+    assert result['quality_pass'] is True
+    assert result['communication_pass'] is False
+    assert result['communication_budget']['reason'] == 'invalid_or_missing_candidate_evidence'

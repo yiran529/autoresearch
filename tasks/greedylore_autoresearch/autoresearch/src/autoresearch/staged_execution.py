@@ -17,6 +17,7 @@ from coral.hub.attempts import read_attempt, write_attempt
 from coral.types import Attempt, ScoreBundle, Task
 
 from .execution_storage import ExecutionStorage
+from .research import comparable_status
 from .runtime_artifacts import RuntimeArtifacts, safe_path, settings
 
 
@@ -122,6 +123,7 @@ class Execution:
         name = job['workload'] if job['kind'] == 'final_quality' else (
             contract.final_workloads[0] if job['kind'] == 'transfer' else contract.development_workload)
         profile = contract.quality[name]
+        meter_quality = 'communication' in profile or 'communication_first_hit' in profile
         target = job.get('pause_after_steps') or profile['stop_after_steps']
         if target > profile['stop_after_steps']:
             raise ValueError('pause endpoint exceeds fixed training budget')
@@ -136,7 +138,7 @@ class Execution:
                 if old.exists():
                     saved = json.loads(old.read_text())
                     if saved.get('status') == 'completed':
-                        if 'communication' in profile:
+                        if meter_quality:
                             _atomic_json(work / 'communication-source.json', {'work': str(old.parent)})
                         _atomic_json(cache, saved)
                         break
@@ -145,7 +147,7 @@ class Execution:
             require_identity(payload, contract)
         else:
             resume = self._resume(row, name) if job['kind'] == 'train' else None
-            if 'communication' in profile:
+            if meter_quality:
                 _atomic_json(work / 'communication-resume.json', {'checkpoint': str(resume) if resume else None})
             spec = build_quality_command(profile, code, output, self.lease.borrow().indices,
                 checkpoint_root=work / 'checkpoints' / name, checkpoint_interval_steps=self.interval,
@@ -205,8 +207,8 @@ class Execution:
                     public / 'checkpoints' / name / 'manifest.json')
             payload.update(dict(contract.policy_identity or {}))
             _atomic_json(cache, payload)
-        if 'communication' in profile:
-            payload['communication'] = self._quality_communication(work, profile, target)
+        if meter_quality:
+            self._attach_quality_communication(work, profile, target, payload)
             _atomic_json(cache, payload)
         observation = {**payload, 'run_id': run_id, 'evidence_path': public.relative_to(self.coral / 'public').as_posix(),
                        'eligible': False}
@@ -216,7 +218,18 @@ class Execution:
                 reference['quality']['workloads'][name]['final_eval_loss'],
                 max_relative=contract.raw['quality']['max_relative_eval_loss'])
             observation.update(quality_pass=passed)
-            if 'communication' in profile:
+            if 'communication_first_hit' in profile:
+                from greedylore_autoresearch_grader.first_hit_utility import first_hit_check
+                from greedylore_autoresearch_grader.utility import load_utility_reference
+
+                root_reference, bootstrap_sha = load_utility_reference(contract, self.coral, 'research',
+                    node_id=host.node_id, commit_hash=sha)
+                root_measurement = ((root_reference or {}).get('communication') or {}).get(name)
+                if root_reference is None and bootstrap_sha:
+                    root_measurement = payload['communication']
+                check = first_hit_check(profile, payload['communication'], root_measurement)
+                observation.update(communication_pass=check['passed'], communication_budget=check)
+            elif 'communication' in profile:
                 from greedylore_autoresearch_grader.communication import budget_report, fixed_root
                 root_measurements, root_identity = fixed_root(self.coral, contract.contract_hash)
                 report = budget_report(contract.raw['communication'], {'quality':{name:payload['communication']}},
@@ -227,9 +240,24 @@ class Execution:
         self._archive(work, public)
         return observation
 
+    def _attach_quality_communication(self, work, profile, target, payload):
+        first_hit = 'communication_first_hit' in profile
+        try:
+            evidence = self._quality_communication(work, profile, target)
+            if (first_hit and payload['status'] == 'completed'
+                    and evidence['end_validation_loss'] != payload['final_eval_loss']):
+                raise ValueError('final loss does not match communication validation evidence')
+        except (OSError, KeyError, TypeError, ValueError) as exc:
+            if not first_hit:
+                raise
+            payload.update(communication=None, communication_error=str(exc))
+        else:
+            payload['communication'] = evidence
+            payload.pop('communication_error', None)
+
     def _quality_communication(self, work, profile, target, visited=None):
         """Follow the actual checkpoint ancestry, never splice unrelated retry tails."""
-        from greedylore_autoresearch_grader.communication import collect_measurement
+        from greedylore_autoresearch_grader.quality import collect_quality_communication
         work = safe_path(work)
         visited = set() if visited is None else visited
         if work in visited:
@@ -255,10 +283,14 @@ class Execution:
             prefix = self._quality_communication(path.parents[2], profile, start, visited)
         if start == target:
             return prefix
-        result = collect_measurement([work / 'quality' / profile['name'] / 'communication'],
-            contract_hash=profile['contract_hash'], workload=profile['name'], phase='quality',
-            start_step=start, end_step=target, world_size=profile['gpu_count'])
+        result = collect_quality_communication(work / 'quality' / profile['name'] / 'communication',
+                                               profile, start_step=start, end_step=target)
         if prefix:
+            if 'first_hit' in result:
+                if prefix['first_hit'] is not None:
+                    result['first_hit'] = prefix['first_hit']
+                elif result['first_hit'] is not None:
+                    result['first_hit']['modeled_bytes'] += prefix['modeled_bytes']
             result['modeled_bytes'] += prefix['modeled_bytes']
             result['start_step'] = 0
         return result
@@ -303,6 +335,16 @@ class Execution:
                     or result['update_step'] != profile['stop_after_steps']
                     or type(loss) not in (int, float) or not math.isfinite(loss) or loss <= 0):
                 raise ValueError('invalid cached final language result')
+            if 'communication_first_hit' in profile:
+                evidence = result.get('communication')
+                policy = profile['communication_first_hit']
+                error = result.get('communication_error')
+                if evidence is None and isinstance(error, str) and error:
+                    return
+                if (not isinstance(evidence, dict) or evidence.get('policy_hash') != policy['policy_hash']
+                        or evidence.get('target_loss') != policy['target_loss']
+                        or evidence.get('end_validation_loss') != loss):
+                    raise ValueError('invalid cached communication validation evidence')
 
     def _recover_external_final(self, job, contract):
         from greedylore_autoresearch_grader.quality import build_quality_command
@@ -331,8 +373,8 @@ class Execution:
                 or process.get('timed_out') is not False or process.get('infra_failure') is not None):
             raise ValueError('external final process is incomplete or belongs to another run')
         payload = json.loads(result_path.read_text())
-        if 'communication' in profile:
-            payload['communication'] = self._quality_communication(work, profile, profile['stop_after_steps'])
+        if 'communication' in profile or 'communication_first_hit' in profile:
+            self._attach_quality_communication(work, profile, profile['stop_after_steps'], payload)
         payload.update(dict(contract.policy_identity or {}))
         self._validate_final_quality(payload, job, contract)
         public = self.records.public(job)
@@ -544,9 +586,10 @@ class Execution:
         self.lease.release()
 
     def finish(self, host, selected):
-        from greedylore_autoresearch_grader.contract import EvalContract
+        from greedylore_autoresearch_grader.contract import FIRST_HIT_UTILITY_VERSION, EvalContract
         from greedylore_autoresearch_grader.efficiency import timing_cell_labels
         from greedylore_autoresearch_grader.grader import score_results
+        from greedylore_autoresearch_grader.utility import load_utility_reference
         document, state = host.record.read(), host._read()
         rows = [row for row in document['iterations'] if row['code_sha']]
         if not rows:
@@ -554,44 +597,60 @@ class Execution:
         selected_row = document['iterations'][selected - 1] if selected else rows[-1]
         rows.sort(key=lambda row: row['id'] == selected)
         contract = self._effective_contract(EvalContract.load(self.coral / 'private/eval_contract.yaml'))
+        official = contract.utility_version == FIRST_HIT_UTILITY_VERSION
         for row in rows:
             sha = row['code_sha']
             jobs = [job for job in state['jobs'].values() if job.get('sha') == sha and job.get('canonical')]
             canonical = jobs[0]['canonical']
             bundle = None
-            if row['id'] == selected and state['transfer']['status'] == 'completed':
+            if row['id'] == selected and (official or state['transfer']['status'] == 'completed'):
                 from .staged_timing import latest_timing, timing_context
                 observation = row['observations'][-1]
                 canonical = host.validate_candidate(sha)
                 final_components = state.get('final_evaluation', {}).get('components')
-                timing_entry = ({'result': final_components['timing'][-1]['result']} if final_components else
-                                latest_timing(row, timing_context(host, canonical)))
-                if timing_entry is None and observation.get('timing'):
+                if final_components:
+                    attempts = final_components.get('timing') or []
+                    timing_entry = attempts[-1] if attempts else None
+                else:
+                    timing_entry = latest_timing(row, timing_context(host, canonical))
+                if not official and timing_entry is None and observation.get('timing'):
                     # A Node frozen under the previous staged protocol retains
                     # its original certified measurement; never relabel its context.
                     timing_entry = {'result': {'bundle': observation['timing']}}
-                timing_bundle = ScoreBundle.from_dict(timing_entry['result']['bundle'])
-                timing = {cell: {'mean': timing_bundle.scores[f'{label}_timing_mean'].value,
-                                'relative_spread': timing_bundle.scores[f'{label}_timing_spread'].value}
-                          for cell, label in timing_cell_labels(contract.efficiency.cells).items()}
+                timing_result = (timing_entry or {}).get('result') or {}
+                timing, metadata = {}, {}
+                if timing_result.get('bundle'):
+                    timing_bundle = ScoreBundle.from_dict(timing_result['bundle'])
+                    timing = {cell: {'mean': timing_bundle.scores[f'{label}_timing_mean'].value,
+                                    'relative_spread': timing_bundle.scores[f'{label}_timing_spread'].value}
+                              for cell, label in timing_cell_labels(contract.efficiency.cells).items()}
+                    metadata = timing_bundle.metadata
                 reference = self._grader(self.artifacts.path(host.node_id, f'code/{sha}'),
                     self.artifacts.path(host.node_id, 'publication'), canonical)._load_references(contract.contract_hash)
-                metadata = timing_bundle.metadata
                 from greedylore_autoresearch_grader.timing_policy import reference_for_window
                 reference, _ = reference_for_window(reference,
                     (metadata.get('timing_protocol') or {}).get('measured_iterations', contract.raw['efficiency']['measured_iterations']),
                     contract.raw['efficiency']['measured_iterations'])
                 quality = {contract.development_workload: observation}
                 if final_components:
-                    quality.update({name: final_components[name][-1]['result'] for name in contract.final_workloads})
-                else:
+                    for name in contract.final_workloads:
+                        attempts = final_components.get(name) or []
+                        result = attempts[-1].get('result', {}) if attempts else {}
+                        if result and result.get('status', 'completed') == 'completed':
+                            quality[name] = result
+                elif not official:
                     quality[contract.final_workloads[0]] = state['transfer']
                 from greedylore_autoresearch_grader.communication import evaluate_communication
                 measurements = {'quality': {name: result.get('communication') for name, result in quality.items()},
                     'timing': (metadata.get('communication') or {}).get('measurements', {}).get('timing', {})}
+                utility_reference, bootstrap_sha = (None, None)
+                if official:
+                    utility_reference, bootstrap_sha = load_utility_reference(
+                        contract, self.coral, 'research', node_id=host.node_id, commit_hash=sha,
+                    )
                 bundle = score_results('research', quality, timing, reference,
                     contract_hash=contract.contract_hash,
-                    comparable=metadata['comparability'] != 'incomparable_hardware', evidence_paths=[],
+                    comparable=comparable_status(metadata.get('comparability')) == 'comparable', evidence_paths=[],
                     max_relative_eval_loss=contract.raw['quality']['max_relative_eval_loss'],
                     hardware_comparison=metadata.get('hardware_comparison'),
                     timing_protocol=metadata.get('timing_protocol'),
@@ -599,7 +658,8 @@ class Execution:
                     communication=evaluate_communication(contract, measurements, self.coral,
                         mode='research', node_id=host.node_id, commit_hash=sha),
                     policy_identity=contract.policy_identity,
-                    utility_version=contract.utility_version)
+                    utility_version=contract.utility_version, utility_reference=utility_reference,
+                    utility_bootstrap_sha=bootstrap_sha)
             previous = read_attempt(self.coral, sha)
             if previous and previous.agent_id != host.agent_id:
                 raise PermissionError('cannot overwrite another assignment Attempt')
@@ -627,6 +687,12 @@ class Execution:
                 'failure_class': bundle.metadata.get('failure_class') if bundle else (
                     'infra' if state['transfer'].get('status') == 'infra_failed' else 'candidate'),
                 'max_infra_retries': 0}
+            if bundle is None and official:
+                from greedylore_autoresearch_grader.first_hit_utility import unavailable_utility
+
+                metadata['utility'] = unavailable_utility(
+                    'incomplete_final_evidence' if row['id'] == selected else 'not_selected_for_final',
+                )
             attempt = Attempt(sha, host.agent_id, 'Staged Research', bundle.aggregated if bundle else None,
                 'regressed' if bundle else 'crashed', document['origin'].get('parent_commit'),
                 previous.timestamp if previous else datetime.now(UTC).isoformat(),

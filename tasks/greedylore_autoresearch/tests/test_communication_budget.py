@@ -7,13 +7,68 @@ import pytest
 from greedylore_autoresearch_grader.communication import budget_report, collect_measurement
 
 
-def records(directory, start, end, value=100, ranks=4):
+def records(directory, start, end, value=100, ranks=4, **identity):
     directory.mkdir(parents=True, exist_ok=True)
     for rank in range(ranks):
         with (directory / f'rank-{rank}.jsonl').open('a') as stream:
             stream.write(json.dumps(dict(accounting_version='collective-ring-bytes-v1',
                 measurement_id='hash:task', rank=rank, world_size=4, phase='quality',
-                start_step=start, end_step=end, sent_bytes=value, valid=True)) + '\n')
+                start_step=start, end_step=end, sent_bytes=value, valid=True, **identity)) + '\n')
+
+
+def validation(directory, step, loss, *, policy_hash='policy'):
+    path = directory / 'validation' / f'step-{step:08d}.json'
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(dict(accounting_version='collective-ring-bytes-v1',
+        measurement_id='hash:task', phase='quality', rank=0, world_size=4,
+        policy_hash=policy_hash, step=step, loss=loss)))
+
+
+@pytest.fixture
+def first_hit_profile():
+    return dict(name='task', model='llama130m', contract_hash='hash', gpu_count=4,
+                scheduler_steps=100, stop_after_steps=50,
+                communication_first_hit={'policy_hash': 'policy', 'target_loss': 3.5, 'eval_every': 20})
+
+
+def test_first_hit_pairs_scheduled_loss_with_actual_prefix_bytes(tmp_path, first_hit_profile):
+    from greedylore_autoresearch_grader.quality import collect_quality_communication
+
+    for start, end, amount in [(0, 1, 10), (1, 10, 20), (10, 20, 30), (20, 40, 80), (40, 50, 200)]:
+        records(tmp_path, start, end, amount, policy_hash='policy')
+    for step, loss in [(1, 5.0), (10, 3.0), (20, 3.5), (40, 3.1), (50, 2.8)]:
+        validation(tmp_path, step, loss)
+    result = collect_quality_communication(tmp_path, first_hit_profile, start_step=0, end_step=50)
+    assert result['first_hit'] == {'step': 20, 'loss': 3.5, 'modeled_bytes': 240}
+    assert result['modeled_bytes'] == 1360
+    assert result['policy_hash'] == 'policy'
+    assert result['target_loss'] == 3.5
+
+
+def test_no_hit_keeps_completed_byte_measurement(tmp_path, first_hit_profile):
+    from greedylore_autoresearch_grader.quality import collect_quality_communication
+
+    for start, end in [(0, 1), (1, 20), (20, 40), (40, 50)]:
+        records(tmp_path, start, end, policy_hash='policy')
+        validation(tmp_path, end, 4.0)
+    result = collect_quality_communication(tmp_path, first_hit_profile, start_step=0, end_step=50)
+    assert result['first_hit'] is None
+    assert result['modeled_bytes'] == 1600
+
+
+@pytest.mark.parametrize('fault', ['missing_validation', 'wrong_identity', 'wrong_counters', 'missing_boundary'])
+def test_first_hit_requires_complete_matching_evidence(tmp_path, first_hit_profile, fault):
+    from greedylore_autoresearch_grader.quality import collect_quality_communication
+
+    if fault != 'missing_boundary':
+        records(tmp_path, 0, 1, policy_hash='other' if fault == 'wrong_counters' else 'policy')
+    records(tmp_path, 0 if fault == 'missing_boundary' else 1, 20, policy_hash='policy')
+    records(tmp_path, 20, 29, policy_hash='policy')
+    if fault != 'missing_validation':
+        validation(tmp_path, 1, 5.0, policy_hash='other' if fault == 'wrong_identity' else 'policy')
+    validation(tmp_path, 20, 3.0)
+    with pytest.raises(ValueError):
+        collect_quality_communication(tmp_path, first_hit_profile, start_step=0, end_step=29)
 
 
 def collect(directories, end=100):
@@ -106,6 +161,36 @@ def test_checkpoint_ancestry_excludes_discarded_work_and_survives_cache_replay(t
     (second / 'communication-source.json').write_text(json.dumps({'work':str(cached)}))
     with pytest.raises(ValueError, match='cyclic'):
         execution._quality_communication(cached, profile, 100)
+
+
+@pytest.mark.parametrize('prefix_loss', [3.3, 3.7])
+def test_first_hit_survives_resume_and_counts_only_the_kept_prefix(tmp_path, first_hit_profile, prefix_loss):
+    from types import SimpleNamespace
+
+    from autoresearch.staged_execution import Execution
+    execution = Execution.__new__(Execution)
+    execution.host = SimpleNamespace(node_id='N001')
+    execution.artifacts = SimpleNamespace(node_root=lambda _: tmp_path)
+    first, second = [tmp_path / 'runs' / name for name in ('first', 'second')]
+    first_meter = first / 'quality/task/communication'
+    second_meter = second / 'quality/task/communication'
+    for start, end, amount in [(0, 1, 10), (1, 20, 20), (20, 30, 30), (30, 40, 999)]:
+        records(first_meter, start, end, amount, policy_hash='policy')
+    for step, loss in [(1, 4.0), (20, prefix_loss), (40, 2.0)]:
+        validation(first_meter, step, loss)
+    (first / 'communication-resume.json').write_text(json.dumps({'checkpoint': None}))
+    checkpoint = first / 'checkpoints/task/step-00000030'
+    checkpoint.mkdir(parents=True)
+    (checkpoint / 'manifest.json').write_text(json.dumps({'status': 'complete', 'update_step': 30}))
+    records(second_meter, 30, 40, 50, policy_hash='policy')
+    records(second_meter, 40, 50, 90, policy_hash='policy')
+    validation(second_meter, 40, 3.4)
+    validation(second_meter, 50, 3.0)
+    (second / 'communication-resume.json').write_text(json.dumps({'checkpoint': str(checkpoint)}))
+    result = execution._quality_communication(second, first_hit_profile, 50)
+    assert result['modeled_bytes'] == 800
+    assert result['first_hit'] == ({'step': 20, 'loss': 3.3, 'modeled_bytes': 120} if prefix_loss < 3.5
+                                   else {'step': 40, 'loss': 3.4, 'modeled_bytes': 440})
 
 
 @pytest.mark.parametrize('tail', ['invalid_counter', 'truncated_json'])

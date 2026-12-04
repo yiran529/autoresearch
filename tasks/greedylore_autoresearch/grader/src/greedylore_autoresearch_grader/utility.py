@@ -6,6 +6,7 @@ import json
 import math
 from pathlib import Path
 
+from .contract import FIRST_HIT_UTILITY_VERSION
 from .efficiency import timing_cell_labels
 
 WORKLOADS = {"llama60m_adamw": "llama60m", "llama130m_muon": "llama130m"}
@@ -20,7 +21,7 @@ def losses_from_attempt(attempt):
             for name, label in WORKLOADS.items()}
 
 
-def root_reference(coral_dir: Path, mode: str, contract_hash: str, *, timing_cells=CELLS):
+def root_reference(coral_dir: Path, mode: str, contract_hash: str, *, timing_cells=CELLS, official=False):
     """Read the pinned Research root or the completed root's best implementation.
 
     No Parent/Dense substitution and no changing baseline during root Engineering.
@@ -45,6 +46,10 @@ def root_reference(coral_dir: Path, mode: str, contract_hash: str, *, timing_cel
         if len(research) != 1:
             return None
         quality = research[0]
+        utility = quality.metadata.get('utility') or {}
+        if official and (utility.get('version') != FIRST_HIT_UTILITY_VERSION or utility.get('eligible') is not True
+                         or utility.get('quality_source') != 'measured'):
+            return None
         anchor = quality
         if mode == "engineering":
             if root.get("engineering_status") != "completed":
@@ -65,9 +70,28 @@ def root_reference(coral_dir: Path, mode: str, contract_hash: str, *, timing_cel
                        for name, label in timing_cell_labels(timing_cells).items()},
             "timing_protocol": anchor.metadata.get("timing_protocol"),
             "hardware_comparison": anchor.metadata.get("hardware_comparison"),
+            **({'communication': (quality.metadata.get('communication') or {}).get('measurements', {}).get('quality')}
+               if official else {}),
         }
     except (OSError, ValueError, TypeError, KeyError):
         return None
+
+
+def load_utility_reference(contract, coral_dir, mode, *, node_id=None, commit_hash=None):
+    """Use only fixed N000 Research evidence for the official protocol."""
+    official = contract.utility_version == FIRST_HIT_UTILITY_VERSION
+    reference = root_reference(coral_dir, 'research' if official else mode, contract.contract_hash,
+                               timing_cells=contract.efficiency.cells, official=official)
+    bootstrap_sha = None
+    if official and reference is None and mode == 'research' and node_id == 'N000' and commit_hash:
+        try:
+            state = json.loads((coral_dir / 'private/autoresearch_state.json').read_text())
+            selected = state['nodes']['N000']['research'].get('selected_sha')
+        except (OSError, ValueError, KeyError, TypeError):
+            return None, None
+        if selected in (None, commit_hash):
+            bootstrap_sha = commit_hash
+    return reference, bootstrap_sha
 
 
 def advisory_utility(quality, timing, reference, *, unavailable_reason=None, version=UTILITY_VERSION):

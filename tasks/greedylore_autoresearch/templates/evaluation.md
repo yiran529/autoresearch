@@ -22,7 +22,7 @@ Selected Research SHA: `<host-selected SHA after freezing, or pending selection>
 ## Validity / incomparability
 
 - <Quality failure, semantic self-check gaps and profiler-only results must be reported as such.>
-- <Preserve every Research candidate, including failures, regressions and archived Attempts. After freezing, identify the host-selected quality-passing, comparable candidate with the highest valid score; if none qualifies, identify the failure representative and skipped Engineering.>
+- <Preserve every Research candidate, including failures, regressions and archived Attempts. For staged Research, identify the candidate frozen from development and report its Final evidence under the saved contract. For legacy formal candidate selection, follow the recorded selection and eligibility rules. Identify any failure representative and skipped Engineering.>
 - <Do not rank incomparable hardware/contract/workloads; pending, failed or missing metrics stay visible as —.>
 
 ## Source of truth

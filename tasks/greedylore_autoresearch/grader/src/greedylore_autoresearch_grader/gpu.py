@@ -123,10 +123,16 @@ class GpuInventory:
             if len(parts) != 2 or not parts[1].isdigit():
                 raise InfraFailure("incomplete GPU inventory evidence: invalid compute-app row")
             pids.setdefault(parts[0], []).append(int(parts[1]))
-        topo = runner(["nvidia-smi", "topo", "-m"], capture_output=True, text=True,
-                      timeout=_NVIDIA_SMI_TIMEOUT_SECONDS)
-        if topo.returncode != 0 or not topo.stdout.strip():
-            raise InfraFailure("incomplete GPU inventory evidence: topology query failed")
+        # Topology is recorded as optional diagnostics. Device and process
+        # inventory above is still required for reservation and exclusivity.
+        topology = ""
+        try:
+            topo = runner(["nvidia-smi", "topo", "-m"], capture_output=True, text=True,
+                          timeout=_NVIDIA_SMI_TIMEOUT_SECONDS)
+            if topo.returncode == 0 and topo.stdout.strip():
+                topology = topo.stdout
+        except (OSError, subprocess.TimeoutExpired):
+            pass
         devices = []
         for line in query.stdout.splitlines():
             parts = [part.strip() for part in line.split(",", 5)]
@@ -156,7 +162,7 @@ class GpuInventory:
             )
         return cls(
             tuple(sorted(devices, key=lambda d: d.index)),
-            topo.stdout,
+            topology,
         )
 
 
@@ -174,13 +180,10 @@ class Comparability:
     valid: bool
     reason: str | None = None
     differences: tuple[str, ...] = ()
-    warnings: tuple[str, ...] = ()
 
     @property
     def status(self) -> str:
-        if not self.valid:
-            return "incomparable_hardware"
-        return "cross_topology" if self.warnings else "comparable"
+        return "comparable" if self.valid else "incomparable_hardware"
 
 
 def gpu_topology_fingerprint(
@@ -217,16 +220,8 @@ def validate_efficiency_comparability(
         sorted(dense.gpu_names) == sorted(candidate.gpu_names)
         and dict(dense.nccl_env) == dict(candidate.nccl_env)
     )
-    warnings = []
-    if dense.topology_fingerprint != candidate.topology_fingerprint:
-        warnings.append("topology_fingerprint differs from the baseline.")
-    if sorted(str(x) for x in dense.numa_nodes) != sorted(str(x) for x in candidate.numa_nodes):
-        warnings.append("numa_nodes differ from the baseline.")
-    if any(node is None for node in (*dense.numa_nodes, *candidate.numa_nodes)):
-        warnings.append("NUMA information is incomplete.")
     valid = same_cardinality and environment_matches
-    return Comparability(valid, None if valid else "incomparable_hardware",
-                         differences, tuple(warnings) if valid else ())
+    return Comparability(valid, None if valid else "incomparable_hardware", differences)
 
 
 class GpuReservation:

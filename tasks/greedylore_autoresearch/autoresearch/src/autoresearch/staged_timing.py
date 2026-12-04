@@ -5,6 +5,7 @@ import math
 
 import yaml
 
+from .research import comparable_status
 from .runtime_artifacts import settings
 
 
@@ -63,7 +64,7 @@ def validate_result(result, context):
             if type(value) not in (int, float) or not math.isfinite(value) or value < 0 or (metric == 'mean' and value == 0):
                 raise ValueError('invalid timing measurement')
     if result['performance_eligible'] and (
-            metadata.get('failure_class') or metadata.get('comparability') not in {'comparable', 'cross_topology'}
+            metadata.get('failure_class') or comparable_status(metadata.get('comparability')) != 'comparable'
             or not context['plan']['window_covers_period']):
         raise ValueError('timing is not performance eligible')
     return bundle

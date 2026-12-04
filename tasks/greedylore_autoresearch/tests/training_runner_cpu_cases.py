@@ -1,13 +1,13 @@
 """Exercise the real runner; replace only CUDA/distributed/data/logging boundaries."""
 import json
+import os
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
-from contextlib import ExitStack
 
 import torch
-
 from training_stream_cpu_cases import equal
 
 
@@ -111,6 +111,20 @@ def main():
         ]
         for item in patches:
             stack.enter_context(item)
+        if os.environ.get('CORAL_COMMUNICATION_POLICY_HASH'):
+            from greedylore_autoresearch_grader.communication import collect_first_hit
+
+            metered = output / 'metered'
+            runner.main(args_for(metered, '--eval_every', '2', '--num_training_steps', '6'))
+            # Step 6 is both periodic and terminal. It must be evaluated once.
+            assert len(evaluations) == 4
+            summary = collect_first_hit(Path(os.environ['CORAL_COMMUNICATION_DIR']),
+                contract_hash='runner-test', workload='language', start_step=0, end_step=6, world_size=1,
+                policy_hash='first-hit-test', target_loss=3, validation_steps=[1, 2, 4, 6])
+            result = json.loads((metered / 'all_results.json').read_text())
+            assert result['final_eval_loss'] == summary['end_validation_loss']
+            assert summary['first_hit']['step'] == 1
+            return
         default_args = runner.parse_args(['--model_config', 'tiny.json', '--batch_size', '2',
                                           '--optimizer', 'adamw'])
         assert default_args.checkpoint_interval_steps == 1000

@@ -26,6 +26,7 @@ from .nodes import create_node
 from .research import (
     frozen_research_attempt,
     quality_eligible,
+    requires_official_utility,
     research_attempts,
     run_budget,
     select_research_attempt,
@@ -406,7 +407,9 @@ class WorkflowStore:
         if attempt.agent_id != record["research"]["agent_id"]:
             raise WorkflowError("Research Attempt owner does not match Node")
         quality = attempt.metadata.get("scores", {}).get("quality_gate", {}).get("value")
-        if record['research'].get('iterative') and not quality_eligible(attempt):
+        if requires_official_utility(attempt) and not quality_eligible(attempt):
+            skip = (attempt.metadata.get('utility') or {}).get('reason') or 'official_utility_unavailable'
+        elif record['research'].get('iterative') and not quality_eligible(attempt):
             skip = 'quality_failed' if quality == 0 else 'quality_or_timing_unavailable'
         elif type(quality) in (int, float) and quality in (0, 1):
             skip = "quality_failed" if quality == 0 else None
@@ -916,7 +919,8 @@ class WorkflowStore:
         attempt = self._terminal_research_unlocked(node_id)
         quality = attempt.metadata.get("scores", {}).get("quality_gate", {}).get("value")
         if (record["research"]["status"] != "completed" or type(quality) not in (float, int)
-                or quality != 1 or attempt.commit_hash != worker["research_sha"]):
+                or quality != 1 or attempt.commit_hash != worker["research_sha"]
+                or (requires_official_utility(attempt) and not quality_eligible(attempt))):
             raise WorkflowError("Node is not eligible for Engineering")
         if self.repo_path is None or not self.repo_path.is_dir() or subprocess.run(
             ["git", "cat-file", "-e", attempt.commit_hash + "^{commit}"],

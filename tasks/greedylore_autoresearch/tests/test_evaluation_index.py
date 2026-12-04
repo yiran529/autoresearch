@@ -146,14 +146,15 @@ def test_evaluation_links_resolve_without_enumerating_every_result(tmp_path):
     assert 'result-39.json' not in report
 
 
-def test_evaluation_displays_cross_topology_warning(tmp_path):
+def test_evaluation_normalizes_historical_topology_label_and_omits_warning(tmp_path):
     attempt = _attempt('a' * 40, 'research', '2026-01-01T00:00:00+00:00')
     attempt.metadata.update(comparability='cross_topology', hardware_comparison={
         'warnings': ['topology_fingerprint differs; comparison allowed.'],
     })
     report = refresh_node_evaluation('N001', [attempt], tmp_path)
-    assert 'cross_topology' in report
-    assert 'topology_fingerprint differs' in report
+    assert '| comparable |' in report
+    assert 'cross_topology' not in report
+    assert 'topology_fingerprint differs' not in report
 
 
 def test_evaluation_links_node_local_engineering_execution(tmp_path):

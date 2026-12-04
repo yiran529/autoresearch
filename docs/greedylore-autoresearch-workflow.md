@@ -28,7 +28,7 @@
 
 ## 2. 选题与注册
 
-宿主分配 Node ID；Researcher 自主结合研究方向选择一个合格的代码 Parent，以稀疏化为主要技术偏好，其他技术可辅助。选题可以从已有观察、开放问题、期望性质或机制假设出发，不必引用现成的父问题。近期多个节点沿用同一核心机制时，比较一个能解决同一问题且不依赖该机制的备选方案，在 `rationale` 中简述取舍。若一条路线多次尝试仍未带来实质性能收益或机制认识，应转向其他路线，除非新证据值得再做一次检验。Parent 选择不默认最新节点。方法参考按研究需要查阅，不构成固定研究路线。
+宿主分配 Node ID。Researcher 在选题前阅读 `notes/wisdom.md`，自主结合研究方向选择一个合格的代码 Parent，以稀疏化为主要技术偏好，其他技术可辅助。选题可以从已有观察、开放问题、期望性质或机制假设出发，不必引用现成的父问题。近期多个节点沿用同一核心机制时，比较一个能解决同一问题且不依赖该机制的备选方案，在 `rationale` 中简述取舍。若一条路线多次尝试仍未带来实质性能收益或机制认识，应转向其他路线，除非新证据值得再做一次检验。Parent 选择不默认最新节点。方法参考按研究需要查阅，不构成固定研究路线。
 
 Researcher 先通过 `autoresearch node planning acquire --wait` 获得选题锁，阅读登记方法、相关 Analysis、Wisdom 与工程经验，再提交精简注册字段及既有 `planning_token / overlap_review` 控制字段。锁租约默认 1800 秒，可续期或释放；注册原子地释放锁，不持锁等 GPU。宿主保证排他选题，不用字符串相似度代替研究者对方法重叠的判断。
 
@@ -38,7 +38,7 @@ Researcher 先通过 `autoresearch node planning acquire --wait` 获得选题锁
 
 ## 3. Development experiments
 
-Researcher 自行实现、检查、提交代码，使用托管训练、按需 timing 和诊断检验预测，记录 `continue / revise / stop` 的证据与理由。`decision` 记录判断，`design` 追加设计；二者都不直接训练或改代码。首次获准训练或 timing 固定该轮 SHA，修改候选需追加设计并从头训练；同 SHA 精确续跑仍属原轨迹。
+Researcher 自行实现和提交代码，选择能判断实验是否足以回答已登记问题的检查，条件允许时采用正式测量的同一入口。使用托管训练、按需 timing 和诊断检验预测，记录 `continue / revise / stop` 的证据与理由。`decision` 记录判断，`design` 追加设计；二者都不直接训练或改代码。首次获准训练或 timing 固定该轮 SHA，修改候选需追加设计并从头训练；同 SHA 精确续跑仍属原轨迹。
 
 | 项目 | 当前默认边界 |
 | --- | --- |
@@ -85,9 +85,17 @@ CIFAR100 从官方训练集固定按类留出 5000 张作 validation，其余 45
 
 timing 默认 warmup 101 步、测量 400 步，最多 800 步，需按声明周期对齐，并保留各 rank 的实际事件。固定周期包含相互作用的维护动作；无固定周期时声明 `period_steps: null`。ARC 每压缩步采用新随机投影，使用 null，不伪造 refresh 事件。窗口外稀有动作的长期成本不由一次测量证明。正式速度使用匹配 Dense 的 BF16/FP32 几何平均 speedup；有效的速度退步仍是结果，不增加 speedup 大小晋级门槛。
 
+测时可比性检查测量窗口、GPU 数量和型号、NCCL 设置，以及单次运行内 GPU UUID 的唯一性。满足这些条件即允许跨拓扑和 NUMA 分布比较，各运行的拓扑与 NUMA 信息保留在硬件证据中。
+
 v6 每个 workload 的通信量最多为同 Contract Root 的 1.05 倍，不随 Parent 改变。宿主按标准 NCCL GPU collective 的操作、dtype／count 和 communicator 大小计算 collective-ring 模型字节，不宣称测量 NIC 流量。完整训练的 dense prefix、标量同步、refresh／basis 更新和自适应动作均计入；timing 按对应 Root cell 和完整窗口比较。超预算实验可用于诊断，但不能成为合格候选；缺失、不兼容或不完整计量不能证明合规。新 Contract 需要重新建立匹配 Dense／Root 证据，不能改写旧哈希复用。详见 [评估参考](../tasks/greedylore_autoresearch/references/evaluation_tasks.md)。
 
-辅助 utility 为 `U = S × exp(-mean(Lcandidate − LRoot))`：两项语言 loss 差等权、有符号，`S` 为相对阶段匹配 Root 的测时 speedup。Vision 单独设门槛，U 不决定选题、Parent 资格或候选选择。缺失或不兼容的证据返回 null 并说明原因；历史 v1/v2 的旧 U 语义保持不变。
+v3–v6 的辅助 utility 为 `U = S × exp(-mean(Lcandidate − LRoot))`，两项语言 loss 差等权、有符号，`S` 为相对阶段匹配 Root 的测时 speedup。Vision 单独设门槛。缺失或不兼容的证据返回 null 并说明原因。历史 v1/v2 的旧 U 语义保持不变。
+
+### 选择 v7 固定 Root 目标
+
+可选 v7 使用 `root-loss-bytes-timing-v1`。U 结合两项语言任务的最终 validation loss、各自首次在固定验证点达到共同 loss 目标之前的累计通信，以及固定 BF16/FP32 timing cells 的可比步时。每项语言任务以同 Contract Dense 最终 loss 的 `1.04` 倍作为最终质量上限，以对应 Root 的 `1.05` 倍作为达标通信上限。CIFAR100 仍对照 Dense，准确率最多下降 `0.75` 个百分点。质量、达标通信和可比证据齐全时才产生正式 U；U 大小不另设晋级门槛。详见[评估参考](../tasks/greedylore_autoresearch/references/evaluation_tasks.md#fixed-root-utility-opt-in-v7)。
+
+为新 Run 复制并配置 [v7 Contract 模板](../tasks/greedylore_autoresearch/taskdata/eval_contract_v7.yaml)。在准备前为两项语言任务填写冻结的 loss 目标，通过任务配置的 `grader.private` 提供该 Contract（文件名 `eval_contract.yaml`）及相应 Dense 参考，并在同一 Contract 下建立 Root 证据。模板的验证间隔为 500 更新，首步和训练末步也验证。Root 须在开始压缩后首次达标，候选按任一计划验证点的首次达标计。旧 Root 的评估频率无法校准这套中间验证目标。额外验证的运行开销应和通信计量开销分别衡量。
 
 ## 6. Analysis、Engineering 与节点完成
 

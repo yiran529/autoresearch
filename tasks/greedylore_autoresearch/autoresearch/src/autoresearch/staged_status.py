@@ -2,6 +2,8 @@
 
 from coral.hub.attempts import read_attempt
 
+from .research import comparable_status
+
 
 def _small(value):
     if isinstance(value, str):
@@ -13,15 +15,23 @@ def _result_summary(result):
     fields = ('status', 'reason', 'error', 'failure_class', 'failure_phase',
               'quality_pass', 'eligible', 'performance_eligible', 'comparability', 'comparable',
               'evidence_path', 'final_eval_loss', 'final_eval_accuracy', 'accuracy_top1',
-              'accuracy', 'top1', 'top5', 'run_id', 'update_step', 'contract_hash')
+              'accuracy', 'top1', 'top5', 'run_id', 'update_step', 'contract_hash',
+              'communication_pass', 'communication_error')
     bundle = result.get('bundle')
     metadata = bundle.get('metadata', {}) if isinstance(bundle, dict) else {}
     metadata = metadata if isinstance(metadata, dict) else {}
     values = {**metadata, **result}
     # Preserve scientific reasons and exact evidence paths; limit the shape,
     # rather than silently cutting the contents of these scalar fields.
-    return {key: values[key] for key in fields if key in values
+    summary = {key: values[key] for key in fields if key in values
             and (values[key] is None or isinstance(values[key], (str, bool, int, float)))}
+    if 'comparability' in summary:
+        summary['comparability'] = comparable_status(summary['comparability'])
+    budget = result.get('communication_budget') or {}
+    if 'candidate_status' in budget:
+        summary['first_hit_status'] = budget['candidate_status']
+        summary['communication_reason'] = budget.get('reason')
+    return summary
 
 
 def progress(host, state, document):
@@ -71,17 +81,21 @@ def progress(host, state, document):
                         'evidence_path': result.get('evidence_path') if isinstance(result.get('evidence_path'), str) else None}
     publication = 'completed' if state.get('publication_complete') else ('pending' if state.get('transfer_terminal') else 'not_started')
     eligibility = 'unknown' if state.get('publication_complete') else 'pending'
+    official = {}
     sha = row.get('code_sha') if row else None
     if sha and state.get('publication_complete'):
         attempt = read_attempt(host.store.coral_dir, sha)
         if attempt and attempt.agent_id == host.agent_id and attempt.metadata.get('staged_research'):
             value = attempt.metadata.get('performance_eligible')
             eligibility = ('eligible' if value else 'ineligible') if isinstance(value, bool) else 'unknown'
+            utility = attempt.metadata.get('utility') or {}
+            if utility.get('advisory_only') is False:
+                official['utility'] = {key: utility.get(key) for key in ('value', 'log_value', 'eligible', 'reason')}
         else:
             eligibility = 'unknown'
     return {'development': development, 'selected_iteration': selected, 'selected_sha': sha,
             'final': {'status': _small(final.get('status', 'pending')), 'components': stages},
-            'publication': publication, 'formal_eligibility': eligibility}
+            'publication': publication, 'formal_eligibility': eligibility, **official}
 
 
 def summary(state):

@@ -5,6 +5,8 @@ from pathlib import Path
 
 from coral.grader.trusted_writes import _atomic_json
 
+from .contract import FIRST_HIT_UTILITY_VERSION
+
 
 def _plain(value):
     if isinstance(value, Mapping):
@@ -67,6 +69,16 @@ def publish_context(contract, reference, root: Path, mode: str, timing_protocol=
             workload_policies=quality_policies(
                 contract.quality, contract.raw['quality']['max_relative_eval_loss']),
         )
+    if contract.utility_version == FIRST_HIT_UTILITY_VERSION:
+        from .first_hit_utility import FORMULA
+
+        value['evaluation_policy'] = {
+            'version': contract.utility_version, 'utility_is_advisory': False,
+            'utility_policy_hash': contract.utility_policy_hash, 'formula': FORMULA,
+            'root_reference': 'N000 Research',
+            'aggregation_objective': 'root_utility' if mode == 'research' else 'efficiency_score',
+            'communication': contract.raw['utility']['communication'],
+        }
     _atomic_json(path, _plain(value))
     return path
 

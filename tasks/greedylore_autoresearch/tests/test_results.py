@@ -29,16 +29,20 @@ def test_timing_rejects_incomplete_or_nonfinite(values):
         timing_mean(values)
 
 
-def test_timing_cell_requires_matching_contract_bucket_and_hardware():
+def test_timing_cell_requires_matching_contract_and_bucket_layout():
     base = TimingRepetition(0.2, "contract", "buckets", "hardware")
     for changed in (
         TimingRepetition(0.21, "other", "buckets", "hardware"),
         TimingRepetition(0.21, "contract", "other", "hardware"),
-        TimingRepetition(0.21, "contract", "buckets", "other"),
     ):
         with pytest.raises(ResultError, match="metadata mismatch"):
             aggregate_timing_cell([base, changed])
-    result = aggregate_timing_cell(
-        [base, TimingRepetition(0.22, "contract", "buckets", "hardware")]
-    )
+
+
+@pytest.mark.parametrize('topology', ['other-topology', ''])
+def test_timing_cell_accepts_different_or_missing_topology(topology):
+    result = aggregate_timing_cell([
+        TimingRepetition(0.20, 'contract', 'buckets', 'topology'),
+        TimingRepetition(0.22, 'contract', 'buckets', topology),
+    ])
     assert result.mean == pytest.approx(0.21)

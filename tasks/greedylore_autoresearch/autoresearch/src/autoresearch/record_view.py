@@ -12,6 +12,7 @@ import re
 from pathlib import Path
 
 from .atomic import atomic_write_text
+from .research import comparable_status
 from .runtime_artifacts import safe_path
 
 _DETAIL = re.compile(r'notes/nodes/N[0-9]{3}/research_details/([0-9a-f]{64})\.json')
@@ -59,9 +60,9 @@ def _archive(public_root, node_id, value, publish):
     return ref
 
 
-def _trim(value, *, timing_details=False):
+def _trim(value, *, timing_details=False, normalize_hardware=False):
     if isinstance(value, list):
-        return [_trim(child, timing_details=timing_details) for child in value]
+        return [_trim(child, timing_details=timing_details, normalize_hardware=normalize_hardware) for child in value]
     if not isinstance(value, dict):
         return value
     result = {}
@@ -72,10 +73,22 @@ def _trim(value, *, timing_details=False):
         elif key == 'parent_handover' and isinstance(child, dict):
             result[key] = {k: copy.deepcopy(v) for k, v in child.items() if k != 'snapshot'}
         else:
-            result[key] = _trim(child, timing_details=timing_details)
+            result[key] = _trim(child, timing_details=timing_details, normalize_hardware=normalize_hardware)
     # The canonical execution remains the full, directly readable result.
     ref = value.get('execution_record')
     bundle = result.get('bundle')
+    if normalize_hardware and isinstance(bundle, dict) and isinstance(bundle.get('metadata'), dict):
+        metadata = bundle['metadata']
+        if 'comparability' in metadata:
+            metadata['comparability'] = comparable_status(metadata['comparability'])
+        comparison = metadata.get('hardware_comparison')
+        if isinstance(comparison, dict):
+            if 'status' in comparison:
+                comparison['status'] = comparable_status(comparison['status'])
+            comparison.pop('warnings', None)
+        if isinstance(bundle.get('feedback'), str):
+            bundle['feedback'] = '\n'.join(line for line in bundle['feedback'].split('\n')
+                                           if not line.startswith('Warning [cross_topology]:'))
     if (timing_details and isinstance(ref, str)
             and re.fullmatch(r'notes/nodes/N[0-9]{3}/executions/[A-Za-z0-9_.-]+/execution\.json', ref)
             and isinstance(bundle, dict)
@@ -89,12 +102,12 @@ def _trim(value, *, timing_details=False):
 
 def project_result(value, public_root, node_id, *, publish=False):
     """Project one public result, never a private job/authentication envelope."""
-    result = _trim(value, timing_details=True)
     canonical_execution = any(
         isinstance(value.get(key), str)
         and Path(value[key]).parts[:4] == ('notes', 'nodes', node_id, 'executions')
         and '..' not in Path(value[key]).parts
         for key in ('execution_record', 'evidence_path')) if isinstance(value, dict) else False
+    result = _trim(value, timing_details=True, normalize_hardware=canonical_execution)
     if result != value and not canonical_execution:
         result['detail_ref'] = _archive(public_root, node_id, value, publish)
     return result
@@ -102,7 +115,7 @@ def project_result(value, public_root, node_id, *, publish=False):
 
 def project_record(document, public_root, *, publish=False):
     if document.get('version', 0) >= 5:
-        return _trim(document, timing_details=True)
+        return _trim(document, timing_details=True, normalize_hardware=True)
     result = copy.deepcopy(document)
     node = document['node_id']
     if 'origin' in result:
@@ -123,10 +136,11 @@ def validate_record_view(public, document, public_root):
         raise ValueError('invalid host research record')
     if public == document:
         return
-    if document.get('version', 0) >= 5 and public == _trim(document):
+    if public == project_record(document, public_root):
+        return
+    if document.get('version', 0) >= 5 and public in (_trim(document), _trim(document, timing_details=True)):
         return  # Previously published v5 views remain valid during deployment.
-    if public != project_record(document, public_root):
-        raise ValueError('research reading view differs from host record')
+    raise ValueError('research reading view differs from host record')
 
 
 def project_response(value, public_root, node_id):

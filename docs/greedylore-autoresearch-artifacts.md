@@ -88,12 +88,15 @@ job 指一次训练、测时或诊断任务；journal 是宿主保存其请求�
 | 内容 | 作用 |
 | --- | --- |
 | `quality/<workload>/all_results.json` | `<workload>` 为评估任务名，如 `llama130m_muon`；保存语言最终 validation loss、步数及训练配置，vision 保存对应 validation 指标 |
+| 语言训练输出中的 `communication/rank-<rank>.jsonl` 与 `communication/validation/step-<step>.json` | opt-in v7 保存各 rank 的训练通信区间及对应验证点的 loss，供宿主核对完整轨迹、首次达标和策略身份 |
 | `efficiency/r1-350m_adamw_bf16/` 等 | 350M 模型、AdamW、BF16 下的测时原始结果及配置；`r1` 是第一轮，第二轮 `r2` 按相反精度顺序执行 |
 | `*.process/` 中的 `process.json`、stdout/stderr | 实际命令、退出状态及超时情况；stdout/stderr 分别是标准输出／错误输出日志。部分 staged 执行还在执行目录根部保存 `process.json` |
 | `evaluation_context.json`（相应评估路径提供时） | 该次固定评估的任务配置、门槛及匹配 Dense 信息 |
 | GPU 资源事件、来源身份及 checkpoint manifest | 记录使用的 GPU、实际代码版本，以及 checkpoint 文件清单和哈希；具体文件位置按该次执行返回的证据路径查找 |
 
 实际目录名由该次执行返回的证据路径确定；旧 v1–v3 timing 仍可能含 `130m_adamw_*`。staged 执行 ID 可来自请求 ID 并带阶段后缀，不必是 UUID。某个 `all_results.json` 已存在、stderr 非空或单个组件 completed，都不足以判断整个评估成败，应结合终态、失败类别、Contract、完整配方与硬件可比性。Timing 是异步 DDP 端到端 step time，不是独立通信耗时，bucket 字节也不等于实际网络流量。
+
+硬件证据保留各运行的拓扑指纹和 NUMA 分布。重新生成测时视图时，符合现行可比性条件的历史 `cross_topology` 结果显示为可比，原始 Attempt 仍保留当时的记录。
 
 ## 4. Analysis、Handover 与全局记忆
 
@@ -108,6 +111,8 @@ job 指一次训练、测时或诊断任务；journal 是宿主保存其请求�
 历史 Analysis 继续按原记录解释：包括 JSON-in-MD、完整 JSON＋Markdown，以及精简阅读 JSON／Markdown＋`.evidence.json` 的三文件格式。历史 handover、最多两项问题、引用清单／sidecar 哈希校验和冻结输入复制规则仅适用于对应旧协议；不会据新格式规则重写历史报告。旧 Analyzer 输入可能包含 `evidence_manifest.json`、`evidence_index.md` 和 detail 文件，容量限制可能使部分原始证据未复制，不能声称已检查未提供的细节。
 
 每个 Node 完成后异步排队 Memory，单 worker 发布三份文档：研究 Summary、工程 Summary、Wisdom；不是“累计三个节点才更新”。宿主维护三者的 `processed_analyses`，全部发布成功才确认本次整理。已封存的输出可用于中断恢复而不再调用模型。覆盖记录表示已纳入的 Analysis 版本，不保证每次读取全部历史；旧 Run 缺少 Wisdom 时可补入既有覆盖。
+
+`wisdom.md` 简要呈现全局研究进展、可复用认识、开放问题及值得继续的方向，随新证据修订。研究 Summary 记录典型方法和结果，工程 Summary 记录实现取舍、实测性能和未解决问题。沿相对 `notes/` 的来源链接查阅相应版本的 Analysis。历史示例见 [Memory 提示词](../tasks/greedylore_autoresearch/prompts/global_memory_manager.md#3-curation)。
 
 Memory 对包含新 `analysis.json` / `engineering.json` 的任务直接开放本 Run 的公开只读根，不逐文件复制或重新封装原始证据。任务描述 `memory_task.json` 位于会话 scratch，列出触发节点、待整理报告和累计覆盖；`notes_root` 明确引用基准。历史格式任务继续使用兼容准备路径。Agent 按当前问题读取相关历史和执行输出，覆盖列表不代表逐文件检查。
 

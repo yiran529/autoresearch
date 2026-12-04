@@ -7,7 +7,7 @@ from pathlib import Path
 from coral.grader import TaskGrader
 from coral.types import Score, ScoreBundle
 
-from .contract import EvalContract
+from .contract import FIRST_HIT_UTILITY_VERSION, EvalContract
 from .efficiency import build_timing_command, timing_cell_labels
 from .evaluation_context import quality_policies
 from .quality import build_quality_command
@@ -20,9 +20,19 @@ def score_results(
     utility_reference=None, inherited_quality=None,
     timing_protocol=None, performance_eligible=True, ineligibility_reasons=(),
     quality_profiles=None, communication=None, policy_identity=None,
-    utility_version='mean-log-ppl-ratio-v2',
+    utility_version='mean-log-ppl-ratio-v2', utility_bootstrap_sha=None,
 ):
     scores = {}
+    official = utility_version == FIRST_HIT_UTILITY_VERSION
+    if hardware_comparison:
+        hardware_comparison = {key: value for key, value in hardware_comparison.items() if key != 'warnings'}
+        hardware_comparison['status'] = 'comparable' if comparable else 'incomparable_hardware'
+    if official:
+        from .first_hit_utility import TIMING_CELLS
+
+        timing_labels = {name: label for name, label in timing_cell_labels(TIMING_CELLS).items() if name in timing}
+    else:
+        timing_labels = timing_cell_labels(timing)
     communication_required = any('communication' in profile for profile in (quality_profiles or {}).values())
     if communication_required or communication is not None:
         communication = communication or {'passed': False, 'checks': [], 'measurements': {}}
@@ -38,6 +48,9 @@ def score_results(
     }
     if mode == "research":
         for workload, label in workload_labels.items():
+            if official and 'final_eval_loss' not in quality.get(workload, {}):
+                quality_ok = False
+                continue
             candidate_loss = float(quality[workload]["final_eval_loss"])
             dense_loss = float(reference["quality"]["workloads"][workload]["final_eval_loss"])
             ratio = candidate_loss / dense_loss
@@ -46,7 +59,9 @@ def score_results(
             scores[f"{label}_eval_loss"] = Score(candidate_loss, f"{label}_eval_loss")
             scores[f"{label}_loss_ratio"] = Score(ratio, f"{label}_loss_ratio")
             scores[f"{label}_quality_pass"] = Score(float(passed), f"{label}_quality_pass")
-        if 'resnet18_cifar100_muon' in (quality_profiles or {}):
+        if official and 'resnet18_cifar100_muon' not in quality:
+            quality_ok = False
+        elif 'resnet18_cifar100_muon' in (quality_profiles or {}):
             import math
             name = 'resnet18_cifar100_muon'
             from .vision import vision_metric_fields
@@ -77,17 +92,18 @@ def score_results(
         scores["quality_gate"] = Score(None, "quality_gate", "inherited (provisional)")
 
     speedups = {}
-    for cell_name, label in timing_cell_labels(timing).items():
+    for cell_name, label in timing_labels.items():
         cell = timing[cell_name]
         scores[f"{label}_timing_mean"] = Score(cell["mean"], f"{label}_timing_mean")
         scores[f"{label}_timing_spread"] = Score(cell["relative_spread"], f"{label}_timing_spread")
         value = None
-        if comparable and (timing_protocol or {}).get("reference_window_matches", True):
+        dense_comparable = (hardware_comparison or {}).get('dense_timing_comparable', comparable)
+        if dense_comparable and (timing_protocol or {}).get("reference_window_matches", True):
             dense = float(reference["efficiency"]["cells"][cell_name]["mean_iteration_seconds"])
             value = dense / float(cell["mean"])
             speedups[label] = value
         scores[f"{label}_speedup"] = Score(value, f"{label}_speedup")
-    efficiency = geometric_mean_speedup(speedups) if speedups else None
+    efficiency = geometric_mean_speedup(speedups) if len(speedups) == 2 else None
     scores["efficiency_score"] = Score(efficiency, "efficiency_score")
     if not comparable:
         aggregated = None
@@ -101,30 +117,49 @@ def score_results(
     else:
         aggregated = efficiency
         failure_class = None
-    from .utility import advisory_utility
+    means = {name: cell["mean"] for name, cell in timing.items()}
+    if official:
+        from .first_hit_utility import score_first_hit_utility
 
-    utility_reason = None if comparable else "incomparable_hardware"
-    if not performance_eligible:
-        utility_reason = "timing_evidence_unconfirmed"
-    if utility_reference and timing_protocol:
-        baseline_steps = (utility_reference.get("timing_protocol") or {}).get("measured_iterations", 400)
-        if baseline_steps != timing_protocol["measured_iterations"]:
-            utility_reason = "reference_window_mismatch"
-    utility = advisory_utility(
-        {name: payload["final_eval_loss"] for name, payload in quality.items() if 'final_eval_loss' in payload}
-        if mode == "research" else (inherited_quality or {}),
-        {name: cell["mean"] for name, cell in timing.items()}, utility_reference,
-        unavailable_reason=utility_reason, version=utility_version,
-    )
-    utility["quality_source"] = "measured" if mode == "research" else "inherited (provisional)"
-    scores["advisory_utility"] = Score(utility["value"], "advisory_utility", "optional reference; never a gate")
+        utility, communication = score_first_hit_utility(
+            mode, quality, means, utility_reference, profiles=quality_profiles,
+            timing_protocol=timing_protocol, hardware=hardware_comparison,
+            comparable=comparable, timing_eligible=performance_eligible, quality_ok=quality_ok,
+            bootstrap_sha=utility_bootstrap_sha, inherited_quality=inherited_quality,
+        )
+        scores['root_utility'] = Score(utility['value'], 'root_utility', utility['reason'])
+        if mode == 'research':
+            scores['communication_gate'] = Score(float(communication['passed']), 'communication_gate')
+            aggregated = utility['value']
+            failure_class = None if utility['eligible'] else 'candidate' if comparable else 'infra'
+            performance_eligible = utility['eligible']
+            ineligibility_reasons = list(dict.fromkeys([*ineligibility_reasons, *utility['reasons']]))
+    else:
+        from .utility import advisory_utility
+
+        utility_reason = None if comparable else "incomparable_hardware"
+        if not performance_eligible:
+            utility_reason = "timing_evidence_unconfirmed"
+        if utility_reference and timing_protocol:
+            baseline_steps = (utility_reference.get("timing_protocol") or {}).get("measured_iterations", 400)
+            if baseline_steps != timing_protocol["measured_iterations"]:
+                utility_reason = "reference_window_mismatch"
+        utility = advisory_utility(
+            {name: payload["final_eval_loss"] for name, payload in quality.items() if 'final_eval_loss' in payload}
+            if mode == "research" else (inherited_quality or {}),
+            means, utility_reference, unavailable_reason=utility_reason, version=utility_version,
+        )
+        utility["quality_source"] = "measured" if mode == "research" else "inherited (provisional)"
+        scores["advisory_utility"] = Score(utility["value"], "advisory_utility", "optional reference; never a gate")
+    policy_version = (utility_version if official else
+                      "quality-and-communication-gated-efficiency-v3" if communication is not None else
+                      "quality-gated-efficiency-v2")
     return ScoreBundle(
         scores=scores, aggregated=aggregated,
-        feedback=("Warning [cross_topology]: " + " ".join(hardware_comparison["warnings"])
-                  if hardware_comparison and hardware_comparison["warnings"] else ""),
         metadata={
-            "evaluation_policy": {"version": ("quality-and-communication-gated-efficiency-v3"
-                                               if communication is not None else "quality-gated-efficiency-v2"),
+            "evaluation_policy": {"version": policy_version,
+                                  **({'aggregation_objective': 'root_utility' if mode == 'research' else 'efficiency_score'}
+                                     if official else {}),
                                   "max_relative_eval_loss": max_relative_eval_loss,
                                   **({"workload_policies": quality_policies(
                                       quality_profiles, max_relative_eval_loss)}
@@ -133,9 +168,10 @@ def score_results(
             **({'communication': communication} if communication is not None else {}),
             "timing_protocol": timing_protocol,
             "performance_eligible": bool(comparable and performance_eligible and quality_ok),
-            "ineligibility_reasons": [*ineligibility_reasons,
-                                      *([] if comparable else ["incomparable_hardware"]),
-                                      *([] if quality_ok else ["quality_gate_failed"])],
+            "ineligibility_reasons": list(dict.fromkeys([
+                *ineligibility_reasons, *([] if comparable else ["incomparable_hardware"]),
+                *([] if quality_ok else ["quality_gate_failed"]),
+            ])),
             "failure_class": failure_class, "contract_hash": contract_hash,
             **(dict(policy_identity) if policy_identity else {}),
             "comparability": (hardware_comparison["status"] if hardware_comparison
@@ -194,11 +230,16 @@ class Grader(TaskGrader):
         if journal is not None:
             journal.event(getattr(self, "_stage", "setup"), "failed", reason=message)
         comparison = getattr(self, "_hardware_comparison", None)
-        if comparison and comparison["warnings"]:
-            message += "\nWarning [" + comparison["status"] + "]: " + " ".join(comparison["warnings"])
+        utility = {}
+        if getattr(self, '_utility_version', None) == FIRST_HIT_UTILITY_VERSION:
+            from .first_hit_utility import unavailable_utility
+
+            reason = comparison['status'] if comparison and not comparison['allowed'] else 'incomplete_final_evidence'
+            utility = {'utility': unavailable_utility(reason), 'performance_eligible': False}
         return ScoreBundle(
             scores={"eval": Score(None, "eval", message)}, aggregated=None,
             feedback=message, metadata={"failure_class": failure_class,
+                                        **utility,
                                         **({"hardware_comparison": comparison,
                                             "comparability": comparison["status"]}
                                            if comparison else {}),
@@ -249,8 +290,6 @@ class Grader(TaskGrader):
                 )
                 and len(environment["gpu_uuids"]) == 4
                 and len(environment["gpu_names"]) == 4
-                and len(environment["numa_nodes"]) == 4
-                and bool(environment["topology_fingerprint"])
                 and isinstance(environment["nccl_env"], dict)
             )
         except (KeyError, TypeError, ValueError):
@@ -337,6 +376,15 @@ class Grader(TaskGrader):
         from .results import TimingRepetition, aggregate_timing_cell
         contract, _ = apply(Path(self.private_dir).parent, self.tasks[0].metadata.get('node_id'), contract)
         require_identity(self.tasks[0].metadata, contract)
+        from .utility import load_utility_reference, losses_from_attempt
+
+        coral_dir = Path(self.private_dir).parent
+        node_id = self.tasks[0].metadata.get('node_id')
+        commit_hash = self.tasks[0].metadata.get('commit_hash')
+        utility_reference, utility_bootstrap_sha = load_utility_reference(
+            contract, coral_dir, mode, node_id=node_id, commit_hash=commit_hash,
+        )
+        root_timing_objective = contract.utility_version == FIRST_HIT_UTILITY_VERSION and mode in ('research', 'timing')
         idle = contract.raw["hardware"]["idle_gpu"]
         policy = IdleGpuPolicy(
             int(idle["compute_processes"]), int(idle["max_memory_used_mib"]),
@@ -410,7 +458,21 @@ class Grader(TaskGrader):
                             training_metrics=output / 'training_metrics.jsonl')
                     spec = build_quality_command(profile, candidate, output, reservation.indices, **checkpoint_options)
                     payload = self._completed_json(spec, output)
-                    if 'communication' in profile:
+                    if 'communication_first_hit' in profile:
+                        from .quality import collect_quality_communication
+
+                        try:
+                            measured = collect_quality_communication(
+                                output / 'communication', profile, start_step=0, end_step=profile['stop_after_steps'],
+                            )
+                            if measured.get('end_validation_loss') != payload.get('final_eval_loss'):
+                                raise ValueError('terminal validation loss differs from first-hit evidence')
+                        except (OSError, ValueError) as exc:
+                            payload['communication'] = None
+                            payload['communication_error'] = str(exc)
+                        else:
+                            payload['communication'] = measured
+                    elif 'communication' in profile:
                         try:
                             measured = collect_measurement([output / 'communication'],
                                 contract_hash=contract.contract_hash, workload=name, phase='quality',
@@ -465,28 +527,43 @@ class Grader(TaskGrader):
             )
             env = reference["efficiency"]["environment"]
             reference_env = EfficiencyEnvironment(
-                tuple(env["gpu_uuids"]), tuple(env["gpu_names"]), env["topology_fingerprint"],
-                tuple(env["numa_nodes"]), dict(env["nccl_env"]),
+                tuple(env["gpu_uuids"]), tuple(env["gpu_names"]), env.get("topology_fingerprint") or "",
+                tuple(env.get("numa_nodes") or ()), dict(env["nccl_env"]),
             )
             from dataclasses import asdict
 
             from .evaluation_context import _plain, publish_hardware_comparison
 
-            comparison = validate_efficiency_comparability(reference_env, current_env)
+            dense_comparison = validate_efficiency_comparability(reference_env, current_env)
+            baseline_env = reference_env
+            baseline_kind = 'Dense'
+            if root_timing_objective:
+                from .first_hit_utility import timing_environment
+
+                root_env = ((utility_reference or {}).get('hardware_comparison') or {}).get('candidate')
+                try:
+                    baseline_env = timing_environment(root_env, contract.hardware.gpu_count)
+                    baseline_kind = 'N000 Research'
+                except (KeyError, TypeError, ValueError):
+                    baseline_env = current_env
+                    baseline_kind = 'candidate'
+            comparison = validate_efficiency_comparability(baseline_env, current_env)
             hardware_comparison = _plain({
                 "status": comparison.status, "allowed": comparison.valid,
                 "reason": comparison.reason,
-                "baseline": asdict(reference_env), "candidate": asdict(current_env),
+                **({'baseline_kind': baseline_kind,
+                    'dense_timing_comparable': dense_comparison.valid}
+                   if root_timing_objective else {}),
+                "baseline": asdict(baseline_env), "candidate": asdict(current_env),
                 "differences": {
-                    field: {"baseline": getattr(reference_env, field),
+                    field: {"baseline": getattr(baseline_env, field),
                             "candidate": getattr(current_env, field)}
                     for field in comparison.differences
                 },
-                "warnings": comparison.warnings,
             })
             self._hardware_comparison = hardware_comparison
             publish_hardware_comparison(evidence_root, hardware_comparison)
-            if not comparison.valid:
+            if not comparison.valid and not root_timing_objective:
                 raise InfraFailure("incomparable_hardware before timing")
             self._timing_reservation = reservation
             try:
@@ -535,7 +612,7 @@ class Grader(TaskGrader):
                         ).encode()).hexdigest()
                         timing_repetitions[name].append(TimingRepetition(
                             float(payload["mean_iteration_seconds"]),
-                            payload["contract_hash"], bucket, payload["topology_fingerprint"],
+                            payload["contract_hash"], bucket,
                         ))
                         evidence_paths.extend((
                             str(self.eval_logs_worktree_path(output)),
@@ -551,20 +628,17 @@ class Grader(TaskGrader):
         comparable = comparison.valid
         timing_protocol["cycle_evidence"] = cycle_evidence
         reasons = sorted({item["reason"] for item in cycle_evidence if not item["confirmed"]})
-        if not window_matches:
+        if not window_matches and not root_timing_objective:
             reasons.append("reference_window_mismatch")
         from .evaluation_context import publish_timing_protocol
 
         publish_timing_protocol(evidence_root, timing_protocol)
-        from .utility import losses_from_attempt, root_reference
-
-        utility_reference = root_reference(Path(self.private_dir).parent, mode, contract.contract_hash, timing_cells=contract.efficiency.cells)
         inherited_quality = None
         if mode == "engineering":
             from coral.hub.attempts import read_attempts
 
             anchor = self.tasks[0].metadata.get("quality_anchor")
-            matches = [a for a in read_attempts(Path(self.private_dir).parent, include_archived=True)
+            matches = [a for a in read_attempts(coral_dir, include_archived=True)
                        if a.commit_hash == anchor and a.metadata.get("mode") == "research"
                        and a.metadata.get("contract_hash") == contract.contract_hash]
             if len(matches) == 1:
@@ -580,11 +654,10 @@ class Grader(TaskGrader):
             ineligibility_reasons=reasons,
             quality_profiles=contract.quality,
             communication=evaluate_communication(contract, communication_measurements,
-                Path(self.private_dir).parent, mode=mode,
-                node_id=self.tasks[0].metadata.get('node_id'),
-                commit_hash=self.tasks[0].metadata.get('commit_hash')),
+                coral_dir, mode=mode, node_id=node_id, commit_hash=commit_hash),
             policy_identity=contract.policy_identity,
             utility_version=contract.utility_version,
+            utility_bootstrap_sha=utility_bootstrap_sha,
         )
 
     def evaluate(self) -> ScoreBundle:
@@ -592,11 +665,13 @@ class Grader(TaskGrader):
         from .timing_policy import TimingPolicyError
 
         self._hardware_comparison = None
+        self._utility_version = None
         validation = bool(self.tasks and self.tasks[0].metadata.get("coral_validation"))
         try:
             contract = EvalContract.load(
                 Path(self.private_dir) / "eval_contract.yaml", validation=validation
             )
+            self._utility_version = contract.utility_version
             if validation:
                 candidate = Path(self.codebase_path)
                 output = self.eval_logs_dir / "validation"

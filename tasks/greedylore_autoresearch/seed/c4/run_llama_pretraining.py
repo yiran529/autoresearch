@@ -579,6 +579,7 @@ def main(args):
     communication = None
     if os.environ.get('CORAL_COMMUNICATION_DIR'):
         from greedylore_autoresearch_grader import communication_meter as communication
+    first_hit_meter = communication is not None and bool(os.environ.get('CORAL_COMMUNICATION_POLICY_HASH'))
     communication_active = False
 
     def finish_communication():
@@ -693,7 +694,8 @@ def main(args):
             #     json.dump(wandb_info, f, indent=4)
 
         # evaluation
-        if update_step % args.eval_every == 0 or update_step == 1:
+        if ((update_step % args.eval_every == 0 or update_step == 1)
+                and (not first_hit_meter or update_step != final_target_steps)):
             finish_communication()
             logger.info(f"Eval Every Step: {args.eval_every}")
             logger.info(f"Performing evaluation at step {update_step}")
@@ -701,6 +703,8 @@ def main(args):
             total_loss, evaluated_on_tokens = evaluate_model(
                 model, args.dataset_path, preprocess_batched, pad_idx, global_rank, world_size, device, args.batch_size
             )
+            if first_hit_meter:
+                communication.record_validation(update_step, total_loss)
             model.train()
             if total_loss < best_eval_loss:
                 best_eval_loss = total_loss
@@ -813,6 +817,8 @@ def main(args):
     total_loss, evaluated_on_tokens = evaluate_model(
         model, args.dataset_path, preprocess_batched, pad_idx, global_rank, world_size, device, args.batch_size
     )
+    if first_hit_meter:
+        communication.record_validation(update_step, total_loss)
     if total_loss < best_eval_loss:
         best_eval_loss = total_loss
         best_eval_step = update_step

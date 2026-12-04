@@ -32,7 +32,7 @@ flowchart TD
 
 Researcher 在一个 Node 内检验核心假设并迭代设计；Analyzer 在开发冻结、最终评估终态后独立审视证据；Engineer 从固定 Research SHA 做保持算法语义的实现优化，并自行提交 Engineering Analysis；Memory 整理跨节点认识。Research Analysis 与 Engineering 可以并行，二者按规则收尾后 Node 才能成为 Parent。
 
-研究共同目标是通过有学术新意的方法与科学认识改善质量—成本权衡。优先考虑低秩、稀疏化方向以及新的方法和机制；组合与自适应方法需说明互补性、决策依据、状态和成本。这些偏好不替代角色的独立判断，也不要求每个节点产生新发现。共同目标由 [shared_research_goal.md](../tasks/greedylore_autoresearch/prompts/shared_research_goal.md) 提供，角色规则由任务的 `roles/`、`prompts/` 和 `references/` 承担。
+研究共同目标是通过有学术新意的方法与科学认识改善质量—成本权衡。按 Run 当前策略用相对固定 Root 的 U 比较实用收益，同时重视能解释跨 Node 现象和差异的研究发现。Researcher 以稀疏化为主要技术偏好，优先考虑新方法和机制。组合与自适应方法需说明互补性、决策依据、状态和成本。共同目标见 [shared_research_goal.md](../tasks/greedylore_autoresearch/prompts/shared_research_goal.md)。
 
 角色指引按职责目标、输入与能力、必要执行约定和交付组织。研究路线、分析方法及发现／问题数量由 Agent 判断；固定代码锚点、托管命令、冻结、请求重试和提交接口保持明确。文件职责集中在 `references/records.md`，具体接口与恢复细节按操作查阅 command references。
 
@@ -51,6 +51,8 @@ v5 延续 v4 的固定训练与测时预算，增加 Seed 声明及受限方法�
 主要实现：[prepare_seed_run.py](../tasks/greedylore_autoresearch/scripts/prepare_seed_run.py)、[bootstrap.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/bootstrap.py)、[compression.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/compression.py)。
 
 v6 通信计量集中在宿主 [communication_meter.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/communication_meter.py) 与 NCCL interposer；Linux 启动环境需提供系统 C 编译器 `cc`，首次使用按源码哈希编译缓存，无新增常驻服务。支持锁定环境的标准 NCCL 调用，统计模型字节而非 NIC 流量；不支持其他传输或 CUDA graph replay，也不是防恶意原生代码的安全边界。[communication.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/communication.py) 聚合逐 rank 证据并执行独立于质量的预算检查；续训沿实际 checkpoint 来源累计，恢复缓存不重复计量。
+
+已发布的入口默认使用 v6，沿用按 workload 的整段通信门槛，并以相对同 Contract Dense 的测时效率计分。可选 v7 在建 Run 前固定语言验证目标和验证间隔，另建同 Contract 的 Dense 与 Root 证据。已有 Run 继续按其保存的协议执行。目标、门槛及版本规则见[评估规范](../tasks/greedylore_autoresearch/references/evaluation_tasks.md#fixed-root-utility-opt-in-v7)。
 
 ## 3. 研究树与调度
 
@@ -72,6 +74,10 @@ Researcher／Engineer 的模型与推理强度由 `agents` 及各角色 assignme
 
 Agent 通过 `autoresearch` 与 `coral eval` 等既有入口请求操作。宿主根据已登记进程身份验证 assignment、阶段、候选 SHA、固定 anchor 和预算。私有状态、评分记录和正式产物由可信入口维护；生产 Agent 不直接改权威研究树。正式 grader 在固定 commit 的隔离 checkout 中运行；分阶段 Research 控制器管理开发训练、诊断和冻结后的最终组件，使用同一固定 Contract 与评估实现。
 
+v7 由宿主调度语言训练和固定数据上的真实验证。训练入口在计划验证点记录 loss，宿主核对逐 rank NCCL 训练区间及对应验证点，累计从轨迹起点到首次达标的模型字节。额外验证和通信计量限于语言训练评估，350M BF16/FP32 timing 独立执行并保留完整窗口和可比性检查。硬件证据保留拓扑和 NUMA 信息，满足评估规范的 timing 可跨拓扑比较。续训的通信证据随实际 checkpoint 轨迹合并。实现见 [quality.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/quality.py) 和 [communication.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/communication.py)。
+
+v7 grader 核对最终质量、首次达标通信和可比 timing，证据齐全且过门槛才用固定 Root 汇总正式 Research U。相对 Dense 的效率仍作为测时诊断及 Engineering 评分，Engineering 的质量沿用冻结的 Research 证据。提名发生在冻结时，依据完整的开发有效性、质量及资源记录。最终 U 大小不影响已冻结候选，后续 Engineering 的准入仍要求有效的正式 Research 证据。公式和前置条件见[评估规范](../tasks/greedylore_autoresearch/references/evaluation_tasks.md#fixed-root-utility-opt-in-v7)，评分实现见 [first_hit_utility.py](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/first_hit_utility.py)。
+
 Researcher 持有的四卡 reservation 从 GPU 开发阶段延续至最终评估全部终态或明确跳过，各子任务串行借用。独立 Research Analysis 与 Engineering 使用各自受控执行入口和预算。具体排队、恢复及等待规则见运行时文档。
 
 主要实现：[trusted_writes.py](../coral/grader/trusted_writes.py)、[submission.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/submission.py)、[staged_research.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/staged_research.py)、[staged_execution.py](../tasks/greedylore_autoresearch/autoresearch/src/autoresearch/staged_execution.py)、[任务 grader](../tasks/greedylore_autoresearch/grader/src/greedylore_autoresearch_grader/grader.py)。
@@ -82,7 +88,7 @@ Research Analysis 区分机制解释、竞争解释、实际收益及未知。�
 
 Memory 对新报告使用公开目录的只读访问，按需浏览相关文件；旧格式保留历史输入兼容。执行结果以节点内 execution 记录关联代码、状态和输出，权限、预算、去重及正式评估约束仍由宿主负责。
 
-Node 完成后异步触发 Memory，串行更新 `research_summary.md`、`engineering_summary.md` 和 `wisdom.md`。Summary 提供结果导航，Wisdom 保存可复用认识、反例、适用边界及版本化来源。它们的覆盖记录不等于每次重新检查全部历史，Memory 发布不阻塞 Node 完成。
+Node 完成后异步触发 Memory，串行更新 `research_summary.md`、`engineering_summary.md` 和 `wisdom.md`。Summary 提供结果导航，Wisdom 随新证据更新全局认识、开放问题和可能的研究方向，保留适用边界及版本化来源。Researcher 在选题前阅读 Wisdom。Memory 发布不阻塞 Node 完成。覆盖记录与产物详见[产物文档](greedylore-autoresearch-artifacts.md#4-analysishandover-与全局记忆)。
 
 状态以文件和 Git 持久化。`tree.md`、节点 README、`evaluation.md` 是派生视图；原始 Attempt、执行记录、Contract 和固定 Git SHA 用于核实事实，Analysis 在这些事实之上解释。通用 Dashboard 的 Git Attempt DAG 与任务的 Parent 研究树不同，`improved` 标签也不等于质量门槛通过。
 

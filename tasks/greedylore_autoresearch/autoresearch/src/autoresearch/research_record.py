@@ -313,6 +313,10 @@ class ResearchRecord:
                         raise ValueError('selected iteration policy mismatch')
                 if contract.get('schema_version', 1) >= 6:
                     development_ok = development_ok and row['observations'][-1].get('communication_pass') is True
+                if contract.get('schema_version') == 7 and row['observations']:
+                    check = row['observations'][-1].get('communication_budget') or {}
+                    if row['observations'][-1].get('communication_pass') is not True:
+                        raise ValueError(f"selected iteration failed the 130M first-hit bytes gate: {check.get('reason') or 'invalid_or_missing_candidate_evidence'}")
                 if not (development_ok if value.get('evaluation_stages') or policy else eligible(row)):
                     raise ValueError('selected iteration must have completed eligible 130M evidence')
             value.update(selected_iteration=selected, selection_rationale=reason, frozen=True)

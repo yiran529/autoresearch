@@ -29,14 +29,28 @@ def research_attempts(attempts, node_id, agent_id=None):
             and (agent_id is None or a.agent_id == agent_id)]
 
 
+def requires_official_utility(attempt) -> bool:
+    utility = attempt.metadata.get('utility') or {}
+    policy = attempt.metadata.get('evaluation_policy') or {}
+    return utility.get('advisory_only') is False or policy.get('aggregation_objective') == 'root_utility'
+
+
+def comparable_status(value):
+    """Interpret previously recorded allowed comparisons under the current label."""
+    return 'comparable' if value == 'cross_topology' else value
+
+
 def quality_eligible(attempt) -> bool:
     quality = attempt.metadata.get('scores', {}).get('quality_gate', {}).get('value')
-    comparable = attempt.metadata.get('comparability', attempt.metadata.get('comparable'))
-    return (not attempt.archived and scored_success(attempt)
+    comparable = comparable_status(attempt.metadata.get('comparability', attempt.metadata.get('comparable')))
+    utility = attempt.metadata.get('utility') or {}
+    official = not requires_official_utility(attempt) or (
+        utility.get('eligible') is True and utility.get('value') == attempt.score)
+    return (official and not attempt.archived and scored_success(attempt)
             and attempt.metadata.get('performance_eligible') is not False
             and not attempt.metadata.get('failure_class')
             and type(quality) in (float, int) and quality == 1
-            and comparable in (None, True, 'comparable', 'cross_topology'))
+            and comparable in (None, True, 'comparable'))
 
 
 def select_research_attempt(attempts):

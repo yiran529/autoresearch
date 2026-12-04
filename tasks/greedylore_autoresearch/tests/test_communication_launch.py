@@ -48,3 +48,15 @@ def test_launch_meter_reaches_children_without_changing_legacy_path(tmp_path, wo
         capture_output=True, text=True, check=False,
     )
     assert child.returncode == 0, child.stderr
+
+
+def test_first_hit_launch_injects_meter_and_frozen_cadence(tmp_path, contract):
+    profile = {**contract.quality['llama130m_muon'], 'communication_first_hit': {
+        'policy_hash': 'test-policy', 'target_loss': 3.5, 'eval_every': 500,
+    }}
+    output = tmp_path / 'out'
+    spec = build_quality_command(profile, tmp_path, output, (0, 1, 2, 3))
+    assert spec.argv[spec.argv.index('--eval_every') + 1] == '500'
+    assert spec.env['CORAL_COMMUNICATION_POLICY_HASH'] == 'test-policy'
+    assert spec.env['CORAL_COMMUNICATION_DIR'] == str(output / 'communication')
+    assert Path(spec.env['CORAL_COMMUNICATION_LIBRARY']).is_file()
