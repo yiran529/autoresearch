@@ -76,7 +76,7 @@ To revise, record `revise`, end nonterminal work as needed, submit `research des
 
 - **Diagnostic request.** Example content is `{"iteration":1,"argv":["python","experiments/probe.py","--output","results/probe.json"],"timeout":600,"scripts_dir":"/absolute/authorized/scratch/probe-scripts"}`. Read `.codex/notes/toolkit/runtime_resources.json` for mounted data views. The host sets `CORAL_DIAGNOSTIC_CODE` and selects permitted checkpoints. Use the host interpreter and cite the returned records.
 - **Timing request.** Use `{"iteration":1,"sha":"FULL_COMMIT_SHA"}`. First accepted training or timing binds the design to that SHA. The latest completed matching timing is reused for free even with a new ID. Deliberately repeat with a nonempty `repeat_reason` and a new ID. Use the latest completed match for decisions. Host-classified infrastructure recovery defaults to two retries per SHA. Fix candidate failures through a new design/SHA. Results appear under `timings[]` and job status.
-- **Finish request.** Use `{"selected_iteration":1,"reason":"Evidence supporting selection"}` or null if none qualifies. Supply a committed representative `sha` if no candidate was executed. The host freezes selection before fresh Final timing and quality, then retires the Researcher after publication. [Final rules](evaluation_tasks.md#final-evaluation)
+- **Finish request.** Use `{"selected_iteration":1,"reason":"Evidence supporting selection"}` or set `selected_iteration` to null if none qualifies. Supply a committed representative `sha` if no candidate was executed. The example command waits by default through freeze, fresh Final timing and quality, and publication. The host retires the Researcher after publication. [Final rules](evaluation_tasks.md#final-evaluation)
 
 ## Recover an existing execution
 
@@ -86,7 +86,7 @@ To revise, record `revise`, end nonterminal work as needed, submit `research des
 | Acceptance uncertain and `wait` reports unknown ID | Repeat the original action. | Same ID and unchanged payload. |
 | Accepted host job interrupted | Inspect status and use `autoresearch research recover --node N001` before resubmitting. | Keep the accepted request. Publication replay must not rerun completed work. |
 | Development infrastructure failure | Follow host recovery before retrying `train`. Preserve failures and evidence. | Same iteration/SHA. A classified `distributed_init` port conflict may use a new request ID under the existing retry limit. |
-| Final infrastructure failure | Use `finish` recovery and retain completed components. | Same frozen selection. Vision retries start from scratch. |
+| `finish` returned `infra_failed` with component retries remaining | Run `autoresearch research finish --node N001 --file /tmp/finish.json --request-id n001-finish-retry1`. | New ID, unchanged payload and frozen selection. The host retains completed components. Vision retries start from scratch. |
 
 A job with training progress needs a complete checkpoint. A trajectory interrupted before training can start without one. A deliberate corrected probe is a new request and spends its applicable budget. Recovery does not reopen development or allow tuning from Final results.
 

@@ -18,6 +18,8 @@ Use the saved evaluation contract and active Run policy. For v6 and earlier, use
 | Language communication | At most `1.05 × Root` to the target on each language workload |
 | CIFAR100 quality | Final validation accuracy at most 0.75 percentage points below Dense |
 
+For first-hit byte ratios of `1.02` and `1.06`, the first workload passes and the second fails, so the candidate fails the communication gate.
+
 Use same-contract Dense evidence. Vision and timing have no communication-ratio gate. Official U requires passed gates and complete, comparable evidence. Root scoring against itself yields `U = 1` if eligible. Missing or incompatible evidence leaves `root_utility` unavailable. There is no U-magnitude advancement threshold. Engineering reports its implementation timing and inherited provisional quality separately.
 
 ## Fixed workloads
