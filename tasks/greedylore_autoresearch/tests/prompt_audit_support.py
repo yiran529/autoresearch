@@ -142,7 +142,7 @@ def main() -> None:
         if 'SIMULATED self-check attachment' not in attachment.read_text():
             raise RuntimeError('supporting attachment was not frozen into Analyzer evidence')
         supporting.append(f'Agent-provided fixture: evidence/{attachment.relative_to(evidence_root)}; not a scientific measurement.')
-    output.write_text(json.dumps({
+    authored = {
         'summary': f'SIMULATED research result for {node}; no scientific measurement.',
         'findings': ['Only workflow behavior was exercised.', *supporting],
         'limitations': ['No model reasoning, training, correctness, or efficiency validation.'],
@@ -156,4 +156,8 @@ def main() -> None:
                 'discriminator': 'SIMULATED matched mechanism comparison; not executed scientifically.',
             }],
         },
-    }))
+    }
+    from jsonschema import validate
+
+    validate(authored, schema)
+    output.write_text(json.dumps(authored))

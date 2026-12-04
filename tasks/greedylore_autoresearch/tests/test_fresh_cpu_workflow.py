@@ -15,9 +15,7 @@ def test_fresh_cpu_lifecycle(tmp_path):
     assignment = harness.assign(root, "researcher")
     node = assignment["node_id"]
     work = Path(assignment["workspace"])
-    info, store, _ = harness.session(root)
-    state = store._load_unlocked()
-    mode = state["nodes"][node]["research"]["research_mode"]
+    _, store, _ = harness.session(root)
 
     def request(action, body, identity=None):
         source = root / f"{identity or action}.json"
@@ -44,7 +42,7 @@ def test_fresh_cpu_lifecycle(tmp_path):
         "register",
         dict(
             parent_node="N000",
-            problem_ref="N000:Q1" if mode == "REFINE" else None,
+            problem_ref="N000:Q1",
             question="Does changing the gradient step affect fixed-budget error?",
             rationale="Fresh matched numerical observations.",
             approach="Change only the gradient step.",
@@ -54,6 +52,7 @@ def test_fresh_cpu_lifecycle(tmp_path):
     record_path = store.notes_root / f"nodes/{node}/research.json"
     record = json.loads(record_path.read_text())
     assert record["version"] == 5
+    assert record["origin"]["problem_ref"] == "N000:Q1"
     declaration = yaml.safe_load((work / "submission.yaml").read_text())
     declaration.update(
         node_id=node,
@@ -213,13 +212,12 @@ def test_fresh_cpu_lifecycle(tmp_path):
     successor = harness.assign(root, "successor")
     assert successor["node_id"] != node
 
-    mode = store._load_unlocked()["nodes"][successor["node_id"]]["research"]["research_mode"]
     origin = root / "successor-origin.json"
     harness.write(
         origin,
         dict(
             parent_node=node,
-            problem_ref=f"{node}:Q1" if mode == "REFINE" else None,
+            problem_ref=f"{node}:Q1",
             question="How does arithmetic precision alter the observed CPU errors?",
             rationale="Consume published Analysis and Memory after producer retirement.",
             approach="Use matched original observations and compare arithmetic precision.",
@@ -234,9 +232,8 @@ def test_fresh_cpu_lifecycle(tmp_path):
         )
         == 0
     )
-    assert (
-        json.loads(
-            (store.notes_root / "nodes" / successor["node_id"] / "research.json").read_text()
-        )["version"]
-        == 5
+    successor_record = json.loads(
+        (store.notes_root / "nodes" / successor["node_id"] / "research.json").read_text()
     )
+    assert successor_record["version"] == 5
+    assert successor_record["origin"]["problem_ref"] == f"{node}:Q1"

@@ -680,6 +680,17 @@ def _prompt(evidence: EvidenceBundle, snapshot: Path = Path("evidence")) -> str:
         if prompt_path.is_file()
         else "You are the independent Analyzer."
     )
+    role_prompt = role_prompt.partition('\n## 4. Deliverable')[0].rstrip()
+    role_prompt += (
+        '\n\n## 4. Deliverable\n\n'
+        'Use the supplied schema for the versioned Analysis and handover. '
+        'Answer the frozen question in `summary` and provide nonempty string lists for '
+        '`findings` and `limitations`. In `handover`, supply separate mechanism and '
+        'practical verdicts, persistent `evidence_refs`, `new_information`, and at '
+        'most two `follow_up_questions`. Give each follow-up a unique `Q1` or `Q2` '
+        'identifier, its importance, and a discriminating test. Use both verdicts '
+        'as `inconclusive` when no evidence references support a judgment.\n'
+    )
     role_prompt = with_shared_research_goal(role_prompt, _task_root())
     inventory = ""
     if evidence.research_attempts:
@@ -816,6 +827,7 @@ def analyze(
                 session_prompt += ('\n## Previous publication validation error\n'
                                    + validation_feedback
                                    + '\nCorrect these citations; do not repeat the rejected reference.\n')
+            schema = _schema('analysis' if simple else 'legacy_analysis')
             if task is not None:
                 from coral.grader.trusted_writes import _atomic_json
 
@@ -839,14 +851,14 @@ def analyze(
                     "python experiments/probe.py --output results/probe.json\n```\n"
                 )
                 output = diagnostic_runner(session_prompt + guidance, analyzer_roots,
-                                           _schema("analysis"), analyzer_scratch, task)
+                                           schema, analyzer_scratch, task)
             else:
                 output = runner(
                     session_prompt + "\n## Controlled diagnostic session\n\n"
                     "- Controlled diagnostics are unavailable for this session.\n"
                     "- Do not launch GPU experiments yourself; report missing evidence as a limitation.",
                     analyzer_roots,
-                    _schema("analysis"),
+                    schema,
                     analyzer_scratch,
                     **({"timeout": timeout,
                         "model": session_settings.get('analyzer_model'),

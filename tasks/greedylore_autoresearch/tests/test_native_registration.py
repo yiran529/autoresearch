@@ -4,8 +4,9 @@ import copy
 import json
 
 import pytest
-from test_origin_registration import register, staged
-from test_workflow_state import root_run
+from test_origin_registration import register
+from test_origin_registration import staged as staged
+from test_workflow_state import root_run as root_run
 
 
 def request():
@@ -57,6 +58,19 @@ def test_native_long_reason_and_question_reference(staged):
     with pytest.raises(ValueError, match='parent question'):
         register(staged, bad)
     assert register(staged, value)['origin']['rationale'] == value['rationale']
+
+
+
+def test_native_registration_preserves_published_legacy_question_id(staged):
+    report = staged.notes_root / 'nodes/N000/research_analysis_v1.md'
+    document = json.loads(report.read_text())
+    document['handover']['follow_up_questions'][0]['id'] = 'Q2'
+    report.write_text(json.dumps(document))
+
+    with pytest.raises(ValueError, match='parent question'):
+        register(staged, request())
+    result = register(staged, {**request(), 'problem_ref': 'N000:Q2'})
+    assert result['origin']['problem_ref'] == 'N000:Q2'
 
 
 def test_pending_registration_requires_current_planning_lease(staged, monkeypatch):

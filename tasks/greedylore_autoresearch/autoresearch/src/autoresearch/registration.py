@@ -38,8 +38,11 @@ def parent_question(notes, parent_id, reference, analysis_ref):
     document = load_document(path)
     questions = document.get('open_questions')
     if questions is None:
-        questions = (document.get('handover') or {}).get('follow_up_questions', [])
-    allowed = {f'{parent_id}:current', *(f'{parent_id}:Q{i}' for i in range(1, len(questions) + 1))}
+        legacy = (document.get('handover') or {}).get('follow_up_questions', [])
+        question_ids = [item['id'] for item in legacy]
+    else:
+        question_ids = [f'Q{i}' for i in range(1, len(questions) + 1)]
+    allowed = {f'{parent_id}:current', *(f'{parent_id}:{qid}' for qid in question_ids)}
     if not isinstance(reference, str) or reference not in allowed:
         raise ValueError('problem_ref does not identify a parent question')
 

@@ -28,6 +28,8 @@ from coral.grader.trusted_writes import process_start_time
 from coral.types import Score, ScoreBundle
 
 TASK = Path(__file__).resolve().parents[1]
+# Byte-for-byte compatibility role from CORAL commit 24d2b04298e8ba332c72124ed0ca1393f0e84269.
+LEGACY_RESEARCHER_ROLE = TASK / 'tests/fixtures/researcher_legacy.md'
 
 
 def root() -> Path:
@@ -552,6 +554,8 @@ def prepare(*, contract_version=1, seed_identity=None):
         2 if os.environ["CORAL_SIM_SCENARIO"] == "faults" else 1
     )
     for assignment in config["agents"]["assignments"]:
+        if assignment['role'] == 'research':
+            assignment['runtime_options']['role_file'] = str(LEGACY_RESEARCHER_ROLE)
         for field in ("role_file", "staged_role_file"):
             if field in assignment["runtime_options"]:
                 assignment["runtime_options"][field] = str(TASK / assignment["runtime_options"][field])

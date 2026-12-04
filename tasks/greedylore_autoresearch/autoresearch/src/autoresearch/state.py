@@ -22,7 +22,7 @@ from coral.hub.attempts import read_attempt, read_attempts
 from .analysis import AnalysisContext, _artifact_evidence, resolve_evidence
 from .atomic import atomic_write_text
 from .engineer_scratch import ensure_scratch_identity, scratch_dir
-from .nodes import create_node
+from .nodes import create_node, spec_text_fields
 from .research import (
     frozen_research_attempt,
     quality_eligible,
@@ -811,6 +811,7 @@ class WorkflowStore:
             spec_ref = (target.relative_to(self.notes_root).as_posix() if target.exists() else
                         f"nodes/{node_id}/research.json" if origin_version else f"nodes/{node_id}/spec.md")
             if fixed is not None:
+                request.update(spec_text_fields(request))
                 if (not isinstance(fixed, dict) or fixed.get("node_id") != node_id
                         or origin_version is not None and fixed.get("research_origin_version") != origin_version
                         or any(fixed.get(key) != value for key, value in request.items())
@@ -871,16 +872,18 @@ class WorkflowStore:
                                        if other != node_id and spec_path(self.notes_root, other).is_file()]}
             if origin_version is not None:
                 from .nodes import build_node_spec
-                research['initial_spec'] = build_node_spec({**request, 'node_id': node_id}, evidence)
+                fixed = build_node_spec({**request, 'node_id': node_id}, evidence)
+                research['initial_spec'] = fixed
             else:
                 create_node({**request, "node_id": node_id}, evidence)
+                fixed = initial_spec(self.notes_root, node_id)
             release_owned(state, agent_id, planning_token)
             if research["status"] == "reserved":
                 research.update({"status": "active", "spec_ref": spec_ref})
                 self._save_unlocked(state)
             return {"agent_id": agent_id, "node_id": node_id,
                     "status": "active", "spec_ref": spec_ref,
-                    "initial_spec": research.get("initial_spec"),
+                    "initial_spec": fixed,
                     "base_commit": parent_attempt.commit_hash}
 
     def complete_assignment(self, agent_id: str, mode: str) -> dict[str, Any]:

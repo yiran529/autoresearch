@@ -620,13 +620,22 @@ def test_controlled_analyzer_final_input_and_workspace_are_delivered(tmp_path, m
             captured['argv'] = command
 
         def communicate(self, prompt, timeout=None):
+            from jsonschema import validate
+
             captured['stdin'] = prompt
             output = Path(self.command[self.command.index('--output-last-message') + 1])
-            output.write_text(json.dumps({
+            schema = Path(self.command[self.command.index('--output-schema') + 1])
+            authored = {
                 'summary': 'Input-delivery test only.',
                 'findings': ['No scientific measurement.'],
                 'limitations': ['No actual namespace or GPU execution.'],
-            }))
+                'handover': {
+                    'mechanism_verdict': 'inconclusive', 'practical_verdict': 'inconclusive',
+                    'evidence_refs': [], 'new_information': [], 'follow_up_questions': [],
+                },
+            }
+            validate(authored, json.loads(schema.read_text()))
+            output.write_text(json.dumps(authored))
             return '', ''
 
         def poll(self):
@@ -641,7 +650,9 @@ def test_controlled_analyzer_final_input_and_workspace_are_delivered(tmp_path, m
     role = (Path(__file__).resolve().parents[1] / 'prompts/research_analysis.md').read_text()
     title, body = role.split('\n\n', 1)
     assert prompt.startswith(title + '\n\n## Shared Research Goal\n')
-    assert body in prompt
+    assert body.partition('\n## 4. Deliverable')[0] in prompt
+    assert 'Use the supplied schema for the versioned Analysis and handover.' in prompt
+    assert 'Use exactly these three top-level fields.' not in prompt
     assert '10 successful' in prompt and '20 total' in prompt
     assert '600 seconds' in prompt
     assert 'at most 3600 seconds per queue wait' in prompt
@@ -663,6 +674,6 @@ def test_controlled_analyzer_final_input_and_workspace_are_delivered(tmp_path, m
     assert command[command.index('--cd') + 1].endswith('/workspace/results')
     assert command[command.index('--add-dir') + 1].endswith('/workspace/experiments')
     schema = json.loads(Path(command[command.index('--output-schema') + 1]).read_text())
-    assert set(schema['required']) == {'assessment', 'findings', 'open_questions'}
+    assert set(schema['required']) == {'summary', 'findings', 'limitations', 'handover'}
     assert result.analysis_path.is_file()
     (tmp_path / 'controlled-analyzer-input.json').write_text(json.dumps(captured, indent=2))

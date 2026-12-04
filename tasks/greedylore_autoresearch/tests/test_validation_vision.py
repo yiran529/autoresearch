@@ -12,7 +12,7 @@ from test_final_contract import final_contract
 def test_current_contract_uses_fixed_stratified_validation(tmp_path):
     contract = final_contract(tmp_path)
     profile = contract.quality['resnet18_cifar100_muon']
-    assert contract.raw['schema_version'] == 4
+    assert contract.raw['schema_version'] == 6
     assert profile['evaluation_split'] == 'validation'
     assert profile['validation_per_class'] == 50 and profile['split_seed'] == 1243
     assert profile['stop_after_steps'] == 14080
@@ -41,24 +41,32 @@ def test_validation_result_cannot_be_replaced_by_official_test_metrics(tmp_path)
 
 def score_validation(tmp_path, *, accuracy=75., split='a'*64):
     from greedylore_autoresearch_grader.grader import score_results
-    from test_utility import reference
-    contract = final_contract(tmp_path)
+    contract = final_contract(tmp_path, filename='eval_contract_v4.yaml')
     vision = validation_payload(contract.quality['resnet18_cifar100_muon'])
-    dense = {'quality': {'workloads': {'llama60m_adamw': {'final_eval_loss': 3.},
-        'llama130m_muon': {'final_eval_loss': 4.}, 'resnet18_cifar100_muon': vision}},
-        'efficiency': {'cells': {name: {'mean_iteration_seconds': t} for name,t in reference()['timing'].items()}}}
-    quality = {'llama60m_adamw': {'final_eval_loss': 3.}, 'llama130m_muon': {'final_eval_loss': 4.},
-        'resnet18_cifar100_muon': vision | {'final_validation_accuracy': accuracy, 'split_sha256': split}}
-    return score_results('research', quality, {name: {'mean': t/1.1, 'relative_spread': .01}
-        for name,t in reference()['timing'].items()}, dense, contract_hash=contract.contract_hash,
-        comparable=True, evidence_paths=[], quality_profiles=contract.quality, utility_reference=reference())
+    root = {'quality': {'llama60m_adamw': 3.0, 'llama130m_muon': 4.0},
+            'timing': {'350m_adamw_bf16': 0.11, '350m_adamw_fp32': 0.22}}
+    language = {name: {'final_eval_loss': loss} for name, loss in root['quality'].items()}
+    dense = {'quality': {'workloads': {**language, 'resnet18_cifar100_muon': vision}},
+             'efficiency': {'cells': {name: {'mean_iteration_seconds': value}
+                                      for name, value in root['timing'].items()}}}
+    quality = {**language, 'resnet18_cifar100_muon': vision | {
+        'final_validation_accuracy': accuracy, 'split_sha256': split}}
+    timing = {name: {'mean': value / 1.1, 'relative_spread': 0.01}
+              for name, value in root['timing'].items()}
+    return score_results(
+        'research', quality, timing, dense, contract_hash=contract.contract_hash,
+        comparable=True, evidence_paths=[], quality_profiles=contract.quality, utility_reference=root,
+        max_relative_eval_loss=contract.raw['quality']['max_relative_eval_loss'],
+        utility_version=contract.utility_version,
+    )
 
 
-def test_validation_accuracy_gates_quality_but_does_not_enter_utility(tmp_path):
+def test_validation_accuracy_gates_quality_but_does_not_enter_legacy_advisory_utility(tmp_path):
     result = score_validation(tmp_path, accuracy=70.)
     assert result.scores['resnet18_validation_accuracy'].value == 70.
     assert result.scores['quality_gate'].value == 0 and result.aggregated == 0
     assert result.metadata['utility']['value'] == pytest.approx(1.1)
+    assert result.metadata['utility']['advisory_only'] is True
     assert result.metadata['utility']['mean_loss_delta'] == 0
 
 

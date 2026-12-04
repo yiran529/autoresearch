@@ -29,12 +29,12 @@ def _results():
     return quality, reference, timing
 
 
-def _assert_vision_policy(policy, validation=False):
+def _assert_vision_policy(policy, validation=False, *, drop=0.75):
     metric = 'final_validation_accuracy' if validation else 'final_test_accuracy'
     assert policy == {
         'metric': metric,
         'comparison': f'dense {metric} - candidate {metric} <= max_accuracy_drop_pp',
-        'max_accuracy_drop_pp': .75,
+        'max_accuracy_drop_pp': drop,
         'selection': 'final_epoch',
         **({'validation_examples': 5000, 'split_seed': 1243} if validation else {'test_examples': 10000}),
     }
@@ -46,16 +46,16 @@ def test_final_context_publishes_workload_specific_quality_policies(tmp_path):
     # Operator-configurable thresholds must survive publication.
     from dataclasses import replace
     contract = replace(contract, raw={**contract.raw, 'vision': {
-        **contract.raw['vision'], 'max_accuracy_drop_pp': .75}})
+        **contract.raw['vision'], 'max_accuracy_drop_pp': 0.55}})
     value = json.loads(publish_context(contract, reference, tmp_path / 'logs', 'research').read_text())
     assert value['quality']['metric'] == 'workload_specific'
     policies = value['quality']['workload_policies']
     assert set(policies) == set(contract.quality)
-    _assert_vision_policy(policies[VISION], validation=True)
+    _assert_vision_policy(policies[VISION], validation=True, drop=0.55)
     assert policies['llama60m_adamw'] == {
         'metric': 'final_eval_loss',
         'comparison': 'candidate final_eval_loss / dense final_eval_loss <= max_relative_eval_loss',
-        'max_relative_eval_loss': 1.05,
+        'max_relative_eval_loss': 1.04,
     }
     assert value['quality']['workloads'][VISION]['epochs'] == 40
 

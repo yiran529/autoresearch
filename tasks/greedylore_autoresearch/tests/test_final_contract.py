@@ -8,9 +8,9 @@ import yaml
 TASK = Path(__file__).resolve().parents[1]
 
 
-def final_contract(tmp_path):
+def final_contract(tmp_path, *, filename='eval_contract.yaml'):
     from greedylore_autoresearch_grader.contract import EvalContract
-    raw = yaml.safe_load((TASK / 'taskdata/eval_contract.yaml').read_text())
+    raw = yaml.safe_load((TASK / 'taskdata' / filename).read_text())
     for key in ('c4_path', 'tokenizer_path'):
         path = tmp_path / key
         path.mkdir(exist_ok=True)

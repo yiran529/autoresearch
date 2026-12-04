@@ -382,16 +382,18 @@ def _publish_analysis(coral_dir, node_id):
 def test_initialize_requires_reserved_owner_and_is_idempotent(root_run):
     store = _store(root_run)
     reservation = store.reconcile(1, 0)[0]
+    request = {**_research_request(), "hypothesis": " Stable gradient path.  "}
     with pytest.raises(ValueError, match="owner"):
-        store.initialize_research("research-N999", reservation.node_id, _research_request())
+        store.initialize_research("research-N999", reservation.node_id, request)
     result = store.initialize_research(
-        reservation.agent_id, reservation.node_id, _research_request()
+        reservation.agent_id, reservation.node_id, request
     )
     assert result["status"] == "active"
+    assert result["initial_spec"]["hypothesis"] == "Stable gradient path."
     assert result["spec_ref"] == "nodes/N001/spec.md"
     first = (root_run / "public/notes/nodes/N001/spec.md").read_bytes()
     repeat = store.initialize_research(
-        reservation.agent_id, reservation.node_id, _research_request()
+        reservation.agent_id, reservation.node_id, request
     )
     assert repeat == result
     assert (root_run / "public/notes/nodes/N001/spec.md").read_bytes() == first

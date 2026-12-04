@@ -27,6 +27,12 @@ def _required_text(values: Mapping[str, Any], field: str) -> str:
     return value.strip()
 
 
+def spec_text_fields(request: Mapping[str, Any]) -> dict[str, str]:
+    return {field: _required_text(request, field) for field in (
+        "hypothesis", "selection_rationale", "delta", "risk", "falsification_criteria",
+    )}
+
+
 def _existing_reference(
     notes_root: Path,
     value: Any,
@@ -68,11 +74,7 @@ def build_node_spec(request: Mapping[str, Any], evidence: Mapping[str, Any]) -> 
         "parent_node": parent_node,
         "parent_commit": parent_commit,
         "base_commit": base_commit,
-        "hypothesis": _required_text(request, "hypothesis"),
-        "selection_rationale": _required_text(request, "selection_rationale"),
-        "delta": _required_text(request, "delta"),
-        "risk": _required_text(request, "risk"),
-        "falsification_criteria": _required_text(request, "falsification_criteria"),
+        **spec_text_fields(request),
         "analysis_refs": {
             "parent_research": analysis_ref,
             "parent_engineering": evidence.get("engineering_analysis_ref"),

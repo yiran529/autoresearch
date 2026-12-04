@@ -253,6 +253,8 @@ getattr(simulation_support, sys.argv[1])(sys.argv[2])
 
 
 def _check_delivered_prompts(root, scenario):
+    from simulation_support import LEGACY_RESEARCHER_ROLE
+
     from coral.template.shared_research_goal import with_shared_research_goal
 
     task = Path(__file__).resolve().parents[1]
@@ -265,8 +267,8 @@ def _check_delivered_prompts(root, scenario):
     for capture in producers:
         aid = capture['agent_id']
         expected_role = 'researcher' if aid.startswith('research-') else 'engineer'
-        role_file = 'researcher_legacy' if expected_role == 'researcher' else expected_role
-        assert capture['role_text'] == (task / f'roles/{role_file}.md').read_text()
+        role_path = LEGACY_RESEARCHER_ROLE if expected_role == 'researcher' else task / 'roles/engineer.md'
+        assert capture['role_text'] == role_path.read_text()
         assert f'.codex/roles/{aid}.md' in capture['instructions']
         assert '.codex/notes/toolkit/' in capture['instructions']
         assert capture['startup_prompt']
@@ -293,18 +295,20 @@ def _check_delivered_prompts(root, scenario):
             assert 'at most 4 successful formal Engineering runs and 10 total formal Engineering runs' in capture['startup_prompt']
             assert 'do not wait for Research Analysis' in capture['startup_prompt']
             assert 'continue while evidence supports a clear, substantial end-to-end improvement opportunity' in capture['startup_prompt']
-            assert 'One improved candidate alone is insufficient reason to stop.' in capture['role_text']
+            assert 'one improved candidate alone is not a stopping condition' in capture['role_text']
             assert '--analysis-file /absolute/scratch/final.json' in capture['instructions']
-            assert 'Write the final Engineering Analysis yourself.' in capture['role_text']
+            assert 'Write the Engineering Analysis yourself.' in capture['role_text']
     assert {p['agent_id'].removeprefix('research-')
             for p in producers if p['role'] == 'researcher'} >= {'N001', 'N002', 'N003'}
     analyzers = [p for p in captures if p['role'] == 'research_analyzer']
     assert {p['node_id'] for p in analyzers} >= {'N000', 'N001', 'N002', 'N003'}
     for capture in analyzers:
+        common = (task / 'prompts/research_analysis.md').read_text().partition('\n## 4. Deliverable')[0].rstrip()
         assert capture['stdin'].startswith(with_shared_research_goal(
-            (task / 'prompts/research_analysis.md').read_text(), task))
-        assert 'at most 10 successful / 20 total runs, 600 seconds each' in capture['stdin']
-        assert 'Do not propose new algorithms' in capture['stdin']
+            common, task))
+        assert 'Use the supplied schema for the versioned Analysis and handover.' in capture['stdin']
+        assert '10 successful / 20 total executions, 600 seconds per execution' in capture['stdin']
+        assert 'Do not reopen development or propose new algorithms' in capture['stdin']
         assert '--ephemeral' in capture['argv'] and 'resume' not in capture['argv']
         assert capture['argv'][capture['argv'].index('--sandbox') + 1] == 'read-only'
         assert set(capture['schema']['required']) == {'summary', 'findings', 'limitations', 'handover'}

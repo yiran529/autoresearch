@@ -25,9 +25,9 @@ from unittest.mock import patch
 
 TASK = Path(__file__).resolve().parents[1]
 REPO = TASK.parents[1]
-for source in (REPO, TASK / "autoresearch/src", TASK / "grader/src", TASK / "tests"):
+SOURCE_PATHS = (REPO, TASK / "autoresearch/src", TASK / "grader/src", TASK / "tests")
+for source in SOURCE_PATHS:
     sys.path.insert(0, str(source))
-os.environ["PYTHONPATH"] = os.pathsep.join(sys.path)
 import simulation_support as sim
 import yaml
 
@@ -258,8 +258,12 @@ def task_cpu_diagnostic(task, payload, check):
 
 @contextmanager
 def seams(root):
-    os.environ.update(CORAL_SIM_ROOT=str(root), CORAL_SIM_SCENARIO="normal")
     with ExitStack() as stack:
+        stack.enter_context(patch.dict(os.environ, {
+            "CORAL_SIM_ROOT": str(root),
+            "CORAL_SIM_SCENARIO": "normal",
+            "PYTHONPATH": os.pathsep.join(map(str, SOURCE_PATHS)),
+        }))
         for name, replacement in {
             "coral.grader.trusted_worker.start_task_worker": lambda *a, **k: None,
             "autoresearch.lease.ResearchLease": CpuLease,
