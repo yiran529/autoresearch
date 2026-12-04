@@ -8,13 +8,13 @@ Use `autoresearch research <action> --node Nxxx --file /absolute/scratch/request
 
 | Action | Request fields | Effect |
 | --- | --- | --- |
-| `register` | `parent_node`, `problem_ref`, `question`, `rationale`, `approach`, `checks`, active `planning_token` and `overlap_review` if required | Fix origin and first design from a clean Parent Research SHA |
+| `register` | `parent_node`, `problem_ref`, `question`, `rationale`, `approach`, `checks`, active `planning_token` and `overlap_review` if required | Fix origin, first design and Parent Research base from a clean Worktree |
 | `design` | `approach`, `checks` | Append a design after the old trajectory ends |
 | `train` | `iteration`, full `sha`, optional `pause_after_steps` | Start or continue one trajectory |
 | `timing` | `iteration`, full `sha`, optional `repeat_reason` | Run independent timing or return a matching result |
 | `diagnostic` | `iteration`, `argv`, `timeout`, `scripts_dir` | Probe a paused or completed trajectory |
 | `decision` | `iteration`, `action`, `reason` | Record `continue`, `revise` or `stop` and cite evidence |
-| `finish` | `selected_iteration` or null, `reason`, `sha` if no candidate executed | Freeze selection, run Final and publish the evaluation record |
+| `finish` | `selected_iteration` or null, `reason`, `sha` if no design has a bound candidate SHA | Freeze selection, run Final and publish the evaluation record |
 | `status` | No file | Inspect host state and request IDs |
 | `wait` | No file, original `--request-id` | Wait for an existing request or retrieve its result |
 | `recover` | No file | Schedule host recovery or replay publication |
@@ -23,7 +23,7 @@ Use `autoresearch research <action> --node Nxxx --file /absolute/scratch/request
 
 ## Register
 
-Acquire the planning lease before selection with `autoresearch node planning acquire --wait`. Renew or release it through the [execution supplement](../workflow_research.md#registration-and-planning-lease). If staged Research is unavailable, report it without changing the run or using a different workflow.
+Acquire the planning lease with `autoresearch node planning acquire --wait` before reviewing the registry returned by the command. Hold it through the choice of method and Parent, overlap review and registration. Renew or release it through the [execution supplement](../workflow_research.md#registration-and-planning-lease). If staged Research is unavailable, report it without changing the run or using a different workflow.
 
 Write `/tmp/register.json`:
 
@@ -47,7 +47,7 @@ Write `/tmp/register.json`:
 autoresearch research register --node N001 --file /tmp/register.json --request-id n001-register
 ```
 
-The host stores the initial specification in `research.json` and freezes its design hash before publication. `checks` is a nonempty list of predicted observations and discriminating tests. Use a real Parent question reference or null. Existing `origin + design` registrations and four-field designs remain readable and accepted for compatibility.
+The host stores the initial specification in `research.json` and freezes its design hash before publication. The CLI creates the new assignment branch at the Parent's Research SHA after registration. `checks` is a nonempty list of predicted observations and discriminating tests. Use a real Parent question reference or null. Existing `origin + design` registrations and four-field designs remain readable and accepted for compatibility.
 
 ## Train, pause and continue
 
@@ -74,9 +74,9 @@ To revise, record `revise`, end nonterminal work as needed, submit `research des
 | Timing | `autoresearch research timing --node N001 --file /tmp/timing.json --request-id n001-timing1` | Use before training, during a pause or after completion. It does not load a training checkpoint or change training state. |
 | Finish | `autoresearch research finish --node N001 --file /tmp/finish.json --request-id n001-finish` | Nominate a completed eligible iteration after other development work is terminal. Wait for Final and publication. |
 
-- **Diagnostic request.** Example content is `{"iteration":1,"argv":["python","experiments/probe.py","--output","results/probe.json"],"timeout":600,"scripts_dir":"/absolute/authorized/scratch/probe-scripts"}`. Read `.codex/notes/toolkit/runtime_resources.json` for mounted data views. The host sets `CORAL_DIAGNOSTIC_CODE` and selects permitted checkpoints. Use the host interpreter and cite the returned records.
-- **Timing request.** Use `{"iteration":1,"sha":"FULL_COMMIT_SHA"}`. First accepted training or timing binds the design to that SHA. The latest completed matching timing is reused for free even with a new ID. Deliberately repeat with a nonempty `repeat_reason` and a new ID. Use the latest completed match for decisions. Host-classified infrastructure recovery defaults to two retries per SHA. Fix candidate failures through a new design/SHA. Results appear under `timings[]` and job status.
-- **Finish request.** Use `{"selected_iteration":1,"reason":"Evidence supporting selection"}` or set `selected_iteration` to null if none qualifies. Supply a committed representative `sha` if no candidate was executed. The example command waits by default through freeze, fresh Final timing and quality, and publication. The host retires the Researcher after publication. [Final rules](evaluation_tasks.md#final-evaluation)
+- **Diagnostic request.** Example content is `{"iteration":1,"argv":["python","experiments/probe.py","--output","results/probe.json"],"timeout":600,"scripts_dir":"/tmp/research-N001/probe-scripts"}`. Use an absolute `scripts_dir` in your Worktree or under `/tmp/<your-agent-id>/`. The host stages it as `experiments/` and runs from the diagnostic workspace root. Read `.codex/notes/toolkit/runtime_resources.json` for data views. The host sets `CORAL_DIAGNOSTIC_CODE` and selects permitted checkpoints. Use the host interpreter and cite the returned records.
+- **Timing request.** Use `{"iteration":1,"sha":"FULL_COMMIT_SHA"}`. First accepted training or timing binds the design to that SHA. For the same SHA and host timing context, the host reuses the latest completed measurement for free even with a new ID. Deliberately repeat with a nonempty `repeat_reason` and a new ID. Use the latest completed match for decisions. Host-classified infrastructure recovery defaults to two retries per SHA. Fix candidate failures through a new design/SHA. Results appear under `timings[]` and job status.
+- **Finish request.** Use `{"selected_iteration":1,"reason":"Evidence supporting selection"}` or set `selected_iteration` to null if none qualifies. Supply a committed representative `sha` if neither training nor timing has bound a candidate SHA. The example command waits by default through freeze, fresh Final timing and quality, and publication. The host retires the Researcher after publication. [Final rules](evaluation_tasks.md#final-evaluation)
 
 ## Recover an existing execution
 
@@ -88,7 +88,7 @@ To revise, record `revise`, end nonterminal work as needed, submit `research des
 | Development infrastructure failure | Follow host recovery before retrying `train`. Preserve failures and evidence. | Same iteration/SHA. A classified `distributed_init` port conflict may use a new request ID under the existing retry limit. |
 | `finish` returned `infra_failed` with component retries remaining | Run `autoresearch research finish --node N001 --file /tmp/finish.json --request-id n001-finish-retry1`. | New ID, unchanged payload and frozen selection. The host retains completed components. Vision retries start from scratch. |
 
-A job with training progress needs a complete checkpoint. A trajectory interrupted before training can start without one. A deliberate corrected probe is a new request and spends its applicable budget. Recovery does not reopen development or allow tuning from Final results.
+Exact continuation uses a complete checkpoint before the requested endpoint. A setup-only failure can start without a checkpoint. If the only complete checkpoint is at the endpoint, an accepted retry can replay from step zero. A deliberate corrected probe is a new request and spends its applicable budget. Recovery does not reopen development or allow tuning from Final results.
 
 ## Find evidence and resources
 

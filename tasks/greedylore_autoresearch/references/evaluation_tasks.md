@@ -1,6 +1,6 @@
 # v7 evaluation
 
-Use the saved evaluation contract and active Run policy. For v6 and earlier, use the [historical evaluation reference](evaluation_tasks_legacy.md) and interpret results under their saved contract.
+Use the saved evaluation contract and active Run policy. v7 is opt-in. For the default v6 template and earlier contracts, use the [historical evaluation reference](evaluation_tasks_legacy.md).
 
 ## Fixed-Root utility (opt-in v7)
 
@@ -37,7 +37,7 @@ CIFAR100 evaluates the final epoch on 5000 fixed validation images. The host shu
 ## Language communication
 
 - **First hit.** Count from step zero through the first scheduled validation at or below the frozen loss target. Root must first reach the target after compression starts. The candidate may reach it at any scheduled validation.
-- **Schedule.** The v7 template validates at step 1, every 500 steps and the final step, once per scheduled step. Set `utility.communication.targets.<workload>.target_loss` before activation. Each `eval_every` must give at least one validation strictly between Root's compression onset and the final step.
+- **Schedule.** The v7 template validates at step 1, every 500 steps and the final step, once per scheduled step. The operator sets `utility.communication.targets.<workload>.target_loss` before activation. Each `eval_every` must give at least one validation strictly between Root's compression onset and the final step.
 - **Accounting.** The host uses supported NCCL collectives, element counts, dtypes and group size to model ring bytes. Include dense-prefix traffic, compressed values and indices, optimizer collectives, scalar synchronization, refreshes and adaptive updates. Setup, validation and checkpoint-only traffic are outside training windows. Use supported NCCL and preserve metering boundaries. Other transports and CUDA graph replay are outside this metric.
 - **Continuation.** Keep per-rank byte and validation evidence through the checkpoint and add the new segment. A fully observed run with no hit records `target_not_reached`. Missing observations or coverage make the measure unavailable.
 - **Baseline.** Establish matching Dense references and reevaluate fixed Root A0 across all quality tasks and fresh formal timing for the new contract. Earlier measurements do not establish v7 targets or an eligible v7 Root. Measure validation overhead separately from metering overhead. Root has no development or selection loop.
@@ -58,4 +58,4 @@ Commit `method_policy.py::configure_compression(args, workload)` and implement t
 - Nominate through `research finish` using completed Development validity, quality and resource evidence. Development timing is optional. [Budgets](../workflow_research.md#budgets-and-counting)
 - The host freezes the SHA, design, policy and workload mapping, then runs fresh formal timing and both Final quality tasks. Final timing uses a separate budget. A speedup threshold is not an additional gate.
 - Keep passed and failed results. Reuse completed component evidence only for recovery of that frozen evaluation. Retain the other completed components. Vision retries start from scratch. [Recovery commands](research_commands.md#recover-an-existing-execution)
-- Final feedback cannot reopen Development or tune the frozen candidate. All Final components must be terminal or explicitly skipped before independent Analysis. Engineering requires eligible Final evidence. Subsequent reuse of Final results is transfer/robustness evidence.
+- Final feedback cannot reopen Development or tune the frozen candidate. All Final components must be terminal or explicitly skipped before independent Analysis. Engineering requires eligible Final evidence. Once later Nodes use Final results, those results become search evidence of transfer and robustness. Independent campaign-level held-out evidence stays outside the search.

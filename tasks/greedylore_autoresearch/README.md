@@ -37,13 +37,13 @@ the option to require the selection lock for their uninitialized Nodes.
 
 - Contract v6 requires language final loss / same-contract Dense final loss <= **1.04**,
   and final-epoch ResNet18/CIFAR100 validation accuracy drop <= **0.75 percentage point**
-  by default (operator configurable). See `references/evaluation_tasks.md` for fixed
+  by default (operator configurable). See `references/evaluation_tasks_legacy.md` for fixed
   task settings and candidate-owned compression policy. Historical v1–v5 contracts,
   Attempts and verdicts retain their original behavior. New matching dense/Root
   references are required; historical seed results are not authoritative new references.
 - Contract v6 also caps each workload at 1.05 times same-contract Root communication,
   independent of Parent. Host-metered NCCL collective-ring byte accounting includes
-  all training traffic; see `references/evaluation_tasks.md` for scope and eligibility.
+  all training traffic; see `references/evaluation_tasks_legacy.md` for scope and eligibility.
 - Opt-in contract v7 compares final language loss, language bytes to a shared
   validation target, and comparable step time with the fixed Root. Each language
   workload has its own `1.05` bytes-to-target limit. Set both frozen target losses

@@ -1,7 +1,7 @@
 # Evaluation reference for v6 and earlier
 The recorded evaluation contract and applicable Run policy are authoritative. The staged workflow separates **Development experiments** from **Final evaluation**. Saved contracts and results retain their original behavior and references. Establish new, matching Dense and Root evidence for a new contract.
 
-## Fixed training tasks
+## Fixed training tasks in the v6 template
 | Phase/task | Fixed training settings | Quality evidence |
 | --- | --- | --- |
 | Development experiments: `llama130m_muon` | Llama130M, Muon, BF16, seed 1243, sequence length 256, per-device batch 128, 4000 updates within the fixed 20000-step schedule; matrix LR 0.01, scalar LR 0.001, activation checkpointing | Completed final loss / same-contract dense final loss <= 1.04 |
@@ -25,9 +25,10 @@ The host models collective-ring bytes from supported standard NCCL collective op
 - Stock GreedyLoRE vision rank 64, dense prefix 4000 updates and refresh gap 1200 are method defaults only. They are not fixed constraints on candidate rank, compression start, refresh, communication or adaptive policy. Declare candidate choices and effective timing cycles/events consistently.
 - The policy receives compression parameters only; returning training fields is rejected. Dense references keep compression disabled. Candidate policy must not change fixed data, training budget, optimizer, seed, precision or evaluation settings.
 ## Final evaluation and recovery
-- `research finish` requires completed passing development validity/quality/resource evidence only. Development timing remains optional. Freeze the selected SHA/design/policy/workload mapping first; run fresh mandatory final timing and both final quality tasks afterward, without reopening development or tuning from feedback.
+- For records with `evaluation_stages`, nominate using completed passing Development validity, quality and resource evidence. Development timing is optional. Freeze the selected SHA, design, policy and workload mapping before fresh Final timing and both Final quality tasks. Final feedback cannot reopen Development or authorize tuning.
 - Fixed timing uses Llama350M/AdamW, BF16 and FP32, four GPUs, batch 1 per GPU, the contract’s repetitions and complete-cycle policy. Match the measurement window, GPU count and models, and NCCL settings. Each run needs distinct GPU UUIDs. Timing remains comparable across topology and NUMA placements when those checks pass. Timing magnitude introduces no new promotion gate. Saved v1/v2/v3 contracts retain Llama130M timing; never reuse their timing as a 350M reference.
 - Optional development timing has cumulative limits of 5 completed / 15 total executions. Mandatory final timing is separate and cannot reuse development measurements. Completed final-component results may be reused only to recover that same frozen evaluation.
+- Saved staged records without `evaluation_stages` require eligible timing before freeze. If a matching timing result is absent, `research finish` can run it within the saved Development timing budget before running the legacy transfer stage.
 - Default infrastructure retry limit is 2 per final component; retain other completed components. Vision retries start from scratch, with no exact checkpoint-resume claim. Retain failures and all measured results. All final components must be terminal or explicitly skipped before independent Analysis starts. Engineering also requires eligible Final evidence under the saved policy.
 - Final results describe transfer/robustness of a development-selected method. Their reuse by later Nodes makes them available research evidence rather than independent campaign-level held-out evidence.
 

@@ -14,7 +14,9 @@ Run `autoresearch research status --node Nxxx` and consult the saved research re
 
 ## Choose and register
 
-Read `notes/wisdom.md` before choosing a direction. Favor new methods and mechanisms. Prioritize sparsification, with other techniques available in support. Prior evidence, open questions, desired properties and mechanism hypotheses are valid starting points. Parent handover questions may inform the choice.
+Acquire the planning lease with `autoresearch node planning acquire --wait` before reviewing registered methods or choosing your direction and Parent.
+
+Read `notes/wisdom.md` before choosing a direction. Favor new methods and mechanisms. Prioritize sparsification, with other techniques available in support. Other motivated communication routes and transfers are also available. Prior evidence, open questions, desired properties and mechanism hypotheses are valid starting points. Parent handover questions may inform the choice.
 
 When several recent Nodes rely on the same core mechanism, compare a credible alternative that addresses the same problem without it and justify your choice in `rationale`. Switch routes after repeated low gains in performance or understanding unless new evidence warrants another test.
 
@@ -24,7 +26,7 @@ Explain the difference from prior work, core mechanism and credible alternatives
 
 Estimate the main communication components and refresh frequency relative to Parent, fixed Root and Dense. Explain any gain that costs more communication. Include predicted observations and discriminating checks of mechanism, quality and complete-cycle cost.
 
-Acquire the planning lease with `autoresearch node planning acquire --wait` before Parent selection. Before implementing, register via `autoresearch research register` from a clean Worktree at the Parent's Research SHA. Use the request format in `notes/toolkit/references/research_commands.md`. Cite a real `problem_ref` when addressing a Parent question and use null otherwise. Registration releases the lease.
+Before implementing, register via `autoresearch research register` from a clean Worktree. Use the request format in `notes/toolkit/references/research_commands.md`. Cite a real `problem_ref` when addressing a Parent question and use null otherwise. Registration binds the Parent's Research SHA as the code base and releases the lease.
 
 ## Develop and decide
 
@@ -48,7 +50,7 @@ These commands record judgments and designs. Training is a separate action. Norm
 
 Keep the research record concise. Preserve predictions, observations, failures, counterevidence, revisions, decisions and remaining uncertainty. The host records execution results. Explain what they support, why you nominate or stop and how the method's runtime cost differs from the total cost of searching.
 
-End development work, explicitly stopping planned, paused or infrastructure-failed trajectories with `research decision`. Use `autoresearch research finish` to nominate any completed iteration that passes development validity, quality and resource checks, or null if none qualifies. Prior iterations remain selectable. If no candidate ran, supply a committed representative SHA per the command guide. Mechanism confirmation is not a nomination gate.
+End development work, explicitly stopping planned, paused or infrastructure-failed trajectories with `research decision`. Use `autoresearch research finish` to nominate any completed iteration that passes development validity, quality and resource checks, or null if none qualifies. Prior iterations remain selectable. If no design has a bound candidate SHA, supply a committed representative SHA per the command guide. Mechanism confirmation is not a nomination gate.
 
 The host freezes the SHA, design and compression policy before fresh Final timing, language transfer and vision quality. Final timing uses its own budget and has no minimum speedup gate. Final feedback cannot reopen development, change the candidate or authorize tuning. Only host-classified infrastructure recovery is allowed. Treat reused Final results as transfer/robustness evidence.
 

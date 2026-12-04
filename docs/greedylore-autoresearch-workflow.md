@@ -68,7 +68,7 @@ Researcher 自行实现和提交代码，选择能判断实验是否足以回答
 
 ## 5. 当前固定评估任务
 
-以下适用于当前 v6 模板；完整字段以 [evaluation_tasks.md](../tasks/greedylore_autoresearch/references/evaluation_tasks.md) 及对应 [GreedyLoRE](../tasks/greedylore_autoresearch/taskdata/greedylore/eval_contract.yaml)／[ARC-TopK](../tasks/greedylore_autoresearch/taskdata/arctopk/eval_contract.yaml) Contract 为准。
+以下适用于当前 v6 模板，完整字段以 [v6 评估参考](../tasks/greedylore_autoresearch/references/evaluation_tasks_legacy.md)及对应 [GreedyLoRE](../tasks/greedylore_autoresearch/taskdata/greedylore/eval_contract.yaml)／[ARC-TopK](../tasks/greedylore_autoresearch/taskdata/arctopk/eval_contract.yaml) Contract 为准。
 
 | 阶段 | 固定任务 | 质量／有效性依据 |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ timing 默认 warmup 101 步、测量 400 步，最多 800 步，需按声明周
 
 测时可比性检查测量窗口、GPU 数量和型号、NCCL 设置，以及单次运行内 GPU UUID 的唯一性。满足这些条件即允许跨拓扑和 NUMA 分布比较，各运行的拓扑与 NUMA 信息保留在硬件证据中。
 
-v6 每个 workload 的通信量最多为同 Contract Root 的 1.05 倍，不随 Parent 改变。宿主按标准 NCCL GPU collective 的操作、dtype／count 和 communicator 大小计算 collective-ring 模型字节，不宣称测量 NIC 流量。完整训练的 dense prefix、标量同步、refresh／basis 更新和自适应动作均计入；timing 按对应 Root cell 和完整窗口比较。超预算实验可用于诊断，但不能成为合格候选；缺失、不兼容或不完整计量不能证明合规。新 Contract 需要重新建立匹配 Dense／Root 证据，不能改写旧哈希复用。详见 [评估参考](../tasks/greedylore_autoresearch/references/evaluation_tasks.md)。
+v6 每个 workload 的通信量最多为同 Contract Root 的 1.05 倍，不随 Parent 改变。宿主按标准 NCCL GPU collective 的操作、dtype／count 和 communicator 大小计算 collective-ring 模型字节，不宣称测量 NIC 流量。完整训练的 dense prefix、标量同步、refresh／basis 更新和自适应动作均计入；timing 按对应 Root cell 和完整窗口比较。超预算实验可用于诊断，但不能成为合格候选；缺失、不兼容或不完整计量不能证明合规。新 Contract 需要重新建立匹配 Dense／Root 证据，不能改写旧哈希复用。详见 [v6 通信预算](../tasks/greedylore_autoresearch/references/evaluation_tasks_legacy.md#root-communication-budget-v6)。
 
 v3–v6 的辅助 utility 为 `U = S × exp(-mean(Lcandidate − LRoot))`，两项语言 loss 差等权、有符号，`S` 为相对阶段匹配 Root 的测时 speedup。Vision 单独设门槛。缺失或不兼容的证据返回 null 并说明原因。历史 v1/v2 的旧 U 语义保持不变。
 

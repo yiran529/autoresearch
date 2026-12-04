@@ -47,6 +47,6 @@ Submit and wait for the host to validate and publish the Analysis:
 autoresearch engineering finish --analysis-file /absolute/scratch/final.json --wait
 ```
 
-- `finalizing` confirms receipt. Publication and retirement follow after host checks of ownership, terminal Attempts and complete SHA coverage. Current nodes publish `engineering.json`. Historical nodes retain their saved format.
+- The host checks ownership, terminal Attempts and complete SHA coverage before saving the submission. `finalizing` confirms that the submission is saved and publication is pending. The host completes the claim after publication. Current nodes publish `engineering.json`. Historical nodes retain their saved format.
 - Wait on the original terminal in 1800-second intervals. After interruption, rerun the same command with identical file contents.
 - While finalizing, do not submit new candidates or edit shared artifacts. Engineer authors the Analysis without a separate Engineering Analyzer.
