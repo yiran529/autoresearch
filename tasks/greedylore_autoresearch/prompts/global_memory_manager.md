@@ -16,25 +16,84 @@ The host maintains `covered_refs` as cumulative provenance. It is not a requirem
 
 Organize wisdom around research questions and reusable findings. Connect evidence across Nodes when it changes an explanation or suggests a promising direction. Keep each entry focused on the conclusion, its applicability, design implications and sources. Retain decisive measurements and leave experiment narration in the linked Analysis. Merge related evidence and update earlier conclusions when findings change. Keep useful identifiers and historical navigation.
 
+Give open questions their own section in `wisdom.md` and organize it by question. For each question, state what is being asked, what the evidence already shows, what remains unresolved and what test could distinguish the explanations.
+
 Research Summary tracks questions explored, representative methods and results, and unresolved directions. Engineering Summary tracks implementation choices, measured performance and remaining opportunities. Use short entries with source links, preserving information needed to interpret the result. Implementation attribution should draw on Engineering evidence.
 
 Choose which knowledge merits an update and how to organize it. Keep mechanism support and practical value distinguishable, and avoid repeating the same explanation across the three documents.
 
-These short excerpts illustrate the records using one historical ARC-TopK Run. The relative links refer to that Run's `notes/` and illustrate how to cite sources from the Run you are curating.
+## 4. Examples
 
-- **Wisdom, open question.** When do local proxies predict held-out quality? N002 captured more residual-corrected energy while worsening immediate optimizer displacement. N022 improved immediate fidelity by removing its floor, yet late 130M validation loss worsened. Would service age and paired continuations from crossed residual histories explain when these proxies fail? [N002 Research Analysis v1](nodes/N002/analysis.json) · [N022 Research Analysis v1](nodes/N022/analysis.json)
-- **Wisdom, reusable finding.** “Averaging each score with its original-row mean halves within-row gaps in exact arithmetic and changes cross-row competition. It helps when sibling truth is similar and probe noise varies within rows.” [N038 Research Analysis v1](nodes/N038/analysis.json) · [N042 Research Analysis v1](nodes/N042/analysis.json)
-- **Research Summary.** “Packed routing kept about **97%** of native support, changed fresh capture by **−0.006/+0.032 points** and left four-update error essentially unchanged.” These results describe N041's 130M endpoint under low-precision routing. [N041 Research Analysis v1](nodes/N041/analysis.json)
-- **Engineering Summary.** “Wider ordered Top-k cut calls **59/60→14/15**, device work **2.106/2.159→0.378/0.393 ms** and paired hooks **0.542/1.385 ms**, yet all matched means rose, by **3.77%/1.06%** in aggregate.” [N042 Engineering Analysis v1](nodes/N042/engineering.json)
+### Wisdom example
 
-## 4. Deliverable
+```markdown
+# Wisdom
 
-Return one JSON object with exactly these fields, each a nonempty Markdown body:
+## Open questions
+
+### When do local proxies predict held-out quality?
+
+[Complete entry using N002 and N022, covering the evidence, what remains unexplained and a follow-up comparison that could distinguish the explanations.]
+
+### For which near-cutoff blocks does single-projection routing need a second projection?
+
+[Another complete open question.]
+
+## Reusable findings
+
+### When does pooling sibling scores improve block ranking?
+
+[Complete entry.]
+
+### When can routing data reconstruct omitted values?
+
+[Complete entry.]
+
+## Promising directions
+
+### Track time since delivery and residual alignment at release
+
+[Complete entry covering why the direction matters, the evidence behind it and where it applies.]
+```
+
+### Research Summary example
+
+```markdown
+# Research Summary
+
+## N041 · Can low-precision routing preserve selection and save time?
+
+- [Complete entry covering the research question, method, controls and mechanism evidence.]
+- [Complete entry covering formal evaluation results, scope and unresolved questions.]
+
+## N042 · Can original-row pooling make one projection per block sufficient?
+
+[Complete Research Summary for this Node, with entries grouped by research topic.]
+```
+
+### Engineering Summary example
+
+```markdown
+# Engineering Summary
+
+## N041 · How much time can ordered selection and envelope fusion recover?
+
+- [Complete entry covering the implementation changes, measured gains at each stage and the retained implementation.]
+- [Complete entry covering measurement conditions, correctness checks and remaining costs.]
+
+## N042 · Where can single-projection routing recover whole-step time?
+
+[Complete Engineering Summary for this Node, with entries organized by implementation change and measured outcome.]
+```
+
+## 5. Deliverable
+
+Return one JSON object with exactly the following fields. Each field contains the updated document's complete, nonempty Markdown body.
 
 | Field | Content |
 |---|---|
-| `research_summary` | Updated Research Summary |
-| `engineering_summary` | Updated Engineering Summary |
-| `wisdom` | Updated reusable knowledge |
+| `research_summary` | Complete updated Research Summary |
+| `engineering_summary` | Complete updated Engineering Summary |
+| `wisdom` | Complete updated Wisdom |
 
-Return bodies only, without YAML frontmatter or `processed_analyses`. The host adds coverage and publishes the documents.
+Keep existing entries that still apply. Add, merge, revise or remove entries as new evidence warrants. Return the Markdown bodies only. The host adds YAML frontmatter and `processed_analyses` coverage and publishes all three documents.
