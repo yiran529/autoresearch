@@ -6,17 +6,12 @@ On first entry, use `autoresearch engineering claim Nxxx` from a clean Worktree 
 
 Keep waiting on running commands through the shared **1800-second long-wait rule**, using the original terminal session. A lost reply reuses the original request identity and unchanged payload; deliberate new execution uses a new ID. See “Waiting and request identity” in `workflow_rules.md` for the full protocol.
 
-## CPU environment and committed-entry preflight
-
-From your authenticated Worktree, run `autoresearch preflight --sha "$(git rev-parse HEAD)"` after committing `submission.yaml` and candidate code. This reads immutable submission metadata, the protected contract, active assignment ownership, selected protocol assets and host-declared resources, then checks static entry syntax/source and a CPU-only diagnostic namespace. The response includes `candidate_sha`, `contract_hash`, `entry_sources`, per-phase `checks` and the failing `phase`/`reason`; failure exits nonzero. Missing legacy assets are reported for that protocol; preflight does not restore files or switch protocols. It creates no Attempt, diagnostic execution record, lease or budget charge and is an explicit diagnostic aid, not an additional scientific gate.
-
-Entry sources identify committed Git blobs for the fixed language, timing and (when selected by the contract) vision scripts. AST inspection does not import candidate code, resolve its dependencies, establish which implementation its dynamic imports use, or certify semantic equivalence. The existing staged runtime check separately exercises actual CPU tensor IPC after environment setup.
-
-Managed diagnostic namespaces supply localhost resolution and IPv4 loopback. Explicit host name-service mounts take priority. For a single-node DDP probe inside a diagnostic, use `python /run/coral-ipv4-launch.py --nproc-per-node 2 --port 0 experiments/probe.py` (or `python -m autoresearch.ipv4_launch` where the task package is installed). Use this command as the argv of your existing managed diagnostic entry. The helper launches the chosen interpreter's `torch.distributed.run` with static rendezvous at `127.0.0.1`; it does not reserve devices or change formal recipes. Port 0 selects an available IPv4 port, then releases the probe socket before torchrun binds it, leaving a short race with concurrent launches. A managed fixed port can be supplied with `--port 23456`; a bind failure needs a fresh diagnostic request under the ordinary budget rules.
+Use the shared [committed-entry preflight and diagnostic setup](managed_preflight.md).
 
 ## 1. Controlled GPU diagnostics
 
-Read `.codex/notes/toolkit/runtime_resources.json` (`cat .codex/notes/toolkit/runtime_resources.json`) for the host-resolved data catalog. Managed diagnostics mount its original paths and optional `/resources/<id>` views read-only, including explicitly authorized link targets after creating their private `/dev/shm`. Ordinary role shells do not gain this data access. Saved checkpoint manifests remain readable at their public metadata paths; `checkpoint_path` in projected Researcher replies is metadata-only. Engineer diagnostics currently select no checkpoint tensors; a catalog entry or available manifest does not authorize an Engineer tensor mount. See shared resource rules for role-specific selection and retention.
+- Read `.codex/notes/toolkit/runtime_resources.json` for mounted read-only resources. Managed diagnostics mount the original paths and optional `/resources/<id>` views, including authorized link targets. Ordinary role shells do not gain this access.
+- Checkpoint manifests and projected `checkpoint_path` values identify metadata. Engineer diagnostics currently mount no checkpoint tensors.
 
 - An active, non-finalizing Engineer claim may use `autoresearch diagnostic run`. The host authenticates the calling process and its Node binding; no additional Analyzer is launched. `engineer_diagnostics: false` disables this capability.
 - Commit tracked candidate changes first; an ordinary Git commit does not create a formal Attempt. Place scripts in your Worktree or a subdirectory of the claim's `scratch_dir` (for example, `<scratch_dir>/diagnostics/experiments/`). Prefer scratch so diagnostic instrumentation stays out of committed formal candidates. Old `/tmp/<agent-id>/` directories and other runs' scratch directories are not accepted for new executions; copy needed scripts into your current scratch directory.
@@ -46,4 +41,12 @@ Write a JSON file in authorized scratch, outside the tracked Worktree, containin
 
 Cite actual run/request IDs, persistent paths and check results inside the text fields. Include successful and failed diagnostics as well as every formal Attempt; do not claim profiler durations as formal step time. Quality remains `inherited (provisional)`.
 
-Submit with `autoresearch engineering finish --analysis-file /absolute/scratch/final.json --wait` and wait for host validation, publication, and retirement. The host verifies ownership, terminal Attempts and complete SHA coverage, freezes the submission and publishes `engineering.json` for current nodes before completing the claim. Historical nodes retain their versioned publication format. A `finalizing` response confirms persisted submission, not completed publication. Wait in the original terminal session in 1800-second intervals. After interruption, rerun the same command with the identical file contents; do not submit new candidates or directly edit shared artifacts. No independent Engineering Analyzer is started.
+Submit and wait for the host to validate and publish the Analysis:
+
+```bash
+autoresearch engineering finish --analysis-file /absolute/scratch/final.json --wait
+```
+
+- `finalizing` confirms receipt. Publication and retirement follow after host checks of ownership, terminal Attempts and complete SHA coverage. Current nodes publish `engineering.json`. Historical nodes retain their saved format.
+- Wait on the original terminal in 1800-second intervals. After interruption, rerun the same command with identical file contents.
+- While finalizing, do not submit new candidates or edit shared artifacts. Engineer authors the Analysis without a separate Engineering Analyzer.

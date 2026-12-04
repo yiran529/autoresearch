@@ -25,4 +25,4 @@ Managed execution archives its outputs. For self-check material created outside 
 ## Operational aids
 
 - Rebuild the evaluation view with `autoresearch refresh-evaluation --node Nxxx`.
-- Researcher and Engineer may run `autoresearch preflight --sha "$(git rev-parse HEAD)"` from their Worktree for CPU environment and committed-entry checks. It does not create an Attempt or consume execution budget. Check details and managed DDP launch instructions in the role's command reference.
+- Researcher and Engineer may run `autoresearch preflight --sha "$(git rev-parse HEAD)"` from their Worktree for CPU environment and committed-entry checks. It does not create an Attempt or consume execution budget. See `references/managed_preflight.md` for details and managed DDP launch.

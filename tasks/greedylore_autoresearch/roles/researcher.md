@@ -14,7 +14,9 @@ Run `autoresearch research status --node Nxxx` and consult the saved research re
 
 ## Choose and register
 
-Read `notes/wisdom.md` before choosing a direction. Favor new methods and mechanisms. Prioritize sparsification, with other techniques available in support. Prior evidence, open questions, desired properties and mechanism hypotheses are valid starting points. Parent handover questions may inform the choice. When several recent Nodes rely on the same core mechanism, compare a credible alternative that addresses the same problem without it and justify your choice in `rationale`. Switch routes after repeated low gains in performance or understanding unless new evidence warrants another test.
+Read `notes/wisdom.md` before choosing a direction. Favor new methods and mechanisms. Prioritize sparsification, with other techniques available in support. Prior evidence, open questions, desired properties and mechanism hypotheses are valid starting points. Parent handover questions may inform the choice.
+
+When several recent Nodes rely on the same core mechanism, compare a credible alternative that addresses the same problem without it and justify your choice in `rationale`. Switch routes after repeated low gains in performance or understanding unless new evidence warrants another test.
 
 Choose one eligible code Parent suited to the direction. Prioritize sparsification, with other techniques available in support. Weigh research value, continuity, information gain and validation cost without defaulting to the latest Node. Use the Parent's Analysis and Research/Engineering evidence and the available Engineering Summary. Explain consequential reuse and defer decisions or gaps in the engineering evidence. Check overlap with registered work, including active Nodes. Other branches may supply evidence or components.
 
@@ -28,7 +30,11 @@ Acquire the planning lease with `autoresearch node planning acquire --wait` befo
 
 Implement the registered design and choose checks that can establish whether the experiment answers the question. Use the measurement entry point for checks where practical. Commit code and `submission.yaml` before managed experiments. Use `mode: research`, the required references and complete-cycle event telemetry. Implement `method_policy.py::configure_compression(args, workload)` and the shared hook for matrix and convolution gradients. Declare `timing.period_steps` for the full effective cycle or null for a nonperiodic method.
 
-Use `autoresearch research train`, `autoresearch research diagnostic` and `autoresearch research timing` as the question warrants. Diagnostics and development timing are optional. Isolate diagnostics on paused or completed trajectories, with separate probe data and no candidate state changes or additional candidate training. Confirm exploration-selected effects on fresh data where feasible or label them exploratory. Reuse matching timing results unless deliberately repeating with `repeat_reason`. Use the latest completed matching result for decisions. Archive scratch self-checks needed by Analysis with `autoresearch evidence archive --node Nxxx --request-id <id> --files <paths>` before managed experiments.
+Use `autoresearch research train`, `autoresearch research diagnostic` and `autoresearch research timing` as the question warrants. Development timing and diagnostics are optional.
+
+- **Diagnostics.** Use paused or completed trajectories and separate probe data. Keep candidate state fixed and do not add candidate training. Confirm exploration-selected effects on fresh data where feasible or label them exploratory.
+- **Timing.** Use the latest completed matching result for decisions. To deliberately repeat, supply `repeat_reason`.
+- **Evidence.** Before managed experiments, archive scratch self-checks needed by Analysis with `autoresearch evidence archive --node Nxxx --request-id <id> --files <paths>`.
 
 Record interpretation and consequential changes with `autoresearch research decision` and cite persistent evidence and execution IDs. Compare observations with original predictions and assess mechanism support separately from practical quality and complete-cycle cost.
 

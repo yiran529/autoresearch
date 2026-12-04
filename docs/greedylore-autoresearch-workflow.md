@@ -28,7 +28,7 @@
 
 ## 2. 选题与注册
 
-新 staged Research 和 Engineering 的 `notes/toolkit/README.md` 提供当前 Run 的操作导航，来源是[工具包首页](../tasks/greedylore_autoresearch/toolkit.md)。命令细节、执行边界和评测规则从首页进入相应参考；启动和部署说明见[任务 README](../tasks/greedylore_autoresearch/README.md)。
+新 staged Research 和 Engineering 的 `notes/toolkit/README.md` 提供当前 Run 的操作导航，来源是[工具包首页](../tasks/greedylore_autoresearch/toolkit.md)。命令细节、执行边界和评测规则从首页进入相应参考。评测入口聚焦 v7，v6 及更早的规则从开头的历史参考链接进入。启动和部署说明见[任务 README](../tasks/greedylore_autoresearch/README.md)。
 
 宿主分配 Node ID。Researcher 在选题前阅读 `notes/wisdom.md`，自主结合研究方向选择一个合格的代码 Parent，以稀疏化为主要技术偏好，其他技术可辅助。选题可以从已有观察、开放问题、期望性质或机制假设出发，不必引用现成的父问题。近期多个节点沿用同一核心机制时，比较一个能解决同一问题且不依赖该机制的备选方案，在 `rationale` 中简述取舍。若一条路线多次尝试仍未带来实质性能收益或机制认识，应转向其他路线，除非新证据值得再做一次检验。Parent 选择不默认最新节点。方法参考按研究需要查阅，不构成固定研究路线。
 
