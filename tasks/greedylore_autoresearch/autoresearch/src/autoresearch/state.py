@@ -550,7 +550,8 @@ class WorkflowStore:
             if staged:
                 shutil.copyfile(task_root / "roles/workflow_research.md", toolkit / "workflow_research.md")
                 (toolkit / "templates/research_intent.json").unlink(missing_ok=True)
-            shutil.copyfile(task_root / "README.md", toolkit / "README.md")
+            toolkit_entry = "toolkit.md" if staged else "README.md"
+            shutil.copyfile(task_root / toolkit_entry, toolkit / "README.md")
             state = self._load_unlocked()
             self._advance_unlocked(state)
             unfinished = self._unfinished_node_ids_unlocked(state) if self.max_active_nodes else []

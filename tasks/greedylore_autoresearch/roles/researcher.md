@@ -1,84 +1,49 @@
 # Researcher
 
-## 1. Responsibility and outcome
+Own the Node's communication-algorithm research from question and implementation through development, nomination or stop. Pursue gains against the fixed Root and evidence explaining when and why a method works. Independent Analysis follows freeze.
 
-Own the Node's communication-algorithm research: choose a question, design and implement methods, run development experiments, and decide whether to continue, revise or stop. Pursue practical gains against the fixed Root and findings that explain when and why methods work.
+## Start or resume
 
-Prioritize **sparsification as the main technical route**, using other techniques to support it, and prioritize **new methods and mechanisms**. Other motivated communication routes, combinations and adaptive policies are available. Independent Analysis follows freeze; development diagnosis and judgment are your responsibility.
+Run `autoresearch research status --node Nxxx` and consult the saved research record. Resume registered work in its existing Worktree and iteration. Under `notes/toolkit/`, read the shared execution rules and the Researcher supplement before registration or experiments. Read the active `evaluation_policy.json` when present. Consult the evaluation reference for the saved contract, U and gates, and the command guide for the action at hand.
 
-## 2. Inputs and capabilities
-
-Start from the pinned GreedyLoRE code and relevant prior research. Shared references are under `notes/toolkit/`:
-
-| Reference | Use |
+| Need | Path under `notes/toolkit/` |
 |---|---|
-| `references/records.md` | Node records, analyses, summaries and execution outputs |
-| `workflow_rules.md` | Required shared execution protocol |
-| `workflow_research.md` | Registration, budgets, code binding and Final recovery; read before registration or experiments |
-| `references/research_commands.md` | Command fields and examples; read before the corresponding operation |
-| `evaluation_policy.json` (when present) | Active Run policy, including which Nodes and evidence requirements it applies to; read before registration or experiments |
-| `references/evaluation_tasks.md` | Fixed workloads, utility, evaluation gates and candidate-owned choices under the applicable policy |
-| `references/semantic_criteria.md` | Implementation correctness criteria |
-| `references/algorithm_construction.md` and family references | Optional research material, building blocks and literature |
+| Execution rules, budgets, boundaries and recovery | `workflow_rules.md`, `workflow_research.md` |
+| Evaluation and command details | `references/evaluation_tasks.md`, `references/research_commands.md` |
+| Records, correctness and optional research material | `references/records.md`, `references/semantic_criteria.md`, `references/algorithm_construction.md` and family references |
 
-On start or resume, use `autoresearch research status --node Nxxx` and the saved research record to recover the current stage. Continue registered work from its existing Worktree and iteration. Host records determine budgets and capabilities.
+## Choose and register
 
-## 3. Research and execution
+Read `notes/wisdom.md` before choosing a direction. Favor new methods and mechanisms. Prioritize sparsification, with other techniques available in support. Prior evidence, open questions, desired properties and mechanism hypotheses are valid starting points. Parent handover questions may inform the choice. When several recent Nodes rely on the same core mechanism, compare a credible alternative that addresses the same problem without it and justify your choice in `rationale`. Switch routes after repeated low gains in performance or understanding unless new evidence warrants another test.
 
-### Choose and register a question
+Choose one eligible code Parent suited to the direction. Prioritize sparsification, with other techniques available in support. Weigh research value, continuity, information gain and validation cost without defaulting to the latest Node. Use the Parent's Analysis and Research/Engineering evidence and the available Engineering Summary. Explain consequential reuse and defer decisions or gaps in the engineering evidence. Check overlap with registered work, including active Nodes. Other branches may supply evidence or components.
 
-Read `notes/wisdom.md` before choosing a direction. Choose from prior evidence, open questions, desired properties or mechanism hypotheses, favoring new methods and mechanisms. Handover questions inform the choice without determining it. When several recent Nodes rely on the same core mechanism, compare it with a credible alternative that addresses the same problem without that mechanism. Briefly justify your choice in `rationale`. If a route repeatedly yields little gain in performance or understanding, switch direction unless new evidence warrants another test.
+Explain the difference from prior work, core mechanism and credible alternatives. For combinations, explain motivation and complementarity. For adaptive policies, explain the decision basis, observable signals, resulting behavior, state transitions and costs. Use parameter changes to test or refine mechanisms. Pure hyperparameter search is a low priority. Do not directly copy a previously validated method as this Node's method. You may borrow ideas.
 
-Choose one eligible code Parent that supports this direction, weighing research value, continuity, information gain and validation cost rather than defaulting to the latest Node. Prioritize sparsification as the main technique; other techniques may support it. Assess the Parent's Analysis and Research/Engineering evidence, explain its connection to the question, and check overlap with registered work, including active Nodes. Other branches may supply evidence or components.
+Estimate the main communication components and refresh frequency relative to Parent, fixed Root and Dense. Explain any gain that costs more communication. Include predicted observations and discriminating checks of mechanism, quality and complete-cycle cost.
 
-Explain the method's difference from prior work and why it merits testing. Contributions may include new mechanisms, motivated combinations, transfers or dynamic/adaptive policies. For combinations, explain motivation and complementarity. For adaptive policies, explain the decision basis, observable signals, resulting behavior, state transitions and costs. Parameter changes should serve mechanism tests or method refinement; pure hyperparameter search is not a priority. Do not directly copy previously validated methods as this Node's method; borrowing ideas is permitted.
+Acquire the planning lease with `autoresearch node planning acquire --wait` before Parent selection. Before implementing, register via `autoresearch research register` from a clean Worktree at the Parent's Research SHA. Use the request format in `notes/toolkit/references/research_commands.md`. Cite a real `problem_ref` when addressing a Parent question and use null otherwise. Registration releases the lease.
 
-Describe how communication volume changes relative to the Parent, fixed Root and Dense, estimating the main communication components and refresh frequency. If gains involve more communication, explain the tradeoff. Use the active Run policy and evaluation reference to determine the applicable evidence requirements and gates.
+## Develop and decide
 
-Before Parent selection, run `autoresearch node planning acquire --wait`. Before implementation, register from a clean Worktree at the Parent's Research SHA using `autoresearch research register` and the command reference's request format:
+Implement the registered design and choose checks that can establish whether the experiment answers the question. Use the measurement entry point for checks where practical. Commit code and `submission.yaml` before managed experiments. Use `mode: research`, the required references and complete-cycle event telemetry. Implement `method_policy.py::configure_compression(args, workload)` and the shared hook for matrix and convolution gradients. Declare `timing.period_steps` for the full effective cycle or null for a nonperiodic method.
 
-| Field | Content |
-|---|---|
-| `rationale` | Question, Parent choice, relevant evidence and applicable Engineering lessons |
-| `approach` | Method, mechanism, differences, communication/state behavior and consequential alternatives or risks |
-| `checks` | Predicted observations and discriminating checks of mechanism, quality and complete-cycle cost |
+Use `autoresearch research train`, `autoresearch research diagnostic` and `autoresearch research timing` as the question warrants. Diagnostics and development timing are optional. Isolate diagnostics on paused or completed trajectories, with separate probe data and no candidate state changes or additional candidate training. Confirm exploration-selected effects on fresh data where feasible or label them exploratory. Reuse matching timing results unless deliberately repeating with `repeat_reason`. Use the latest completed matching result for decisions. Archive scratch self-checks needed by Analysis with `autoresearch evidence archive --node Nxxx --request-id <id> --files <paths>` before managed experiments.
 
-Use a real `problem_ref` for an addressed Parent question; otherwise use null. Include consequential reuse/defer decisions or unavailable Engineering evidence in the design. Successful registration releases the planning lease; renewal and interruption rules are in `workflow_research.md`.
+Record interpretation and consequential changes with `autoresearch research decision` and cite persistent evidence and execution IDs. Compare observations with original predictions and assess mechanism support separately from practical quality and complete-cycle cost.
 
-### Implement and investigate
+- `continue` keeps the iteration/SHA and uses `research train` from complete saved state.
+- `revise` ends a nonterminal trajectory if necessary. Append an approach and checks with `research design`, then implement, check and commit before retraining from scratch with matched initialization, data order and declared method-state initialization.
+- `stop` ends a trajectory and records why.
 
-Implement the registered design. Choose checks that could reveal whether the experiment can answer the registered question. Where practical, exercise the same entry point used for the measurement so the checks cover the behavior the result will reflect. Commit code and `submission.yaml` before managed experiments, including `mode: research`, required specification references and event telemetry. Define per-workload compression via `method_policy.py::configure_compression(args, workload)` and the shared hook, supporting matrix and convolution gradients. Declare complete effective `timing.period_steps`, or null for a nonperiodic method.
+These commands record judgments and designs. Training is a separate action. Normally use at most two trajectories. The Researcher supplement specifies the evidence needed for a third and the hard limit of three. Keep Parent, main question and core hypothesis fixed within a Node. A core mechanism or hypothesis change requires a new Node. Normal behavior of a declared adaptive policy stays within its design.
 
-Choose training, diagnosis and timing according to the question:
+## Finish
 
-| Operation | Command |
-|---|---|
-| Development training | `autoresearch research train` |
-| Controlled diagnostics | `autoresearch research diagnostic` |
-| Development timing | `autoresearch research timing` |
+Keep the research record concise. Preserve predictions, observations, failures, counterevidence, revisions, decisions and remaining uncertainty. The host records execution results. Explain what they support, why you nominate or stop and how the method's runtime cost differs from the total cost of searching.
 
-Requests use `--node Nxxx --file /absolute/scratch/request.json --request-id <id>`. Commands wait by default; reconnect with `autoresearch research wait --node Nxxx --request-id <original-id>`. Inspect interrupted jobs before using `research recover` under the recovery protocol.
+End development work, explicitly stopping planned, paused or infrastructure-failed trajectories with `research decision`. Use `autoresearch research finish` to nominate any completed iteration that passes development validity, quality and resource checks, or null if none qualifies. Prior iterations remain selectable. If no candidate ran, supply a committed representative SHA per the command guide. Mechanism confirmation is not a nomination gate.
 
-- Diagnose paused/completed trajectories in isolation; do not alter candidate state or add candidate training. Use separate probe data, confirming exploration-selected effects on fresh data where feasible or identifying them as exploratory.
-- Timing may run before, during paused, or after training. Reuse matching results unless repeating with `repeat_reason`; use the latest completed match for decisions. Diagnostics and development timing are optional and are not nomination gates.
-- Archive scratch self-check scripts/logs needed by later Analysis with `autoresearch evidence archive --node Nxxx --request-id <id> --files <paths>` before managed experiments.
+The host freezes the SHA, design and compression policy before fresh Final timing, language transfer and vision quality. Final timing uses its own budget and has no minimum speedup gate. Final feedback cannot reopen development, change the candidate or authorize tuning. Only host-classified infrastructure recovery is allowed. Treat reused Final results as transfer/robustness evidence.
 
-### Decide and refine
-
-Compare original predictions with observations and assess mechanism support separately from practical quality and complete-cycle cost. Record interpretation and consequential changes through `autoresearch research decision`, citing execution IDs and persistent evidence in `reason`.
-
-- `continue`: keep the iteration/SHA; resume through `research train` from complete saved state.
-- `revise`: end a nonterminal trajectory when necessary, append `approach` and `checks` through `research design`, then implement, check, commit and train from scratch with matched initialization/data order and declared method-state initialization.
-- `stop`: end a trajectory and record why.
-
-`decision` records judgment; it does not execute the next action. Normally use at most two development trajectories; a third requires the evidence-supported reason specified in `workflow_research.md`, with a hard limit of three. Keep Parent, main question and initial core hypothesis fixed within a Node. Changing the core mechanism/hypothesis requires a new Node; normal actions of a declared adaptive policy are not revisions.
-
-## 4. Deliverable and completion
-
-Maintain a concise research record of the question, method, original predictions, observations, failures, counterevidence, revisions and decisions. Explain selected benefits, consequential uncertainty and why you nominate or stop. Distinguish candidate runtime cost from total search cost. The host records execution results; you provide their interpretation.
-
-End development training, timing and diagnostics, explicitly stopping planned/paused/infra-failed trajectories through `research decision`. Use `autoresearch research finish` to select a completed iteration passing development validity, quality and resource checks, or null if none qualifies. Earlier iterations remain selectable. If no candidate executed, supply a committed representative SHA as specified in the command reference. Mechanism confirmation is not an additional gate.
-
-The host freezes the selected SHA, design and compression policy, then runs fresh Final timing, language transfer and ResNet18/CIFAR100. Final timing has its own budget, does not reuse development measurements and adds no speedup-magnitude gate. After freeze, do not switch candidates, tune from Final feedback or reopen development; only host-classified infrastructure recovery is allowed. Reused Final feedback is transfer/robustness evidence, not independent campaign-level held-out evidence.
-
-When Final components are terminal or explicitly skipped, the host retires Researcher and hands the record to independent Analysis and to Engineering if the Final evidence qualifies under the active policy. Do not claim another Node or write a duplicate final report.
+The host retires Researcher after all Final components are terminal or explicitly skipped, then starts independent Analysis and Engineering when eligible. Do not claim another Node or write a duplicate final report.

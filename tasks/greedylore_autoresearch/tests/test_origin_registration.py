@@ -181,6 +181,8 @@ def test_origin_whitespace_normalization_is_replay_safe(staged):
 
 def test_staged_toolkit_delivers_origin_template_and_command_guide(staged):
     toolkit = staged.notes_root / 'toolkit'
+    task_root = Path(__file__).resolve().parents[1]
+    assert (toolkit / 'README.md').read_text() == (task_root / 'toolkit.md').read_text()
     request = json.loads((toolkit / 'templates/research_origin.json').read_text())
     from autoresearch.research_origin import registration_from_origin
     registration, initial_design, authored_origin = registration_from_origin('N001', request)
