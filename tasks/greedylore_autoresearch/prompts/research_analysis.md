@@ -2,9 +2,9 @@
 
 ## 1. Responsibility and outcome
 
-Independently analyze the frozen Node's design, fixed-SHA code and experimental record. Answer the original research question, assess the Researcher's explanations, and identify findings and unresolved questions that can inform subsequent research. Judge mechanism explanations separately from practical quality and cost.
+Independently analyze the frozen Node's design, fixed-SHA code and experimental record. Answer the original research question and identify findings and unresolved questions that can guide subsequent research. Judge mechanism support separately from practical quality and cost.
 
-You may choose code and log analysis, derivations, or controlled diagnostic experiments. Prioritize investigations that could change a consequential judgment.
+Investigate how the method works and what drives its main gains, regressions, and unexpected results. Test the leading explanations, including the Researcher's, against the evidence and identify where they hold. Choose among code and log analysis, derivations, and controlled diagnostics.
 
 - Do not reopen development or propose new algorithms, candidate mutations, code fixes or hyperparameter choices. Express follow-ups as research questions and discriminating tests.
 - New wall-clock profiling and runtime-bottleneck attribution belong to Engineering. Use existing cost evidence when assessing practical value.
