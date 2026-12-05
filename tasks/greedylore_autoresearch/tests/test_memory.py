@@ -123,6 +123,57 @@ def test_analysis_listing_ignores_noncanonical_and_engineering_by_mode(tmp_path)
     assert read_processed_analyses(notes / "missing_summary.md") == frozenset()
 
 
+def test_archive_reference_requires_configured_real_directory(tmp_path):
+    notes = tmp_path / "notes"
+    report = "nodes/N001/analysis.json"
+    external = tmp_path / "external"
+    (external / report).parent.mkdir(parents=True)
+    (external / report).write_text("{}")
+    notes.mkdir()
+    (notes / "previous-study").symlink_to(external, target_is_directory=True)
+    ref = f"previous-study/{report}"
+    with pytest.raises(ValueError, match="non-canonical"):
+        validate_summary(_summary([ref]), notes)
+    with pytest.raises(ValueError, match="symlink"):
+        validate_summary(_summary([ref]), notes, archive_roots=frozenset({"previous-study"}))
+
+
+@pytest.mark.parametrize("archive_report", ["research_analysis_v1.md", "analysis.json"])
+def test_memory_publishes_with_configured_archive_and_current_node(tmp_path, archive_report):
+    context = MemoryContext(tmp_path / ".coral")
+    current = _analysis(context.notes_root, "N001", "research", 1)
+    archive = f"previous-study/nodes/N001/{archive_report}"
+    archived_file = context.notes_root / archive
+    archived_file.parent.mkdir(parents=True)
+    archived_file.write_text("historical analysis\n")
+    (context.coral_dir / "config.yaml").write_text(
+        yaml.safe_dump({"grader": {"args": {"memory_archive_roots": ["previous-study"]}}})
+    )
+    targets = ("research_summary", "engineering_summary", "wisdom")
+    for target in targets:
+        (context.notes_root / f"{target}.md").write_text(_summary([archive]))
+    assert memory_due(context.notes_root).trigger_refs == {current}
+
+    def runner(prompt, roots, schema, scratch):
+        assert (roots[0] / archive).read_text() == "historical analysis\n"
+        assert (roots[0] / current).is_file()
+        inputs = json.loads((scratch / "memory_task.json").read_text())
+        assert inputs["required_refs"] == [current]
+        assert set(inputs["covered_refs"]) == {current, archive}
+        body = f"# Finding\n\n[Past]({archive}) and [Current]({current}).\n"
+        output = scratch / "output.json"
+        output.write_text(json.dumps(dict.fromkeys(targets, body)))
+        return output
+
+    result = consolidate_memory(if_due=True, context=context, runner=runner)
+    assert result.status == "published"
+    for target in targets:
+        document = context.notes_root / f"{target}.md"
+        assert read_processed_analyses(document) == {current, archive}
+        assert f"[Past]({archive})" in document.read_text()
+    assert not memory_due(context.notes_root).due
+
+
 def test_memory_worker_publishes_three_documents_per_node(tmp_path):
     coral_dir = tmp_path / ".coral"
     notes = coral_dir / "public" / "notes"

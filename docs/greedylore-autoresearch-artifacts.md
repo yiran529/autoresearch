@@ -112,6 +112,8 @@ job 指一次训练、测时或诊断任务；journal 是宿主保存其请求�
 
 每个 Node 完成后异步排队 Memory，单 worker 发布三份文档：研究 Summary、工程 Summary、Wisdom；不是“累计三个节点才更新”。宿主维护三者的 `processed_analyses`，全部发布成功才确认本次整理。已封存的输出可用于中断恢复而不再调用模型。覆盖记录表示已纳入的 Analysis 版本，不保证每次读取全部历史；旧 Run 缺少 Wisdom 时可补入既有覆盖。
 
+迁移旧 Run 的研究档案时，在当前 Run 的 `.coral/config.yaml` 中用 `grader.args.memory_archive_roots` 登记 `notes/` 下的归档目录名，例如 `[archive-v5]`。Memory 保留 `archive-v5/nodes/N001/analysis.json` 这样的完整来源路径，以区分当前 Run 的同号节点。归档报告参与引用与来源校验。只有当前 `notes/nodes/` 的正式完成记录触发整理。
+
 `wisdom.md` 简要呈现全局研究进展、可复用认识、开放问题及值得继续的方向，随新证据修订。研究 Summary 记录典型方法和结果，工程 Summary 记录实现取舍、实测性能和未解决问题。Wisdom 设独立的开放问题章节。Memory 每次返回三份文档更新后的完整正文，由宿主添加覆盖记录并发布。沿相对 `notes/` 的来源链接查阅相应版本的 Analysis。结构示例见 [Memory 提示词](../tasks/greedylore_autoresearch/prompts/global_memory_manager.md#4-examples)。
 
 Memory 对包含新 `analysis.json` / `engineering.json` 的任务直接开放本 Run 的公开只读根，不逐文件复制或重新封装原始证据。任务描述 `memory_task.json` 位于会话 scratch，列出触发节点、待整理报告和累计覆盖；`notes_root` 明确引用基准。历史格式任务继续使用兼容准备路径。Agent 按当前问题读取相关历史和执行输出，覆盖列表不代表逐文件检查。

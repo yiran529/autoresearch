@@ -21,12 +21,17 @@ from coral.template.shared_research_goal import with_shared_research_goal
 
 from .analysis import run_fresh_codex
 from .atomic import atomic_write_text
+from .runtime_artifacts import safe_path
 
 _TARGETS = {'research_summary': 'research_summary.md',
             'engineering_summary': 'engineering_summary.md', 'wisdom': 'wisdom.md'}
 _KNOWLEDGE_VERSION = 2
 _REF = re.compile(
     r"^nodes/(N[0-9]{3})/(?:(research|engineering)_analysis_v[1-9][0-9]*\.md|(?:analysis|engineering)\.json)$"
+)
+_ARCHIVE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]*")
+_WISDOM_REF = re.compile(
+    r"(?<![\w./-])(?:[\w.-]+/)*nodes/[^\s<>\[\]()]+?_analysis_v[^\s<>\[\](),;]+?\.(?:md|json)"
 )
 
 
@@ -111,24 +116,33 @@ def read_processed_analyses(summary: Path) -> frozenset[str]:
     return _parse_summary(summary.read_text(encoding="utf-8"))
 
 
+def _canonical_ref(ref: str, archive_roots: frozenset[str]) -> bool:
+    prefix, _, relative = ref.partition("/")
+    return _REF.fullmatch(ref) is not None or (
+        prefix in archive_roots and _REF.fullmatch(relative) is not None
+    )
+
+
+def _analysis_path(notes_root: Path, ref: str, archive_roots: frozenset[str]) -> Path:
+    if not _canonical_ref(ref, archive_roots):
+        raise ValueError(f"Summary has a non-canonical Analysis reference: {ref}")
+    path = safe_path(notes_root / ref)
+    if not path.is_file():
+        raise ValueError(f"Summary Analysis reference does not exist: {ref}")
+    return path
+
+
 def validate_summary(
     content: str,
     notes_root: Path,
     required_refs: frozenset[str] = frozenset(),
+    *,
+    archive_roots: frozenset[str] = frozenset(),
 ) -> frozenset[str]:
     refs = _parse_summary(content)
     notes_root = Path(notes_root)
     for ref in refs:
-        if _REF.fullmatch(ref) is None:
-            raise ValueError("Summary has a non-canonical Analysis reference")
-        path = notes_root / ref
-        if (
-            path.is_symlink()
-            or path.parent.is_symlink()
-            or path.parent.parent.is_symlink()
-            or not path.is_file()
-        ):
-            raise ValueError(f"Summary Analysis reference does not exist: {ref}")
+        _analysis_path(notes_root, ref, archive_roots)
     if not required_refs.issubset(refs):
         raise ValueError("Summary does not cover trigger references")
     return refs
@@ -224,8 +238,13 @@ def _host_publish(context: MemoryContext, kind: str, content: str) -> Path:
         return atomic_write_text(target, content, mode=0o644)
 
 
-def _stage_public_inputs(context: MemoryContext, scratch: Path, *, node_ids=None, evidence_refs=None, analysis_refs=None) -> tuple[Path, ...]:
+def _stage_public_inputs(
+    context: MemoryContext, scratch: Path, *, node_ids=None, evidence_refs=None,
+    analysis_refs=None, archive_roots=frozenset(),
+) -> tuple[Path, ...]:
     """Copy only public navigation/evidence files for the Memory session."""
+    refs = list_analysis_refs(context.notes_root) if analysis_refs is None else sorted(analysis_refs)
+    sources = {ref: _analysis_path(context.notes_root, ref, archive_roots) for ref in refs}
     # Canonical consumers browse the permitted public tree in place.
     selected = tuple(analysis_refs or ())
     if any(ref.endswith(("/analysis.json", "/engineering.json")) for ref in selected):
@@ -251,20 +270,17 @@ def _stage_public_inputs(context: MemoryContext, scratch: Path, *, node_ids=None
                 continue
             for name in ("spec.md", "evaluation.md"):
                 copy_file(node / name, staged_notes / "nodes" / node.name / name)
-    for ref in (list_analysis_refs(context.notes_root) if analysis_refs is None else sorted(analysis_refs)):
-        if _REF.fullmatch(ref) is None:
-            raise ValueError("invalid Memory Analysis reference")
-        copy_file(context.notes_root / ref, staged_notes / ref)
-        record = (context.notes_root / ref).with_suffix('.json')
+    for ref, source in sources.items():
+        copy_file(source, staged_notes / ref)
+        record = source.with_suffix('.json')
         if record.is_file():
             from coral.grader.analysis_artifacts import analysis_sidecars
 
-            for sidecar in analysis_sidecars(context.notes_root / ref):
+            for sidecar in analysis_sidecars(source):
                 copy_file(sidecar, (staged_notes / ref).parent / sidecar.name)
 
     # History reports are cheap to make available; only the newly required
     # reports supply raw evidence. Never sweep all runtime logs into a session.
-    from .runtime_artifacts import safe_path
     from .validation import load_document
 
     budget = {'files': 256, 'bytes': 8_000_000}
@@ -275,8 +291,11 @@ def _stage_public_inputs(context: MemoryContext, scratch: Path, *, node_ids=None
     selected = list_analysis_refs(staged_notes) if evidence_refs is None else evidence_refs
     frozen_records = []
     for ref in sorted(selected):
-        if _REF.fullmatch(ref) is None:
+        if not _canonical_ref(ref, archive_roots):
             raise ValueError('invalid Memory evidence Analysis reference')
+        # Archive reports can describe raw paths belonging to a different run.
+        if not _REF.fullmatch(ref):
+            continue
         try:
             document = load_document(staged_notes / ref)
         except (OSError, ValueError):
@@ -390,18 +409,27 @@ def _with_coverage(content, covered):
     return '---\n' + header + '\n---\n' + _body(content) + '\n'
 
 
-def _validate_wisdom(content, notes_root, covered):
+def _validate_wisdom(content, notes_root, covered, archive_roots):
     # Exact source versions are mandatory in the writing contract. This boundary
     # checks cited Analysis paths, not whether a scientific claim is true.
-    for ref in re.findall(r'nodes/[^\s<>\[\]()]+?_analysis_v[^\s<>\[\](),;]+?\.(?:md|json)', _body(content)):
-        if ref not in covered or _REF.fullmatch(ref) is None:
+    for match in _WISDOM_REF.findall(_body(content)):
+        ref = match if match in covered else match.removeprefix('notes/')
+        if ref not in covered:
             raise ValueError(f'wisdom reference is outside covered Analyses: {ref}')
-        path = notes_root / ref
-        if not path.is_file() or any(p.is_symlink() for p in (path, *path.parents)):
-            raise ValueError(f'wisdom reference is unavailable: {ref}')
+        _analysis_path(notes_root, ref, archive_roots)
 
 
 def _consolidate_node(context, gate, runner, publisher):
+    from .diagnostic_session import settings
+
+    model_settings = settings(context.coral_dir)
+    configured_roots = model_settings.get('memory_archive_roots', [])
+    if not isinstance(configured_roots, list) or any(
+        not isinstance(name, str) or name == 'nodes' or not _ARCHIVE_NAME.fullmatch(name)
+        for name in configured_roots
+    ):
+        raise ValueError('memory_archive_roots must list archive directory names under notes')
+    archive_roots = frozenset(configured_roots)
     prompt_path = Path(__file__).resolve().parents[3] / 'prompts/global_memory_manager.md'
     schema_path = Path(__file__).resolve().parents[2] / 'schemas/memory.schema.json'
     prior = frozenset().union(*(read_processed_analyses(context.notes_root / name)
@@ -434,9 +462,10 @@ def _consolidate_node(context, gate, runner, publisher):
     if document is None:
         with tempfile.TemporaryDirectory(prefix='autoresearch-memory-') as scratch_dir:
             scratch = Path(scratch_dir)
-            staged_nodes = {ref.split('/')[1] for ref in required_read}
+            staged_nodes = {ref.split('/')[1] for ref in required_read if _REF.fullmatch(ref)}
             read_roots = _stage_public_inputs(context, scratch, node_ids=staged_nodes,
-                                             evidence_refs=required_read, analysis_refs=covered)
+                                             evidence_refs=required_read, analysis_refs=covered,
+                                             archive_roots=archive_roots)
             task_path = scratch / 'memory_task.json'
             task_path.write_text(json.dumps(task_inputs, indent=2, sort_keys=True) + '\n', encoding='utf-8')
             inline = {key: value for key, value in task_inputs.items()
@@ -449,9 +478,6 @@ def _consolidate_node(context, gate, runner, publisher):
                       'before curation, including any legacy bootstrap requirements. The file also retains '
                       'the full covered_refs as provenance, not a rereading requirement; consult other history as relevant. References are relative '
                       'to notes_root in the task context.\n\n' + json.dumps(inline, sort_keys=True))
-            from .diagnostic_session import settings
-
-            model_settings = settings(context.coral_dir)
             output = runner(prompt, [*read_roots, task_path], schema_path, scratch,
                 **({'model': model_settings.get('memory_model'),
                     'reasoning_effort': model_settings.get('memory_reasoning_effort')}
@@ -461,8 +487,8 @@ def _consolidate_node(context, gate, runner, publisher):
             raise ValueError('Memory worker output requires research_summary, engineering_summary and wisdom')
         document = {kind: _with_coverage(authored[kind], covered) for kind in _TARGETS}
     for kind in _TARGETS:
-        validate_summary(document[kind], context.notes_root, required_refs=covered)
-    _validate_wisdom(document['wisdom'], context.notes_root, covered)
+        validate_summary(document[kind], context.notes_root, required_refs=covered, archive_roots=archive_roots)
+    _validate_wisdom(document['wisdom'], context.notes_root, covered, archive_roots)
     if sealed is not None:
         with trusted_writes_lock(context.coral_dir):
             _atomic_json(sealed, {'version': _KNOWLEDGE_VERSION,
